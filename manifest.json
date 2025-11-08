@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Fix Missing Spotify Lyrics - Spotifixer",
+  "version": "1.1",
+  "description": "Lightweight extension that seamlessly fixes missing Spotify lyrics by fetching them from external sources.",
+  "permissions": [],
+  "host_permissions": [
+    "https://open.spotify.com/*",
+    "https://www.lyrics.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://open.spotify.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Fix Missing Spotify Lyrics - Spotifixer",
+    "default_popup": "popup.html"
+  },
+   "icons": {
+    "128": "icon128.png"
+  }
+  
+}
