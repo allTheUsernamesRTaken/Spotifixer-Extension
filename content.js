@@ -1,225 +1,307 @@
-let hasAlreadyFetchedLyrics = false;
+(() => {
+  "use strict";
 
-function formatArtistUrlFragment(name) {// this will be used to format the artists name as a search query for lyrics.com later
-  return encodeURIfix(name.trim().replace(/\s+/g, '-'));
-}
+  const LYRICS_ORIGIN = "https://www.lyrics.com";
+  const CACHE_TTL = 30 * 60 * 1000;
+  const RETRY_DELAYS = [2000, 5000];
+  const BUTTON = '[data-testid="lyrics-button"]';
+  const TITLE = '[data-testid="context-item-info-title"]';
+  const ARTISTS = '[data-testid="context-item-info-subtitles"]';
+  const TRACK_LINK = '[data-testid="now-playing-widget"] a[href*="/track/"]';
+  const PANEL = 'div[style*="--lyrics-color-background"]';
+  const NATIVE_LYRICS = '[data-testid="fullscreen-lyric"]';
+  const OWN_UI = '[data-spotifixer]';
+  const WATCHED = [BUTTON, TITLE, ARTISTS, TRACK_LINK, PANEL, NATIVE_LYRICS].join(",");
+  const lyricsCache = new Map();
+  const artistCache = new Map();
+  const pendingArtists = new Map();
+  let currentTrack = null;
+  let mounted = null;
+  let scheduled = null;
+  let wasOpen = false;
 
-function encodeURIfix(str) { //for some reason encodeURI doesnt replace these characters correctly so i do this
-    return encodeURIComponent(str)
-        .replace(/!/g, '%21')
-        .replace(/\(/g, '%28')
-        .replace(/\)/g, '%29')
-        .replace(/\./g, '%2E');
-}
+  function normalize(text) {
+    return text.normalize("NFKC").replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+  }
 
+  function cached(cache, key) {
+    const entry = cache.get(key);
+    if (!entry) return null;
+    if (Date.now() - entry.time >= CACHE_TTL) {
+      cache.delete(key);
+      return null;
+    }
+    return entry.value;
+  }
 
-//encodeURIfix('!'); // %21
+  function remember(cache, key, value, limit) {
+    cache.delete(key);
+    cache.set(key, { value, time: Date.now() });
+    if (cache.size > limit) cache.delete(cache.keys().next().value);
+    return value;
+  }
 
-function formatSongUrlFragment(name) {
-  //encode everything at once, then replace encoded spaces with +
-  return encodeURIfix(name.trim()).replace(/%20/g, '+');
-}
-//console.log('Encoded test:', formatSongUrlFragment("ME!")); // should log "ME%21"
-//console.log('Encoded test:', formatSongUrlFragment("Piazza, New York Catcher")); // should log "Piazza%2C+New+York+Catcher"
-//console.log('Encoded test:', formatSongUrlFragment("Bad Blood (feat. Kendrick Lamar)")); // "Bad+Blood+%28feat.+Kendrick+Lamar%29"
+  function readTrack() {
+    const titleNode = document.querySelector(TITLE) || document.querySelector(TRACK_LINK);
+    const parts = document.title.split(/\s*•\s*/);
+    const title = titleNode?.textContent.trim() || (parts.length > 1 ? parts[0] : "");
+    const artist = document.querySelector(`${ARTISTS} a`)?.textContent.trim()
+      || (parts.length > 1 ? parts[1] : "");
+    if (!title || !artist) return null;
+    const link = titleNode?.matches('a[href*="/track/"]') ? titleNode
+      : titleNode?.querySelector('a[href*="/track/"]');
+    return { title, artist, key: JSON.stringify([link?.getAttribute("href") || "", title, artist]) };
+  }
 
-
-
-function escapeRegExp(str) {
-  return str.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-}
-
-function fetchViaBackground(url) {
-  return new Promise((resolve, reject) => {
-    chrome.runtime.sendMessage({ type: "fetchLyricsPage", url }, response => {
-      if (!response || !response.success) {
-        reject(response?.error || "No response");
-      } else {
-        resolve(response.html);
+  function fetchPage(url) {
+    return new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error("Lyrics request timed out")), 15000);
+      try {
+        chrome.runtime.sendMessage({ type: "fetchLyricsPage", url }, response => {
+          clearTimeout(timeout);
+          const runtimeError = chrome.runtime.lastError;
+          if (runtimeError || !response?.success) {
+            const error = new Error(runtimeError?.message || response?.error || "No response from extension");
+            error.retryable = response?.retryable !== false;
+            reject(error);
+          } else {
+            resolve(response.html);
+          }
+        });
+      } catch (error) {
+        clearTimeout(timeout);
+        reject(error);
       }
     });
-  });
-}
-
-
-// extract artists from spotify’s context-item-info-subtitles
-function getPrimaryArtist() {
-  const subtitlesDiv = document.querySelector('[data-testid="context-item-info-subtitles"]');
-  if (!subtitlesDiv) return null;
-
-  const spanEls = subtitlesDiv.querySelectorAll('span');
-  const firstArtistAnchor = spanEls[0]?.querySelector('a');
-
-  if (!firstArtistAnchor) return null;
-
-  const rawArtist = firstArtistAnchor.textContent?.trim();
-  const tempDiv = document.createElement('div');
-  tempDiv.innerHTML = rawArtist;
-  return tempDiv.textContent; // decode
-}
-
-
-async function replaceUnavailableLyricsMessage() {
-  if (hasAlreadyFetchedLyrics) return;
-  hasAlreadyFetchedLyrics = true;
-
-  setTimeout(async () => {
-    const lyricsContainer = document.querySelector('[data-testid="fullscreen-lyric"]');
-    if (lyricsContainer) return;
-
-    const parentDivs = document.querySelectorAll('div[style*="--lyrics-color-background"]');
-    for (const div of parentDivs) {
-      const spans = div.querySelectorAll('span');
-      for (const span of spans) {
-        const rawTitle = document.title;
-        let songTitle = 'Unknown Title';
-        let artistName = 'Unknown Artist';
-
-        if (rawTitle.includes('•')) {
-          const parts = rawTitle.split('•');
-          songTitle = parts[0].trim();
-          artistName = getPrimaryArtist() || 'Unknown Artist';
-          //artistName = parts[1].trim();
-        }
-
-        span.innerHTML = 'Fetching lyrics...';
-
-        let debugLog = [];
-        const logUrl = (label, url) => {
-          debugLog.push(`<b>${label}:</b> <a href="${url}" target="_blank" style="color:#88f;">${url}</a>`);
-        };
-
-        try {
-          //search for artist on lyrics.com
-          const artistSearchUrl = `https://www.lyrics.com/serp.php?st=${encodeURIfix(artistName)}&qtype=2`;
-          logUrl('Artist search URL', artistSearchUrl);
-          const searchHtml = await fetchViaBackground(artistSearchUrl);
-
-          const formattedArtistNameForHref = formatArtistUrlFragment(artistName);
-          const artistLinkRegex = new RegExp(`<a href="artist\\/${formattedArtistNameForHref}\\/\\d+"[^>]*>`, 'i');
-          const artistLinkMatch = searchHtml.match(artistLinkRegex);
-          if (!artistLinkMatch) throw new Error("Could not find artist link");
-
-          const artistPath = artistLinkMatch[0].match(/href="([^"]+)"/)[1];
-          const artistPageUrl = `https://www.lyrics.com/${artistPath}`;
-
-          logUrl('Artist page URL', artistPageUrl);
-          const artistHtml = await fetchViaBackground(artistPageUrl);
-
-          //find song on artist page
-function generateTitleVariants(title) { //lyrics.com might store title differently than spotify's dom
-  const variants = [title.trim()];
-
-  //remove after "-"
-  const dashSplit = title.split(/\s*-\s*/)[0];
-  if (dashSplit && dashSplit !== title) {
-    variants.push(dashSplit.trim());
   }
 
-  //remove trailing ()
-  const parenRemoved = title.replace(/\s*\(.*?\)\s*$/, '');
-  if (parenRemoved && !variants.includes(parenRemoved.trim())) {
-    variants.push(parenRemoved.trim());
-  }
-
-  //remove both
-  const combined = dashSplit.replace(/\s*\(.*?\)\s*$/, '');
-  if (combined && !variants.includes(combined.trim())) {
-    variants.push(combined.trim());
-  }
-
-  return [...new Set(variants)];
-}
-
-const titleVariants = generateTitleVariants(songTitle);
-let songLinkMatch = null;
-let triedSongTitles = [];
-
-for (const variant of titleVariants) {
-  const rawFormattedSongName = formatSongUrlFragment(variant);
-  const formattedSongName = escapeRegExp(rawFormattedSongName);
-  
-  triedSongTitles.push(variant);
-
-  const regexPattern = `<a href="(\\/lyric(?:-lf)?\\/\\d+\\/[^"]*\\/${formattedSongName})"[^>]*>`;
-  const songLinkRegex = new RegExp(regexPattern, 'i');
-
-  songLinkMatch = artistHtml.match(songLinkRegex);
-  if (songLinkMatch) {
-    songTitle = variant; //use matched title for display/lyrics
-    debugLog.push(`<b>Matched with alternate title:</b> ${variant}`);
-    break;
-  } else {
-    debugLog.push(`<i>Failed with variant:</i> ${formattedSongName}`);
-  }
-}
-
-debugLog.push(`<b>Tried song title variants:</b> ${triedSongTitles.join(' → ')}`);
-
-if (!songLinkMatch) {
-  throw new Error(`Could not find song link for any of the variants`);
-}
-
-const songUrl = `https://www.lyrics.com${songLinkMatch[1]}`;
-logUrl('Song page URL', songUrl);
-const songHtml = await fetchViaBackground(songUrl);
-
-
-          //extracts lyrics
-const preMatch = songHtml.match(/<pre id="lyric-body-text"[^>]*>([\s\S]*?)<\/pre>/);
-if (!preMatch) throw new Error("Could not extract lyrics from song page");
-
-const rawLyrics = preMatch[1];
-const cleanedLyrics = rawLyrics
-  .replace(/<a[^>]*>/g, '')
-  .replace(/<\/a>/g, '')
-  .trim();
-
-  ///// DEBUG STUFF IGNORE THIS
-  const debugHtml = `<details style="margin-top:10px;"><summary style="color:#ccc;"> Debug URLs</summary><div style="font-size: 0.75em; margin-top: 5px;">${debugLog.join('<br>')}</div></details>`;
-  span.innerHTML = `<div style="white-space: pre-wrap; font-size: 0.5em;"><strong>${cleanedLyrics}</strong></div>`;
-  } catch (err) {
-    //error + debug links
-    const debugHtml = `<details open style="margin-top:10px;"><summary style="color:#ccc;"> Debug Info</summary><div style="font-size: 0.75em; margin-top: 5px;">${debugLog.join('<br>')}</div><div style="color:#f88;"><b>Error:</b> ${err.message}</div></details>`;
-    span.innerHTML = `Lyrics not found for<br><b>${songTitle}</b> by <b>${artistName}</b><br>`;
-  }
-
-  span.style.color = '#eeeeee';
-  span.style.fontWeight = 'normal';
-  return;
-  }
-  }
-}, 1500);
-}
-
-function observeLyricsButton() {
-  const observer = new MutationObserver(() => {
-    const lyricsButton = document.querySelector('[data-testid="lyrics-button"]');
-    if (!lyricsButton) return;
-
-    const isActive = lyricsButton.getAttribute('data-active') === 'true';
-    if (isActive) {
-      replaceUnavailableLyricsMessage();
+  function lyricsURL(href) {
+    try {
+      const url = new URL(href, LYRICS_ORIGIN);
+      return url.origin === LYRICS_ORIGIN && !url.username && !url.password ? url : null;
+    } catch {
+      return null;
     }
-  });
+  }
 
-  observer.observe(document.body, { childList: true, subtree: true });
-}
-
-let lastTitle = document.title;
-
-function watchTitleChanges() {
-  setInterval(() => {
-    if (document.title !== lastTitle) {
-      lastTitle = document.title;
-      hasAlreadyFetchedLyrics = false;
-      replaceUnavailableLyricsMessage();
+  function decodePath(part) {
+    try {
+      return decodeURIComponent(part.replace(/\+/g, " "));
+    } catch {
+      return part;
     }
-  }, 1000); // once per second
-}
+  }
 
-window.addEventListener('load', () => {
-  observeLyricsButton();
-  watchTitleChanges(); 
-});
+  function notFound(message) {
+    return Object.assign(new Error(message), { retryable: false });
+  }
 
+  async function loadArtist(artist) {
+    const key = normalize(artist);
+    const existing = cached(artistCache, key);
+    if (existing) return existing;
+    if (pendingArtists.has(key)) return pendingArtists.get(key);
+
+    const request = (async () => {
+      const searchURL = new URL("/serp.php", LYRICS_ORIGIN);
+      searchURL.searchParams.set("st", artist);
+      searchURL.searchParams.set("qtype", "2");
+      const search = new DOMParser().parseFromString(await fetchPage(searchURL.href), "text/html");
+      const artistSlug = normalize(artist.replace(/-/g, " "));
+      const artistLink = Array.from(search.querySelectorAll("a[href]")).map(link => ({
+        url: lyricsURL(link.getAttribute("href")),
+        name: normalize(link.textContent),
+      })).find(({ url, name }) => url && /^\/artist\/[^/]+\/\d+\/?$/i.test(url.pathname)
+        && (name === key || normalize(decodePath(url.pathname.split("/")[2]).replace(/-/g, " ")) === artistSlug));
+      if (!artistLink) throw notFound("Could not find the artist");
+
+      const page = new DOMParser().parseFromString(await fetchPage(artistLink.url.href), "text/html");
+      const songs = Array.from(page.querySelectorAll("a[href]")).flatMap(link => {
+        const url = lyricsURL(link.getAttribute("href"));
+        if (!url || !/^\/lyric(?:-lf)?\/\d+\//i.test(url.pathname)) return [];
+        return [{
+          url: url.href,
+          title: normalize(link.textContent),
+          pathTitle: normalize(decodePath(url.pathname.split("/").filter(Boolean).at(-1))),
+        }];
+      });
+      if (!songs.length) throw notFound("Could not find songs on the artist page");
+      return remember(artistCache, key, songs, 20);
+    })();
+    pendingArtists.set(key, request);
+    try {
+      return await request;
+    } finally {
+      pendingArtists.delete(key);
+    }
+  }
+
+  function titleVariants(title) {
+    // Preserve hyphens inside names; only strip separated version suffixes.
+    const withoutSuffix = title.split(/\s+[-–—]\s+/)[0];
+    return [...new Set([title, withoutSuffix,
+      title.replace(/\s*\([^()]*\)\s*$/, ""),
+      withoutSuffix.replace(/\s*\([^()]*\)\s*$/, ""),
+    ].map(normalize).filter(Boolean))];
+  }
+
+  async function loadLyrics(track) {
+    const existing = cached(lyricsCache, track.key);
+    if (existing) return existing;
+    const songs = await loadArtist(track.artist);
+    if (currentTrack !== track) return null;
+    let song;
+    for (const variant of titleVariants(track.title)) {
+      song = songs.find(entry => entry.title === variant || entry.pathTitle === variant);
+      if (song) break;
+    }
+    if (!song) throw notFound("Could not find the song");
+    const page = new DOMParser().parseFromString(await fetchPage(song.url), "text/html");
+    const body = page.querySelector("#lyric-body-text");
+    if (!body) throw notFound("Could not find lyrics on the song page");
+    body.querySelectorAll("script, style, iframe, object").forEach(node => node.remove());
+    body.querySelectorAll("br").forEach(node => node.replaceWith("\n"));
+    const lyrics = body.textContent.trim();
+    if (!lyrics) throw notFound("The lyrics were empty");
+    return remember(lyricsCache, track.key, lyrics, 50);
+  }
+
+  function unmount() {
+    if (!mounted) return;
+    mounted.placeholder.hidden = mounted.wasHidden;
+    mounted.output.remove();
+    mounted = null;
+  }
+
+  function clearRetry(track) {
+    if (track?.retryTimer) clearTimeout(track.retryTimer);
+    if (track) track.retryTimer = null;
+  }
+
+  function isOpen() {
+    const button = document.querySelector(BUTTON);
+    return button?.getAttribute("data-active") === "true" || button?.getAttribute("aria-pressed") === "true";
+  }
+
+  function findPlaceholder() {
+    if (document.querySelector(NATIVE_LYRICS)) return null;
+    for (const panel of document.querySelectorAll(PANEL)) {
+      const placeholder = Array.from(panel.querySelectorAll("span")).find(span =>
+        !span.closest(`${OWN_UI}, button, a`) && span.textContent.trim());
+      if (placeholder) return placeholder;
+    }
+    return null;
+  }
+
+  function render(track, placeholder) {
+    if (mounted && (!mounted.output.isConnected || mounted.placeholder !== placeholder || mounted.key !== track.key)) {
+      unmount();
+    }
+    if (!mounted) {
+      const output = document.createElement("div");
+      output.setAttribute("data-spotifixer", "lyrics");
+      output.setAttribute("role", "status");
+      output.style.cssText = "white-space:pre-wrap;font-size:0.5em;color:#eee;font-weight:normal;";
+      mounted = { output, placeholder, key: track.key, wasHidden: placeholder.hidden, status: null };
+      placeholder.hidden = true;
+      placeholder.before(output);
+    }
+    if (mounted.status === track.status) return;
+    mounted.status = track.status;
+    mounted.output.textContent = track.status === "ready" ? track.lyrics
+      : track.status === "failed" ? `Lyrics unavailable for ${track.title} by ${track.artist}.`
+      : track.status === "retrying" ? "Couldn't load lyrics. Retrying…"
+      : "Fetching lyrics…";
+  }
+
+  async function requestLyrics(track) {
+    track.status = "loading";
+    try {
+      const lyrics = await loadLyrics(track);
+      if (currentTrack !== track || !lyrics) return;
+      track.lyrics = lyrics;
+      track.status = "ready";
+    } catch (error) {
+      if (currentTrack !== track) return;
+      const delay = RETRY_DELAYS[track.attempts++];
+      if (error.retryable !== false && delay !== undefined && isOpen()) {
+        track.status = "retrying";
+        track.retryTimer = setTimeout(() => {
+          track.retryTimer = null;
+          if (currentTrack !== track) return;
+          track.status = "idle";
+          schedule();
+        }, delay);
+      } else {
+        track.status = "failed";
+      }
+    }
+    schedule();
+  }
+
+  function reconcile() {
+    scheduled = null;
+    const metadata = readTrack();
+    if (metadata?.key !== currentTrack?.key) {
+      clearRetry(currentTrack);
+      currentTrack = metadata ? { ...metadata, status: "idle", attempts: 0 } : null;
+      unmount();
+    }
+    const open = isOpen();
+    const reopened = open && !wasOpen;
+    wasOpen = open;
+    if (!open || !currentTrack) {
+      clearRetry(currentTrack);
+      if (currentTrack?.status === "retrying") currentTrack.status = "failed";
+      unmount();
+      return;
+    }
+    // Spotify can replace its placeholder while a request is in flight.
+    if (mounted && (!mounted.placeholder.isConnected || !mounted.output.isConnected)) unmount();
+    const placeholder = findPlaceholder();
+    if (!placeholder) {
+      clearRetry(currentTrack);
+      if (currentTrack.status === "retrying") currentTrack.status = "idle";
+      unmount();
+      return;
+    }
+    if (reopened && currentTrack.status === "failed") {
+      currentTrack.status = "idle";
+      currentTrack.attempts = 0;
+    }
+    if (currentTrack.status === "idle") void requestLyrics(currentTrack);
+    render(currentTrack, placeholder);
+  }
+
+  function schedule() {
+    // Coalesce bursts without postponing work indefinitely on a busy page.
+    if (scheduled === null) scheduled = setTimeout(reconcile, 100);
+  }
+
+  function relevantMutation(mutation) {
+    const target = mutation.target.nodeType === Node.ELEMENT_NODE ? mutation.target : mutation.target.parentElement;
+    if (target?.closest(OWN_UI)) return false;
+    if (target?.closest(WATCHED)) return true;
+    return [...mutation.addedNodes, ...mutation.removedNodes].some(node =>
+      node.nodeType === Node.ELEMENT_NODE && !node.matches(OWN_UI)
+      && (node.matches(WATCHED) || node.querySelector(WATCHED)));
+  }
+
+  function start() {
+    new MutationObserver(mutations => {
+      if (mutations.some(relevantMutation)) schedule();
+    }).observe(document.body, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ["data-active", "aria-pressed", "href"],
+    });
+    new MutationObserver(mutations => {
+      if (mutations.some(mutation => mutation.target.nodeName === "TITLE"
+        || mutation.target.parentElement?.nodeName === "TITLE"
+        || [...mutation.addedNodes, ...mutation.removedNodes].some(node => node.nodeName === "TITLE"))) schedule();
+    }).observe(document.head, { childList: true, subtree: true, characterData: true });
+    schedule();
+  }
+
+  if (document.body) start();
+  else document.addEventListener("DOMContentLoaded", start, { once: true });
+})();
