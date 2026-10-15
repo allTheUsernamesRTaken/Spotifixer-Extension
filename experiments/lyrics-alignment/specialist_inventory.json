@@ -1,0 +1,50 @@
+{
+  "repositories": {
+    "sofa": {
+      "url": "https://github.com/qiuqiao/SOFA.git",
+      "commit": "9549c6a86d16019c817eefe4bb8183405da524cc"
+    },
+    "stars": {
+      "url": "https://github.com/gwx314/STARS.git",
+      "commit": "f0e43e96cfe953f71a6cf9efd8b908b2c9d7e167"
+    }
+  },
+  "files": [
+    {
+      "path": ".models/sofa/tgm_sofa_v005.ckpt",
+      "url": "https://github.com/spicytigermeat/SOFA-Models/releases/download/v0.0.5/tgm_sofa_v005.ckpt",
+      "bytes": 406080432,
+      "sha256": "625fd747e53f831c8543b61a9c02396d19a4df39d95db67b7af94e23de1ed3c0"
+    },
+    {
+      "path": ".models/sofa/tgm_sofa_dict.txt",
+      "url": "https://github.com/spicytigermeat/SOFA-Models/releases/download/v0.0.5/tgm_sofa_dict.txt",
+      "bytes": 3377772,
+      "sha256": "b5af446c210ac90e521965ff1e47a447a2497520077cfbe87757c6faafeaccaa"
+    },
+    {
+      "path": ".tools/vendor/stars/checkpoints/stars_bilingual/model_ckpt_steps_300000.ckpt",
+      "url": "https://huggingface.co/verstar/STARS/resolve/main/stars_chinese_english_bilingual/model_ckpt_steps_300000.ckpt",
+      "bytes": 678490557,
+      "sha256": "ebb40ceb71661a03a7d85e81a4f8ce5065dbb65a607a6e0723e0d28f720f32e6"
+    },
+    {
+      "path": ".tools/vendor/stars/checkpoints/rmvpe/model.pt",
+      "url": "https://huggingface.co/verstar/STARS/resolve/main/rmvpe/model.pt",
+      "bytes": 368492925,
+      "sha256": "19dc1809cf4cdb0a18db93441816bc327e14e5644b72eeaae5220560c6736fe2"
+    },
+    {
+      "path": ".tools/NUSAutoLyrixAlign.zip",
+      "url": "https://drive.google.com/file/d/1zJdhPr9SzTVRXIaiZ7eF_QKN0PT2sbIW/view",
+      "bytes": 3926853316,
+      "sha256": "65d4835ed16e7f15a379462f6fd728ee2f62dbe1acc8bbcbd6e4431646deeaff"
+    },
+    {
+      "path": ".models/torchhub/checkpoints/955717e8-8726e21a.th",
+      "url": "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th",
+      "bytes": 84141911,
+      "sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4"
+    }
+  ]
+}

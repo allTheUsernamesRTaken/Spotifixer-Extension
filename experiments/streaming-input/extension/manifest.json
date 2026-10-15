@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Spotifixer Capture Lab",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "description": "Record a local 30-second tab-audio diagnostic for lyric-sync research.",
+  "permissions": ["activeTab", "tabCapture", "offscreen", "scripting", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Record a 30-second audio check" },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+Y" } }
+  }
+}

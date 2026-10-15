@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Spotifixer Capture Lab</title>
+<link rel="stylesheet" href="lab.css"></head><body><main>
+<p class="eyebrow">SPOTIFIXER · STREAMING INPUT EXPERIMENT</p>
+<h1>Check the audio before building the model.</h1>
+<p>Play a song in Spotify or the local replay player, then click this extension's toolbar icon
+or press <kbd>Alt+Shift+Y</kbd> in that tab. It records at most 30 seconds of tab audio.</p>
+<p>Audio stays in this browser. Starting another check replaces the previous capture.
+This experiment measures input; it does not sync lyrics yet.</p>
+<section aria-live="polite"><h2 id="status">No capture yet</h2><p id="detail"></p><pre id="summary"></pre></section>
+<div class="actions"><button id="stop" disabled>Stop recording</button><button id="wav" disabled>Save WAV</button>
+<button id="json" disabled>Save timing report</button></div>
+<h2>Playback snapshots</h2><pre id="snapshots">No playback timestamps received.</pre>
+<script type="module" src="lab.mjs"></script>
+</main></body></html>

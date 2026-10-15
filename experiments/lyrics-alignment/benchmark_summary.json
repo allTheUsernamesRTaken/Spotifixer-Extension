@@ -1,0 +1,2889 @@
+{
+  "run_date": "2026-10-14",
+  "suites": {
+    "csd": {
+      "sources": {
+        "dataset": "Children's Song Dataset (CSD)",
+        "creators": "Choi, S.; Kim, W.; Park, S.; Yong, S.; Nam, J. (2020), KAIST",
+        "record": "https://zenodo.org/records/4785016",
+        "license": "cc-by-nc-sa-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "archive_checksum": "md5:4c586caff29ca05264cf7223cad1b8a2",
+        "samples": [
+          {
+            "id": "en001a",
+            "songname": "Alphabet",
+            "key_diff": 0,
+            "tempo": 100,
+            "time_signature": "4/4",
+            "sha256": {
+              "audio.wav": "de8c51c035e11c7aa602cf5b8540b4bf7a7cbd160d47f2d3c35b9b45486c48d5",
+              "lyrics.txt": "be95a652ba4e473e357fd450cebc925c1874f8c999ef2ff81696438e3e032d23",
+              "phonemes.txt": "ba8e5ac1844f2b3eade764bf33535476f7b4b84191b21509be2adf8e22b589fa",
+              "notes.csv": "a78c27925a3a50697cc5a9fb2f85abe2ec15b36887cae0c7c5a70fd96143fd75"
+            }
+          },
+          {
+            "id": "en007a",
+            "songname": "Clementine",
+            "key_diff": 0,
+            "tempo": 87,
+            "time_signature": "3/4",
+            "sha256": {
+              "audio.wav": "1c58c5bb92fe16ca42e6352755f1ec28fcece38be70b5546fefd14ebbb0cfdd6",
+              "lyrics.txt": "6cad4036a5f07d08d39bb1ecf5b93907f9d20f813c52a107121f103c879d83c7",
+              "phonemes.txt": "0ae3dfe7443bb3dfa9fb2c0d9ef16438d557e02ab421ac4935ee49b78fb32978",
+              "notes.csv": "7957bcfb21bf1358eab94f89947af0fb87bcdbc693db782b80b2e04596d6c70c"
+            }
+          },
+          {
+            "id": "en017a",
+            "songname": "Head shoulders knees and toes",
+            "key_diff": 0,
+            "tempo": 126,
+            "time_signature": "4/4",
+            "sha256": {
+              "audio.wav": "8db48dddc3875ce7b098549c3540534bbe91f7c2423a64b9f64637bd9ab82ff3",
+              "lyrics.txt": "df6410a2f8fe3a72ecd6309c21bcb2c240cf143856a39c8e02f48ad899fe51b7",
+              "phonemes.txt": "e00422ce03fd934f85c475a69df61b140fd2e8fae4c68c40df0f5d114eb3d0f2",
+              "notes.csv": "33b260c1c7ebf079bd9d030d9dcf8d2f1012d849065b4d42d864275b9d6ff59d"
+            }
+          }
+        ]
+      },
+      "models": {
+        "autolyrix": {
+          "source": "https://zenodo.org/records/4785016",
+          "license": "cc-by-nc-sa-4.0",
+          "line_starts": {
+            "count": 32,
+            "median_absolute_error_ms": 15.45,
+            "mean_absolute_error_ms": 27.43,
+            "p95_absolute_error_ms": 106.3,
+            "max_absolute_error_ms": 164.8,
+            "fraction_within_250ms": 1.0
+          },
+          "line_ends": {
+            "count": 32,
+            "median_absolute_error_ms": 32.1,
+            "mean_absolute_error_ms": 152.45,
+            "p95_absolute_error_ms": 644.3,
+            "max_absolute_error_ms": 684.3,
+            "fraction_within_250ms": 0.78125
+          },
+          "samples": [
+            {
+              "id": "en001a",
+              "song": "Alphabet",
+              "duration_seconds": 64.8,
+              "line_starts": {
+                "count": 12,
+                "median_absolute_error_ms": 20.65,
+                "mean_absolute_error_ms": 18.45,
+                "p95_absolute_error_ms": 41.2,
+                "max_absolute_error_ms": 41.2,
+                "fraction_within_250ms": 1.0
+              },
+              "line_ends": {
+                "count": 12,
+                "median_absolute_error_ms": 11.25,
+                "mean_absolute_error_ms": 56.87,
+                "p95_absolute_error_ms": 453.8,
+                "max_absolute_error_ms": 453.8,
+                "fraction_within_250ms": 0.9166666666666666
+              },
+              "zero_duration_words": 0,
+              "word_count": 81,
+              "run": {
+                "model": "NUSAutoLyrixAlign released Kaldi CNN-TDNN",
+                "device": "cpu",
+                "batch_pipeline_seconds": 327,
+                "batch_size": 5,
+                "preprocessing": "FFmpeg 16kHz PCM16 before upstream preprocessing",
+                "runtime_definition": "one complete Singularity invocation for five recordings; excludes initial FFmpeg resampling; no per-song runtime attribution",
+                "unknown_words": [],
+                "word_count": 81
+              }
+            },
+            {
+              "id": "en007a",
+              "song": "Clementine",
+              "duration_seconds": 76.552,
+              "line_starts": {
+                "count": 16,
+                "median_absolute_error_ms": 13.35,
+                "mean_absolute_error_ms": 31.7,
+                "p95_absolute_error_ms": 164.8,
+                "max_absolute_error_ms": 164.8,
+                "fraction_within_250ms": 1.0
+              },
+              "line_ends": {
+                "count": 16,
+                "median_absolute_error_ms": 41.4,
+                "mean_absolute_error_ms": 177.78,
+                "p95_absolute_error_ms": 684.3,
+                "max_absolute_error_ms": 684.3,
+                "fraction_within_250ms": 0.75
+              },
+              "zero_duration_words": 0,
+              "word_count": 78,
+              "run": {
+                "model": "NUSAutoLyrixAlign released Kaldi CNN-TDNN",
+                "device": "cpu",
+                "batch_pipeline_seconds": 327,
+                "batch_size": 5,
+                "preprocessing": "FFmpeg 16kHz PCM16 before upstream preprocessing",
+                "runtime_definition": "one complete Singularity invocation for five recordings; excludes initial FFmpeg resampling; no per-song runtime attribution",
+                "unknown_words": [
+                  {
+                    "index": 54,
+                    "word": "topses",
+                    "label": "BREATH*"
+                  }
+                ],
+                "word_count": 78
+              }
+            },
+            {
+              "id": "en017a",
+              "song": "Head shoulders knees and toes",
+              "duration_seconds": 19.048,
+              "line_starts": {
+                "count": 4,
+                "median_absolute_error_ms": 30.25,
+                "mean_absolute_error_ms": 37.27,
+                "p95_absolute_error_ms": 74.8,
+                "max_absolute_error_ms": 74.8,
+                "fraction_within_250ms": 1.0
+              },
+              "line_ends": {
+                "count": 4,
+                "median_absolute_error_ms": 285.5,
+                "mean_absolute_error_ms": 337.88,
+                "p95_absolute_error_ms": 644.3,
+                "max_absolute_error_ms": 644.3,
+                "fraction_within_250ms": 0.5
+              },
+              "zero_duration_words": 0,
+              "word_count": 31,
+              "run": {
+                "model": "NUSAutoLyrixAlign released Kaldi CNN-TDNN",
+                "device": "cpu",
+                "batch_pipeline_seconds": 327,
+                "batch_size": 5,
+                "preprocessing": "FFmpeg 16kHz PCM16 before upstream preprocessing",
+                "runtime_definition": "one complete Singularity invocation for five recordings; excludes initial FFmpeg resampling; no per-song runtime attribution",
+                "unknown_words": [],
+                "word_count": 31
+              }
+            }
+          ]
+        },
+        "base": {
+          "source": "https://zenodo.org/records/4785016",
+          "license": "cc-by-nc-sa-4.0",
+          "line_starts": {
+            "count": 32,
+            "median_absolute_error_ms": 35.75,
+            "mean_absolute_error_ms": 82.78,
+            "p95_absolute_error_ms": 336.3,
+            "max_absolute_error_ms": 343.2,
+            "fraction_within_250ms": 0.84375
+          },
+          "line_ends": {
+            "count": 32,
+            "median_absolute_error_ms": 180.3,
+            "mean_absolute_error_ms": 655.13,
+            "p95_absolute_error_ms": 6003.8,
+            "max_absolute_error_ms": 8497.2,
+            "fraction_within_250ms": 0.625
+          },
+          "samples": [
+            {
+              "id": "en001a",
+              "song": "Alphabet",
+              "duration_seconds": 64.8,
+              "line_starts": {
+                "count": 12,
+                "median_absolute_error_ms": 60.6,
+                "mean_absolute_error_ms": 91.55,
+                "p95_absolute_error_ms": 303.8,
+                "max_absolute_error_ms": 303.8,
+                "fraction_within_250ms": 0.8333333333333334
+              },
+              "line_ends": {
+                "count": 12,
+                "median_absolute_error_ms": 66.25,
+                "mean_absolute_error_ms": 598.14,
+                "p95_absolute_error_ms": 6003.8,
+                "max_absolute_error_ms": 6003.8,
+                "fraction_within_250ms": 0.8333333333333334
+              },
+              "zero_duration_words": 2,
+              "word_count": 81,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 4.395,
+                "alignment_seconds": 4.263,
+                "segments": 12
+              }
+            },
+            {
+              "id": "en007a",
+              "song": "Clementine",
+              "duration_seconds": 76.552,
+              "line_starts": {
+                "count": 16,
+                "median_absolute_error_ms": 34.4,
+                "mean_absolute_error_ms": 89.36,
+                "p95_absolute_error_ms": 343.2,
+                "max_absolute_error_ms": 343.2,
+                "fraction_within_250ms": 0.8125
+              },
+              "line_ends": {
+                "count": 16,
+                "median_absolute_error_ms": 304.15,
+                "mean_absolute_error_ms": 829.06,
+                "p95_absolute_error_ms": 8497.2,
+                "max_absolute_error_ms": 8497.2,
+                "fraction_within_250ms": 0.375
+              },
+              "zero_duration_words": 2,
+              "word_count": 78,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.517,
+                "alignment_seconds": 2.478,
+                "segments": 16
+              }
+            },
+            {
+              "id": "en017a",
+              "song": "Head shoulders knees and toes",
+              "duration_seconds": 19.048,
+              "line_starts": {
+                "count": 4,
+                "median_absolute_error_ms": 15.95,
+                "mean_absolute_error_ms": 30.13,
+                "p95_absolute_error_ms": 84.8,
+                "max_absolute_error_ms": 84.8,
+                "fraction_within_250ms": 1.0
+              },
+              "line_ends": {
+                "count": 4,
+                "median_absolute_error_ms": 146.2,
+                "mean_absolute_error_ms": 130.38,
+                "p95_absolute_error_ms": 184.3,
+                "max_absolute_error_ms": 184.3,
+                "fraction_within_250ms": 1.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 31,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.512,
+                "alignment_seconds": 2.452,
+                "segments": 4
+              }
+            }
+          ]
+        },
+        "base.en": {
+          "source": "https://zenodo.org/records/4785016",
+          "license": "cc-by-nc-sa-4.0",
+          "line_starts": {
+            "count": 32,
+            "median_absolute_error_ms": 35.45,
+            "mean_absolute_error_ms": 87.38,
+            "p95_absolute_error_ms": 420.0,
+            "max_absolute_error_ms": 653.8,
+            "fraction_within_250ms": 0.90625
+          },
+          "line_ends": {
+            "count": 32,
+            "median_absolute_error_ms": 296.65,
+            "mean_absolute_error_ms": 599.33,
+            "p95_absolute_error_ms": 819.5,
+            "max_absolute_error_ms": 8497.2,
+            "fraction_within_250ms": 0.375
+          },
+          "samples": [
+            {
+              "id": "en001a",
+              "song": "Alphabet",
+              "duration_seconds": 64.8,
+              "line_starts": {
+                "count": 12,
+                "median_absolute_error_ms": 36.25,
+                "mean_absolute_error_ms": 79.48,
+                "p95_absolute_error_ms": 420.0,
+                "max_absolute_error_ms": 420.0,
+                "fraction_within_250ms": 0.9166666666666666
+              },
+              "line_ends": {
+                "count": 12,
+                "median_absolute_error_ms": 245.65,
+                "mean_absolute_error_ms": 288.76,
+                "p95_absolute_error_ms": 743.8,
+                "max_absolute_error_ms": 743.8,
+                "fraction_within_250ms": 0.5
+              },
+              "zero_duration_words": 0,
+              "word_count": 81,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 7.409,
+                "alignment_seconds": 2.637,
+                "segments": 12
+              }
+            },
+            {
+              "id": "en007a",
+              "song": "Clementine",
+              "duration_seconds": 76.552,
+              "line_starts": {
+                "count": 16,
+                "median_absolute_error_ms": 34.15,
+                "mean_absolute_error_ms": 66.61,
+                "p95_absolute_error_ms": 336.3,
+                "max_absolute_error_ms": 336.3,
+                "fraction_within_250ms": 0.9375
+              },
+              "line_ends": {
+                "count": 16,
+                "median_absolute_error_ms": 316.75,
+                "mean_absolute_error_ms": 872.01,
+                "p95_absolute_error_ms": 8497.2,
+                "max_absolute_error_ms": 8497.2,
+                "fraction_within_250ms": 0.375
+              },
+              "zero_duration_words": 1,
+              "word_count": 78,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.574,
+                "alignment_seconds": 2.891,
+                "segments": 16
+              }
+            },
+            {
+              "id": "en017a",
+              "song": "Head shoulders knees and toes",
+              "duration_seconds": 19.048,
+              "line_starts": {
+                "count": 4,
+                "median_absolute_error_ms": 59.55,
+                "mean_absolute_error_ms": 194.18,
+                "p95_absolute_error_ms": 653.8,
+                "max_absolute_error_ms": 653.8,
+                "fraction_within_250ms": 0.75
+              },
+              "line_ends": {
+                "count": 4,
+                "median_absolute_error_ms": 430.5,
+                "mean_absolute_error_ms": 440.38,
+                "p95_absolute_error_ms": 544.3,
+                "max_absolute_error_ms": 544.3,
+                "fraction_within_250ms": 0.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 31,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.503,
+                "alignment_seconds": 1.447,
+                "segments": 4
+              }
+            }
+          ]
+        },
+        "medium.en": {
+          "source": "https://zenodo.org/records/4785016",
+          "license": "cc-by-nc-sa-4.0",
+          "line_starts": {
+            "count": 32,
+            "median_absolute_error_ms": 107.05,
+            "mean_absolute_error_ms": 191.25,
+            "p95_absolute_error_ms": 545.7,
+            "max_absolute_error_ms": 694.0,
+            "fraction_within_250ms": 0.71875
+          },
+          "line_ends": {
+            "count": 32,
+            "median_absolute_error_ms": 53.35,
+            "mean_absolute_error_ms": 388.75,
+            "p95_absolute_error_ms": 639.5,
+            "max_absolute_error_ms": 8597.2,
+            "fraction_within_250ms": 0.8125
+          },
+          "samples": [
+            {
+              "id": "en001a",
+              "song": "Alphabet",
+              "duration_seconds": 64.8,
+              "line_starts": {
+                "count": 12,
+                "median_absolute_error_ms": 95.65,
+                "mean_absolute_error_ms": 139.27,
+                "p95_absolute_error_ms": 403.8,
+                "max_absolute_error_ms": 403.8,
+                "fraction_within_250ms": 0.8333333333333334
+              },
+              "line_ends": {
+                "count": 12,
+                "median_absolute_error_ms": 40.65,
+                "mean_absolute_error_ms": 107.08,
+                "p95_absolute_error_ms": 476.2,
+                "max_absolute_error_ms": 476.2,
+                "fraction_within_250ms": 0.8333333333333334
+              },
+              "zero_duration_words": 2,
+              "word_count": 81,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "medium.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 45.614,
+                "alignment_seconds": 3.514,
+                "segments": 12
+              }
+            },
+            {
+              "id": "en007a",
+              "song": "Clementine",
+              "duration_seconds": 76.552,
+              "line_starts": {
+                "count": 16,
+                "median_absolute_error_ms": 121.95,
+                "mean_absolute_error_ms": 195.35,
+                "p95_absolute_error_ms": 694.0,
+                "max_absolute_error_ms": 694.0,
+                "fraction_within_250ms": 0.6875
+              },
+              "line_ends": {
+                "count": 16,
+                "median_absolute_error_ms": 64.0,
+                "mean_absolute_error_ms": 669.61,
+                "p95_absolute_error_ms": 8597.2,
+                "max_absolute_error_ms": 8597.2,
+                "fraction_within_250ms": 0.75
+              },
+              "zero_duration_words": 2,
+              "word_count": 78,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "medium.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 8.284,
+                "alignment_seconds": 4.076,
+                "segments": 16
+              }
+            },
+            {
+              "id": "en017a",
+              "song": "Head shoulders knees and toes",
+              "duration_seconds": 19.048,
+              "line_starts": {
+                "count": 4,
+                "median_absolute_error_ms": 335.7,
+                "mean_absolute_error_ms": 330.83,
+                "p95_absolute_error_ms": 545.7,
+                "max_absolute_error_ms": 545.7,
+                "fraction_within_250ms": 0.5
+              },
+              "line_ends": {
+                "count": 4,
+                "median_absolute_error_ms": 110.25,
+                "mean_absolute_error_ms": 110.38,
+                "p95_absolute_error_ms": 176.2,
+                "max_absolute_error_ms": 176.2,
+                "fraction_within_250ms": 1.0
+              },
+              "zero_duration_words": 2,
+              "word_count": 31,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "medium.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 8.603,
+                "alignment_seconds": 2.714,
+                "segments": 4
+              }
+            }
+          ]
+        },
+        "mms-fa": {
+          "source": "https://zenodo.org/records/4785016",
+          "license": "cc-by-nc-sa-4.0",
+          "line_starts": {
+            "count": 32,
+            "median_absolute_error_ms": 53.55,
+            "mean_absolute_error_ms": 113.86,
+            "p95_absolute_error_ms": 616.0,
+            "max_absolute_error_ms": 1181.7,
+            "fraction_within_250ms": 0.90625
+          },
+          "line_ends": {
+            "count": 32,
+            "median_absolute_error_ms": 101.5,
+            "mean_absolute_error_ms": 417.72,
+            "p95_absolute_error_ms": 601.8,
+            "max_absolute_error_ms": 7623.2,
+            "fraction_within_250ms": 0.625
+          },
+          "samples": [
+            {
+              "id": "en001a",
+              "song": "Alphabet",
+              "duration_seconds": 64.8,
+              "line_starts": {
+                "count": 12,
+                "median_absolute_error_ms": 37.0,
+                "mean_absolute_error_ms": 225.18,
+                "p95_absolute_error_ms": 1181.7,
+                "max_absolute_error_ms": 1181.7,
+                "fraction_within_250ms": 0.75
+              },
+              "line_ends": {
+                "count": 12,
+                "median_absolute_error_ms": 372.65,
+                "mean_absolute_error_ms": 379.67,
+                "p95_absolute_error_ms": 601.8,
+                "max_absolute_error_ms": 601.8,
+                "fraction_within_250ms": 0.08333333333333333
+              },
+              "zero_duration_words": 0,
+              "word_count": 81,
+              "run": {
+                "model": "MMS_FA",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+                "parameters": 315466396,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 31.559,
+                "alignment_seconds": 0.96,
+                "segments": 12,
+                "duration_seconds": 64.8
+              }
+            },
+            {
+              "id": "en007a",
+              "song": "Clementine",
+              "duration_seconds": 76.552,
+              "line_starts": {
+                "count": 16,
+                "median_absolute_error_ms": 62.45,
+                "mean_absolute_error_ms": 45.86,
+                "p95_absolute_error_ms": 103.3,
+                "max_absolute_error_ms": 103.3,
+                "fraction_within_250ms": 1.0
+              },
+              "line_ends": {
+                "count": 16,
+                "median_absolute_error_ms": 44.9,
+                "mean_absolute_error_ms": 534.36,
+                "p95_absolute_error_ms": 7623.2,
+                "max_absolute_error_ms": 7623.2,
+                "fraction_within_250ms": 0.9375
+              },
+              "zero_duration_words": 0,
+              "word_count": 78,
+              "run": {
+                "model": "MMS_FA",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+                "parameters": 315466396,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 1.675,
+                "alignment_seconds": 1.106,
+                "segments": 16,
+                "duration_seconds": 76.55175
+              }
+            },
+            {
+              "id": "en017a",
+              "song": "Head shoulders knees and toes",
+              "duration_seconds": 19.048,
+              "line_starts": {
+                "count": 4,
+                "median_absolute_error_ms": 56.25,
+                "mean_absolute_error_ms": 51.88,
+                "p95_absolute_error_ms": 83.8,
+                "max_absolute_error_ms": 83.8,
+                "fraction_within_250ms": 1.0
+              },
+              "line_ends": {
+                "count": 4,
+                "median_absolute_error_ms": 73.05,
+                "mean_absolute_error_ms": 65.28,
+                "p95_absolute_error_ms": 114.2,
+                "max_absolute_error_ms": 114.2,
+                "fraction_within_250ms": 1.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 31,
+              "run": {
+                "model": "MMS_FA",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+                "parameters": 315466396,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 1.719,
+                "alignment_seconds": 0.473,
+                "segments": 4,
+                "duration_seconds": 19.047625
+              }
+            }
+          ]
+        },
+        "small": {
+          "source": "https://zenodo.org/records/4785016",
+          "license": "cc-by-nc-sa-4.0",
+          "line_starts": {
+            "count": 32,
+            "median_absolute_error_ms": 25.85,
+            "mean_absolute_error_ms": 90.93,
+            "p95_absolute_error_ms": 383.2,
+            "max_absolute_error_ms": 515.2,
+            "fraction_within_250ms": 0.84375
+          },
+          "line_ends": {
+            "count": 32,
+            "median_absolute_error_ms": 170.25,
+            "mean_absolute_error_ms": 529.67,
+            "p95_absolute_error_ms": 1039.5,
+            "max_absolute_error_ms": 8517.2,
+            "fraction_within_250ms": 0.65625
+          },
+          "samples": [
+            {
+              "id": "en001a",
+              "song": "Alphabet",
+              "duration_seconds": 64.8,
+              "line_starts": {
+                "count": 12,
+                "median_absolute_error_ms": 39.35,
+                "mean_absolute_error_ms": 92.18,
+                "p95_absolute_error_ms": 343.8,
+                "max_absolute_error_ms": 343.8,
+                "fraction_within_250ms": 0.8333333333333334
+              },
+              "line_ends": {
+                "count": 12,
+                "median_absolute_error_ms": 106.85,
+                "mean_absolute_error_ms": 147.71,
+                "p95_absolute_error_ms": 556.2,
+                "max_absolute_error_ms": 556.2,
+                "fraction_within_250ms": 0.8333333333333334
+              },
+              "zero_duration_words": 2,
+              "word_count": 81,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "small",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 14.98,
+                "alignment_seconds": 2.946,
+                "segments": 12
+              }
+            },
+            {
+              "id": "en007a",
+              "song": "Clementine",
+              "duration_seconds": 76.552,
+              "line_starts": {
+                "count": 16,
+                "median_absolute_error_ms": 27.5,
+                "mean_absolute_error_ms": 78.29,
+                "p95_absolute_error_ms": 383.2,
+                "max_absolute_error_ms": 383.2,
+                "fraction_within_250ms": 0.875
+              },
+              "line_ends": {
+                "count": 16,
+                "median_absolute_error_ms": 263.1,
+                "mean_absolute_error_ms": 860.96,
+                "p95_absolute_error_ms": 8517.2,
+                "max_absolute_error_ms": 8517.2,
+                "fraction_within_250ms": 0.5
+              },
+              "zero_duration_words": 2,
+              "word_count": 78,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "small",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 1.693,
+                "alignment_seconds": 3.46,
+                "segments": 16
+              }
+            },
+            {
+              "id": "en017a",
+              "song": "Head shoulders knees and toes",
+              "duration_seconds": 19.048,
+              "line_starts": {
+                "count": 4,
+                "median_absolute_error_ms": 15.95,
+                "mean_absolute_error_ms": 137.73,
+                "p95_absolute_error_ms": 515.2,
+                "max_absolute_error_ms": 515.2,
+                "fraction_within_250ms": 0.75
+              },
+              "line_ends": {
+                "count": 4,
+                "median_absolute_error_ms": 186.2,
+                "mean_absolute_error_ms": 350.38,
+                "p95_absolute_error_ms": 864.8,
+                "max_absolute_error_ms": 864.8,
+                "fraction_within_250ms": 0.75
+              },
+              "zero_duration_words": 1,
+              "word_count": 31,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "small",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 2.15,
+                "alignment_seconds": 2.468,
+                "segments": 4
+              }
+            }
+          ]
+        },
+        "sofa": {
+          "source": "https://zenodo.org/records/4785016",
+          "license": "cc-by-nc-sa-4.0",
+          "line_starts": {
+            "count": 32,
+            "median_absolute_error_ms": 40.75,
+            "mean_absolute_error_ms": 263.97,
+            "p95_absolute_error_ms": 1053.0,
+            "max_absolute_error_ms": 5719.2,
+            "fraction_within_250ms": 0.9375
+          },
+          "line_ends": {
+            "count": 32,
+            "median_absolute_error_ms": 21.45,
+            "mean_absolute_error_ms": 60.13,
+            "p95_absolute_error_ms": 208.2,
+            "max_absolute_error_ms": 751.3,
+            "fraction_within_250ms": 0.96875
+          },
+          "samples": [
+            {
+              "id": "en001a",
+              "song": "Alphabet",
+              "duration_seconds": 64.8,
+              "line_starts": {
+                "count": 12,
+                "median_absolute_error_ms": 61.15,
+                "mean_absolute_error_ms": 546.02,
+                "p95_absolute_error_ms": 5719.2,
+                "max_absolute_error_ms": 5719.2,
+                "fraction_within_250ms": 0.9166666666666666
+              },
+              "line_ends": {
+                "count": 12,
+                "median_absolute_error_ms": 19.95,
+                "mean_absolute_error_ms": 24.36,
+                "p95_absolute_error_ms": 74.7,
+                "max_absolute_error_ms": 74.7,
+                "fraction_within_250ms": 1.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 81,
+              "run": {
+                "model": "tgm_sofa_v005",
+                "backend": "SOFA English, direct upstream predict_step",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "model_load_seconds": 0.627,
+                "alignment_seconds": 1.116,
+                "segments": 12,
+                "duration_seconds": 64.8,
+                "confidence": 0.5104508350828665,
+                "postprocessing": "upstream raw prediction; no optional AP detector or exporter adjustments"
+              }
+            },
+            {
+              "id": "en007a",
+              "song": "Clementine",
+              "duration_seconds": 76.552,
+              "line_starts": {
+                "count": 16,
+                "median_absolute_error_ms": 14.75,
+                "mean_absolute_error_ms": 97.0,
+                "p95_absolute_error_ms": 1053.0,
+                "max_absolute_error_ms": 1053.0,
+                "fraction_within_250ms": 0.9375
+              },
+              "line_ends": {
+                "count": 16,
+                "median_absolute_error_ms": 20.85,
+                "mean_absolute_error_ms": 79.86,
+                "p95_absolute_error_ms": 751.3,
+                "max_absolute_error_ms": 751.3,
+                "fraction_within_250ms": 0.9375
+              },
+              "zero_duration_words": 0,
+              "word_count": 78,
+              "run": {
+                "model": "tgm_sofa_v005",
+                "backend": "SOFA English, direct upstream predict_step",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "model_load_seconds": 1.518,
+                "alignment_seconds": 2.479,
+                "segments": 16,
+                "duration_seconds": 76.55174603174603,
+                "confidence": 0.44743222145902156,
+                "postprocessing": "upstream raw prediction; no optional AP detector or exporter adjustments",
+                "g2p_fallbacks": {
+                  "topses": [
+                    "t",
+                    "aa",
+                    "p",
+                    "s",
+                    "ah",
+                    "z"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "en017a",
+              "song": "Head shoulders knees and toes",
+              "duration_seconds": 19.048,
+              "line_starts": {
+                "count": 4,
+                "median_absolute_error_ms": 86.05,
+                "mean_absolute_error_ms": 85.68,
+                "p95_absolute_error_ms": 137.8,
+                "max_absolute_error_ms": 137.8,
+                "fraction_within_250ms": 1.0
+              },
+              "line_ends": {
+                "count": 4,
+                "median_absolute_error_ms": 64.95,
+                "mean_absolute_error_ms": 88.57,
+                "p95_absolute_error_ms": 208.2,
+                "max_absolute_error_ms": 208.2,
+                "fraction_within_250ms": 1.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 31,
+              "run": {
+                "model": "tgm_sofa_v005",
+                "backend": "SOFA English, direct upstream predict_step",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "model_load_seconds": 0.71,
+                "alignment_seconds": 1.317,
+                "segments": 4,
+                "duration_seconds": 19.04764172335601,
+                "confidence": 0.5100436239057855,
+                "postprocessing": "upstream raw prediction; no optional AP detector or exporter adjustments"
+              }
+            }
+          ]
+        },
+        "stars": {
+          "source": "https://zenodo.org/records/4785016",
+          "license": "cc-by-nc-sa-4.0",
+          "line_starts": {
+            "count": 32,
+            "median_absolute_error_ms": 59.0,
+            "mean_absolute_error_ms": 497.38,
+            "p95_absolute_error_ms": 1351.7,
+            "max_absolute_error_ms": 9454.7,
+            "fraction_within_250ms": 0.78125
+          },
+          "line_ends": {
+            "count": 32,
+            "median_absolute_error_ms": 49.3,
+            "mean_absolute_error_ms": 148.23,
+            "p95_absolute_error_ms": 848.8,
+            "max_absolute_error_ms": 1293.8,
+            "fraction_within_250ms": 0.90625
+          },
+          "samples": [
+            {
+              "id": "en001a",
+              "song": "Alphabet",
+              "duration_seconds": 64.8,
+              "line_starts": {
+                "count": 12,
+                "median_absolute_error_ms": 32.85,
+                "mean_absolute_error_ms": 163.73,
+                "p95_absolute_error_ms": 757.0,
+                "max_absolute_error_ms": 757.0,
+                "fraction_within_250ms": 0.8333333333333334
+              },
+              "line_ends": {
+                "count": 12,
+                "median_absolute_error_ms": 102.2,
+                "mean_absolute_error_ms": 97.74,
+                "p95_absolute_error_ms": 190.5,
+                "max_absolute_error_ms": 190.5,
+                "fraction_within_250ms": 1.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 81,
+              "run": {
+                "model": "STARS chinese_english_bilingual 300000 steps",
+                "device": "cuda",
+                "pipeline_seconds": 20.357,
+                "main_model_load_seconds": 2.55,
+                "main_forward_seconds": 14.467,
+                "runtime_definition": "pipeline includes model/pitch loading, preprocessing, all annotation heads and TextGrid output; forward includes main network and decoding",
+                "peak_cuda_allocated_mib": 970.8,
+                "segments": 12,
+                "g2p_fallbacks": {},
+                "pitch": "upstream default Parselmouth; RMVPE initialized but use_rmvpe is false in published config"
+              }
+            },
+            {
+              "id": "en007a",
+              "song": "Clementine",
+              "duration_seconds": 76.552,
+              "line_starts": {
+                "count": 16,
+                "median_absolute_error_ms": 83.8,
+                "mean_absolute_error_ms": 848.91,
+                "p95_absolute_error_ms": 9454.7,
+                "max_absolute_error_ms": 9454.7,
+                "fraction_within_250ms": 0.6875
+              },
+              "line_ends": {
+                "count": 16,
+                "median_absolute_error_ms": 33.85,
+                "mean_absolute_error_ms": 210.63,
+                "p95_absolute_error_ms": 1293.8,
+                "max_absolute_error_ms": 1293.8,
+                "fraction_within_250ms": 0.8125
+              },
+              "zero_duration_words": 0,
+              "word_count": 78,
+              "run": {
+                "model": "STARS chinese_english_bilingual 300000 steps",
+                "device": "cuda",
+                "pipeline_seconds": 31.789,
+                "main_model_load_seconds": 2.354,
+                "main_forward_seconds": 25.348,
+                "runtime_definition": "pipeline includes model/pitch loading, preprocessing, all annotation heads and TextGrid output; forward includes main network and decoding",
+                "peak_cuda_allocated_mib": 1067.8,
+                "segments": 16,
+                "g2p_fallbacks": {
+                  "topses": [
+                    "T",
+                    "AA1",
+                    "P",
+                    "S",
+                    "AH0",
+                    "Z"
+                  ]
+                },
+                "pitch": "upstream default Parselmouth; RMVPE initialized but use_rmvpe is false in published config"
+              }
+            },
+            {
+              "id": "en017a",
+              "song": "Head shoulders knees and toes",
+              "duration_seconds": 19.048,
+              "line_starts": {
+                "count": 4,
+                "median_absolute_error_ms": 91.05,
+                "mean_absolute_error_ms": 92.17,
+                "p95_absolute_error_ms": 133.8,
+                "max_absolute_error_ms": 133.8,
+                "fraction_within_250ms": 1.0
+              },
+              "line_ends": {
+                "count": 4,
+                "median_absolute_error_ms": 52.95,
+                "mean_absolute_error_ms": 50.07,
+                "p95_absolute_error_ms": 89.2,
+                "max_absolute_error_ms": 89.2,
+                "fraction_within_250ms": 1.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 31,
+              "run": {
+                "model": "STARS chinese_english_bilingual 300000 steps",
+                "device": "cuda",
+                "pipeline_seconds": 8.828,
+                "main_model_load_seconds": 1.312,
+                "main_forward_seconds": 4.039,
+                "runtime_definition": "pipeline includes model/pitch loading, preprocessing, all annotation heads and TextGrid output; forward includes main network and decoding",
+                "peak_cuda_allocated_mib": 708.6,
+                "segments": 4,
+                "g2p_fallbacks": {},
+                "pitch": "upstream default Parselmouth; RMVPE initialized but use_rmvpe is false in published config"
+              }
+            }
+          ]
+        },
+        "wav2vec2-base-960h": {
+          "source": "https://zenodo.org/records/4785016",
+          "license": "cc-by-nc-sa-4.0",
+          "line_starts": {
+            "count": 32,
+            "median_absolute_error_ms": 69.4,
+            "mean_absolute_error_ms": 161.13,
+            "p95_absolute_error_ms": 765.0,
+            "max_absolute_error_ms": 836.0,
+            "fraction_within_250ms": 0.78125
+          },
+          "line_ends": {
+            "count": 32,
+            "median_absolute_error_ms": 126.1,
+            "mean_absolute_error_ms": 232.71,
+            "p95_absolute_error_ms": 1047.2,
+            "max_absolute_error_ms": 1127.5,
+            "fraction_within_250ms": 0.6875
+          },
+          "samples": [
+            {
+              "id": "en001a",
+              "song": "Alphabet",
+              "duration_seconds": 64.8,
+              "line_starts": {
+                "count": 12,
+                "median_absolute_error_ms": 139.5,
+                "mean_absolute_error_ms": 233.07,
+                "p95_absolute_error_ms": 836.0,
+                "max_absolute_error_ms": 836.0,
+                "fraction_within_250ms": 0.6666666666666666
+              },
+              "line_ends": {
+                "count": 12,
+                "median_absolute_error_ms": 382.4,
+                "mean_absolute_error_ms": 472.04,
+                "p95_absolute_error_ms": 1127.5,
+                "max_absolute_error_ms": 1127.5,
+                "fraction_within_250ms": 0.16666666666666666
+              },
+              "zero_duration_words": 0,
+              "word_count": 81,
+              "run": {
+                "model": "WAV2VEC2_ASR_BASE_960H",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "wav2vec2_fairseq_base_ls960_asr_ls960.pth",
+                "parameters": 94393245,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.495,
+                "alignment_seconds": 0.46,
+                "segments": 12,
+                "duration_seconds": 64.8
+              }
+            },
+            {
+              "id": "en007a",
+              "song": "Clementine",
+              "duration_seconds": 76.552,
+              "line_starts": {
+                "count": 16,
+                "median_absolute_error_ms": 99.15,
+                "mean_absolute_error_ms": 125.75,
+                "p95_absolute_error_ms": 312.0,
+                "max_absolute_error_ms": 312.0,
+                "fraction_within_250ms": 0.8125
+              },
+              "line_ends": {
+                "count": 16,
+                "median_absolute_error_ms": 64.55,
+                "mean_absolute_error_ms": 81.17,
+                "p95_absolute_error_ms": 216.1,
+                "max_absolute_error_ms": 216.1,
+                "fraction_within_250ms": 1.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 78,
+              "run": {
+                "model": "WAV2VEC2_ASR_BASE_960H",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "wav2vec2_fairseq_base_ls960_asr_ls960.pth",
+                "parameters": 94393245,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.495,
+                "alignment_seconds": 0.517,
+                "segments": 16,
+                "duration_seconds": 76.55175
+              }
+            },
+            {
+              "id": "en017a",
+              "song": "Head shoulders knees and toes",
+              "duration_seconds": 19.048,
+              "line_starts": {
+                "count": 4,
+                "median_absolute_error_ms": 47.5,
+                "mean_absolute_error_ms": 86.87,
+                "p95_absolute_error_ms": 240.2,
+                "max_absolute_error_ms": 240.2,
+                "fraction_within_250ms": 1.0
+              },
+              "line_ends": {
+                "count": 4,
+                "median_absolute_error_ms": 124.25,
+                "mean_absolute_error_ms": 120.87,
+                "p95_absolute_error_ms": 194.2,
+                "max_absolute_error_ms": 194.2,
+                "fraction_within_250ms": 1.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 31,
+              "run": {
+                "model": "WAV2VEC2_ASR_BASE_960H",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "wav2vec2_fairseq_base_ls960_asr_ls960.pth",
+                "parameters": 94393245,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.488,
+                "alignment_seconds": 0.308,
+                "segments": 4,
+                "duration_seconds": 19.047625
+              }
+            }
+          ]
+        }
+      }
+    },
+    "jamendo": {
+      "sources": {
+        "dataset": "JamendoLyrics MultiLang",
+        "record": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+        "license": "per-song Creative Commons; see each sample",
+        "samples": [
+          {
+            "id": "jam01",
+            "songname": "Avercage - Embers",
+            "license": "BY-NC-SA",
+            "source": "https://www.jamendo.com/track/1465148/embers",
+            "audio_url": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics/resolve/main/subsets/en/mp3/Avercage_-_Embers.mp3",
+            "name": "Avercage_-_Embers",
+            "mp3_sha256": "82da58ddd265f00cc8c6cb137574a48e9512623814f74bdfdaded30a51ffe4eb"
+          },
+          {
+            "id": "jam02",
+            "songname": "Rxbyn - Bad Side",
+            "license": "BY",
+            "source": "https://www.jamendo.com/track/1556580/bad-side",
+            "audio_url": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics/resolve/main/subsets/en/mp3/Rxbyn_-_Bad_Side.mp3",
+            "name": "Rxbyn_-_Bad_Side",
+            "mp3_sha256": "24090af9ca4886bb0551f7c1896c249af3311cce1c585092054ed5c428834d44"
+          }
+        ]
+      },
+      "models": {
+        "autolyrix": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 49.86,
+            "mean_absolute_error_ms": 274.22,
+            "p95_absolute_error_ms": 976.55,
+            "max_absolute_error_ms": 13392.17,
+            "fraction_within_250ms": 0.8947368421052632
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 133.45,
+            "mean_absolute_error_ms": 619.78,
+            "p95_absolute_error_ms": 2721.12,
+            "max_absolute_error_ms": 11910.41,
+            "fraction_within_250ms": 0.631578947368421
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 48.63,
+            "mean_absolute_error_ms": 288.82,
+            "p95_absolute_error_ms": 687.44,
+            "max_absolute_error_ms": 13613.96,
+            "fraction_within_250ms": 0.9157392686804452
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 54.57,
+            "mean_absolute_error_ms": 326.2,
+            "p95_absolute_error_ms": 958.01,
+            "max_absolute_error_ms": 13296.19,
+            "fraction_within_250ms": 0.8585055643879174
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 92.84,
+                "mean_absolute_error_ms": 567.1,
+                "p95_absolute_error_ms": 1506.57,
+                "max_absolute_error_ms": 13392.17,
+                "fraction_within_250ms": 0.8571428571428571
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 115.28,
+                "mean_absolute_error_ms": 1139.92,
+                "p95_absolute_error_ms": 4863.94,
+                "max_absolute_error_ms": 11910.41,
+                "fraction_within_250ms": 0.6428571428571429
+              },
+              "zero_duration_words": 0,
+              "word_count": 189,
+              "run": {
+                "model": "NUSAutoLyrixAlign released Kaldi CNN-TDNN",
+                "device": "cpu",
+                "batch_pipeline_seconds": 327,
+                "batch_size": 5,
+                "preprocessing": "FFmpeg 16kHz PCM16 before upstream preprocessing",
+                "runtime_definition": "one complete Singularity invocation for five recordings; excludes initial FFmpeg resampling; no per-song runtime attribution",
+                "unknown_words": [],
+                "word_count": 189
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 92.37,
+                "mean_absolute_error_ms": 766.65,
+                "p95_absolute_error_ms": 3224.74,
+                "max_absolute_error_ms": 13613.96,
+                "fraction_within_250ms": 0.8201058201058201
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 92.42,
+                "mean_absolute_error_ms": 815.36,
+                "p95_absolute_error_ms": 4036.98,
+                "max_absolute_error_ms": 13296.19,
+                "fraction_within_250ms": 0.7724867724867724
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 38.09,
+                "mean_absolute_error_ms": 103.38,
+                "p95_absolute_error_ms": 312.99,
+                "max_absolute_error_ms": 2142.52,
+                "fraction_within_250ms": 0.9166666666666666
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 157.41,
+                "mean_absolute_error_ms": 316.36,
+                "p95_absolute_error_ms": 1150.2,
+                "max_absolute_error_ms": 2057.01,
+                "fraction_within_250ms": 0.625
+              },
+              "zero_duration_words": 0,
+              "word_count": 440,
+              "run": {
+                "model": "NUSAutoLyrixAlign released Kaldi CNN-TDNN",
+                "device": "cpu",
+                "batch_pipeline_seconds": 327,
+                "batch_size": 5,
+                "preprocessing": "FFmpeg 16kHz PCM16 before upstream preprocessing",
+                "runtime_definition": "one complete Singularity invocation for five recordings; excludes initial FFmpeg resampling; no per-song runtime attribution",
+                "unknown_words": [],
+                "word_count": 440
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 41.39,
+                "mean_absolute_error_ms": 83.58,
+                "p95_absolute_error_ms": 209.05,
+                "max_absolute_error_ms": 2169.06,
+                "fraction_within_250ms": 0.9568181818181818
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 45.56,
+                "mean_absolute_error_ms": 116.08,
+                "p95_absolute_error_ms": 550.32,
+                "max_absolute_error_ms": 2057.01,
+                "fraction_within_250ms": 0.8954545454545455
+              }
+            }
+          ]
+        },
+        "base.en": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 351.46,
+            "mean_absolute_error_ms": 686.15,
+            "p95_absolute_error_ms": 2512.83,
+            "max_absolute_error_ms": 2981.72,
+            "fraction_within_250ms": 0.41228070175438597
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 512.97,
+            "mean_absolute_error_ms": 851.8,
+            "p95_absolute_error_ms": 1711.97,
+            "max_absolute_error_ms": 11475.52,
+            "fraction_within_250ms": 0.20175438596491227
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 129.58,
+            "mean_absolute_error_ms": 396.21,
+            "p95_absolute_error_ms": 1602.99,
+            "max_absolute_error_ms": 11759.16,
+            "fraction_within_250ms": 0.6883942766295708
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 136.88,
+            "mean_absolute_error_ms": 378.14,
+            "p95_absolute_error_ms": 1353.06,
+            "max_absolute_error_ms": 11759.16,
+            "fraction_within_250ms": 0.6724960254372019
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 298.68,
+                "mean_absolute_error_ms": 494.88,
+                "p95_absolute_error_ms": 1530.94,
+                "max_absolute_error_ms": 2731.12,
+                "fraction_within_250ms": 0.40476190476190477
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 699.12,
+                "mean_absolute_error_ms": 1186.96,
+                "p95_absolute_error_ms": 4511.12,
+                "max_absolute_error_ms": 10514.7,
+                "fraction_within_250ms": 0.19047619047619047
+              },
+              "zero_duration_words": 15,
+              "word_count": 189,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.838,
+                "alignment_seconds": 4.673,
+                "segments": 42
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 237.65,
+                "mean_absolute_error_ms": 466.34,
+                "p95_absolute_error_ms": 1611.74,
+                "max_absolute_error_ms": 11734.9,
+                "fraction_within_250ms": 0.5291005291005291
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 257.66,
+                "mean_absolute_error_ms": 555.54,
+                "p95_absolute_error_ms": 1771.16,
+                "max_absolute_error_ms": 10514.7,
+                "fraction_within_250ms": 0.49206349206349204
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 480.96,
+                "mean_absolute_error_ms": 797.72,
+                "p95_absolute_error_ms": 2551.8,
+                "max_absolute_error_ms": 2981.72,
+                "fraction_within_250ms": 0.4166666666666667
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 458.83,
+                "mean_absolute_error_ms": 656.29,
+                "p95_absolute_error_ms": 1079.59,
+                "max_absolute_error_ms": 11475.52,
+                "fraction_within_250ms": 0.20833333333333334
+              },
+              "zero_duration_words": 27,
+              "word_count": 440,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.582,
+                "alignment_seconds": 3.513,
+                "segments": 72
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 113.12,
+                "mean_absolute_error_ms": 366.09,
+                "p95_absolute_error_ms": 1552.65,
+                "max_absolute_error_ms": 11759.16,
+                "fraction_within_250ms": 0.7568181818181818
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 114.3,
+                "mean_absolute_error_ms": 301.94,
+                "p95_absolute_error_ms": 999.86,
+                "max_absolute_error_ms": 11759.16,
+                "fraction_within_250ms": 0.75
+              }
+            }
+          ]
+        },
+        "mms-fa": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 1046.48,
+            "mean_absolute_error_ms": 11603.98,
+            "p95_absolute_error_ms": 38437.35,
+            "max_absolute_error_ms": 41655.99,
+            "fraction_within_250ms": 0.47368421052631576
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 1429.91,
+            "mean_absolute_error_ms": 11406.23,
+            "p95_absolute_error_ms": 38284.78,
+            "max_absolute_error_ms": 41695.99,
+            "fraction_within_250ms": 0.3333333333333333
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 871.57,
+            "mean_absolute_error_ms": 11028.23,
+            "p95_absolute_error_ms": 35497.34,
+            "max_absolute_error_ms": 41995.4,
+            "fraction_within_250ms": 0.4912559618441971
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 1009.99,
+            "mean_absolute_error_ms": 11045.13,
+            "p95_absolute_error_ms": 35530.11,
+            "max_absolute_error_ms": 42095.4,
+            "fraction_within_250ms": 0.4546899841017488
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 27472.39,
+                "mean_absolute_error_ms": 22720.93,
+                "p95_absolute_error_ms": 40492.74,
+                "max_absolute_error_ms": 41655.99,
+                "fraction_within_250ms": 0.07142857142857142
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 20249.87,
+                "mean_absolute_error_ms": 21181.88,
+                "p95_absolute_error_ms": 41007.43,
+                "max_absolute_error_ms": 41695.99,
+                "fraction_within_250ms": 0.09523809523809523
+              },
+              "zero_duration_words": 0,
+              "word_count": 189,
+              "run": {
+                "model": "MMS_FA",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+                "parameters": 315466396,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 2.478,
+                "alignment_seconds": 2.576,
+                "segments": 42,
+                "duration_seconds": 242.5569375,
+                "emission_chunk_seconds": 30,
+                "emission_context_seconds": 1
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 23589.8,
+                "mean_absolute_error_ms": 22166.11,
+                "p95_absolute_error_ms": 40104.82,
+                "max_absolute_error_ms": 41995.4,
+                "fraction_within_250ms": 0.0582010582010582
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 22734.3,
+                "mean_absolute_error_ms": 22085.28,
+                "p95_absolute_error_ms": 40351.89,
+                "max_absolute_error_ms": 42095.4,
+                "fraction_within_250ms": 0.06878306878306878
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 66.39,
+                "mean_absolute_error_ms": 5119.09,
+                "p95_absolute_error_ms": 23953.89,
+                "max_absolute_error_ms": 28223.2,
+                "fraction_within_250ms": 0.7083333333333334
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 385.57,
+                "mean_absolute_error_ms": 5703.77,
+                "p95_absolute_error_ms": 26171.01,
+                "max_absolute_error_ms": 30641.04,
+                "fraction_within_250ms": 0.4722222222222222
+              },
+              "zero_duration_words": 0,
+              "word_count": 440,
+              "run": {
+                "model": "MMS_FA",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+                "parameters": 315466396,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 2.909,
+                "alignment_seconds": 2.449,
+                "segments": 72,
+                "duration_seconds": 216.55525,
+                "emission_chunk_seconds": 30,
+                "emission_context_seconds": 1
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 58.54,
+                "mean_absolute_error_ms": 6244.01,
+                "p95_absolute_error_ms": 24440.49,
+                "max_absolute_error_ms": 28266.29,
+                "fraction_within_250ms": 0.6772727272727272
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 106.65,
+                "mean_absolute_error_ms": 6302.88,
+                "p95_absolute_error_ms": 24496.38,
+                "max_absolute_error_ms": 30641.04,
+                "fraction_within_250ms": 0.6204545454545455
+              }
+            }
+          ]
+        },
+        "sofa": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 3244.18,
+            "mean_absolute_error_ms": 8410.77,
+            "p95_absolute_error_ms": 37552.5,
+            "max_absolute_error_ms": 40439.63,
+            "fraction_within_250ms": 0.19298245614035087
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 3467.4,
+            "mean_absolute_error_ms": 8494.58,
+            "p95_absolute_error_ms": 37868.82,
+            "max_absolute_error_ms": 40726.68,
+            "fraction_within_250ms": 0.21052631578947367
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 2873.06,
+            "mean_absolute_error_ms": 7573.58,
+            "p95_absolute_error_ms": 37947.85,
+            "max_absolute_error_ms": 41826.34,
+            "fraction_within_250ms": 0.18600953895071543
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 2874.43,
+            "mean_absolute_error_ms": 7568.06,
+            "p95_absolute_error_ms": 37973.86,
+            "max_absolute_error_ms": 41823.34,
+            "fraction_within_250ms": 0.1971383147853736
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 14728.08,
+                "mean_absolute_error_ms": 19218.79,
+                "p95_absolute_error_ms": 39246.58,
+                "max_absolute_error_ms": 40439.63,
+                "fraction_within_250ms": 0.0
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 14583.16,
+                "mean_absolute_error_ms": 19147.57,
+                "p95_absolute_error_ms": 39244.58,
+                "max_absolute_error_ms": 40726.68,
+                "fraction_within_250ms": 0.0
+              },
+              "zero_duration_words": 0,
+              "word_count": 189,
+              "run": {
+                "model": "tgm_sofa_v005",
+                "backend": "SOFA English, direct upstream predict_step",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "model_load_seconds": 1.298,
+                "alignment_seconds": 5.446,
+                "segments": 42,
+                "duration_seconds": 242.55691609977325,
+                "confidence": 0.33808875555497875,
+                "postprocessing": "upstream raw prediction; no optional AP detector or exporter adjustments",
+                "g2p_fallbacks": {}
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 15389.28,
+                "mean_absolute_error_ms": 19546.44,
+                "p95_absolute_error_ms": 39627.28,
+                "max_absolute_error_ms": 41826.34,
+                "fraction_within_250ms": 0.0
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 14858.07,
+                "mean_absolute_error_ms": 19498.35,
+                "p95_absolute_error_ms": 39610.81,
+                "max_absolute_error_ms": 41823.34,
+                "fraction_within_250ms": 0.0
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 826.83,
+                "mean_absolute_error_ms": 2106.09,
+                "p95_absolute_error_ms": 8933.05,
+                "max_absolute_error_ms": 10258.52,
+                "fraction_within_250ms": 0.3055555555555556
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 1130.13,
+                "mean_absolute_error_ms": 2280.34,
+                "p95_absolute_error_ms": 9924.01,
+                "max_absolute_error_ms": 10416.04,
+                "fraction_within_250ms": 0.3333333333333333
+              },
+              "zero_duration_words": 0,
+              "word_count": 440,
+              "run": {
+                "model": "tgm_sofa_v005",
+                "backend": "SOFA English, direct upstream predict_step",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "model_load_seconds": 1.269,
+                "alignment_seconds": 7.69,
+                "segments": 72,
+                "duration_seconds": 216.55523809523808,
+                "confidence": 0.35239112394066446,
+                "postprocessing": "upstream raw prediction; no optional AP detector or exporter adjustments",
+                "g2p_fallbacks": {}
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 1148.19,
+                "mean_absolute_error_ms": 2430.69,
+                "p95_absolute_error_ms": 9411.39,
+                "max_absolute_error_ms": 11244.55,
+                "fraction_within_250ms": 0.26590909090909093
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 1308.83,
+                "mean_absolute_error_ms": 2443.45,
+                "p95_absolute_error_ms": 9372.65,
+                "max_absolute_error_ms": 10439.84,
+                "fraction_within_250ms": 0.2818181818181818
+              }
+            }
+          ]
+        },
+        "stars": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 15271.64,
+            "mean_absolute_error_ms": 21670.89,
+            "p95_absolute_error_ms": 63628.31,
+            "max_absolute_error_ms": 68171.37,
+            "fraction_within_250ms": 0.03508771929824561
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 14757.82,
+            "mean_absolute_error_ms": 21274.85,
+            "p95_absolute_error_ms": 63762.06,
+            "max_absolute_error_ms": 67420.55,
+            "fraction_within_250ms": 0.03508771929824561
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 14456.66,
+            "mean_absolute_error_ms": 20231.76,
+            "p95_absolute_error_ms": 64187.56,
+            "max_absolute_error_ms": 71317.5,
+            "fraction_within_250ms": 0.03656597774244833
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 14456.66,
+            "mean_absolute_error_ms": 20168.71,
+            "p95_absolute_error_ms": 64187.56,
+            "max_absolute_error_ms": 71317.5,
+            "fraction_within_250ms": 0.03656597774244833
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 34219.36,
+                "mean_absolute_error_ms": 36241.76,
+                "p95_absolute_error_ms": 66389.88,
+                "max_absolute_error_ms": 68171.37,
+                "fraction_within_250ms": 0.023809523809523808
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 43014.78,
+                "mean_absolute_error_ms": 36338.76,
+                "p95_absolute_error_ms": 66389.88,
+                "max_absolute_error_ms": 67420.55,
+                "fraction_within_250ms": 0.023809523809523808
+              },
+              "zero_duration_words": 0,
+              "word_count": 189,
+              "run": {
+                "model": "STARS chinese_english_bilingual 300000 steps",
+                "device": "cuda",
+                "pipeline_seconds": 160.887,
+                "main_model_load_seconds": 2.681,
+                "main_forward_seconds": 151.211,
+                "runtime_definition": "pipeline includes model/pitch loading, preprocessing, all annotation heads and TextGrid output; forward includes main network and decoding",
+                "peak_cuda_allocated_mib": 3793.6,
+                "segments": 42,
+                "g2p_fallbacks": {},
+                "pitch": "upstream default Parselmouth; RMVPE initialized but use_rmvpe is false in published config"
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 53112.18,
+                "mean_absolute_error_ms": 38274.54,
+                "p95_absolute_error_ms": 67764.56,
+                "max_absolute_error_ms": 71317.5,
+                "fraction_within_250ms": 0.021164021164021163
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 52334.06,
+                "mean_absolute_error_ms": 38137.58,
+                "p95_absolute_error_ms": 67420.55,
+                "max_absolute_error_ms": 71317.5,
+                "fraction_within_250ms": 0.021164021164021163
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 14411.29,
+                "mean_absolute_error_ms": 13171.21,
+                "p95_absolute_error_ms": 22160.64,
+                "max_absolute_error_ms": 25163.03,
+                "fraction_within_250ms": 0.041666666666666664
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 14059.93,
+                "mean_absolute_error_ms": 12487.57,
+                "p95_absolute_error_ms": 22293.45,
+                "max_absolute_error_ms": 23585.01,
+                "fraction_within_250ms": 0.041666666666666664
+              },
+              "zero_duration_words": 0,
+              "word_count": 440,
+              "run": {
+                "model": "STARS chinese_english_bilingual 300000 steps",
+                "device": "cuda",
+                "pipeline_seconds": 286.032,
+                "main_model_load_seconds": 2.335,
+                "main_forward_seconds": 277.36,
+                "runtime_definition": "pipeline includes model/pitch loading, preprocessing, all annotation heads and TextGrid output; forward includes main network and decoding",
+                "peak_cuda_allocated_mib": 3180.8,
+                "segments": 72,
+                "g2p_fallbacks": {},
+                "pitch": "upstream default Parselmouth; RMVPE initialized but use_rmvpe is false in published config"
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 14000.19,
+                "mean_absolute_error_ms": 12481.57,
+                "p95_absolute_error_ms": 21844.5,
+                "max_absolute_error_ms": 25163.03,
+                "fraction_within_250ms": 0.04318181818181818
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 14051.56,
+                "mean_absolute_error_ms": 12450.27,
+                "p95_absolute_error_ms": 21711.55,
+                "max_absolute_error_ms": 23585.01,
+                "fraction_within_250ms": 0.04318181818181818
+              }
+            }
+          ]
+        }
+      }
+    },
+    "jamendo-vocals": {
+      "sources": {
+        "dataset": "JamendoLyrics MultiLang",
+        "record": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+        "license": "per-song Creative Commons; see each sample",
+        "samples": [
+          {
+            "id": "jam01",
+            "songname": "Avercage - Embers",
+            "license": "BY-NC-SA",
+            "source": "https://www.jamendo.com/track/1465148/embers",
+            "audio_url": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics/resolve/main/subsets/en/mp3/Avercage_-_Embers.mp3",
+            "name": "Avercage_-_Embers",
+            "mp3_sha256": "82da58ddd265f00cc8c6cb137574a48e9512623814f74bdfdaded30a51ffe4eb"
+          },
+          {
+            "id": "jam02",
+            "songname": "Rxbyn - Bad Side",
+            "license": "BY",
+            "source": "https://www.jamendo.com/track/1556580/bad-side",
+            "audio_url": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics/resolve/main/subsets/en/mp3/Rxbyn_-_Bad_Side.mp3",
+            "name": "Rxbyn_-_Bad_Side",
+            "mp3_sha256": "24090af9ca4886bb0551f7c1896c249af3311cce1c585092054ed5c428834d44"
+          }
+        ]
+      },
+      "models": {
+        "base.en": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 232.61,
+            "mean_absolute_error_ms": 817.13,
+            "p95_absolute_error_ms": 2541.64,
+            "max_absolute_error_ms": 29014.97,
+            "fraction_within_250ms": 0.5087719298245614
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 520.79,
+            "mean_absolute_error_ms": 854.72,
+            "p95_absolute_error_ms": 2329.43,
+            "max_absolute_error_ms": 11495.52,
+            "fraction_within_250ms": 0.18421052631578946
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 122.1,
+            "mean_absolute_error_ms": 414.69,
+            "p95_absolute_error_ms": 1492.2,
+            "max_absolute_error_ms": 29014.97,
+            "fraction_within_250ms": 0.7042925278219396
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 129.09,
+            "mean_absolute_error_ms": 411.41,
+            "p95_absolute_error_ms": 1287.82,
+            "max_absolute_error_ms": 29386.04,
+            "fraction_within_250ms": 0.6661367249602543
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 246.14,
+                "mean_absolute_error_ms": 1198.48,
+                "p95_absolute_error_ms": 2111.28,
+                "max_absolute_error_ms": 29014.97,
+                "fraction_within_250ms": 0.5
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 616.17,
+                "mean_absolute_error_ms": 1137.54,
+                "p95_absolute_error_ms": 4631.12,
+                "max_absolute_error_ms": 10494.7,
+                "fraction_within_250ms": 0.16666666666666666
+              },
+              "zero_duration_words": 13,
+              "word_count": 189,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.564,
+                "alignment_seconds": 3.512,
+                "segments": 42
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 223.36,
+                "mean_absolute_error_ms": 622.26,
+                "p95_absolute_error_ms": 1895.75,
+                "max_absolute_error_ms": 29014.97,
+                "fraction_within_250ms": 0.5502645502645502
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 279.44,
+                "mean_absolute_error_ms": 687.93,
+                "p95_absolute_error_ms": 1871.16,
+                "max_absolute_error_ms": 29386.04,
+                "fraction_within_250ms": 0.4656084656084656
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 201.23,
+                "mean_absolute_error_ms": 594.68,
+                "p95_absolute_error_ms": 2667.93,
+                "max_absolute_error_ms": 2992.83,
+                "fraction_within_250ms": 0.5138888888888888
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 473.67,
+                "mean_absolute_error_ms": 689.74,
+                "p95_absolute_error_ms": 1332.64,
+                "max_absolute_error_ms": 11495.52,
+                "fraction_within_250ms": 0.19444444444444445
+              },
+              "zero_duration_words": 23,
+              "word_count": 440,
+              "run": {
+                "stable_ts_version": "2.19.1",
+                "model": "base.en",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 0.557,
+                "alignment_seconds": 3.437,
+                "segments": 72
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 111.59,
+                "mean_absolute_error_ms": 325.53,
+                "p95_absolute_error_ms": 1453.52,
+                "max_absolute_error_ms": 11989.24,
+                "fraction_within_250ms": 0.7704545454545455
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 111.62,
+                "mean_absolute_error_ms": 292.63,
+                "p95_absolute_error_ms": 966.96,
+                "max_absolute_error_ms": 11839.16,
+                "fraction_within_250ms": 0.7522727272727273
+              }
+            }
+          ]
+        },
+        "mms-fa": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 2421.67,
+            "mean_absolute_error_ms": 13549.72,
+            "p95_absolute_error_ms": 41044.82,
+            "max_absolute_error_ms": 55556.83,
+            "fraction_within_250ms": 0.4649122807017544
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 2493.08,
+            "mean_absolute_error_ms": 13263.15,
+            "p95_absolute_error_ms": 41072.74,
+            "max_absolute_error_ms": 55110.12,
+            "fraction_within_250ms": 0.2631578947368421
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 3478.32,
+            "mean_absolute_error_ms": 13019.02,
+            "p95_absolute_error_ms": 39942.17,
+            "max_absolute_error_ms": 55620.21,
+            "fraction_within_250ms": 0.47058823529411764
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 3478.32,
+            "mean_absolute_error_ms": 13003.72,
+            "p95_absolute_error_ms": 39978.04,
+            "max_absolute_error_ms": 56010.97,
+            "fraction_within_250ms": 0.4260731319554849
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 29070.31,
+                "mean_absolute_error_ms": 27463.65,
+                "p95_absolute_error_ms": 43625.97,
+                "max_absolute_error_ms": 55556.83,
+                "fraction_within_250ms": 0.07142857142857142
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 27787.5,
+                "mean_absolute_error_ms": 25928.91,
+                "p95_absolute_error_ms": 41896.01,
+                "max_absolute_error_ms": 55110.12,
+                "fraction_within_250ms": 0.11904761904761904
+              },
+              "zero_duration_words": 0,
+              "word_count": 189,
+              "run": {
+                "model": "MMS_FA",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+                "parameters": 315466396,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 2.714,
+                "alignment_seconds": 2.425,
+                "segments": 42,
+                "duration_seconds": 242.5569375,
+                "emission_chunk_seconds": 30,
+                "emission_context_seconds": 1
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 28631.2,
+                "mean_absolute_error_ms": 27757.35,
+                "p95_absolute_error_ms": 44274.65,
+                "max_absolute_error_ms": 55620.21,
+                "fraction_within_250ms": 0.07936507936507936
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 28468.77,
+                "mean_absolute_error_ms": 27570.29,
+                "p95_absolute_error_ms": 44434.81,
+                "max_absolute_error_ms": 56010.97,
+                "fraction_within_250ms": 0.10052910052910052
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 68.31,
+                "mean_absolute_error_ms": 5433.26,
+                "p95_absolute_error_ms": 23913.89,
+                "max_absolute_error_ms": 28623.2,
+                "fraction_within_250ms": 0.6944444444444444
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 473.38,
+                "mean_absolute_error_ms": 5874.79,
+                "p95_absolute_error_ms": 25831.01,
+                "max_absolute_error_ms": 31061.04,
+                "fraction_within_250ms": 0.3472222222222222
+              },
+              "zero_duration_words": 0,
+              "word_count": 440,
+              "run": {
+                "model": "MMS_FA",
+                "backend": "torchaudio CTC forced_align",
+                "checkpoint": "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt",
+                "parameters": 315466396,
+                "torch_version": "2.8.0+cu128",
+                "torchaudio_version": "2.8.0+cu128",
+                "device": "cuda",
+                "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+                "language": "en",
+                "model_load_seconds": 2.695,
+                "alignment_seconds": 2.339,
+                "segments": 72,
+                "duration_seconds": 216.55525,
+                "emission_chunk_seconds": 30,
+                "emission_context_seconds": 1
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 67.16,
+                "mean_absolute_error_ms": 6688.24,
+                "p95_absolute_error_ms": 24640.49,
+                "max_absolute_error_ms": 32224.27,
+                "fraction_within_250ms": 0.6386363636363637
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 130.24,
+                "mean_absolute_error_ms": 6746.72,
+                "p95_absolute_error_ms": 24696.38,
+                "max_absolute_error_ms": 32202.55,
+                "fraction_within_250ms": 0.5659090909090909
+              }
+            }
+          ]
+        },
+        "sofa": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 227.84,
+            "mean_absolute_error_ms": 1657.97,
+            "p95_absolute_error_ms": 7324.52,
+            "max_absolute_error_ms": 32385.97,
+            "fraction_within_250ms": 0.5175438596491229
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 326.58,
+            "mean_absolute_error_ms": 1646.88,
+            "p95_absolute_error_ms": 7324.52,
+            "max_absolute_error_ms": 11976.41,
+            "fraction_within_250ms": 0.4473684210526316
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 216.36,
+            "mean_absolute_error_ms": 1477.18,
+            "p95_absolute_error_ms": 6428.05,
+            "max_absolute_error_ms": 34568.74,
+            "fraction_within_250ms": 0.5294117647058824
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 238.07,
+            "mean_absolute_error_ms": 1477.8,
+            "p95_absolute_error_ms": 6329.87,
+            "max_absolute_error_ms": 34330.61,
+            "fraction_within_250ms": 0.5103338632750397
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 1218.75,
+                "mean_absolute_error_ms": 3357.48,
+                "p95_absolute_error_ms": 8583.76,
+                "max_absolute_error_ms": 32385.97,
+                "fraction_within_250ms": 0.23809523809523808
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 1903.65,
+                "mean_absolute_error_ms": 2716.87,
+                "p95_absolute_error_ms": 7830.06,
+                "max_absolute_error_ms": 11976.41,
+                "fraction_within_250ms": 0.30952380952380953
+              },
+              "zero_duration_words": 0,
+              "word_count": 189,
+              "run": {
+                "model": "tgm_sofa_v005",
+                "backend": "SOFA English, direct upstream predict_step",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "model_load_seconds": 1.342,
+                "alignment_seconds": 3.496,
+                "segments": 42,
+                "duration_seconds": 242.55691609977325,
+                "confidence": 0.4274617830259699,
+                "postprocessing": "upstream raw prediction; no optional AP detector or exporter adjustments",
+                "g2p_fallbacks": {}
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 1051.07,
+                "mean_absolute_error_ms": 3107.05,
+                "p95_absolute_error_ms": 8900.97,
+                "max_absolute_error_ms": 34568.74,
+                "fraction_within_250ms": 0.2804232804232804
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 1295.51,
+                "mean_absolute_error_ms": 3089.96,
+                "p95_absolute_error_ms": 8583.76,
+                "max_absolute_error_ms": 34330.61,
+                "fraction_within_250ms": 0.2804232804232804
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 118.54,
+                "mean_absolute_error_ms": 666.59,
+                "p95_absolute_error_ms": 4391.48,
+                "max_absolute_error_ms": 7324.52,
+                "fraction_within_250ms": 0.6805555555555556
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 197.17,
+                "mean_absolute_error_ms": 1022.73,
+                "p95_absolute_error_ms": 6468.89,
+                "max_absolute_error_ms": 11490.52,
+                "fraction_within_250ms": 0.5277777777777778
+              },
+              "zero_duration_words": 0,
+              "word_count": 440,
+              "run": {
+                "model": "tgm_sofa_v005",
+                "backend": "SOFA English, direct upstream predict_step",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "model_load_seconds": 1.366,
+                "alignment_seconds": 10.067,
+                "segments": 72,
+                "duration_seconds": 216.55523809523808,
+                "confidence": 0.42102926339597957,
+                "postprocessing": "upstream raw prediction; no optional AP detector or exporter adjustments",
+                "g2p_fallbacks": {}
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 135.2,
+                "mean_absolute_error_ms": 777.08,
+                "p95_absolute_error_ms": 4417.55,
+                "max_absolute_error_ms": 11825.16,
+                "fraction_within_250ms": 0.6363636363636364
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 153.01,
+                "mean_absolute_error_ms": 785.31,
+                "p95_absolute_error_ms": 4493.51,
+                "max_absolute_error_ms": 11490.52,
+                "fraction_within_250ms": 0.6090909090909091
+              }
+            }
+          ]
+        },
+        "stars": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 1805.93,
+            "mean_absolute_error_ms": 5655.33,
+            "p95_absolute_error_ms": 18347.03,
+            "max_absolute_error_ms": 57377.67,
+            "fraction_within_250ms": 0.2807017543859649
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 1790.72,
+            "mean_absolute_error_ms": 5157.1,
+            "p95_absolute_error_ms": 17073.74,
+            "max_absolute_error_ms": 57043.06,
+            "fraction_within_250ms": 0.2894736842105263
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 2680.76,
+            "mean_absolute_error_ms": 5655.11,
+            "p95_absolute_error_ms": 17195.99,
+            "max_absolute_error_ms": 57377.67,
+            "fraction_within_250ms": 0.23211446740858505
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 2770.29,
+            "mean_absolute_error_ms": 5646.37,
+            "p95_absolute_error_ms": 17073.74,
+            "max_absolute_error_ms": 57043.06,
+            "fraction_within_250ms": 0.22575516693163752
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 751.56,
+                "mean_absolute_error_ms": 6551.07,
+                "p95_absolute_error_ms": 49744.01,
+                "max_absolute_error_ms": 57377.67,
+                "fraction_within_250ms": 0.38095238095238093
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 1141.93,
+                "mean_absolute_error_ms": 5855.82,
+                "p95_absolute_error_ms": 39745.3,
+                "max_absolute_error_ms": 57043.06,
+                "fraction_within_250ms": 0.35714285714285715
+              },
+              "zero_duration_words": 0,
+              "word_count": 189,
+              "run": {
+                "model": "STARS chinese_english_bilingual 300000 steps",
+                "device": "cuda",
+                "pipeline_seconds": 139.473,
+                "main_model_load_seconds": 2.485,
+                "main_forward_seconds": 129.555,
+                "runtime_definition": "pipeline includes model/pitch loading, preprocessing, all annotation heads and TextGrid output; forward includes main network and decoding",
+                "peak_cuda_allocated_mib": 3793.7,
+                "segments": 42,
+                "g2p_fallbacks": {},
+                "pitch": "upstream default Parselmouth; RMVPE initialized but use_rmvpe is false in published config"
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 907.94,
+                "mean_absolute_error_ms": 6607.11,
+                "p95_absolute_error_ms": 50588.21,
+                "max_absolute_error_ms": 57377.67,
+                "fraction_within_250ms": 0.31746031746031744
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 965.02,
+                "mean_absolute_error_ms": 6587.16,
+                "p95_absolute_error_ms": 51301.65,
+                "max_absolute_error_ms": 57043.06,
+                "fraction_within_250ms": 0.291005291005291
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 4966.44,
+                "mean_absolute_error_ms": 5132.82,
+                "p95_absolute_error_ms": 17238.3,
+                "max_absolute_error_ms": 18347.03,
+                "fraction_within_250ms": 0.2222222222222222
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 4420.95,
+                "mean_absolute_error_ms": 4749.52,
+                "p95_absolute_error_ms": 15269.26,
+                "max_absolute_error_ms": 17787.67,
+                "fraction_within_250ms": 0.25
+              },
+              "zero_duration_words": 0,
+              "word_count": 440,
+              "run": {
+                "model": "STARS chinese_english_bilingual 300000 steps",
+                "device": "cuda",
+                "pipeline_seconds": 220.678,
+                "main_model_load_seconds": 1.006,
+                "main_forward_seconds": 215.291,
+                "runtime_definition": "pipeline includes model/pitch loading, preprocessing, all annotation heads and TextGrid output; forward includes main network and decoding",
+                "peak_cuda_allocated_mib": 3180.9,
+                "segments": 72,
+                "g2p_fallbacks": {},
+                "coarse_refinement": false,
+                "chunk_count": 1,
+                "chunking": "whole recording",
+                "pitch": "upstream default Parselmouth; RMVPE initialized but use_rmvpe is false in published config"
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 5212.56,
+                "mean_absolute_error_ms": 5246.18,
+                "p95_absolute_error_ms": 15861.25,
+                "max_absolute_error_ms": 18347.03,
+                "fraction_within_250ms": 0.19545454545454546
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 5271.37,
+                "mean_absolute_error_ms": 5242.26,
+                "p95_absolute_error_ms": 15874.08,
+                "max_absolute_error_ms": 18040.01,
+                "fraction_within_250ms": 0.19772727272727272
+              }
+            }
+          ]
+        },
+        "whisper-sofa": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 101.87,
+            "mean_absolute_error_ms": 462.84,
+            "p95_absolute_error_ms": 2447.33,
+            "max_absolute_error_ms": 4059.3,
+            "fraction_within_250ms": 0.6754385964912281
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 217.25,
+            "mean_absolute_error_ms": 746.67,
+            "p95_absolute_error_ms": 2825.73,
+            "max_absolute_error_ms": 9973.7,
+            "fraction_within_250ms": 0.5526315789473685
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 129.82,
+            "mean_absolute_error_ms": 565.12,
+            "p95_absolute_error_ms": 2377.83,
+            "max_absolute_error_ms": 15151.03,
+            "fraction_within_250ms": 0.6327503974562798
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 157.06,
+            "mean_absolute_error_ms": 586.9,
+            "p95_absolute_error_ms": 2259.51,
+            "max_absolute_error_ms": 12400.03,
+            "fraction_within_250ms": 0.5993640699523053
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 246.47,
+                "mean_absolute_error_ms": 840.88,
+                "p95_absolute_error_ms": 3274.84,
+                "max_absolute_error_ms": 4059.3,
+                "fraction_within_250ms": 0.5238095238095238
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 692.41,
+                "mean_absolute_error_ms": 1358.64,
+                "p95_absolute_error_ms": 3652.16,
+                "max_absolute_error_ms": 9973.7,
+                "fraction_within_250ms": 0.42857142857142855
+              },
+              "zero_duration_words": 0,
+              "word_count": 189,
+              "run": {
+                "model": "tgm_sofa_v005",
+                "backend": "SOFA English, direct upstream predict_step",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "model_load_seconds": 0.61,
+                "alignment_seconds": 1.385,
+                "segments": 42,
+                "confidence": 0.4529612189892278,
+                "coarse_refinement": true,
+                "chunk_count": 14,
+                "chunking": "three consecutive lyric lines, disjoint midpoint cuts from raw-mix Whisper base.en; outer edges padded 1.5 s",
+                "postprocessing": "upstream raw prediction; no optional AP detector or exporter adjustments",
+                "g2p_fallbacks": {}
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 437.04,
+                "mean_absolute_error_ms": 1207.14,
+                "p95_absolute_error_ms": 4461.72,
+                "max_absolute_error_ms": 15151.03,
+                "fraction_within_250ms": 0.41798941798941797
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 508.56,
+                "mean_absolute_error_ms": 1240.07,
+                "p95_absolute_error_ms": 4599.37,
+                "max_absolute_error_ms": 12400.03,
+                "fraction_within_250ms": 0.38095238095238093
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 70.13,
+                "mean_absolute_error_ms": 242.31,
+                "p95_absolute_error_ms": 949.53,
+                "max_absolute_error_ms": 2377.83,
+                "fraction_within_250ms": 0.7638888888888888
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 175.38,
+                "mean_absolute_error_ms": 389.68,
+                "p95_absolute_error_ms": 1864.91,
+                "max_absolute_error_ms": 2233.74,
+                "fraction_within_250ms": 0.625
+              },
+              "zero_duration_words": 0,
+              "word_count": 440,
+              "run": {
+                "model": "tgm_sofa_v005",
+                "backend": "SOFA English, direct upstream predict_step",
+                "device": "cuda",
+                "torch_version": "2.8.0+cu128",
+                "model_load_seconds": 0.619,
+                "alignment_seconds": 1.601,
+                "segments": 72,
+                "confidence": 0.4580732403876662,
+                "coarse_refinement": true,
+                "chunk_count": 24,
+                "chunking": "three consecutive lyric lines, disjoint midpoint cuts from raw-mix Whisper base.en; outer edges padded 1.5 s",
+                "postprocessing": "upstream raw prediction; no optional AP detector or exporter adjustments",
+                "g2p_fallbacks": {}
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 94.37,
+                "mean_absolute_error_ms": 289.35,
+                "p95_absolute_error_ms": 1353.57,
+                "max_absolute_error_ms": 3293.28,
+                "fraction_within_250ms": 0.725
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 103.79,
+                "mean_absolute_error_ms": 306.33,
+                "p95_absolute_error_ms": 1537.86,
+                "max_absolute_error_ms": 3166.5,
+                "fraction_within_250ms": 0.6931818181818182
+              }
+            }
+          ]
+        },
+        "whisper-stars": {
+          "source": "https://huggingface.co/datasets/jamendolyrics/jamendolyrics",
+          "license": "per-song Creative Commons; see each sample",
+          "line_starts": {
+            "count": 114,
+            "median_absolute_error_ms": 391.44,
+            "mean_absolute_error_ms": 1106.86,
+            "p95_absolute_error_ms": 4173.23,
+            "max_absolute_error_ms": 10608.83,
+            "fraction_within_250ms": 0.3684210526315789
+          },
+          "line_ends": {
+            "count": 114,
+            "median_absolute_error_ms": 595.59,
+            "mean_absolute_error_ms": 1109.54,
+            "p95_absolute_error_ms": 4004.49,
+            "max_absolute_error_ms": 10162.12,
+            "fraction_within_250ms": 0.2807017543859649
+          },
+          "word_starts": {
+            "count": 629,
+            "median_absolute_error_ms": 433.09,
+            "mean_absolute_error_ms": 1034.74,
+            "p95_absolute_error_ms": 4221.42,
+            "max_absolute_error_ms": 10608.83,
+            "fraction_within_250ms": 0.4069952305246423
+          },
+          "word_ends": {
+            "count": 629,
+            "median_absolute_error_ms": 464.89,
+            "mean_absolute_error_ms": 1037.77,
+            "p95_absolute_error_ms": 4258.93,
+            "max_absolute_error_ms": 10162.12,
+            "fraction_within_250ms": 0.3688394276629571
+          },
+          "samples": [
+            {
+              "id": "jam01",
+              "song": "Avercage - Embers",
+              "duration_seconds": 242.557,
+              "line_starts": {
+                "count": 42,
+                "median_absolute_error_ms": 402.67,
+                "mean_absolute_error_ms": 1156.33,
+                "p95_absolute_error_ms": 4324.84,
+                "max_absolute_error_ms": 10608.83,
+                "fraction_within_250ms": 0.38095238095238093
+              },
+              "line_ends": {
+                "count": 42,
+                "median_absolute_error_ms": 748.96,
+                "mean_absolute_error_ms": 1204.16,
+                "p95_absolute_error_ms": 4004.49,
+                "max_absolute_error_ms": 10162.12,
+                "fraction_within_250ms": 0.2619047619047619
+              },
+              "zero_duration_words": 0,
+              "word_count": 189,
+              "run": {
+                "model": "STARS chinese_english_bilingual 300000 steps",
+                "device": "cuda",
+                "pipeline_seconds": 13.253,
+                "main_model_load_seconds": 0.974,
+                "main_forward_seconds": 7.843,
+                "runtime_definition": "pipeline includes model/pitch loading, preprocessing, all annotation heads and TextGrid output; forward includes main network and decoding",
+                "peak_cuda_allocated_mib": 836.3,
+                "segments": 42,
+                "g2p_fallbacks": {},
+                "coarse_refinement": true,
+                "chunk_count": 14,
+                "frame_padding_clipped_words": 1,
+                "maximum_frame_padding_clip_ms": 40.0,
+                "maximum_allowed_frame_padding_ms": 91.667,
+                "chunking": "three consecutive lyric lines, disjoint midpoint cuts from raw-mix Whisper base.en; outer edges padded 1.5 s",
+                "pitch": "upstream default Parselmouth; RMVPE initialized but use_rmvpe is false in published config"
+              },
+              "word_starts": {
+                "count": 189,
+                "median_absolute_error_ms": 485.85,
+                "mean_absolute_error_ms": 1147.56,
+                "p95_absolute_error_ms": 4324.84,
+                "max_absolute_error_ms": 10608.83,
+                "fraction_within_250ms": 0.3862433862433862
+              },
+              "word_ends": {
+                "count": 189,
+                "median_absolute_error_ms": 545.22,
+                "mean_absolute_error_ms": 1158.92,
+                "p95_absolute_error_ms": 4344.41,
+                "max_absolute_error_ms": 10162.12,
+                "fraction_within_250ms": 0.3439153439153439
+              }
+            },
+            {
+              "id": "jam02",
+              "song": "Rxbyn - Bad Side",
+              "duration_seconds": 216.555,
+              "line_starts": {
+                "count": 72,
+                "median_absolute_error_ms": 378.73,
+                "mean_absolute_error_ms": 1078.0,
+                "p95_absolute_error_ms": 4039.03,
+                "max_absolute_error_ms": 10338.67,
+                "fraction_within_250ms": 0.3611111111111111
+              },
+              "line_ends": {
+                "count": 72,
+                "median_absolute_error_ms": 513.06,
+                "mean_absolute_error_ms": 1054.34,
+                "p95_absolute_error_ms": 3696.55,
+                "max_absolute_error_ms": 8178.32,
+                "fraction_within_250ms": 0.2916666666666667
+              },
+              "zero_duration_words": 0,
+              "word_count": 440,
+              "run": {
+                "model": "STARS chinese_english_bilingual 300000 steps",
+                "device": "cuda",
+                "pipeline_seconds": 14.865,
+                "main_model_load_seconds": 0.997,
+                "main_forward_seconds": 9.096,
+                "runtime_definition": "pipeline includes model/pitch loading, preprocessing, all annotation heads and TextGrid output; forward includes main network and decoding",
+                "peak_cuda_allocated_mib": 719.8,
+                "segments": 72,
+                "g2p_fallbacks": {},
+                "coarse_refinement": true,
+                "chunk_count": 24,
+                "frame_padding_clipped_words": 6,
+                "maximum_frame_padding_clip_ms": 73.307,
+                "maximum_allowed_frame_padding_ms": 91.667,
+                "chunking": "three consecutive lyric lines, disjoint midpoint cuts from raw-mix Whisper base.en; outer edges padded 1.5 s",
+                "pitch": "upstream default Parselmouth; RMVPE initialized but use_rmvpe is false in published config"
+              },
+              "word_starts": {
+                "count": 440,
+                "median_absolute_error_ms": 420.99,
+                "mean_absolute_error_ms": 986.27,
+                "p95_absolute_error_ms": 4008.44,
+                "max_absolute_error_ms": 10338.67,
+                "fraction_within_250ms": 0.4159090909090909
+              },
+              "word_ends": {
+                "count": 440,
+                "median_absolute_error_ms": 438.06,
+                "mean_absolute_error_ms": 985.73,
+                "p95_absolute_error_ms": 4157.34,
+                "max_absolute_error_ms": 9152.8,
+                "fraction_within_250ms": 0.3795454545454545
+              }
+            }
+          ]
+        }
+      },
+      "separation": {
+        "jam01": {
+          "model": "htdemucs",
+          "device": "cuda",
+          "seed": 0,
+          "shifts": 1,
+          "overlap": 0.25,
+          "model_load_seconds": 0.248,
+          "separation_seconds": 7.497,
+          "peak_cuda_allocated_mib": 548.5,
+          "samples": 10696760,
+          "sample_rate": 44100,
+          "input": "original stereo MP3; separated vocal averaged to mono; no temporal trimming"
+        },
+        "jam02": {
+          "model": "htdemucs",
+          "device": "cuda",
+          "seed": 0,
+          "shifts": 1,
+          "overlap": 0.25,
+          "model_load_seconds": 0.248,
+          "separation_seconds": 5.917,
+          "peak_cuda_allocated_mib": 552.3,
+          "samples": 9550086,
+          "sample_rate": 44100,
+          "input": "original stereo MP3; separated vocal averaged to mono; no temporal trimming"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.venv/
+input/
+results/
+__pycache__/
+.tools/
+.models/

@@ -38,5 +38,15 @@ messaging with a mocked lyrics provider. These tests do not verify the current a
 Spotify DOM or live Lyrics.com availability; changes to either site's markup may require
 updating the selectors or parsing logic.
 
+## Lyric alignment experiments
+
+The separate [streaming input lab](experiments/streaming-input/README.md) captures
+short tab-audio samples and playback timing to test the input path for future
+online alignment. It includes a controlled real-capture integration test and
+packet replay checks. It does not synchronize lyrics yet.
+
+The [offline model comparison](experiments/lyrics-alignment/SINGING_MODEL_RESULTS.md)
+records the earlier singing-alignment experiments and their limitations.
+
 
 

@@ -1,0 +1,148 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const { pathToFileURL } = require("node:url");
+const { test, expect, chromium } = require("@playwright/test");
+const { startServer } = require("../experiments/streaming-input/harness.cjs");
+const lab = path.join(__dirname, "../experiments/streaming-input");
+
+test("Spotify song position ignores a looping video and range step rounding", async ({ page }) => {
+  await page.route("https://open.spotify.com/**", route => route.fulfill({ contentType: "text/html", body: `
+    <video></video><span data-testid="playback-position">3:03</span>
+    <div data-testid="playback-progressbar"><input type="range" min="0" max="215797" step="5000" value="183061"></div>
+    <button data-testid="control-button-playpause" aria-label="Pause"></button>` }));
+  await page.goto("https://open.spotify.com/");
+  await page.addScriptTag({ content: fs.readFileSync(path.join(lab, "extension/playback-clock.js"), "utf8") });
+  expect(await page.locator("input").inputValue()).toBe("185000");
+  expect(await page.evaluate(() => playbackSnapshot())).toMatchObject({
+    positionSource: "spotify-progress-slider", positionSeconds: 183.061, paused: false,
+    mediaElement: { tag: "VIDEO", positionSeconds: 0 },
+  });
+  await page.locator("input").evaluate(input => input.removeAttribute("value"));
+  expect(await page.evaluate(() => playbackSnapshot())).toMatchObject({ positionSource: "spotify-dom-seconds", positionSeconds: 183 });
+  await page.locator("[data-testid=playback-position]").evaluate(element => element.remove());
+  expect(await page.evaluate(() => playbackSnapshot())).toMatchObject({ positionSource: "unavailable", positionSeconds: null });
+});
+
+test("worklet packets preserve received PCM and flush a partial final chunk", async () => {
+  let Processor; const messages = [];
+  const scope = vm.createContext({ sampleRate: 16000, currentFrame: 0, currentTime: 0,
+    AudioWorkletProcessor: class { constructor() { this.port = { postMessage: item => messages.push(item) }; } },
+    registerProcessor: (name, value) => { Processor = value; } });
+  vm.runInContext(fs.readFileSync(path.join(lab, "extension/pcm-worklet.js"), "utf8"), scope);
+  const processor = new Processor({ processorOptions: { maxSamples: 20000 } });
+  const input = new Float32Array(128).fill(0.25);
+  for (let frame = 0; frame < 20000; frame += 128) { scope.currentFrame = frame; processor.process([[input]]); }
+  expect(messages.map(item => item.type)).toEqual(["chunk", "chunk", "complete"]);
+  expect(messages[0].endSample).toBe(16000);
+  expect(messages[1].startSample).toBe(16000);
+  expect(messages[1].endSample).toBe(20000);
+  expect(messages[1].contextEndSeconds).toBe(1.25);
+  expect(messages[0].rms).toBe(0.25);
+  expect(new Int16Array(messages[1].pcm)[0]).toBe(8192);
+});
+
+test("receiver withholds gaps, ignores duplicates and bounds queued audio", async () => {
+  const { StreamLedger } = await import(pathToFileURL(path.join(lab, "stream-ledger.mjs")).href);
+  const packet = sequence => ({ sequence, startSample: sequence * 16, endSample: (sequence + 1) * 16, sampleRate: 16000, pcm: new ArrayBuffer(32) });
+  const received = []; const ledger = new StreamLedger({ maxPending: 1, onCommit: item => received.push(item.sequence) });
+  ledger.accept(packet(1)); expect(ledger.committedSamples).toBe(0);
+  expect(() => ledger.accept(packet(2))).toThrow("buffer is full");
+  ledger.accept(packet(0)); expect(received).toEqual([0, 1]);
+  ledger.accept(packet(0)); expect(ledger.duplicates).toBe(1);
+  expect(() => ledger.accept({ ...packet(2), startSample: 30 })).toThrow("Invalid PCM");
+});
+
+test("real tab capture automatically stops at 30 seconds and releases capture", async () => {
+  test.setTimeout(60000);
+  const { server, url } = await startServer();
+  const context = await chromium.launchPersistentContext("", { channel: "chromium", headless: true,
+    ignoreDefaultArgs: ["--mute-audio"],
+    args: [`--disable-extensions-except=${path.join(lab, "extension")}`, `--load-extension=${path.join(lab, "extension")}`,
+      "--enable-unsafe-extension-debugging"] });
+  try {
+    const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker");
+    const extensionId = new URL(worker.url()).hostname;
+    const player = await context.newPage();
+    await player.goto(url);
+    await player.locator("audio").evaluate(audio => { audio.loop = true; });
+    await player.getByRole("button", { name: "Play", exact: true }).click();
+    const browserCDP = await context.browser().newBrowserCDPSession();
+    const { targetInfos } = await browserCDP.send("Target.getTargets", { filter: [{ type: "tab", exclude: false }] });
+    const targetInfo = targetInfos.find(target => target.url === player.url());
+    await browserCDP.send("Extensions.triggerAction", { id: extensionId, targetId: targetInfo.targetId });
+    const readSummary = () => worker.evaluate(async () => (await chrome.storage.local.get("capture")).capture);
+    await expect.poll(readSummary).toMatchObject({ status: "recording" });
+    const recording = await readSummary();
+    await expect.poll(readSummary, { timeout: 40000, intervals: [500] }).toMatchObject({ status: "complete" });
+    const summary = await readSummary();
+    expect(summary.durationSeconds).toBe(30);
+    expect(summary.chunks).toBe(30);
+    expect(summary.finishedWallMs - recording.startedWallMs).toBeLessThan(35000);
+    await expect.poll(() => worker.evaluate(async () => {
+      const tabs = await chrome.tabCapture.getCapturedTabs();
+      return tabs.some(tab => tab.status === "active" || tab.status === "pending");
+    })).toBe(false);
+    await expect.poll(() => worker.evaluate(async () =>
+      (await chrome.runtime.sendMessage({ target: "offscreen", type: "status" })).active)).toBe(false);
+    const reportPage = context.pages().find(page => page.url().endsWith("lab.html"));
+    await expect(reportPage.getByRole("heading", { name: "Recording complete", exact: true })).toBeVisible();
+    await expect(reportPage.locator("#detail")).toContainText("30.0 seconds saved. Audio detected.");
+    await expect(reportPage.getByRole("button", { name: "Stop recording" })).toBeDisabled();
+    await expect(reportPage.getByRole("button", { name: "Save WAV", exact: true })).toBeEnabled();
+    await expect(reportPage.getByRole("button", { name: "Save timing report" })).toBeEnabled();
+    const out = path.join(lab, "results"); fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, "automatic-stop.json"), JSON.stringify({ summary, captureReleased: true }, null, 2));
+    await reportPage.screenshot({ path: path.join(out, "automatic-stop.png"), fullPage: true });
+  } finally { await context.close(); await new Promise(resolve => server.close(resolve)); }
+});
+
+test("real tab capture receives audio and records pause/seek snapshots", async () => {
+  test.setTimeout(70000);
+  const { server, url } = await startServer();
+  const context = await chromium.launchPersistentContext("", { channel: "chromium", headless: true,
+    ignoreDefaultArgs: ["--mute-audio"],
+    args: [`--disable-extensions-except=${path.join(lab, "extension")}`, `--load-extension=${path.join(lab, "extension")}`,
+      "--enable-unsafe-extension-debugging"] });
+  try {
+    const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker");
+    const extensionId = new URL(worker.url()).hostname;
+    const player = await context.newPage(); await player.goto(url); await player.getByRole("button", { name: "Play", exact: true }).click();
+    // Invoke Chrome's actual toolbar action in this disposable test profile.
+    // CDP key events do not trigger browser-level extension accelerators.
+    const browserCDP = await context.browser().newBrowserCDPSession();
+    const { targetInfos } = await browserCDP.send("Target.getTargets", { filter: [{ type: "tab", exclude: false }] });
+    const targetInfo = targetInfos.find(target => target.url === player.url());
+    if (!targetInfo) throw new Error("Player tab target missing: " + JSON.stringify(targetInfos));
+    await browserCDP.send("Extensions.triggerAction", { id: extensionId, targetId: targetInfo.targetId });
+    await expect.poll(async () => worker.evaluate(async () => (await chrome.storage.local.get(["capture", "captureError"]))))
+      .toMatchObject({ capture: { status: "recording" } });
+    await expect.poll(async () => worker.evaluate(async () => (await chrome.storage.local.get("capture")).capture?.chunks)).toBeGreaterThanOrEqual(2);
+    await player.getByRole("button", { name: "Pause", exact: true }).click();
+    await expect.poll(async () => worker.evaluate(async () => (await chrome.storage.local.get("capture")).capture?.chunks)).toBeGreaterThanOrEqual(4);
+    await player.getByRole("button", { name: "Seek to 12 seconds" }).click();
+    await expect.poll(() => player.locator("audio").evaluate(audio => audio.seeking)).toBe(false);
+    await player.getByRole("button", { name: "Play", exact: true }).click();
+    await expect.poll(() => player.locator("audio").evaluate(audio => audio.paused)).toBe(false);
+    await expect.poll(async () => worker.evaluate(async () => (await chrome.storage.local.get("capture")).capture?.chunks)).toBeGreaterThanOrEqual(6);
+    const reportPage = context.pages().find(page => page.url().endsWith("lab.html")) || await context.newPage();
+    await reportPage.goto(`chrome-extension://${extensionId}/lab.html`);
+    await reportPage.getByRole("button", { name: "Stop recording" }).click();
+    await expect(reportPage.getByRole("heading", { name: "Recording complete", exact: true })).toBeVisible();
+    const result = await reportPage.evaluate(async () => {
+      const { readCapture, wavBytes } = await import("./store.mjs"); const capture = await readCapture();
+      return { report: { ...capture, chunks: capture.chunks.map(({ pcm, ...chunk }) => chunk) }, wav: Array.from(wavBytes(capture.chunks)) };
+    });
+    expect(result.report.chunks.some(chunk => chunk.rms > 0.05)).toBe(true);
+    expect(result.report.chunks.some(chunk => chunk.rms < 0.001)).toBe(true);
+    expect(result.report.snapshots.some(item => item.paused)).toBe(true);
+    expect(result.report.snapshots.some(item => item.positionSeconds >= 12)).toBe(true);
+    const { replay } = await import(pathToFileURL(path.join(lab, "replay.mjs")).href);
+    const replayResults = ["ordered", "reordered", "duplicate"].map(profile => replay(result.report, Buffer.from(result.wav), profile));
+    const out = path.join(lab, "results"); fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, "controlled-capture.json"), JSON.stringify(result.report, null, 2));
+    fs.writeFileSync(path.join(out, "controlled-capture.wav"), Buffer.from(result.wav));
+    fs.writeFileSync(path.join(out, "controlled-replay.json"), JSON.stringify(replayResults, null, 2));
+    await reportPage.screenshot({ path: path.join(out, "controlled-lab.png"), fullPage: true });
+  } finally { await context.close(); await new Promise(resolve => server.close(resolve)); }
+});
