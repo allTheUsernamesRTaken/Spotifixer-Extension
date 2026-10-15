@@ -1,0 +1,12 @@
+{
+  "decision": "rejected; not serving",
+  "at": "2026-10-15T20:20:50.226001+00:00",
+  "reason": "Fitted logistic risk weights using reference annotations reserved for evaluation only by AGENTS.md. Nested artist folds do not override that data-role restriction.",
+  "artifacts": [
+    "experiments/cached-alignment/results/risk-nested-v1",
+    "experiments/cached-alignment/results/risk-nested-v2",
+    "experiments/cached-alignment/risk-profile-rejected-v1.json"
+  ],
+  "production": "Risk profile and inference removed from helper. Existing real Spotify cache unchanged.",
+  "next": "Annotation-free independent alignment agreement; references used only after predictions freeze"
+}

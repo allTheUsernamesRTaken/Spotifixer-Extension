@@ -33,7 +33,7 @@ def linux(path):
     return '/mnt/'+value[0].lower()+value[2:]
 
 
-def run(config,output,deadline,index=INDEX,archive=None):
+def run(config,output,deadline,index=INDEX,archive=None,acoustic_scores=False):
     config,output,index=Path(config),Path(output),Path(index)
     output.mkdir(parents=True,exist_ok=False)
     snapshot=output/'source';snapshot.mkdir()
@@ -42,10 +42,13 @@ def run(config,output,deadline,index=INDEX,archive=None):
     shutil.copyfile(config,output/'config.json')
     meta={'status':'preparing','started_at':datetime.now(timezone.utc).isoformat(),'pid':os.getpid(),
           'mode':'completed recording / offline NUS with exact '+('archived' if archive else 'indexed')+' lexicon',
+          'research_acoustic_scores':acoustic_scores,
           'deadline_epoch':deadline,'source_sha256':{p.name:sha(p) for p in snapshot.iterdir()}}
     atomic(output/'run.json',meta)
     began=time.perf_counter()
     try:
+        if acoustic_scores:
+            (output/'score-acoustics.flag').touch()
         # Keep the existing ffmpeg binary and preprocessing; no download.
         import sys
         sys.path.insert(0,str(ROOT/'experiments/lyrics-alignment'))
@@ -98,6 +101,8 @@ def run(config,output,deadline,index=INDEX,archive=None):
         memory=re.search(r'Maximum resident set size \(kbytes\):\s*(\d+)',(output/'worker.log').read_text(encoding='utf-8'))
         if memory:meta['peak_child_rss_kib']=int(memory[1])
         meta.update(status='complete',alignment_seconds=time.perf_counter()-tick,ctm_sha256=sha(output/'ctm'))
+        if acoustic_scores:
+            meta['frame_acoustic_scores_sha256']=sha(output/'frame-loglikes.txt')
     except Exception as error:
         meta.update(status='failed',error=f'{type(error).__name__}: {error}')
         raise
@@ -146,12 +151,13 @@ def main():
     p.add_argument('--config',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--deadline',type=float,required=True);p.add_argument('--index',type=Path,default=INDEX)
     p.add_argument('--archive',type=Path)
+    p.add_argument('--acoustic-scores',action='store_true',help='Research only: retain aligned per-frame acoustic scores')
     args=p.parse_args()
     import sys
     sys.path.insert(0,str(ROOT/'experiments/streaming-alignment'))
     from recovery import process_lock
     with process_lock(ROOT/'experiments/cached-alignment/results/legacy.lock'):
-        run(args.config,args.output,args.deadline,args.index,args.archive)
+        run(args.config,args.output,args.deadline,args.index,args.archive,args.acoustic_scores)
 
 
 if __name__=='__main__':main()

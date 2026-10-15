@@ -13,9 +13,13 @@ compute-mfcc-feats --config=conf/mfcc_hires.conf "scp:$output/wav.scp" ark:- | \
 compile-train-graphs --read-disambig-syms="$lang/phones/disambig.int" \
   "$model/tree" "$model/final.mdl" "$output/L.fst" \
   "ark:$output/text.int" "ark:$output/graphs.ark"
+score_options=()
+if test -f "$output/score-acoustics.flag"; then
+  score_options+=("--write-per-frame-acoustic-loglikes=ark,t:$output/frame-loglikes.txt")
+fi
 nnet3-align-compiled --transition-scale=1 --acoustic-scale=1 --self-loop-scale=1 \
   --frame-subsampling-factor=3 --frames-per-chunk=50 --use-gpu=no \
-  --beam=200 --retry-beam=4000 "$model/final.mdl" \
+  --beam=200 --retry-beam=4000 "${score_options[@]}" "$model/final.mdl" \
   "ark:$output/graphs.ark" "ark:$output/features.ark" "ark:$output/ali.ark"
 linear-to-nbest "ark:$output/ali.ark" "ark:$output/text.int" '' '' ark:- | \
   lattice-align-words "$lang/phones/word_boundary.int" "$model/final.mdl" ark:- ark:- | \

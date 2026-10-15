@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "features": [
+    "mean_aligned_acoustic_score",
+    "p10_aligned_acoustic_score",
+    "mean_relative_to_song_median",
+    "p10_relative_to_song_median",
+    "within_line_score_std",
+    "duration_per_word",
+    "duration_per_character",
+    "line_duration",
+    "log_word_count",
+    "zero_duration_word_fraction"
+  ],
+  "threshold": 0.8,
+  "feature_mean": [
+    1.6928148733579782,
+    1.051598399558296,
+    0.227559490563934,
+    -0.4136569832357479,
+    0.6910466942937857,
+    0.9347388054005826,
+    0.278271789189011,
+    5.469061413163114,
+    1.9876689974747568,
+    0.0
+  ],
+  "feature_scale": [
+    0.3553511715588601,
+    0.21810032537805085,
+    0.2806582244355977,
+    0.20843992775996897,
+    0.19850416583488767,
+    1.2975506923563596,
+    0.49786044546747643,
+    6.80015354991443,
+    0.3581979397126293,
+    1.0
+  ],
+  "coefficients": [
+    -0.06608151935853737,
+    -0.3528635944694487,
+    0.3923093535052591,
+    0.27167216831922625,
+    0.5209162453201266,
+    -0.1816210151443158,
+    0.1407891121757755,
+    -1.3190591385962387,
+    0.11255693125456964,
+    0.0
+  ],
+  "intercept": 2.9794378186548185,
+  "mode": "experimental completed-recording exposure-risk model; inspected Jamendo artist groups",
+  "passes_nested_regression_gate": true,
+  "training_song_ids": [
+    "eval01",
+    "eval02",
+    "eval03",
+    "eval04",
+    "eval05",
+    "eval06",
+    "eval07",
+    "eval08",
+    "fresh01",
+    "fresh02",
+    "fresh03",
+    "fresh04",
+    "fresh05",
+    "fresh06",
+    "fresh07",
+    "fresh08"
+  ],
+  "plan_sha256": "962245aba66c8fc77b83a0459992b31088675e8afac5a148c953914d717c14d3",
+  "feature_file_sha256": "5d079ce5f151fe1a987c916d45ebc17e7865983716814e9697751bd01e657698",
+  "calibration": {
+    "method": "four artist-group out-of-fold threshold selection",
+    "folds": [
+      {
+        "fit": [
+          "eval02",
+          "eval03",
+          "eval04",
+          "eval06",
+          "eval07",
+          "eval08",
+          "fresh02",
+          "fresh03",
+          "fresh04",
+          "fresh06",
+          "fresh07",
+          "fresh08"
+        ],
+        "test": [
+          "eval01",
+          "eval05",
+          "fresh01",
+          "fresh05"
+        ]
+      },
+      {
+        "fit": [
+          "eval01",
+          "eval03",
+          "eval04",
+          "eval05",
+          "eval07",
+          "eval08",
+          "fresh01",
+          "fresh03",
+          "fresh04",
+          "fresh05",
+          "fresh07",
+          "fresh08"
+        ],
+        "test": [
+          "eval02",
+          "eval06",
+          "fresh02",
+          "fresh06"
+        ]
+      },
+      {
+        "fit": [
+          "eval01",
+          "eval02",
+          "eval04",
+          "eval05",
+          "eval06",
+          "eval08",
+          "fresh01",
+          "fresh02",
+          "fresh04",
+          "fresh05",
+          "fresh06",
+          "fresh08"
+        ],
+        "test": [
+          "eval03",
+          "eval07",
+          "fresh03",
+          "fresh07"
+        ]
+      },
+      {
+        "fit": [
+          "eval01",
+          "eval02",
+          "eval03",
+          "eval05",
+          "eval06",
+          "eval07",
+          "fresh01",
+          "fresh02",
+          "fresh03",
+          "fresh05",
+          "fresh06",
+          "fresh07"
+        ],
+        "test": [
+          "eval04",
+          "eval08",
+          "fresh04",
+          "fresh08"
+        ]
+      }
+    ]
+  },
+  "libraries": {
+    "scikit-learn": "1.9.1",
+    "numpy": "1.24.4"
+  },
+  "evaluation_sha256": "6a21056eff50b6d1932d8c75dab34279980b946bbd66e664ac015a36bf357c13",
+  "evaluation_receipt": "experiments/cached-alignment/results/risk-nested-v2/evaluation.json"
+}
