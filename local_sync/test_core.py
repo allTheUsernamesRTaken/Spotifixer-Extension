@@ -76,6 +76,25 @@ class Tests(unittest.TestCase):
         self.assertEqual(session.accept(bytes(32000),1,20.,False)["status"],"plain")
         self.assertTrue((session.directory/"capture-failure.json").is_file())
 
+    def test_cache_only_mode_serves_saved_timings_and_never_records_on_a_miss(self):
+        state = Path(self.temp.name)
+        manager = Manager(state, capture_enabled=False)
+        missing = manager.create(self.track, ["hello"])
+        self.assertEqual(missing["status"], "plain")
+        self.assertIn("saved timings only", missing["reason"])
+        self.assertFalse((state/"jobs").exists())
+        self.assertFalse(manager.sessions)
+        key = identity(self.track, ["hello"])
+        atomic(state/"cache"/(key+".json"), {"schema":1,"key":key,
+            "segments":[{"text":"hello","start":.2,"end":1.7}]})
+        before = (state/"cache"/(key+".json")).read_bytes()
+        self.assertEqual(manager.lookup(self.track, ["hello"])["status"], "cached")
+        cached = manager.create(self.track, ["hello"])
+        self.assertEqual(cached["status"], "cached")
+        self.assertEqual(cached["recorded_seconds"], 0)
+        self.assertFalse((state/"jobs").exists())
+        self.assertEqual((state/"cache"/(key+".json")).read_bytes(), before)
+
     def test_partial_boundary_packet_is_kept_and_model_input_excludes_next_track(self):
         import wave
         track = {"key":"fractional","duration":2.25}

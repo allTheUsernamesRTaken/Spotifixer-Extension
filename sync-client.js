@@ -9,12 +9,24 @@
   let stateRevision = 0;
 
   function effectiveState() {
-    if (state?.status === "cached" && state.track_key === current?.track.key) return state;
     return current?.remoteTimings ? { status: "cached", track_key: current.track.key, timings: current.remoteTimings } : state;
+  }
+
+  function describe() {
+    if (!current?.statusNode) return;
+    const status = current.remoteTimings ? "Synced lyrics from the provider."
+      : state?.track_key !== current.track.key ? "Plain lyrics."
+      : state.status === "cached" ? "Estimated sync · saved locally."
+      : state.status === "aligning" || state.status === "ready_to_align" ? "Generating timestamps for your next listen…"
+      : state.status === "recording" ? "Learning timestamps for your next listen…"
+      : "Plain lyrics.";
+    if (current.statusNode.textContent !== status) current.statusNode.textContent = status;
+    current.statusNode.hidden = false;
   }
 
   function updateState(nextState) {
     state = nextState;
+    describe();
     clearInterval(timer); timer = null;
     if (effectiveState()?.status === "cached" && !document.hidden) timer = setInterval(paint, 100);
     paint();
@@ -73,7 +85,7 @@
   }
 
   globalThis.SpotifixerSync = {
-    attach(track, output) {
+    attach(track, output, statusNode = null) {
       const lines = track.lyrics.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
       if (current?.track.key === track.key && current.output === output) return;
       current?.cacheObserver?.disconnect();
@@ -88,7 +100,7 @@
       // Avoid an ARIA live region re-reading the complete song on every highlight.
       output.setAttribute("role", "region");
       output.setAttribute("aria-label", "Lyrics");
-      current = { track: { key: track.key, title: track.title, artist: track.artist }, output, lines, nodes,
+      current = { track: { key: track.key, title: track.title, artist: track.artist }, output, lines, nodes, statusNode,
         remoteTimings: track.timings || null };
       updateState(state);
       for (const name of ["wheel", "touchstart", "pointerdown"]) {

@@ -136,7 +136,10 @@ test("real captured singing reaches local alignment and later-listen highlightin
         at: new Date().toISOString() }, null, 2));
       return;
     }
-    if (!reusedCache) await player.locator("#toggle").click();
+    if (!reusedCache) {
+      await player.locator("#toggle").click();
+      await expect(player.locator('[data-spotifixer-control="sync-status"]')).toContainText('Learning timestamps');
+    }
     if (!reusedCache) {
       await player.waitForTimeout(2300);
       await player.locator("audio").evaluate(audio => audio.pause());
@@ -176,6 +179,7 @@ test("real captured singing reaches local alignment and later-listen highlightin
         duration: document.querySelector("input").getAttribute("max"), html: document.querySelector("[data-spotifixer]").outerHTML })) };
     fs.writeFileSync(path.join(state, `ui-debug-${receiptStamp}.json`), JSON.stringify(debug, null, 2));
     await expect(player.locator('[aria-current="true"]')).toHaveCount(1, { timeout: 10000 });
+    await expect(player.locator('[data-spotifixer-control="sync-status"]')).toHaveText('Estimated sync · saved locally.');
     const second = cache.segments[1];
     await player.locator("audio").evaluate((audio, position) => { audio.pause(); audio.currentTime = position; }, (second.start + second.end) / 2);
     await expect(player.locator('[aria-current="true"]')).toHaveAttribute("data-lyric-index", "1");
@@ -199,6 +203,7 @@ test("real captured singing reaches local alignment and later-listen highlightin
     await player.locator("audio").evaluate((audio, position) => { audio.currentTime = position; }, (second.start + second.end) / 2);
     await expect(player.locator('[aria-current="true"]')).toHaveAttribute('data-lyric-index', '1');
     await expect(popup.locator('#sync-status')).toContainText('Recording is off');
+    await expect(player.locator('[data-spotifixer-control="sync-status"]')).toHaveText('Estimated sync · saved locally.');
     expect(await worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === 'active' || tab.status === 'pending'))).toBe(false);
     // An uncached version can still start recording; helper failure releases it.
     await player.locator('[data-testid="context-item-info-title"] a').evaluate(link => link.setAttribute('href', '/track/uncached-version'));

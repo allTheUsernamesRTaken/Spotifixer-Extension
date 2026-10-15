@@ -1,6 +1,6 @@
 # Local timestamp learning (development preview)
 
-Spotifixer 1.2.4 can record the selected Spotify tab locally and generate lyric
+Spotifixer 1.2.5 can record the selected Spotify tab locally and generate lyric
 timestamps for later listens. **The first listen still displays plain lyrics.**
 This does not obtain future Spotify audio. No audio is uploaded and no paid API
 is used. Current timestamps are estimates, with occasional alignment errors.
@@ -21,6 +21,20 @@ downloads these automatically. The default selects the prepared lossless archive
 when present, otherwise the indexed backend. Both retain the original
 pronunciations needed for a song; `--aligner archived` / `--aligner indexed`
 select them explicitly. Their assets are already prepared in this checkout.
+
+After learning, saved timings can be served with only Python's standard library:
+
+```powershell
+& experiments/lyrics-alignment/.venv/Scripts/python.exe -S -m local_sync.server --cache-only
+```
+
+Stop the learning helper first; both use the same loopback port. Cache-only mode
+uses the same key/cache, loads no model or third-party Python package, and refuses
+new recordings immediately without creating an audio job. A missing or changed
+track/lyric version retains plain lyrics. Restart the normal command when you
+want to learn another song. The panel labels saved model estimates, provider
+timestamps and learning for a later listen separately.
+
 A fresh setup builds the ~1 GiB index once:
 
 ```powershell

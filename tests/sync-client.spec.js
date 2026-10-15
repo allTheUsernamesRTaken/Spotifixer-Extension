@@ -141,3 +141,42 @@ test("provider timings highlight without a local helper and survive helper statu
   await page.locator("input").evaluate(node => node.setAttribute("value", "3000"));
   await expect(page.locator('#provider [aria-current="true"]')).toHaveCount(0);
 });
+
+test("visible mode distinguishes plain lyrics, learning and estimated saved timings", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => {
+    const output = document.createElement('div'); output.id = 'mode-lyrics';
+    const label = document.createElement('p'); label.id = 'mode-label';
+    document.body.append(output, label);
+    chrome.runtime.sendMessage = async () => ({ state: null });
+    listeners[0]({ type: 'syncState', state: null }, { id: 'test' }, () => {});
+    SpotifixerSync.attach(fixture.track, output, label);
+  });
+  await expect(page.locator('#mode-label')).toHaveText('Plain lyrics.');
+  for (const [status, expected] of [
+    ['recording', 'Learning timestamps for your next listen…'],
+    ['aligning', 'Generating timestamps for your next listen…'],
+    ['cached', 'Estimated sync · saved locally.'],
+  ]) {
+    await page.evaluate(status => listeners[0]({ type: 'syncState', state: { ...fixture.state, status } }, { id: 'test' }, () => {}), status);
+    await expect(page.locator('#mode-label')).toHaveText(expected);
+  }
+  await page.evaluate(() => listeners[0]({ type: 'syncState', state: { ...fixture.state, track_key: 'obsolete' } }, { id: 'test' }, () => {}));
+  await expect(page.locator('#mode-label')).toHaveText('Plain lyrics.');
+});
+
+test("provider timestamps retain priority when an older local cache is present", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => {
+    const output = document.createElement('div'); output.id = 'priority-lyrics';
+    const label = document.createElement('p'); label.id = 'priority-label';
+    document.body.append(output, label);
+    const timings = [{ text: 'first', start: .5, end: 1 }, { text: 'second', start: 1, end: 2 }];
+    SpotifixerSync.attach({ ...fixture.track, timings }, output, label);
+    listeners[0]({ type: 'syncState', state: fixture.state }, { id: 'test' }, () => {});
+  });
+  await expect(page.locator('#priority-lyrics [aria-current]')).toHaveCount(0);
+  await expect(page.locator('#priority-label')).toHaveText('Synced lyrics from the provider.');
+  await page.locator('input').evaluate(node => node.setAttribute('value', '700'));
+  await expect(page.locator('#priority-lyrics [aria-current]')).toHaveText('first');
+});

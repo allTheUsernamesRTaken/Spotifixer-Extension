@@ -57,7 +57,8 @@ def make_server(manager,token,port=43128):
         def do_GET(self):
             if not self.check(self.path != "/health"): return
             if self.path == "/health":
-                self.reply(200,{"ok":True,"protocol":1,"mode":"completed-recording cache"})
+                self.reply(200,{"ok":True,"protocol":1,"mode":"completed-recording cache",
+                                "learning_enabled":manager.capture_enabled})
                 return
             match = re.fullmatch(r"/sessions/([A-Za-z0-9_-]+)/status",self.path)
             if not match:
@@ -111,11 +112,17 @@ def main():
     parser.add_argument("--state",type=Path,default=STATE)
     parser.add_argument("--deadline",type=float)
     parser.add_argument("--aligner",choices=("auto","archived","indexed","legacy"),default="auto")
+    parser.add_argument("--cache-only",action="store_true",help="Serve saved timings without model files or recording")
     args = parser.parse_args()
-    if args.aligner == "auto":
+    if args.cache_only:
+        align = None
+        args.aligner = "cache only"
+    elif args.aligner == "auto":
         from .fast_nus import ARCHIVE
         args.aligner = "archived" if (ARCHIVE/"archive.json").is_file() else "indexed"
-    if args.aligner in ("indexed","archived"):
+    if args.cache_only:
+        pass
+    elif args.aligner in ("indexed","archived"):
         from .fast_nus import align,INDEX,ARCHIVE
         if args.aligner == "archived":
             if not (ARCHIVE/"archive.json").is_file():
@@ -132,7 +139,8 @@ def main():
     token = token_path.read_text().strip()
     if len(token) < 32:
         raise ValueError("Invalid helper key file")
-    manager = Manager(args.state,partial(align,deadline=args.deadline))
+    manager = Manager(args.state,None if args.cache_only else partial(align,deadline=args.deadline),
+                      capture_enabled=not args.cache_only)
     server = make_server(manager,token,args.port)
     print(f"Spotifixer local helper ({args.aligner}): http://127.0.0.1:{server.server_port}; key file: {token_path.resolve()}",flush=True)
     try:

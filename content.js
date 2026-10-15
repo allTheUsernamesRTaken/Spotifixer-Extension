@@ -278,6 +278,7 @@
     if (!mounted) return;
     mounted.placeholder.hidden = mounted.wasHidden;
     mounted.output.remove();
+    mounted.syncStatus.remove();
     mounted = null;
   }
 
@@ -385,8 +386,15 @@
       output.setAttribute("data-spotifixer", "lyrics");
       output.setAttribute("role", "status");
       output.style.cssText = `white-space:pre-wrap;font-size:${fallbackOpen ? "18px" : "0.5em"};color:#eee;font-weight:normal;`;
-      mounted = { output, placeholder, key: track.key, wasHidden: placeholder.hidden, status: null };
+      const syncStatus = document.createElement("p");
+      syncStatus.dataset.spotifixerControl = "sync-status";
+      syncStatus.setAttribute("role", "status");
+      syncStatus.style.cssText = "font:12px/1.5 system-ui;color:#b3b3b3;margin:0 0 12px;";
+      syncStatus.hidden = true;
+      mounted = { output, syncStatus, placeholder, key: track.key, wasHidden: placeholder.hidden, status: null };
       placeholder.hidden = true;
+      if (fallbackOpen) fallback.source.before(syncStatus);
+      else placeholder.before(syncStatus);
       placeholder.before(output);
     }
     if (mounted.status === track.status) return;
@@ -395,7 +403,7 @@
       : track.status === "failed" ? `Lyrics unavailable for ${track.title} by ${track.artist}.`
       : track.status === "retrying" ? "Couldn't load lyrics. Retrying…"
       : "Fetching lyrics…";
-    if (track.status === "ready") globalThis.SpotifixerSync?.attach(track, mounted.output);
+    if (track.status === "ready") globalThis.SpotifixerSync?.attach(track, mounted.output, mounted.syncStatus);
   }
 
   async function requestLyrics(track) {

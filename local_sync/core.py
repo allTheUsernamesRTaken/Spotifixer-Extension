@@ -130,12 +130,13 @@ class Session:
 
 
 class Manager:
-    def __init__(self,state=STATE,aligner=None):
+    def __init__(self,state=STATE,aligner=None,capture_enabled=True):
         self.state = Path(state)
         self.state.mkdir(parents=True,exist_ok=True)
         self.sessions = {}
         self.lock = threading.RLock()
         self.aligner = aligner
+        self.capture_enabled = capture_enabled
         self.active_job = None
 
     def lookup(self,track,lines):
@@ -176,6 +177,9 @@ class Manager:
                 session.model_profile = cached["model_profile"]
             else:
                 session.reason = cached["reason"]
+                if not self.capture_enabled:
+                    session.fail("This helper serves saved timings only. Start the learning helper to record a new song.")
+                    return session.summary()
             if session.status != "cached":
                 recording_bytes = sum(path.stat().st_size for path in (self.state/"jobs").glob("*/audio.pcm"))
                 if recording_bytes >= 1024**3:
