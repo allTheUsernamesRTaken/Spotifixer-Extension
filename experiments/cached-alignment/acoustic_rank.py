@@ -68,8 +68,14 @@ def prepare_predictions(directory, plan, output):
         raise ValueError('Inference config must not contain annotations')
     rows = [s.split() for s in (directory/'ctm').read_text().splitlines()]
     scores = read_scores(directory/'frame-loglikes.txt')
+    inputs = {entry['id']:entry for entry in run['inputs']}
+    if len(inputs) != len(jobs) or set(inputs) != {job['id'] for job in jobs}:
+        raise ValueError('Inference receipt differs from selected songs')
     prepared = []
     for job in jobs:
+        if (digest(ROOT/job['audio']) != inputs[job['id']]['audio_sha256']
+            or digest(ROOT/job['lyrics']) != inputs[job['id']]['lyrics_sha256']):
+            raise ValueError('Audio or supplied lyrics changed after inference')
         with wave.open(str(ROOT/job['audio'])) as audio:
             duration = audio.getnframes()/audio.getframerate()
         lines = [s.strip() for s in (ROOT/job['lyrics']).read_text(encoding='utf-8-sig').splitlines() if s.strip()]
@@ -101,9 +107,11 @@ def run(directories, plan_path, evaluation_configs, output):
             if job['id'] in references:
                 raise ValueError('Duplicate evaluation song')
             references[job['id']] = job['reference']
-    before, after = [], []
+    before, after, reference_hashes = [], [], {}
     for job, duration, original, gated in prepared:
-        reference = json.loads((ROOT/references[job['id']]).read_text())
+        reference_path = ROOT/references[job['id']]
+        reference_hashes[job['id']] = digest(reference_path)
+        reference = json.loads(reference_path.read_text())
         validate_reference_text(reference, [s['text'] for s in original])
         for destination, segments in [(before,original),(after,gated)]:
             destination.append({'id':job['id'], **measure(segments,reference,duration)})
@@ -121,6 +129,8 @@ def run(directories, plan_path, evaluation_configs, output):
             and c['accuracy_when_predicting'] >= plan['cohort_gate']['accuracy_when_predicting'] for c in cohorts.values())
     result = {'mode':plan['mode'], 'baseline':baseline, 'candidate':candidate, 'passes_frozen_gate':passed,
         'cohorts':cohorts,
+        'reference_sha256':reference_hashes,
+        'prediction_sha256':{job['id']:digest(output/(job['id']+'.json')) for job,*_ in prepared},
         'source_inference':{str(d):digest(d/'run.json') for d in directories},
         'plan_sha256':digest(plan_path), 'evaluator_sha256':digest(Path(__file__))}
     (output/'evaluation.json').write_text(json.dumps(result,indent=2)+'\n')
