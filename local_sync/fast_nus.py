@@ -131,7 +131,7 @@ def align(session,deadline=None):
     rows=[row.split() for row in (output/'ctm').read_text().splitlines()]
     words=[{'start':float(row[2]),'end':float(row[2])+float(row[3]),'word':row[4]} for row in rows]
     lines=[line.strip() for line in (output/'inputs/capture/lyrics.txt').read_text(encoding='utf-8').splitlines() if line.strip()]
-    result=convert_ctm(session.lines,words,session.samples/16000,model_lines=lines)
+    result=convert_ctm(session.lines,words,(session.alignment_samples or session.samples)/16000,model_lines=lines)
     atomic(output/'alignment.json',result)
     return result['segments']
 

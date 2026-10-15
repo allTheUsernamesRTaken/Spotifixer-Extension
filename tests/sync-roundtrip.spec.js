@@ -10,6 +10,7 @@ test("real captured singing reaches local alignment and later-listen highlightin
   test.skip(process.env.SPOTIFIXER_MODEL_E2E !== "1", "Opt-in installed local NUS/WSL model; writes ignored audio receipts.");
   test.setTimeout(600000);
   const receiptStamp = Date.now();
+  const autoNext = process.env.SPOTIFIXER_QA_AUTONEXT === "1";
   const state = process.env.SPOTIFIXER_QA_STATE || path.join(root, "local_sync/.state", `qa-${Date.now()}`);
   const reusedCache = fs.existsSync(path.join(state, "cache")) && fs.readdirSync(path.join(state, "cache")).length > 0;
   fs.mkdirSync(state, { recursive: true });
@@ -58,6 +59,11 @@ test("real captured singing reaches local alignment and later-listen highlightin
       <audio src="/fixture.wav" preload="auto"></audio><script>
       const audio=document.querySelector('audio'),button=document.querySelector('#toggle'),slider=document.querySelector('input');
       button.onclick=()=>audio.paused?audio.play():audio.pause();
+      if (${JSON.stringify(autoNext)}) audio.addEventListener('ended',()=>{
+        document.querySelector('[data-testid="context-item-info-title"] a').textContent='After';
+        document.querySelector('[data-testid="context-item-info-title"] a').setAttribute('href','/track/after');
+        audio.currentTime=0;audio.play();
+      },{once:true});
       setInterval(()=>{if(Number.isFinite(audio.duration))slider.max=String(Math.round(audio.duration*1000));
       slider.setAttribute('value',String(Math.round(audio.currentTime*1000)));button.setAttribute('aria-label',audio.paused?'Play':'Pause');
       document.querySelector('[data-testid=playback-position]').textContent='0:'+String(Math.floor(audio.currentTime)).padStart(2,'0');},50);
@@ -120,6 +126,16 @@ test("real captured singing reaches local alignment and later-listen highlightin
     // Replay uses the measured generated cache, with no reference timestamps.
     const cacheFile = path.join(state, "cache", fs.readdirSync(path.join(state, "cache"))[0]);
     const cache = JSON.parse(fs.readFileSync(cacheFile, "utf8"));
+    if (autoNext) {
+      await expect(player.getByTestId("context-item-info-title")).toHaveText("After");
+      await player.evaluate(() => {
+        document.querySelector('audio').pause();
+        const link=document.querySelector('[data-testid="context-item-info-title"] a');
+        link.textContent='Head shoulders';link.setAttribute('href','/track/csd-fixture');
+      });
+      await expect(player.locator('[data-spotifixer]')).toContainText('Head shoulders');
+      await expect.poll(()=>popup.evaluate(()=>chrome.runtime.sendMessage({type:'syncGetState'}).then(x=>x.state?.status))).toBe('cached');
+    }
     await player.locator("audio").evaluate((audio, position) => { audio.currentTime = position; }, (cache.segments[0].start + cache.segments[0].end) / 2);
     await player.waitForTimeout(1000);
     const debug = { state: await popup.evaluate(() => chrome.runtime.sendMessage({ type: "syncGetState" })),

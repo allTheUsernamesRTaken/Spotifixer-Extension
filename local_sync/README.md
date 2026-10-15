@@ -1,6 +1,6 @@
 # Local timestamp learning (development preview)
 
-Spotifixer 1.2.1 can record the selected Spotify tab locally and generate lyric
+Spotifixer 1.2.2 can record the selected Spotify tab locally and generate lyric
 timestamps for later listens. **The first listen still displays plain lyrics.**
 This does not obtain future Spotify audio. No audio is uploaded and no paid API
 is used. Current timestamps are estimates, with occasional alignment errors.
@@ -44,6 +44,17 @@ song starts another attempt; interrupted recordings cannot enter the cache.
 Cached highlighting supports pause and seek, clears in gaps and on track changes,
 and keeps the original plain lyrics available. **Stop** releases capture. The
 helper key stays in extension local storage; it is never sent to the Spotify page.
+
+Natural completion can advance directly to another song. The recorder flushes
+its last partial packet before switching tracks and trims the model input at the
+old track's measured end, retaining the raw recording separately. Seeking to the
+end with missing audio still fails. Packet/clock receipts and rejected capture
+reasons stay in ignored local state for diagnosis.
+
+The current Spotify progress range is an animation endpoint about one second
+ahead of its displayed clock during playback. The client accounts for its
+advertised animation duration and interpolates from received updates; it abstains
+when those updates become stale. Its timing remains subject to DOM update jitter.
 
 ## Lyric providers
 

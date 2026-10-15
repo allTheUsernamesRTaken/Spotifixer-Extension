@@ -35,6 +35,61 @@ test("Spotify song position ignores a looping video and range step rounding", as
   expect(await page.evaluate(() => playbackSnapshot())).toMatchObject({ positionSource: "unavailable", positionSeconds: null });
 });
 
+test("animated Spotify clock uses received endpoints without one-second jumps", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-10-15T19:00:00Z") });
+  await page.route("https://open.spotify.com/**", route => route.fulfill({ contentType: "text/html", body: `
+    <div data-testid="context-item-info-title"><a href="/track/a">A</a></div>
+    <span data-testid="playback-position">0:10</span>
+    <div data-testid="playback-progressbar"><input type="range" max="20000" value="11045">
+      <div data-testid="progress-bar" style="--progress-bar-duration:1000ms"></div></div>
+    <button data-testid="control-button-playpause" aria-label="Pause"></button>` }));
+  await page.goto("https://open.spotify.com/");
+  await page.addScriptTag({ path: path.join(__dirname, "../playback-clock.js") });
+  expect((await page.evaluate(() => playbackSnapshot())).positionSeconds).toBeCloseTo(10.045, 3);
+  await page.clock.runFor(500);
+  expect((await page.evaluate(() => playbackSnapshot())).positionSeconds).toBeCloseTo(10.545, 2);
+  await page.clock.runFor(500);
+  await page.locator("input").evaluate(input => input.setAttribute("value", "12045"));
+  await page.locator("span").evaluate(span => span.textContent = "0:11");
+  expect((await page.evaluate(() => playbackSnapshot())).positionSeconds).toBeCloseTo(11.045, 3);
+  await page.locator("button").evaluate(button => button.setAttribute("aria-label", "Play"));
+  expect((await page.evaluate(() => playbackSnapshot())).positionSeconds).toBeCloseTo(12.045, 3);
+  await page.clock.runFor(5000);
+  expect((await page.evaluate(() => playbackSnapshot())).positionSeconds).toBeCloseTo(12.045, 3);
+  await page.locator("button").evaluate(button => button.setAttribute("aria-label", "Pause"));
+  await page.evaluate(() => playbackSnapshot());
+  await page.clock.runFor(2000);
+  expect((await page.evaluate(() => playbackSnapshot())).positionSource).toBe("unavailable");
+});
+
+test("production worklet flushes the received partial tail once and respects track epochs", async () => {
+  let Processor;
+  const messages = [];
+  const scope = vm.createContext({
+    AudioWorkletProcessor: class { constructor() { this.port = { postMessage: item => messages.push(item) }; } },
+    registerProcessor: (name, value) => { Processor = value; },
+  });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "../sync-pcm-worklet.js"), "utf8"), scope);
+  const processor = new Processor();
+  const input = new Float32Array(128).fill(.25);
+  processor.port.onmessage({ data: { type: "reset", epoch: 3 } });
+  for (let i = 0; i < 128; i++) processor.process([[input]]);
+  processor.port.onmessage({ data: { type: "flush", requestId: "end" } });
+  expect(messages).toHaveLength(2);
+  expect(messages[0].epoch).toBe(3);
+  expect(new Int16Array(messages[0].pcm)).toHaveLength(16000);
+  expect(new Int16Array(messages[1].pcm)).toHaveLength(384);
+  expect(new Int16Array(messages[1].pcm)[0]).toBe(8192);
+  expect(messages[1].flushed).toBe("end");
+  processor.port.onmessage({ data: { type: "flush", requestId: "again" } });
+  expect(messages[2].pcm.byteLength).toBe(0);
+  processor.process([[input]]);
+  processor.port.onmessage({ data: { type: "reset", epoch: 4 } });
+  processor.port.onmessage({ data: { type: "flush", requestId: "new" } });
+  expect(messages[3]).toMatchObject({ epoch: 4, flushed: "new" });
+  expect(messages[3].pcm.byteLength).toBe(0);
+});
+
 test("worklet packets preserve received PCM and flush a partial final chunk", async () => {
   let Processor; const messages = [];
   const scope = vm.createContext({ sampleRate: 16000, currentFrame: 0, currentTime: 0,

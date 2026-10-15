@@ -4,7 +4,14 @@ class SyncPCM extends AudioWorkletProcessor {
     this.buffer = new Int16Array(16000);
     this.used = 0;
     this.epoch = 0;
-    this.port.onmessage = event => { if (event.data.type === "reset") { this.used = 0; this.epoch = event.data.epoch; } };
+    this.port.onmessage = event => {
+      if (event.data.type === "reset") { this.used = 0; this.epoch = event.data.epoch; }
+      if (event.data.type === "flush") {
+        const pcm = this.buffer.slice(0, this.used);
+        this.used = 0;
+        this.port.postMessage({ pcm: pcm.buffer, epoch: this.epoch, flushed: event.data.requestId }, [pcm.buffer]);
+      }
+    };
   }
   process(inputs) {
     const channels = inputs[0];

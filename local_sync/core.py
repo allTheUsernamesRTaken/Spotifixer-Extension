@@ -61,6 +61,7 @@ class Session:
     id: str = field(default_factory=lambda:secrets.token_urlsafe(18))
     sequence: int = 0
     samples: int = 0
+    alignment_samples: int = 0
     offset: float | None = None
     status: str = "recording"
     reason: str | None = None
@@ -70,6 +71,10 @@ class Session:
 
     def fail(self,reason):
         self.status,self.reason = "plain",reason
+        receipt = self.directory/"capture-failure.json"
+        if self.directory.is_dir() and not receipt.exists():
+            atomic(receipt,{"reason":reason,"sequence":self.sequence,"samples":self.samples,
+                            "position_offset":self.offset,"last_position":self.last_position})
         return self.summary()
 
     def summary(self):
@@ -81,15 +86,25 @@ class Session:
         self.updated = time.monotonic()
         if self.status != "recording":
             return self.summary()
+        with (self.directory/"capture-events.jsonl").open("a",encoding="utf-8") as trace:
+            trace.write(json.dumps({"wall_time":time.time(),"sequence":sequence,
+                "packet_bytes":len(pcm) if isinstance(pcm,bytes) else None,"samples_before":self.samples,
+                "position":position if type(position) in (int,float) and math.isfinite(position) else None,
+                "paused":paused,"offset_before":self.offset},allow_nan=False)+"\n")
         if (type(sequence) is not int or sequence != self.sequence or not isinstance(pcm,bytes)
             or not 0 < len(pcm) <= 32000 or len(pcm)%2):
             return self.fail("Audio gap detected. Restart the song to learn timestamps.")
         if type(position) not in (int,float) or not math.isfinite(position) or not 0 <= position <= self.track["duration"]+.5:
             return self.fail("Playback clock unavailable. Showing plain lyrics.")
-        near_end = paused is True and position >= self.track["duration"]-.1
+        ending = self.samples/16000 + len(pcm)/32000
+        candidate_offset = self.offset if self.offset is not None else position-ending
+        # A real track transition need not pause playback. Require a full audio
+        # span as well as the end position; seeking straight to the end cannot
+        # turn a prefix (or paused silence) into a completed recording.
+        near_end = (position >= self.track["duration"]-.1
+                    and candidate_offset+ending >= self.track["duration"]-.1)
         if paused is not False and not near_end:
             return self.fail("Recording interrupted. Restart the song to learn timestamps.")
-        ending = self.samples/16000 + len(pcm)/32000
         if self.offset is None:
             self.offset = position-ending
             if not -2 <= self.offset <= .75:
@@ -176,7 +191,11 @@ class Manager:
                 try:
                     with wave.open(str(session.directory/"audio.wav"),"wb") as output:
                         output.setnchannels(1); output.setsampwidth(2); output.setframerate(16000)
-                        output.writeframes((session.directory/"audio.pcm").read_bytes())
+                        # A boundary flush may contain a short prefix of the next
+                        # song. Keep the raw capture, but trim the model input at
+                        # this track's measured duration/offset.
+                        session.alignment_samples = min(session.samples,max(1,math.ceil((session.track["duration"]-session.offset)*16000)))
+                        output.writeframes((session.directory/"audio.pcm").read_bytes()[:session.alignment_samples*2])
                     segments = self.aligner(session)
                     # Map capture sample time to the Spotify playback clock.
                     shifted = [{"text":x["text"],"start":max(0.,x["start"]+session.offset) if x["start"] is not None else None,

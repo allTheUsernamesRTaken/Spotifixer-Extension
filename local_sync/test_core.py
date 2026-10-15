@@ -51,6 +51,33 @@ class Tests(unittest.TestCase):
         atomic(Path(self.temp.name)/"cache"/(key+".json"),{"schema":1,"key":key,"segments":[{"text":"hello","start":1.,"end":.5}]})
         self.assertEqual(self.create().status,"recording")
 
+    def test_natural_end_without_pause_completes_but_a_seek_to_end_fails(self):
+        session = self.create()
+        session.accept(bytes(32000),0,1.,False)
+        session.accept(bytes(32000),1,2.,False)
+        self.assertEqual(session.status,"ready_to_align")
+        track = {"key":"longer","duration":20.}
+        session = self.manager.get(self.manager.create(track,["hello"])["id"])
+        session.accept(bytes(32000),0,1.,False)
+        self.assertEqual(session.accept(bytes(32000),1,20.,False)["status"],"plain")
+        self.assertTrue((session.directory/"capture-failure.json").is_file())
+
+    def test_partial_boundary_packet_is_kept_and_model_input_excludes_next_track(self):
+        import wave
+        track = {"key":"fractional","duration":2.25}
+        session = self.manager.get(self.manager.create(track,["hello"])["id"])
+        session.accept(bytes(32000),0,1.,False)
+        session.accept(bytes(32000),1,2.,False)
+        session.accept(bytes(16000),2,2.25,False)
+        self.assertEqual(session.status,"ready_to_align")
+        self.manager.finish(session.id)
+        deadline = time.monotonic()+2
+        while self.manager.active_job is not None and time.monotonic()<deadline: time.sleep(.01)
+        self.assertEqual(session.samples,40000)
+        with wave.open(str(session.directory/"audio.wav")) as audio:
+            self.assertEqual(audio.getnframes(),36000)
+        self.assertEqual(len((session.directory/"capture-events.jsonl").read_text().splitlines()),3)
+
     def test_legacy_spacing_is_restored_but_word_changes_are_rejected(self):
         segments = [{"text":"Headshoulders","start":1.,"end":2.}]
         self.assertEqual(restore_lines(segments,["Head shoulders"])[0]["text"],"Head shoulders")

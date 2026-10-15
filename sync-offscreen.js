@@ -54,8 +54,9 @@ async function selectTrack(session, snapshot) {
 }
 
 async function drain(session) {
-  if (session.processing) return;
+  if (session.processing) return session.drainDone;
   session.processing = true;
+  session.drainDone = new Promise(resolve => { session.resolveDrain = resolve; });
   try {
     while (active === session && !session.stopping && session.queue.length) {
       const packet = session.queue.shift();
@@ -71,7 +72,24 @@ async function drain(session) {
     }
   } catch {
     await stop(session, "Local helper disconnected. Plain lyrics remain available.");
-  } finally { session.processing = false; }
+  } finally { session.processing = false; session.resolveDrain(); }
+}
+
+async function flushBoundary(session, previous) {
+  if (!session.node || session.remote?.status !== "recording"
+    || previous.positionSeconds < previous.track.duration - 1.5) return;
+  const requestId = crypto.randomUUID();
+  session.finishing = true;
+  let timer;
+  try {
+    await Promise.race([
+      new Promise(resolve => {
+        session.flush = { requestId, epoch: session.epoch, position: previous.track.duration, resolve };
+        session.node.port.postMessage({ type: "flush", requestId });
+      }),
+      new Promise(resolve => { timer = setTimeout(resolve, 5000); }),
+    ]);
+  } finally { clearTimeout(timer); session.flush = null; session.finishing = false; }
 }
 
 async function poll(session) {
@@ -81,6 +99,8 @@ async function poll(session) {
     const snapshot = await chrome.runtime.sendMessage({ type: "syncClock", captureToken: session.captureToken });
     if (active !== session || session.stopping) return;
     if (!snapshot?.track) {
+      if (session.snapshot?.track) await flushBoundary(session, session.snapshot);
+      if (active !== session || session.stopping) return;
       if (session.remote?.status === "recording") void api(session, `/sessions/${session.remote.id}/cancel`, "").catch(() => {});
       session.epoch++; session.remote = null; session.queue.length = 0;
       await publish(session, { status: "plain", reason: "Waiting for this track's plain lyrics.", timings: null });
@@ -90,6 +110,10 @@ async function poll(session) {
     const sought = previous?.track?.key === snapshot.track.key && Number.isFinite(previous.positionSeconds)
       && Number.isFinite(snapshot.positionSeconds)
       && Math.abs(snapshot.positionSeconds - previous.positionSeconds - (previous.paused === false ? (snapshot.wallMs - previous.wallMs) / 1000 : 0)) > 1;
+    if (previous?.track?.key !== snapshot.track.key && previous?.track) {
+      await flushBoundary(session, previous);
+      if (active !== session || session.stopping) return;
+    }
     session.snapshot = snapshot;
     if (snapshot.track.key !== session.remoteTrack || !session.remote || (sought && session.remote.status !== "cached")) {
       await selectTrack(session, snapshot);
@@ -132,7 +156,17 @@ async function start(message) {
     source.connect(context.destination);
     source.connect(node).connect(muted).connect(context.destination);
     node.port.onmessage = event => {
+      if (event.data.flushed) {
+        const flush = session.flush;
+        if (!flush || flush.requestId !== event.data.flushed || flush.epoch !== event.data.epoch) return;
+        if (active === session && !session.stopping && event.data.pcm.byteLength) {
+          session.queue.push({ pcm: event.data.pcm, epoch: flush.epoch, position: flush.position, paused: false });
+          void drain(session).finally(flush.resolve);
+        } else flush.resolve();
+        return;
+      }
       if (active !== session || session.stopping || event.data.epoch !== session.epoch || session.remote?.status !== "recording") return;
+      if (session.finishing) return;
       const snapshot = session.snapshot;
       if (!session.sequence && snapshot.paused) return;
       if (!Number.isFinite(snapshot.positionSeconds) || Date.now() - snapshot.wallMs > 750) { void stop(session, "Playback clock unavailable."); return; }

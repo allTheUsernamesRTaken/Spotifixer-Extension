@@ -37,6 +37,6 @@ def align(session,deadline=None):
         rows = [row.split() for row in (output/"ctm").read_text().splitlines()]
         rows = [{"start":float(row[2]),"end":float(row[2])+float(row[3]),"word":row[4]} for row in rows]
         model_lines = [x.strip() for x in (output/"inputs/capture/lyrics.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
-        result = convert_ctm(session.lines,rows,session.samples/16000,model_lines=model_lines)
+        result = convert_ctm(session.lines,rows,(session.alignment_samples or session.samples)/16000,model_lines=model_lines)
         atomic(output/"alignment.json",result)
     return result["segments"]

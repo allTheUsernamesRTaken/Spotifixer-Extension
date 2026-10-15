@@ -1,5 +1,6 @@
 // Self-contained because chrome.scripting serializes this function into the tab.
 function playbackSnapshot() {
+  const wallMs = Date.now();
   const spotify = location.origin === "https://open.spotify.com";
   const media = [...document.querySelectorAll("audio,video")].find(item => !item.paused)
     || document.querySelector("audio,video");
@@ -27,17 +28,40 @@ function playbackSnapshot() {
     && milliseconds <= maximum && (displayed === null || Math.abs(milliseconds / 1000 - displayed) <= 2)
     ? milliseconds / 1000 : null;
   const label = document.querySelector('[data-testid="control-button-playpause"]')?.getAttribute("aria-label");
-  return { wallMs: Date.now(), positionSeconds: spotify ? sliderSeconds ?? displayed : media?.currentTime ?? null,
-    positionSource: spotify ? sliderSeconds !== null ? "spotify-progress-slider" : displayed !== null ? "spotify-dom-seconds" : "unavailable"
+  const paused = label === "Play" ? true : label === "Pause" ? false : null;
+  const title = document.querySelector('[data-testid="context-item-info-title"]')?.textContent?.trim() || document.title;
+  const trackHref = document.querySelector('[data-testid="context-item-info-title"] a')?.getAttribute("href") || null;
+  let position = sliderSeconds ?? displayed;
+  let source = sliderSeconds !== null ? "spotify-progress-slider" : displayed !== null ? "spotify-dom-seconds" : "unavailable";
+  // Current Spotify renders a one-second-ahead animation endpoint in .value's
+  // attribute. The text is the current floored second. Anchor at each received
+  // endpoint and interpolate only within that advertised animation interval.
+  const progress = document.querySelector('[data-testid="playback-progressbar"] [data-testid="progress-bar"]');
+  const durationStyle = progress?.style.getPropertyValue("--progress-bar-duration").trim();
+  const durationMatch = /^(\d+(?:\.\d+)?)(ms|s)$/.exec(durationStyle || "");
+  const interval = durationMatch ? Number(durationMatch[1]) / (durationMatch[2] === "ms" ? 1000 : 1) : 0;
+  if (spotify && paused === false && sliderSeconds !== null && displayed !== null && interval > 0 && interval <= 2) {
+    const identity = JSON.stringify([trackHref, title]);
+    let anchor = state.spotifyAnchor;
+    if (!anchor || anchor.identity !== identity || anchor.target !== sliderSeconds || anchor.paused !== false) {
+      anchor = state.spotifyAnchor = { identity, target: sliderSeconds, wallMs, paused: false };
+    }
+    const elapsed = Math.max(0, (wallMs - anchor.wallMs) / 1000);
+    position = elapsed <= interval + .75 ? Math.max(0, Math.min(sliderSeconds, sliderSeconds - interval + elapsed)) : null;
+    source = position === null ? "unavailable" : "spotify-animated-progress";
+  } else if (spotify) {
+    state.spotifyAnchor = { paused };
+  }
+  return { wallMs, positionSeconds: spotify ? position : media?.currentTime ?? null,
+    positionSource: spotify ? source
       : media ? "media-element" : "unavailable",
     displayedPositionSeconds: displayed,
-    paused: spotify ? label === "Play" ? true : label === "Pause" ? false : null : media?.paused ?? null,
+    paused: spotify ? paused : media?.paused ?? null,
     playbackRate: spotify ? null : media?.playbackRate ?? null,
     // A Spotify page can contain a short looping Canvas video. Its clock and
     // seeking events describe that video, not the song; retain only as diagnostics.
     mediaElement: media ? { tag: media.tagName, positionSeconds: media.currentTime,
       durationSeconds: Number.isFinite(media.duration) ? media.duration : null } : null,
-    track: document.querySelector('[data-testid="context-item-info-title"]')?.textContent?.trim() || document.title,
-    trackHref: document.querySelector('[data-testid="context-item-info-title"] a')?.getAttribute("href") || null,
+    track: title, trackHref,
     mediaEvents: state.events.splice(0) };
 }
