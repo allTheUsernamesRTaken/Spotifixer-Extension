@@ -1,0 +1,25 @@
+{
+  "selected_at": "2026-10-15T23:22:58.483361+00:00",
+  "revision": "de188c963fd4539bc769b3feb83582e5a9595e36",
+  "metadata_sha256": "daedfe6f5f7445276f4742ebdd633816ecae7ab810baf853e8216ab03d89d705",
+  "selection_rule": "All remaining English artists after excluding the sixteen prior artists and both development artists",
+  "pretraining_overlap": "unknown",
+  "songs": [
+    {
+      "id": "new01",
+      "name": "Tom_Orlando_-_The_One__feat._Tina_G_",
+      "artist": "Tom Orlando",
+      "title": "The One (feat Tina G)",
+      "license": "BY-ND",
+      "source": "https://www.jamendo.com/track/1569453/the-one-feat-tina-g"
+    },
+    {
+      "id": "new02",
+      "name": "Wordsmith_-_The_Statement",
+      "artist": "Wordsmith",
+      "title": "The statement",
+      "license": "BY-ND",
+      "source": "https://www.jamendo.com/track/1468287/the-statement"
+    }
+  ]
+}

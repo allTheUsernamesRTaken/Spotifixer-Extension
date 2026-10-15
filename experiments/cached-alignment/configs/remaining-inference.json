@@ -1,0 +1,14 @@
+{
+  "jobs": [
+    {
+      "id": "new01",
+      "audio": "experiments/cached-alignment/input/remaining/new01/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/remaining/new01/lyrics.txt"
+    },
+    {
+      "id": "new02",
+      "audio": "experiments/cached-alignment/input/remaining/new02/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/remaining/new02/lyrics.txt"
+    }
+  ]
+}
