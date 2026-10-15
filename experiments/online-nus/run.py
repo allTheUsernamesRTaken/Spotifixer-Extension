@@ -55,6 +55,7 @@ def run(args):
           'binary_sha256':sha256(HERE/'.build'/args.binary),
           'duration_prior':{'consonant_seconds':args.consonant_max,'vowel_seconds':args.vowel_max},
           'score_memory_seconds':args.score_memory,'max_active':args.max_active,
+          'commit_lag_words':args.commit_lag_words,'commit_stability_seconds':args.commit_stability,
           'source_sha256':{p.name:sha256(p) for p in source.iterdir()},'word_ids':word_ids,'words':words,
           'line_for_word':line_for_word}
     atomic_json(args.output/'run.json',meta)
@@ -69,13 +70,18 @@ def run(args):
             shutil.copyfile(args.reuse_graph/'graph.ark',args.output/'graph.ark')
             meta['reused_graph']=str(args.reuse_graph.resolve())
         else:
+            if args.lexicon_archive:
+                from local_sync.lexicon_archive import ArchivedLexicon
+                reader=ArchivedLexicon(args.lexicon_archive)
+                try: meta['lexicon']=reader.extract(word_ids,args.output/'L.fst',deadline=args.deadline)
+                finally: reader.close()
             subprocess.run(['wsl','-d','Ubuntu-24.04','--','timeout','180','bash',linux(HERE/'compile_graph.sh'),linux(ROOT),linux(args.output)],
                            stdout=log,stderr=subprocess.STDOUT,check=True)
         meta['graph_seconds']=perf_counter()-tick
         meta['graph_sha256']=sha256(args.output/'graph.ark')
     command=['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',
              str(min(1800,max(1,int(args.deadline-datetime.now(timezone.utc).timestamp())))),
-             'bash',linux(HERE/'launch.sh'),linux(ROOT),linux(args.output),str(args.frames),str(args.beam),str(args.endpoint_scores).lower(),args.binary,str(args.consonant_max),str(args.vowel_max),str(args.score_memory),str(args.max_active)]
+             'bash',linux(HERE/'launch.sh'),linux(ROOT),linux(args.output),str(args.frames),str(args.beam),str(args.endpoint_scores).lower(),args.binary,str(args.consonant_max),str(args.vowel_max),str(args.score_memory),str(args.max_active),str(args.commit_lag_words),str(args.commit_stability)]
     with (args.output/'decoder.log').open('w') as log:
         tick=perf_counter()
         proc=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
@@ -140,10 +146,13 @@ if __name__=='__main__':
     p.add_argument('--vowel-max',type=float,default=0.)
     p.add_argument('--score-memory',type=float,default=0.)
     p.add_argument('--max-active',type=int,default=10000)
+    p.add_argument('--commit-lag-words',type=int,default=0)
+    p.add_argument('--commit-stability',type=float,default=1.5)
     p.add_argument('--endpoint-scores',action='store_true')
     p.add_argument('--max-seconds',type=float)
     p.add_argument('--small-lexicon',action='store_true')
     p.add_argument('--reuse-graph',type=Path)
+    p.add_argument('--lexicon-archive',type=Path,help='Exact original song pronunciations from the prepared archive')
     p.add_argument('--vowel-repeats',type=int,default=4)
     args=p.parse_args()
     with process_lock(HERE.parent/'cached-alignment/results/legacy.lock'):run(args)

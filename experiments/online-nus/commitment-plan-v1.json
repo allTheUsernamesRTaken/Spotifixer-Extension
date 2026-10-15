@@ -1,0 +1,14 @@
+{
+  "mode": "causal received-packet replay; development and inspected regression data",
+  "recorded_on": "2026-10-15",
+  "annotation_role": "evaluation only, after each prediction file is complete",
+  "motivation": "finite-memory scores revive old lyric positions; a conservative stable floor removes distant past hypotheses",
+  "development_song": "jam01",
+  "comparison_songs": ["jam02", "eval01", "eval05", "fresh08"],
+  "common": {"binary":"stream-v6", "frames":60, "beam":100, "max_active":3000, "score_memory":5, "stride":0.24},
+  "baseline": {"commit_lag_words":0},
+  "candidate": {"commit_lag_words":12, "commit_stability_seconds":1.5},
+  "rule": "commit minimum active best prefix minus 12 words over 1.5 decoded seconds; silence blocks new commitment",
+  "prediction_inputs": ["received PCM", "plain lyrics", "original learned model and pronunciations"],
+  "integration_gate": "do not serve unless coverage reaches 0.85, precision reaches 0.95 and P95 delivery delay stays below 2 seconds with measured compute/backlog; do not relax after observing results"
+}

@@ -10,6 +10,12 @@ consonant="${7:-0}"
 vowel="${8:-0}"
 memory="${9:-0}"
 max_active="${10:-10000}"
+commit_lag="${11:-0}"
+commit_stability="${12:-1.5}"
+commit_options=()
+if test "$commit_lag" != 0; then
+  commit_options+=("--commit-lag-words=$commit_lag" "--commit-stability=$commit_stability")
+fi
 vendor="$project/experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign"
 cd "$vendor"
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
@@ -19,5 +25,6 @@ exec singularity exec --bind /mnt/c:/mnt/c kaldi.simg \
   --frame-subsampling-factor=3 --frames-per-chunk="$chunk_frames" \
   --acoustic-scale=1.0 --beam="$beam" --lattice-beam=15 --max-active="$max_active" --score-memory="$memory" \
   --endpoint-scores="$scores" \
+  "${commit_options[@]}" \
   --consonant-max="$consonant" --vowel-max="$vowel" --phone-symbol-table="$vendor/data/lang_asru_PHON_final_mirex/phones.txt" \
   "$vendor/exp_asru_PHON/chain/cnn-tdnn_sp/final.mdl" "$output/graph.ark"

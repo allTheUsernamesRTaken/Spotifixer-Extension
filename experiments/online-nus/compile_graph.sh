@@ -10,6 +10,7 @@ singularity exec --bind /mnt/c:/mnt/c kaldi.simg /bin/bash -c '
   model=exp_asru_PHON/chain/cnn-tdnn_sp
   lang=data/lang_asru_PHON_final_mirex
   lexicon="$lang/L.fst"
+  if test -f "$1/L.fst"; then lexicon="$1/L.fst"; fi
   if test -f "$1/lexicon.txt"; then
     utils/make_lexicon_fst.pl "$1/lexicon.txt" 0.5 SIL > "$1/L.txt"
     fstcompile --isymbols="$lang/phones.txt" --osymbols="$lang/words.txt" \

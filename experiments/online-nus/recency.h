@@ -17,6 +17,7 @@ class RecencyDecoder {
   const kaldi::TransitionModel *transition_;
   double decay_,beam_;
   kaldi::int32 max_active_,frames_=0;
+  kaldi::int32 committed_=0;
   std::vector<Token> current_,next_;
   std::vector<kaldi::int32> active_,touched_,next_touched_;
   std::vector<bool> queued_;
@@ -100,6 +101,14 @@ class RecencyDecoder {
   }
   kaldi::int32 BestCount() const{return counts_[BestState()];}
   kaldi::int32 BestPhone() const{return current_[BestState()].phone;}
+  kaldi::int32 CommittedPrefix() const{return committed_;}
+  void CommitPrefix(kaldi::int32 minimum) {
+    if (minimum<=committed_) return;
+    std::vector<kaldi::int32> keep;
+    for (auto s:active_) if(counts_[s]>=minimum) keep.push_back(s);
+    if (keep.empty()) KALDI_ERR << "Commitment would remove every received hypothesis";
+    active_.swap(keep);committed_=minimum;
+  }
   std::map<kaldi::int32,double> PrefixCosts() const {
     std::map<kaldi::int32,double> costs;
     for (auto s:active_) {

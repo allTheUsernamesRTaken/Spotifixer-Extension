@@ -129,6 +129,9 @@ int main(int argc, char **argv) {
         for (const auto &p:a) if(std::abs(p.second-b.at(p.first))>1e-6) KALDI_ERR << "Logit offset changes relative costs";
       }
       if (normal.Frames()!=3) KALDI_ERR << "Incorrect received-frame count";
+      normal.CommitPrefix(2);
+      normal.Step([&](int32 id){return frames.back()[id-1];});
+      if(normal.BestCount()<2 || normal.CommittedPrefix()!=2) KALDI_ERR << "Commitment floor regressed";
       std::cout << "{\"passed\":true,\"checks\":[\"epsilon paths\",\"received prefix positions\",\"logit offset invariance\"]}" << std::endl;
       return 0;
     }
@@ -140,6 +143,8 @@ int main(int argc, char **argv) {
     bool endpoint_scores=false;
     double consonant_max=0.,vowel_max=0.;
     double score_memory=0.;
+    int32 commit_lag_words=0;
+    double commit_stability=1.5;
     std::string phone_symbols;
     feature_opts.Register(&po);
     computation_opts.Register(&po);
@@ -149,8 +154,12 @@ int main(int argc, char **argv) {
     po.Register("vowel-max", &vowel_max, "Experimental max seconds per vowel HMM; 0 disables");
     po.Register("phone-symbol-table", &phone_symbols, "Phone labels for optional duration prior");
     po.Register("score-memory", &score_memory, "Experimental score memory seconds; 0 uses the cumulative Kaldi decoder");
+    po.Register("commit-lag-words", &commit_lag_words, "Experimental causal progress floor; 0 disables");
+    po.Register("commit-stability", &commit_stability, "Received decoded seconds required before committing past lyric progress");
     po.Read(argc, argv);
     if (po.NumArgs() != 2) { po.PrintUsage(); return 1; }
+    if(commit_lag_words<0 || commit_stability<=0 || commit_stability>10 || (commit_lag_words && score_memory<=0))
+      KALDI_ERR << "Invalid causal commitment settings";
     TransitionModel transition;
     nnet3::AmNnetSimple model;
     bool binary;
@@ -194,6 +203,7 @@ int main(int argc, char **argv) {
               << std::chrono::duration<double>(Clock::now()-init).count()
               << ",\"graph_states\":" << active_graph.NumStates() << "}" << std::endl;
     int64 total = 0;
+    std::deque<std::pair<double,int32>> commitment_history;
     while (true) {
       uint32 count;
       if (!std::cin.read(reinterpret_cast<char*>(&count), sizeof(count))) break;
@@ -217,6 +227,18 @@ int main(int argc, char **argv) {
         GetLinearSymbolSequence(best, &alignment, &words, &weight);
       }
       int32 last_phone = recency ? recency->BestPhone() : (alignment.empty() ? -1 : transition.TransitionIdToPhone(alignment.back()));
+      if(recency && commit_lag_words && decoded_frames>0) {
+        double received_time=decoded_frames*.03;
+        int32 candidate=last_phone>25 ? std::max<int32>(0,recency->BestCount()-commit_lag_words) : 0;
+        commitment_history.push_back({received_time,candidate});
+        while(commitment_history.size()>1 && commitment_history[1].first<=received_time-commit_stability)
+          commitment_history.pop_front();
+        if(!commitment_history.empty() && commitment_history.front().first<=received_time-commit_stability) {
+          int32 minimum=candidate;
+          for(const auto &item:commitment_history) minimum=std::min(minimum,item.second);
+          recency->CommitPrefix(minimum);
+        }
+      }
       std::map<int32, double> prefix_costs;
       if (endpoint_scores && decoded_frames>0) {
         prefix_costs=recency ? recency->PrefixCosts() : decoder.PrefixCosts(prefix_counts);
@@ -225,6 +247,7 @@ int main(int argc, char **argv) {
                 << ",\"service_seconds\":" << std::chrono::duration<double>(Clock::now()-tick).count()
                 << ",\"frames\":" << decoded_frames
                 << ",\"last_phone\":" << last_phone
+                << ",\"committed_prefix\":" << (recency ? recency->CommittedPrefix() : 0)
                 << ",\"acoustic_cost\":" << (alignment.empty() ? 0 : weight.Value2())
                 << ",\"words\":[";
       for (size_t i=0; i<words.size(); ++i) { if(i) std::cout << ','; std::cout << words[i]; }
