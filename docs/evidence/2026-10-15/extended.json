@@ -1,0 +1,60 @@
+{
+  "work_deadline_utc": "2026-10-16T00:00:00Z",
+  "feature_complete": false,
+  "indexed_nus": {
+    "mode": "offline completed recording with ideal cached replay",
+    "acoustic_model_changed": false,
+    "pronunciation_paths_preserved": true,
+    "index_bytes": 1076378624,
+    "index_build_seconds": 8.65,
+    "subset_before_seconds": 5.88,
+    "subset_after_seconds": 0.19,
+    "subset_sha256": "1d4cb323ab2695736cb91058d77f289c8f902dd06f5653b774b45704ff8301bd",
+    "old_eight": {
+      "coverage": 0.9335242055369793,
+      "precision_when_predicting": 0.9923364046523436,
+      "unacquired_lines": 15,
+      "total_lines": 358,
+      "pipeline_seconds": 144.3672094,
+      "largest_linux_child_rss_kib": 174520,
+      "windows_preparation_peak_bytes": 351277056,
+      "ctm_sha256": "2f0d0546d54c3c803f576900689a14413aba2082fa49afd32fd6f52f4fec3022"
+    },
+    "second_eight": {
+      "coverage": 0.8853289102153376,
+      "precision_when_predicting": 0.9491077875068296,
+      "unacquired_lines": 5,
+      "total_lines": 293,
+      "pipeline_seconds": 160.0072293,
+      "largest_linux_child_rss_kib": 175528,
+      "windows_preparation_peak_bytes": 350793728,
+      "ctm_sha256": "9ef48d98dca6fbda393a0d4765bc5b3d26ba446c286343c0f17dc0735e64b041"
+    },
+    "limits": "Previously inspected regression data; pretraining overlap unknown. Front end gives slightly different CTMs. Memory values are separate process peaks, not aggregate RAM. Timing conditions are not isolated."
+  },
+  "browser_checks": {
+    "default_suite": { "passed": 54, "opt_in_skipped": 2 },
+    "helper_unit_tests_passed": 12,
+    "latest_actual_model_roundtrip": {
+      "passed": true,
+      "wall_seconds": 39.3,
+      "receipt": "local_sync/.state/qa-1792091208986/",
+      "mode": "Controlled Chromium Spotify-shaped fixture, real rendered singing capture, installed model, generated cache and highlighting"
+    },
+    "live_edge_azlyrics": {
+      "passed": true,
+      "observed_utc": "2026-10-15T19:06:00Z",
+      "track": "Fireflies by Owl City",
+      "mode": "Real signed-in Spotify, unpacked extension, real AZLyrics raw HTML fetch and plain lyric display",
+      "source_url": "https://www.azlyrics.com/lyrics/owlcity/fireflies.html",
+      "audio_capture_or_sync_proven": false
+    },
+    "headless_provider_network": {
+      "passed": false,
+      "lrclib": "HTTP 429; normal identified HTTP lookup separately returned a matching record",
+      "lyrics_com": "Song page HTTP 200 but explicitly lacks lyrics",
+      "azlyrics": "Redirect to b.azlyrics.com failed in headless extension fetch; normal Edge extension succeeded",
+      "restrictions_bypassed": false
+    }
+  }
+}

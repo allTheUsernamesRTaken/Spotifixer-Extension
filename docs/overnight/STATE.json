@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "status": "planned_not_started",
+  "status": "complete",
   "prepared_date": "2026-10-15",
   "timezone": "America/Toronto",
-  "started_at": null,
-  "deadline": null,
-  "last_updated_at": null,
-  "coordinator": null,
+  "started_at": "2026-10-15T06:27:36+00:00",
+  "deadline": "2026-10-15T14:27:36+00:00",
+  "last_updated_at": "2026-10-15T09:15:17.925947+00:00",
+  "coordinator": "single desktop Goal agent; no subagents",
   "recommended_model_policy": {
     "model": "gpt-6.1-sol",
     "reasoning_effort": "high",
@@ -14,20 +14,89 @@
     "subagents": false,
     "applied_to_app_settings": false
   },
-  "account_reset_at": null,
+  "account_reset_at": "2026-10-15T07:30:00-04:00",
   "continuation_scheduled": false,
   "milestones": {
-    "M0_preflight_and_recovery": "pending",
-    "M1_causal_runner_and_evaluator": "pending",
-    "M2_baseline_experiments": "pending",
-    "M3_local_replay": "pending",
-    "M4_optional_service": "pending"
+    "M0_preflight_and_recovery": "complete",
+    "M1_causal_runner_and_evaluator": "complete",
+    "M2_baseline_experiments": "complete",
+    "M3_local_replay": "complete",
+    "M4_optional_service": "deferred_after_negative_baseline"
   },
   "active_jobs": [],
-  "completed_jobs": [],
+  "completed_jobs": [
+    {
+      "id": "overnight-final",
+      "status": "complete",
+      "manifest": "experiments/streaming-alignment/results/pipeline.json"
+    },
+    {
+      "id": "reproduction",
+      "status": "complete",
+      "manifest": "experiments/streaming-alignment/results/reproduction/manifest.json"
+    }
+  ],
   "blocked_items": [],
-  "next_action": "Run M0 from PLAN.md, set the absolute deadline, and establish durable job recovery before model experiments.",
+  "next_action": "Completed required overnight outcome. Final report, compact measured evidence and inspectable development/evaluation replays are saved. All 14 main jobs, independent numerical audits, documented actual-model reproduction, 15 Python regressions and 37 browser checks passed. Baseline quality is negative (16.8646% coverage); optional service deferred. No owned workers, GPU model, service or scheduled continuation remains. Next decision: offline exact-recording alignment/cache prototype; do not present these results as production streaming quality.",
   "notes": [
+    "Required first-night benchmark, actual GPU measurements, independent evaluation and replay are complete.",
+    "The baseline failed proposed first-listen targets; service work was deferred.",
+    "The initial execution-gap timing run is preserved and excluded from final results.",
+    "One agent, one heavy GPU job, local cached weights and existing subscription; no paid services or account changes.",
+    "Finished before the original fixed deadline and before an allowance-reset continuation was needed."
+  ],
+  "backup_manifest": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-alignment\\results\\backups\\initial\\manifest.json",
+  "baseline_tests": {
+    "npm_test": {
+      "passed": 29,
+      "failed": 2,
+      "failures": [
+        "real tab capture cutoff",
+        "real tab capture pause/seek"
+      ],
+      "serial_recheck": "running"
+    }
+  },
+  "account_reset_at_reported_by_user": "2026-10-15T07:30:00-04:00",
+  "account_reset_at_observed": "2026-10-15T11:23:18+00:00",
+  "survival_probe": "experiments/streaming-alignment/results/probe/survival.json",
+  "evaluation_selection": "experiments/streaming-alignment/configs/evaluation-selection.json",
+  "review": "docs/overnight/REVIEW.md",
+  "timing_interruption_evidence": "experiments/streaming-alignment/results/development/jam01-w20/events.jsonl",
+  "verification": {
+    "python_tests": {
+      "passed": 15,
+      "failed": 0
+    },
+    "browser_tests": {
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independent_numerical_audit_jobs": 14,
+    "actual_model_reproduction": "pass",
+    "compileall": "pass",
+    "pip_check": "pass",
+    "git_diff_check": "pass"
+  },
+  "frozen_configuration": "experiments/streaming-alignment/configs/frozen.json",
+  "finished_at": "2026-10-15T09:13:52.915592+00:00",
+  "overall_outcome": "implemented_and_measured_negative_baseline",
+  "interrupted_jobs": [
+    {
+      "id": "initial-development",
+      "status": "invalid_timing_excluded",
+      "manifest": "experiments/streaming-alignment/results/development/manifest.json"
+    }
+  ],
+  "report": "docs/overnight/MORNING_REPORT.md",
+  "report_sha256": "af8cf64897d0102945c408f5e1115a7bed5c176f90e48da891980f3b457b4fa6",
+  "benchmark_summary": "experiments/streaming-alignment/benchmark_summary.json",
+  "replay": "experiments/streaming-alignment/results/evaluation/replay.html",
+  "frozen_config_sha256": "1b99968c744be61deacfd13624fdfb41bab00e12735ead1c8e7674a591e78425",
+  "final_code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+  "new_download_bytes": 40673523,
+  "preparation_notes": [
     "Planning artifacts only; no Goal, schedule, coordinator, or experiment job has been started.",
     "Existing local CLI is 0.125.0 and its login-status command failed to parse global config. Desktop route is preferred unless a different route is verified."
   ]

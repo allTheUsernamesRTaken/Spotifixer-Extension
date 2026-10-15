@@ -1,0 +1,120 @@
+{
+  "regression": {
+    "mode": "offline completed-recording alignment; ideal cached replay; not live browser or first-listen",
+    "correct_line_coverage": 0.9335542635790841,
+    "accuracy_when_predicting": 0.9923366495094532,
+    "sung_abstention_rate": 0.059236334725143225,
+    "line_count": 358,
+    "unacquired_lines": 15,
+    "conversion_failures": 0,
+    "batch_pipeline_seconds": 443.1943018999991,
+    "ctm_sha256": "8403d5cc50df8d19237b75de4e4cb50ca7e88f621ad0a27bfe475e0104d19d46",
+    "report_sha256": "39e27586d84bfb68e3d0e5a80affba17732a280fe267128509dc5bdce70f44e9"
+  },
+  "fresh_artist_groups": {
+    "mode": "offline completed-recording alignment; ideal cached replay; not live browser or first-listen",
+    "correct_line_coverage": 0.8853715036060386,
+    "accuracy_when_predicting": 0.9490488468136351,
+    "sung_abstention_rate": 0.06709595972998517,
+    "line_count": 293,
+    "unacquired_lines": 5,
+    "conversion_failures": 0,
+    "batch_pipeline_seconds": 338.00824999999895,
+    "ctm_sha256": "8de9793551199d0035fbdbe36f849251cc9f11f041da665813e7ac36d09da4f0",
+    "report_sha256": "107acf51b4a1a48b58072a6e4bfc838cc2d5cd1d33311c9de127dbc59cff0ec7"
+  },
+  "adaptation-v2": {
+    "status": "complete",
+    "train_examples": 609,
+    "validation_examples": 32,
+    "trainable_parameters": 14200352,
+    "maximum_steps": 600,
+    "initial_silver_validation_loss": 1.5595536343753338,
+    "best_silver_validation_loss": 1.5292987748980522,
+    "best_step": 600,
+    "training_wall_seconds": 31.446740999999747,
+    "peak_gpu_allocated_bytes": 753867776,
+    "training_supervision": "supplied plain lyrics and model-generated NUS word timings; no reference annotations read",
+    "source_sha256": "f57e1a3faaff4d9f14daa5e5a46d7b08c70ff63d45fc79ec63280673fab0b70e",
+    "best_checkpoint_sha256": "4e612b29ff71037aad23d2b38d5fb5df442877e61e252a145e51ac8c72f597b2"
+  },
+  "adaptation-v3": {
+    "status": "complete",
+    "train_examples": 609,
+    "validation_examples": 32,
+    "trainable_parameters": 85079072,
+    "maximum_steps": 2400,
+    "initial_silver_validation_loss": 1.5595536343753338,
+    "best_silver_validation_loss": 1.5595536343753338,
+    "best_step": null,
+    "training_wall_seconds": 273.48041920000105,
+    "peak_gpu_allocated_bytes": 1763985920,
+    "training_supervision": "supplied plain lyrics and model-generated NUS word timings; no reference annotations read",
+    "source_sha256": "4ed2ce1ce542e7cc63d89725e45f6b96384754889e4108dee2de08e06943e27f",
+    "best_checkpoint_sha256": null
+  },
+  "controlled_browser_cached": {
+    "mode": "50 ms sampled controlled-browser cached playback; no first-listen claim",
+    "correct_line_coverage": 0.9090661446184602,
+    "accuracy_when_predicting": 1.0,
+    "unacquired_lines": 0,
+    "line_count": 4,
+    "stable_acquisition_delay_seconds": {
+      "count": 4,
+      "p50": 0.08773300000000017,
+      "p95": 0.15353499999999976,
+      "max": 0.15353499999999976
+    },
+    "sampling_period_seconds": 0.05,
+    "evaluation_sha256": "0015bf6812d561d84e10a4e5f9286213daa201b84615f57cbcdb19621ef45a56",
+    "receipt_directory": "local_sync\\.state\\qa-1792084672284"
+  },
+  "turbo_jam01": {
+    "correct_line_coverage": 0.002502590989910416,
+    "accuracy_when_predicting": 0.005966436255849851,
+    "unacquired_lines": 42,
+    "real_time_factor": 1.447800525116945,
+    "inference_seconds": {
+      "count": 243,
+      "p50": 1.2533576999994693,
+      "p95": 3.8023915000012494,
+      "max": 7.325815100004547
+    },
+    "end_to_end_seconds": {
+      "count": 243,
+      "p50": 51.70523469998443,
+      "p95": 112.20749040002556,
+      "max": 112.92422730025615
+    }
+  },
+  "offline_singing_jam01": {
+    "mode": "offline ideal cached replay, not first-listen",
+    "correct_line_coverage": 0.8258152771608185,
+    "accuracy_when_predicting": 0.9219294232063926,
+    "unacquired_lines": 6
+  },
+  "turbo_jam02": {
+    "correct_line_coverage": 0.010239153417060755,
+    "accuracy_when_predicting": 0.011682110197187871,
+    "unacquired_lines": 71,
+    "real_time_factor": 1.419428389281451,
+    "inference_seconds": {
+      "count": 217,
+      "p50": 1.4386959000039496,
+      "p95": 1.934242199997243,
+      "max": 2.750011000003724
+    },
+    "end_to_end_seconds": {
+      "count": 217,
+      "p50": 60.52076819995273,
+      "p95": 92.27391189998889,
+      "max": 93.46413659999234
+    }
+  },
+  "offline_singing_jam02": {
+    "mode": "offline ideal cached replay, not first-listen",
+    "correct_line_coverage": 0.8630479026100184,
+    "accuracy_when_predicting": 0.9756858702798737,
+    "unacquired_lines": 9
+  }
+}

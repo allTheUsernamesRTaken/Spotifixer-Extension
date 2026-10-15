@@ -1,0 +1,215 @@
+# Spotifixer current state
+
+Updated October 15, 2026. **Feature incomplete.** The first benchmark is complete;
+reliable first-listen syncing is not established. Local cache integration is
+implemented and controlled-browser verified.
+Native Goal created, launched **2026-10-15 09:42:49 UTC (05:42:49 Toronto)**.
+Work-period deadline EXTENDED by owner: **2026-10-16 00:00:00 UTC
+(October 15, 20:00 Toronto)**. This supersedes the original 17:42:49 UTC deadline;
+preserve the extended absolute deadline across resumes. Budget stops are unfinished.
+One agent; GPT-6.1 Sol / High / Standard requested; no paid services or rollout.
+At launch: 44.1 GiB free on C:, GPU idle (RTX 4070 Laptop, 8188 MiB).
+New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
+Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
+needed or created. Frozen overnight evidence preserved.
+
+## Active extended work period (19:20 UTC)
+
+Owner renewed work until **20:00 Toronto October 15 / 00:00 UTC October 16**.
+One agent; one heavy job at a time. Caps stay cumulative. Native Goal exists;
+runtime status fluctuated active/blocked across usage interruptions; owner explicitly
+resumed work. Continue authorized work here; tools do not expose a resume setter.
+Goal text has the old deadline; this file and owner's extension supersede it.
+Do not declare completion or reset the extended deadline.
+
+- Implemented exact indexed NUS pronunciation lookup in local_sync/fst_index.py;
+  one-time 134,547,312-state index took 8.65 s, 1,076,378,624 bytes. Model/source
+  remains unchanged. Index: experiments/online-nus/.build/lexicon-index/.
+- Root field search was repeatedly copying 52 MB; making it contiguous once cut
+  exact song extraction 5.88 s -> 0.19 s, with identical subset SHA-256. Four
+  structural tests cover weights, epsilon cycles, large sorted states and failure.
+- New local_sync/fast_nus.py + shell adapters avoid mutable vendor outputs and
+  preserve all original word pronunciations. Full-model cached regression:
+  old eight 93.3524% coverage / 99.2336% precision, 15/358 unacquired;
+  second eight 88.5329% / 94.9108%, 5/293. All words retained, no conversion fails.
+  Timings differ slightly from old front end; these are not byte-identical CTMs.
+- Eight-song times 144.37/160.01 s versus prior 443.19/338.01 s. Largest Linux
+  child RSS 174520/175528 KiB; Windows preparation peak ~335 MiB, measured
+  separately. Receipts: cached-alignment/results/fast-indexed-{eight,fresh}-v3/.
+- Helper defaults to indexed backend; --aligner legacy preserves the old path.
+  Fresh real captured CSD -> indexed model -> cache -> highlight test PASSED in
+  40.1 s; align pipeline 8.31 s. QA: local_sync/.state/qa-1792089390695/.
+  Compared source clip previously needed ~370 s with legacy; this is illustrative,
+  not a controlled same-recording timing comparison. Twelve helper tests pass.
+- Online NUS negative runs preserved: fulllex baseline 34.6% measured / 48.7%
+  zero-compute oracle; smalllex/duration v3 15.4%, not integrated. V2 diagnostic
+  was stopped at 113 s because full-lattice probes were superlinear; child exit
+  verified. V3 active-token cost probes are bounded by current search state.
+- Recency v5 self-check passed. Fulllex memory5 causal Jam01 run completed:
+  31.76% coverage/precision, 28/42 missed, RTF .0654, delivery P95 38 ms/max54 ms.
+  This removes compute backlog but acoustic tracking still fails; not integrated.
+  Receipt: online-nus/results/jam01-fulllex-memory5-v5/. No model job remains.
+- Owner reported current extension broken, prioritized compatibility diagnosis.
+  Git HEAD a0c6b78 is v1.1. Signed-in Edge opened successfully via computer use.
+  Actual Fireflies footer: disabled lyrics-button, no native lyric panel; v1.1
+  waits for an open native panel and therefore cannot start. Album-linked footer
+  title also mismatched sync identity; fixed in content.js.
+- Independent fallback button/panel implemented for disabled lyric control.
+  Twenty-one content/real-worker regression tests passed, including lifecycle,
+  closing during fetch, footer replacement and album-linked identity.
+  Owner loaded current checkout and refreshed Spotify. Live button/panel verified.
+- Provider failure traced: Lyrics.com Fireflies page explicitly has no lyric body.
+  Added metadata-checked LRCLIB plain/LRC source and owner's requested raw-HTML
+  AZLyrics fallback. Source headers/body validated; remote markup rendered as text.
+  Sequential LRCLIB requests persist Retry-After; 429 occurred in headless QA.
+  AZLyrics raw HTTP and REAL signed-in Edge extension fetch/display PASSED at
+  19:06 UTC (normal Spotify tab). Headless extension fetch redirects to b.azlyrics.com
+  and fails; opt-in network test accurately remains failed, not bypassed.
+  User loaded current checkout and refreshed twice. No further reload needed now.
+  Live screenshot: artifacts/spotify-azlyrics-live-20261015.jpg (cropped header).
+- Current default suite: 54 passed, 2 opt-ins skipped. Twelve helper tests pass.
+  Fresh latest-code captured CSD -> indexed alignment -> cached highlight passed
+  again in 39.3 s. Receipt: local_sync/.state/qa-1792091208986/.
+- First real Edge capture FAILED safely (0 s / 3 s accepted across attempts),
+  due to clock mismatch; non-silent PCM exists, so capture itself works. Four
+  failed local jobs preserved in local_sync/.state/jobs/. Normal player paused.
+  20 received DOM clock samples in .state/spotify-clock-jitter-20261015.json
+  prove the range attribute updates at ~1 Hz, ~1 s ahead of displayed time.
+  Current animation duration is 1000 ms; previous clock reader treated its future
+  animation endpoint as current time. This invalidated recording after 3 s.
+- Fixed clock to account for advertised animation interval and interpolate only
+  from received endpoint updates; stale clock abstains. Fixed natural next-track
+  completion by flushing the partial tail before metadata reset and trimming
+  model input at old track duration/offset. Missing audio / seek-to-end still fails.
+  Packet traces + capture-failure receipts added for future live diagnosis.
+- Fourteen helper tests and two focused clock/worklet tests pass. Fresh ACTUAL
+  singing capture -> automatic next track -> indexed model -> cache -> replay
+  highlight passed in 38.8 s. QA: local_sync/.state/qa-1792091873734/.
+  This controlled test is not proof the corrected clock works on real Spotify.
+- Owned persistent helper NOW exec session 33036, python -m local_sync.server
+  --deadline 1792108800, default ignored state and localhost port 43128.
+  Old helper session87428/PID12544 stopped before QA; QA helper also cleaned up.
+  User was asked to reload v1.2.2/refresh/open lyrics/start sync again; awaiting
+  action. Saved key unchanged, never printed or inserted in runtime source.
+  Then pause+seek zero, allow metadata/clock to settle, play and monitor receipts.
+- Matched cumulative v5 baseline completed: Jam01 17.96% coverage/precision,
+  34/42 missed, RTF .3012, delivery P95 .441 s/max .970 s. Finite memory5 helps
+  versus this matched run (31.76%) but still fails quality; neither integrated.
+  No GPU/model job running. Receipt: online-nus/results/jam01-fulllex-cumulative-v5/.
+- Owner authorized short local commits. 6071eeb adds local sync/provider fallbacks
+  and reproducible experiment code; d10e16e fixes recording clocks/track endings.
+  Preserve other dirty work and ignored evidence. No pushes or public rollout.
+- Next independent task: compact lossless pronunciation archive to reduce local
+  model deployment disk/dependency cost, validating byte-identical song subset
+  FSTs before any default change. Not started. Prioritize the live capture retry.
+- Edge extensions internal page is blocked by browser-tool URL policy; no bypass
+  attempted. User completed reload. Spotify site interaction is available.
+- Downloads still ~2 GiB. New index adds ~1 GiB output; free C: ~38.4 GiB at 18:53.
+  Latest allowance check 1% used at 18:59, reset 2026-10-15 23:58:50 UTC; no continuation
+  automation created or needed yet. No paid/cloud/upload/push/rollout/credits.
+
+## Prior work-period checkpoint (17:41 UTC)
+
+**Historical checkpoint; owner renewed the deadline to 20:00 Toronto in the launch header.**
+No paid API/cloud, uploads, pushes, public rollout, credits or schedule were used.
+One agent throughout. No continuation schedule was needed or created.
+
+- Implemented local cache feature: root sync-*.js / popup.js / playback-clock.js,
+  manifest 1.2.0 and local_sync/. First listen stays plain; only completed local
+  recording generates later-listen timestamps. Native lyric panels keep priority.
+- Full browser suite: 39 passed, model test opt-in. Latest relevant checks: five
+  passed (manifest, pause/seek, bad-state fallback, idle polling, stale replies).
+  Eight helper/converter and eight online mechanics tests pass. Pip check passes.
+- Actual fresh Chromium capture -> local NUS -> generated cache -> highlighting
+  passed, including interrupted-recording restart, stop/restart and helper failure
+  release on track change. Current-code cached replay also passes. Controlled
+  50 ms sampled continuous CSD replay: 90.91% coverage, 100% predicting precision,
+  0/4 missed lines; conditional acquisition P95 154 ms. This is a tiny controlled
+  cached test, not live Spotify or first-listen quality. Receipts:
+  local_sync/.state/qa-1792084672284/. No Spotify tab was open in connected Edge.
+- NUS ideal cached replay: 93.36% coverage / 99.23% precision on eight old songs
+  (15/358 unacquired); 88.54% / 94.90% on eight fixed additional artist groups
+  (5/293 unacquired). All lines retained. Normalizer reproduces old score exactly.
+  Source and results are versioned under cached-alignment/results/*/normalized-v2/.
+- Weak-supervision adaptation v2 (14.2M parameters, 609 training crops, 600 steps)
+  improved silver validation loss 1.5596 -> 1.5293, but raw causal quality remains
+  poor. V3 (85.1M parameters, 2400 steps) overfit; no checkpoint selected. Trainer
+  reads plain lyrics and NUS model timings, never reference annotations.
+- Turbo causal FIFO replay failed (0.25%/1.02% on two dev songs; RTF ~1.42–1.45,
+  93–113 s max delivery delay). Last offline singing-CTC/separation alternative
+  scored 82.58%/86.30%, with 32.10/30.11 s compute excluding shared load. Neither
+  replaced the default. First-listen gate (85%/95%/<2 s P95) is unmet.
+- Legacy helper is heavy: ~13 GB RAM and WSL dependencies; one 19 s captured clip
+  spent ~370 s in the cold pipeline. Economical general deployment is unsolved.
+- Runtime-only package (12 files, 22,201 bytes), verified against source hashes:
+  artifacts/spotifixer-1.2.0-20261015-172442.zip (+ JSON hash manifest).
+  Setup: local_sync/README.md. Results: docs/LOCAL_SYNC_RESULTS.md.
+  Compact evidence: docs/evidence/2026-10-15/summary.json.
+- All owned GPU/model jobs and QA helper services completed/stopped. No owned job
+  needs resuming. Preserve ignored weights, audio, receipts, and prior dirty work.
+  Downloads ~2 GiB (<5 GiB cap); net disk growth ~5 GiB (<15 GiB output cap).
+- Owner has renewed the work period. Priorities: first-listen
+  compute/load shedding and acoustic tracking; lighter cache helper/uncertainty;
+  real signed-in Spotify verification and native unsynced panels. Do not mark
+  Goal complete or repeat the completed negative runs as a stopping milestone.
+
+## Owner's intent
+
+Own the full feature and choose/execute next steps without milestone prompts.
+Deliver useful syncing plus genuine, measurable ML/SWE depth. See root
+[AGENTS.md](../AGENTS.md) for authority and constraints. The owner uses GPT-6.1 Sol,
+High reasoning, Standard speed, one agent, with limited subscription allowance.
+
+## Existing evidence
+
+- **Input:** two exported 30-second Spotify captures verified non-silent mono
+  16 kHz PCM and packet reconstruction. This establishes the tested capture path,
+  not accurate model sync. See
+  [streaming-input/RESULTS.md](../experiments/streaming-input/RESULTS.md).
+- **Offline:** AutoLyrixAlign placed 102/114 line starts within 250 ms on two full
+  music mixes, with occasional large errors. Nine aligners/baselines were
+  exercised in earlier experiments; none was trained here. These small offline
+  results are not first-listen evidence. See
+  [SINGING_MODEL_RESULTS.md](../experiments/lyrics-alignment/SINGING_MODEL_RESULTS.md)
+  and model inventories for checkpoints.
+- **Streaming:** Whisper base.en plus lexical tracking, 10-second windows and
+  2-second updates, achieved **16.86% correct-line coverage** on eight additional
+  songs; 294/358 lines were never stably acquired. Inference p50/p95:
+  0.408/3.422 s; delivery delay including backlog: 0.455/7.543 s. Tests and
+  independent numerical audits passed. See
+  [MORNING_REPORT.md](overnight/MORNING_REPORT.md) and
+  [streaming-alignment/](../experiments/streaming-alignment/).
+  Those eight songs have now been inspected.
+- **Diagnostics:** removing all compute delay artificially raises the frozen
+  predictions only to 23.33%. Perfect sampled line labels reach 66.63% at
+  2-second updates and 95.51% at 250 ms. These are reference-assisted or
+  counterfactual diagnostics, not model improvements. See
+  [streaming-diagnostics/README.md](../experiments/streaming-diagnostics/README.md).
+
+## Current judgment, open to revision
+
+Investigate directly using the known lyrics and updating frequently. Incremental
+CTC with cached Wav2Vec2/MMS is a plausible experiment, not a required architecture.
+Existing Whisper filtering may discard words, so the weak score does not isolate
+acoustic-model quality. Audit failure causes; don't repeat the full completed
+Whisper sweep or assume CTC succeeds.
+
+Then choose and execute subsequent work from evidence: better tracking,
+acoustic/preprocessing changes, warranted fine-tuning, latency optimization,
+integration, or an explicit delayed/cache experience. No particular algorithm is
+mandatory. The broad feature outcome is the deliverable, not one more benchmark.
+
+## Environment and recovery
+
+- Checkout: C:\Users\danie\OneDrive\Desktop\Spotifixer-Extension. Last observed
+  branch: experiment/lyrics-alignment; verify Git status and preserve all changes.
+- Python: experiments/lyrics-alignment/.venv/Scripts/python.exe. Last measured
+  hardware/software: RTX 4070 Laptop, 8188 MiB; Torch/TorchAudio 2.8 + CUDA 12.8.
+  Cached weights/data are ignored; a fresh worktree omits them.
+- Browser checks: `npm test` (Playwright). Relevant Python tests live beside
+  experiments. Run meaningful checks for changes.
+- First-night STATE.json, RUN_LOG.md, MORNING_REPORT.md and frozen results are
+  historical evidence. Do not rewrite them to resume the broader feature.
+- Recheck actual process identity/artifacts before launching jobs. This update
+  launched none. During execution, replace this note with owned jobs, output
+  paths, exact resume commands, decisions and the next action. Keep it compact.

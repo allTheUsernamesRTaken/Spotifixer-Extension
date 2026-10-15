@@ -1,4 +1,11 @@
-# Spotifixer autonomous overnight plan
+# Historical first-night plan (superseded)
+
+This is the completed first benchmark's historical specification. For active
+feature work use the root [AGENTS.md](../../AGENTS.md),
+[PROJECT_STATUS.md](../PROJECT_STATUS.md), and [START_PROMPT.md](START_PROMPT.md).
+Its benchmark-only scope, training/integration deferrals, stopping rule and old
+deadline do not apply to a newly authorized broad feature run. Preserve the rest
+of this file as context for the original results, not an execution checklist.
 
 Prepared October 15, 2026. This is an execution plan, not evidence that the
 streaming model or service has been implemented. Nothing is scheduled or running
