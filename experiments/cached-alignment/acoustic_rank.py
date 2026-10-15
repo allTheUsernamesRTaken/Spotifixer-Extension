@@ -58,13 +58,7 @@ def abstain(segments, acoustic, duration, fraction, outliers_only=False):
         for i,s in enumerate(segments)]
 
 
-def run(directory, plan_path, evaluation_configs, output):
-    output.mkdir(parents=True, exist_ok=False)
-    source = output/'source'; source.mkdir()
-    for p in [Path(__file__), plan_path, HERE/'evaluate_agreement.py', ROOT/'local_sync/convert.py',
-              HERE.parent/'online-ctc/timeline.py', HERE.parent/'streaming-alignment/evaluate.py']:
-        shutil.copyfile(p, source/p.name)
-    plan = json.loads(plan_path.read_text())
+def prepare_predictions(directory, plan, output):
     run = json.loads((directory/'run.json').read_text())
     if (run['status'] != 'complete' or digest(directory/'ctm') != run['ctm_sha256']
         or digest(directory/'frame-loglikes.txt') != run['frame_acoustic_scores_sha256']):
@@ -83,9 +77,23 @@ def run(directory, plan_path, evaluation_configs, output):
         selected = [{'word':r[4], 'start':float(r[2]), 'end':float(r[2])+float(r[3])} for r in rows if r[0] == job['id']]
         original = convert_ctm(lines, selected, duration, model_lines=model_lines)['segments']
         gated = abstain(original, scores[job['id']], duration, plan['fraction'], plan.get('outliers_only',False))
-        (output/(job['id']+'.json')).write_text(json.dumps({'segments':gated,
+        with (output/(job['id']+'.json')).open('x') as saved:
+            saved.write(json.dumps({'segments':gated,
             'mode':'annotation-free acoustic ranking; frozen before evaluation'}, indent=2))
         prepared.append((job, duration, original, gated))
+    return prepared
+
+
+def run(directories, plan_path, evaluation_configs, output):
+    output.mkdir(parents=True, exist_ok=False)
+    source = output/'source'; source.mkdir()
+    for p in [Path(__file__), plan_path, HERE/'evaluate_agreement.py', ROOT/'local_sync/convert.py',
+              HERE.parent/'online-ctc/timeline.py', HERE.parent/'streaming-alignment/evaluate.py']:
+        shutil.copyfile(p, source/p.name)
+    plan = json.loads(plan_path.read_text())
+    prepared = []
+    for directory in directories:
+        prepared.extend(prepare_predictions(directory,plan,output))
     # Every candidate prediction exists before opening any reference configuration.
     references = {}
     for path in evaluation_configs:
@@ -104,8 +112,16 @@ def run(directory, plan_path, evaluation_configs, output):
     passed = (candidate['correct_line_coverage'] >= gate['correct_line_coverage']
         and candidate['accuracy_when_predicting'] >= gate['accuracy_when_predicting']
         and candidate['accuracy_when_predicting']-baseline['accuracy_when_predicting'] >= gate['minimum_precision_gain'])
+    cohorts = {}
+    for prefix in sorted({re.match(r'[A-Za-z]+',s['id'])[0] for s in after}):
+        group = aggregate([s for s in after if re.match(r'[A-Za-z]+',s['id'])[0] == prefix])
+        cohorts[prefix] = {k:group[k] for k in ['correct_line_coverage','accuracy_when_predicting','unacquired_lines','line_count']}
+    if 'cohort_gate' in plan:
+        passed = passed and all(c['correct_line_coverage'] >= plan['cohort_gate']['correct_line_coverage']
+            and c['accuracy_when_predicting'] >= plan['cohort_gate']['accuracy_when_predicting'] for c in cohorts.values())
     result = {'mode':plan['mode'], 'baseline':baseline, 'candidate':candidate, 'passes_frozen_gate':passed,
-        'source_inference':str(directory), 'inference_run_sha256':digest(directory/'run.json'),
+        'cohorts':cohorts,
+        'source_inference':{str(d):digest(d/'run.json') for d in directories},
         'plan_sha256':digest(plan_path), 'evaluator_sha256':digest(Path(__file__))}
     (output/'evaluation.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:({m:result[k][m] for m in ['correct_line_coverage','accuracy_when_predicting','unacquired_lines']}
@@ -114,7 +130,8 @@ def run(directory, plan_path, evaluation_configs, output):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ['input','plan','output']:
+    p.add_argument('--input',type=Path,nargs='+',required=True)
+    for name in ['plan','output']:
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--evaluation-configs',type=Path,nargs='+',required=True)
     args = p.parse_args()
