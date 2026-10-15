@@ -162,7 +162,12 @@ async function start(message) {
         if (active === session && !session.stopping && event.data.pcm.byteLength) {
           session.queue.push({ pcm: event.data.pcm, epoch: flush.epoch, position: flush.position, paused: false });
           void drain(session).finally(flush.resolve);
-        } else flush.resolve();
+        } else {
+          // A final full packet can still be awaiting its HTTP acknowledgement
+          // when the worklet has no partial tail. Preserve its finish request
+          // before poll() advances the track epoch.
+          void drain(session).finally(flush.resolve);
+        }
         return;
       }
       if (active !== session || session.stopping || event.data.epoch !== session.epoch || session.remote?.status !== "recording") return;

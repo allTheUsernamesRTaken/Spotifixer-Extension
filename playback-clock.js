@@ -40,17 +40,22 @@ function playbackSnapshot() {
   const durationStyle = progress?.style.getPropertyValue("--progress-bar-duration").trim();
   const durationMatch = /^(\d+(?:\.\d+)?)(ms|s)$/.exec(durationStyle || "");
   const interval = durationMatch ? Number(durationMatch[1]) / (durationMatch[2] === "ms" ? 1000 : 1) : 0;
+  const identity = JSON.stringify([trackHref, title]);
   if (spotify && paused === false && sliderSeconds !== null && displayed !== null && interval > 0 && interval <= 2) {
-    const identity = JSON.stringify([trackHref, title]);
     let anchor = state.spotifyAnchor;
     if (!anchor || anchor.identity !== identity || anchor.target !== sliderSeconds || anchor.paused !== false) {
-      anchor = state.spotifyAnchor = { identity, target: sliderSeconds, wallMs, paused: false };
+      // On resume Spotify can change the button before updating the range.
+      // That unchanged paused value is the current position, not a future
+      // animation endpoint. Do not briefly jump one second backwards.
+      const resumed = anchor?.paused === true && anchor.identity === identity && anchor.target === sliderSeconds;
+      anchor = state.spotifyAnchor = { identity, target: sliderSeconds, wallMs, paused: false,
+        start: sliderSeconds - (resumed ? 0 : interval), ceiling: sliderSeconds + (resumed ? interval : 0) };
     }
     const elapsed = Math.max(0, (wallMs - anchor.wallMs) / 1000);
-    position = elapsed <= interval + .75 ? Math.max(0, Math.min(sliderSeconds, sliderSeconds - interval + elapsed)) : null;
+    position = elapsed <= interval + .75 ? Math.max(0, Math.min(anchor.ceiling, anchor.start + elapsed)) : null;
     source = position === null ? "unavailable" : "spotify-animated-progress";
   } else if (spotify) {
-    state.spotifyAnchor = { paused };
+    state.spotifyAnchor = { identity, target: sliderSeconds, paused };
   }
   return { wallMs, positionSeconds: spotify ? position : media?.currentTime ?? null,
     positionSource: spotify ? source

@@ -57,7 +57,9 @@ test("animated Spotify clock uses received endpoints without one-second jumps", 
   await page.clock.runFor(5000);
   expect((await page.evaluate(() => playbackSnapshot())).positionSeconds).toBeCloseTo(12.045, 3);
   await page.locator("button").evaluate(button => button.setAttribute("aria-label", "Pause"));
-  await page.evaluate(() => playbackSnapshot());
+  expect((await page.evaluate(() => playbackSnapshot())).positionSeconds).toBeCloseTo(12.045, 3);
+  await page.clock.runFor(250);
+  expect((await page.evaluate(() => playbackSnapshot())).positionSeconds).toBeCloseTo(12.295, 2);
   await page.clock.runFor(2000);
   expect((await page.evaluate(() => playbackSnapshot())).positionSource).toBe("unavailable");
 });
