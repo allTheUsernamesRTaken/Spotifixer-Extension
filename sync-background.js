@@ -6,10 +6,42 @@
   let starting = false;
   let latest = null;
   let captureToken = null;
+  const cachedTabs = new Map();
 
   function spotify(sender) {
     try { return sender.id === chrome.runtime.id && new URL(sender.url).origin === "https://open.spotify.com"; }
     catch { return false; }
+  }
+
+  async function lookupCache(message, sender) {
+    const { track, lines } = message;
+    if (!Number.isInteger(sender.tab?.id) || !track || typeof track.key !== "string" || !track.key.length || track.key.length > 512
+      || !Number.isFinite(track.duration) || track.duration < 1 || track.duration > 1200
+      || !Array.isArray(lines) || !lines.length || lines.length > 500
+      || lines.some(line => typeof line !== "string" || !line.length || line.length > 500)) throw new Error("Invalid cache lookup.");
+    const tabId = sender.tab.id;
+    cachedTabs.get(tabId)?.controller?.abort();
+    const entry = { controller: new AbortController(), state: null };
+    cachedTabs.set(tabId, entry);
+    if (cachedTabs.size > 32) {
+      const oldest = cachedTabs.keys().next().value;
+      cachedTabs.get(oldest)?.controller?.abort(); cachedTabs.delete(oldest);
+    }
+    const timer = setTimeout(() => entry.controller.abort(), 2000);
+    try {
+      const settings = await chrome.storage.local.get("syncHelperKey");
+      if (typeof settings.syncHelperKey !== "string" || settings.syncHelperKey.length < 32) return { state: null };
+      const response = await fetch("http://127.0.0.1:43128/cache", { method: "POST", credentials: "omit",
+        headers: { "Content-Type": "application/json", "X-Spotifixer-Key": settings.syncHelperKey },
+        body: JSON.stringify({ track, lines }), signal: entry.controller.signal });
+      if (!response.ok) return { state: null };
+      const state = await response.json();
+      if (state?.status !== "cached" || state.track_key !== track.key || !Array.isArray(state.timings)
+        || state.timings.length !== lines.length || state.timings.some((line, index) => line.text !== lines[index])) return { state: null };
+      if (cachedTabs.get(tabId) === entry) entry.state = state;
+      return { state };
+    } catch { return { state: null }; }
+    finally { clearTimeout(timer); }
   }
 
   async function ensureOffscreen() {
@@ -29,9 +61,16 @@
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (!message?.type?.startsWith("sync")) return;
     (async () => {
-      if (message.type === "syncGetState" && (spotify(sender) || sender.url === popupURL)) {
-        return { state: spotify(sender) && sender.tab?.id !== activeTab ? null : latest, active: activeTab !== null };
+      if (message.type === "syncGetState" && (spotify(sender) || (sender.id === chrome.runtime.id && sender.url === popupURL))) {
+        if (spotify(sender)) return { state: sender.tab?.id === activeTab ? latest : cachedTabs.get(sender.tab?.id)?.state || null,
+          active: sender.tab?.id === activeTab };
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        if (activeTab !== null) return { state: latest, active: true };
+        const state = cachedTabs.get(tab?.id)?.state;
+        const snapshot = state ? await chrome.tabs.sendMessage(tab.id, { type: "syncSnapshot" }).catch(() => null) : null;
+        return { state: state && snapshot?.track?.key === state.track_key ? state : null, active: false };
       }
+      if (message.type === "syncLookupCache" && spotify(sender)) return lookupCache(message, sender);
       if (message.type === "syncStart" && sender.id === chrome.runtime.id && sender.url === popupURL) {
         if (starting || activeTab !== null) throw new Error("Stop the active local sync session first.");
         starting = true;
@@ -61,8 +100,10 @@
         finally { starting = false; }
       }
       if (message.type === "syncStop" && sender.id === chrome.runtime.id && sender.url === popupURL) {
+        const stoppedTab = activeTab;
         const result = await chrome.runtime.sendMessage({ type: "syncOffscreenStop" });
-        if (activeTab !== null) await chrome.tabs.sendMessage(activeTab, { type: "syncState", state: null }).catch(() => {});
+        if (stoppedTab !== null) await chrome.tabs.sendMessage(stoppedTab, { type: "syncState", state: null }).catch(() => {});
+        cachedTabs.get(stoppedTab)?.controller?.abort(); cachedTabs.delete(stoppedTab);
         activeTab = null; latest = null; captureToken = null;
         return result;
       }
@@ -84,6 +125,7 @@
     return true;
   });
   chrome.tabs.onRemoved.addListener(tabId => {
+    cachedTabs.get(tabId)?.controller?.abort(); cachedTabs.delete(tabId);
     if (tabId === activeTab) {
       activeTab = null; latest = null; captureToken = null;
       void chrome.runtime.sendMessage({ type: "syncOffscreenStop" }).catch(() => {});

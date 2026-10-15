@@ -68,6 +68,7 @@ class Session:
     updated: float = field(default_factory=time.monotonic)
     last_position: float = 0.
     timings: list | None = None
+    model_profile: str = "NUS structural support checks"
 
     def fail(self,reason):
         self.status,self.reason = "plain",reason
@@ -79,6 +80,8 @@ class Session:
 
     def summary(self):
         return {"id":self.id,"track_key":self.track["key"],"status":self.status,"reason":self.reason,
+                "duration_seconds":self.track["duration"],
+                "model_profile":self.model_profile,
                 "recorded_seconds":self.samples/16000,"timings":self.timings,
                 "mode":"completed-recording cache" if self.timings else "learning for a later listen"}
 
@@ -135,6 +138,25 @@ class Manager:
         self.aligner = aligner
         self.active_job = None
 
+    def lookup(self,track,lines):
+        """Read a matching cache without creating, cancelling or recording a session."""
+        key = identity(track,lines)
+        result = {"track_key":track["key"],"duration_seconds":track["duration"],
+                  "status":"plain","timings":None,"reason":None,"mode":"completed-recording cache lookup"}
+        with self.lock:
+            cache = self.state/"cache"/(key+".json")
+            if cache.is_file():
+                try:
+                    entry = json.loads(cache.read_text(encoding="utf-8"))
+                    if entry.get("schema") != 1 or entry.get("key") != key:
+                        raise ValueError("Stale cache format")
+                    result["timings"] = validate_segments(entry["segments"],lines,track["duration"])
+                    result["status"] = "cached"
+                    result["model_profile"] = entry.get("model_profile","NUS structural support checks")
+                except (ValueError,KeyError,TypeError):
+                    result["reason"] = "Timestamp cache needs rebuilding."
+        return result
+
     def create(self,track,lines):
         key = identity(track,lines)
         with self.lock:
@@ -148,16 +170,12 @@ class Manager:
             if len(self.sessions) >= 16:
                 raise ValueError("Too many active sessions")
             session = Session(dict(track),list(lines),self.state/"jobs"/secrets.token_hex(12),key)
-            cache = self.state/"cache"/(key+".json")
-            if cache.is_file():
-                try:
-                    entry = json.loads(cache.read_text(encoding="utf-8"))
-                    if entry.get("schema") != 1 or entry.get("key") != key:
-                        raise ValueError("Stale cache format")
-                    session.timings = validate_segments(entry["segments"],lines,track["duration"])
-                    session.status = "cached"
-                except (ValueError,KeyError,TypeError):
-                    session.reason = "Timestamp cache needs rebuilding."
+            cached = self.lookup(track,lines)
+            if cached["status"] == "cached":
+                session.timings,session.status = cached["timings"],"cached"
+                session.model_profile = cached["model_profile"]
+            else:
+                session.reason = cached["reason"]
             if session.status != "cached":
                 recording_bytes = sum(path.stat().st_size for path in (self.state/"jobs").glob("*/audio.pcm"))
                 if recording_bytes >= 1024**3:
@@ -206,7 +224,8 @@ class Manager:
                         raise ValueError("No supported line timings; keeping plain lyrics")
                     with self.lock:
                         atomic(self.state/"cache"/(session.key+".json"),{"schema":1,"key":session.key,
-                               "track":session.track,"segments":valid,"model":"NUS AutoLyrixAlign", "created_at":time.time()})
+                               "track":session.track,"segments":valid,"model":"NUS AutoLyrixAlign",
+                               "model_profile":session.model_profile,"created_at":time.time()})
                         session.timings,session.status = valid,"cached"
                 except Exception as error:
                     with self.lock:

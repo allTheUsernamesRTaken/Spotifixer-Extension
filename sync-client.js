@@ -76,6 +76,7 @@
     attach(track, output) {
       const lines = track.lyrics.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
       if (current?.track.key === track.key && current.output === output) return;
+      current?.cacheObserver?.disconnect();
       clear();
       const nodes = lines.map((line, index) => {
         const span = document.createElement("span");
@@ -97,6 +98,33 @@
       void chrome.runtime.sendMessage({ type: "syncGetState" }).then(response => {
         if (revision === stateRevision && current?.output === output) updateState(response?.state || null);
       }).catch(() => {});
+      if (!track.timings) {
+        const attached = current;
+        const progress = document.querySelector('[data-testid="playback-progressbar"]');
+        const lookup = () => {
+          if (current !== attached || !output.isConnected) { attached.cacheObserver?.disconnect(); return; }
+          const duration = Number(progress?.querySelector('input[type="range"]')?.getAttribute('max')) / 1000;
+          if (!Number.isFinite(duration) || duration < 1 || duration > 1200 || duration === attached.cacheDuration) return;
+          attached.cacheDuration = duration;
+          const received = snapshot();
+          if (!received.track) return;
+          const lookupRevision = stateRevision;
+          void chrome.runtime.sendMessage({ type: "syncLookupCache", track: received.track, lines }).then(response => {
+            if (lookupRevision === stateRevision && current === attached && attached.cacheDuration === duration
+              && response?.state?.status === "cached") {
+              stateRevision++;
+              updateState(response.state);
+            }
+          }).catch(() => {});
+        };
+        // Lyrics can arrive before Spotify knows the duration. Observe that
+        // metadata specifically; plain lyrics still have no playback polling.
+        if (progress) {
+          attached.cacheObserver = new MutationObserver(lookup);
+          attached.cacheObserver.observe(progress, { attributes: true, attributeFilter: ['max'], childList: true, subtree: true });
+        }
+        lookup();
+      }
     },
   };
 
@@ -109,5 +137,5 @@
     }
   });
   document.addEventListener("visibilitychange", () => updateState(state));
-  window.addEventListener("pagehide", () => { clearInterval(timer); clear(); });
+  window.addEventListener("pagehide", () => { clearInterval(timer); current?.cacheObserver?.disconnect(); clear(); });
 })();

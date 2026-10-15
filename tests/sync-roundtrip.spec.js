@@ -14,7 +14,8 @@ test("real captured singing reaches local alignment and later-listen highlightin
   const state = process.env.SPOTIFIXER_QA_STATE || path.join(root, "local_sync/.state", `qa-${Date.now()}`);
   const reusedCache = fs.existsSync(path.join(state, "cache")) && fs.readdirSync(path.join(state, "cache")).length > 0;
   fs.mkdirSync(state, { recursive: true });
-  const log = fs.openSync(path.join(state, "helper.log"), "w");
+  const helperLog = path.join(state, `helper-${receiptStamp}.log`);
+  const log = fs.openSync(helperLog, "wx");
   const deadline = Number(process.env.SPOTIFIXER_WORK_DEADLINE || Date.now() / 1000 + 540);
   if (!Number.isFinite(deadline) || deadline <= Date.now() / 1000) throw new Error("Actual-model test deadline has expired");
   const helper = spawn(python, ["-m", "local_sync.server", "--state", state, "--deadline", String(deadline),
@@ -23,16 +24,32 @@ test("real captured singing reaches local alignment and later-listen highlightin
   const context = await chromium.launchPersistentContext("", { channel: "chromium", headless: true,
     ignoreDefaultArgs: ["--mute-audio"], args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`,
       "--enable-unsafe-extension-debugging"] });
+  let debugPlayer, debugPopup, debugWorker;
   try {
+    await expect.poll(() => fs.readFileSync(helperLog, 'utf8').includes('Spotifixer local helper'), { timeout: 15000 }).toBe(true);
     await expect.poll(() => fs.existsSync(path.join(state, "helper-key.txt"))).toBe(true);
     const helperKey = fs.readFileSync(path.join(state, "helper-key.txt"), "utf8").trim();
     const lyrics = fs.readFileSync(path.join(sample, "lyrics.txt"), "utf8").trim();
     const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker");
+    debugWorker = worker;
     const extensionId = new URL(worker.url()).hostname;
     await worker.evaluate(async ({ helperKey, lyrics }) => {
       await chrome.storage.local.set({ syncHelperKey: helperKey });
-      globalThis.fetch = async url => {
-        const pathname = new URL(url).pathname;
+      const realFetch = globalThis.fetch.bind(globalThis);
+      globalThis.cacheLookupRequests = [];
+      globalThis.fetch = async (url, options) => {
+        const parsed = new URL(url);
+        if (parsed.origin === 'http://127.0.0.1:43128') {
+          const response = await realFetch(url, options);
+          if (parsed.pathname === '/cache') {
+            const request = JSON.parse(options.body);
+            const state = await response.clone().json();
+            cacheLookupRequests.push({ duration: request.track.duration, track: request.track.key,
+              lines: request.lines.length, httpStatus: response.status, result: state.status });
+          }
+          return response;
+        }
+        const pathname = parsed.pathname;
         const html = pathname === "/serp.php" ? "<a href='/artist/CSD/1'>CSD</a>"
           : pathname === "/artist/CSD/1" ? "<a href='/lyric/101/CSD/Head+shoulders'>Head shoulders</a>"
           : `<pre id='lyric-body-text'>${lyrics}</pre>`;
@@ -69,6 +86,7 @@ test("real captured singing reaches local alignment and later-listen highlightin
       document.querySelector('[data-testid=playback-position]').textContent='0:'+String(Math.floor(audio.currentTime)).padStart(2,'0');},50);
       </script>` }));
     const player = await context.newPage();
+    debugPlayer = player;
     await player.goto("https://open.spotify.com/");
     await expect(player.locator("[data-spotifixer]")).toContainText("Head shoulders");
     await expect.poll(() => player.locator("input").getAttribute("max")).not.toBe("1");
@@ -80,10 +98,11 @@ test("real captured singing reaches local alignment and later-listen highlightin
     // Load its actual document and deliver a CDP user gesture while Spotify
     // remains the active tab; triggerAction above grants invocation to that tab.
     const popup = await context.newPage();
+    debugPopup = popup;
     await popup.goto(`chrome-extension://${extensionId}/popup.html`);
     await player.bringToFront();
     const popupCDP = await context.newCDPSession(popup);
-    await popupCDP.send("Runtime.evaluate", { expression: "document.querySelector('#start-sync').click()", userGesture: true });
+    if (!reusedCache) await popupCDP.send("Runtime.evaluate", { expression: "document.querySelector('#start-sync').click()", userGesture: true });
     await expect(popup.locator("#sync-status")).toContainText(reusedCache ? "Estimated sync" : "Learning", { timeout: 15000 });
     await player.bringToFront();
     await expect(player.locator('[aria-current="true"]')).toHaveCount(0);
@@ -103,6 +122,19 @@ test("real captured singing reaches local alignment and later-listen highlightin
       const measurement = JSON.stringify({ mode: "50 ms sampled controlled-browser cached playback; not first-listen", events });
       fs.writeFileSync(path.join(state, `cached-playback-events-${receiptStamp}.json`), measurement);
       if (!fs.existsSync(path.join(state, "cached-playback-events.json"))) fs.writeFileSync(path.join(state, "cached-playback-events.json"), measurement);
+    }
+    if (reusedCache) {
+      const cacheFile = path.join(state, 'cache', fs.readdirSync(path.join(state, 'cache'))[0]);
+      const cache = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+      await player.locator('audio').evaluate((audio, second) => { audio.pause(); audio.currentTime = second; },
+        (cache.segments[1].start + cache.segments[1].end) / 2);
+      await expect(player.locator('[aria-current="true"]')).toHaveAttribute('data-lyric-index', '1');
+      await expect(popup.locator('#sync-status')).toContainText('Recording is off');
+      expect(await worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === 'active' || tab.status === 'pending'))).toBe(false);
+      fs.writeFileSync(path.join(state, `browser-receipt-${receiptStamp}.json`), JSON.stringify({ passed: true, reusedCache: true,
+        automaticCacheWithoutCapture: true, mode: 'controlled Chromium existing-cache replay; no new capture or inference',
+        at: new Date().toISOString() }, null, 2));
+      return;
     }
     if (!reusedCache) await player.locator("#toggle").click();
     if (!reusedCache) {
@@ -159,18 +191,43 @@ test("real captured singing reaches local alignment and later-listen highlightin
     await popupCDP.send("Runtime.evaluate", { expression: "document.querySelector('#start-sync').click()", userGesture: true });
     await expect(popup.locator("#sync-status")).toContainText("Estimated sync", { timeout: 20000 });
     await expect(player.locator('[aria-current="true"]')).toHaveAttribute("data-lyric-index", "1");
+    await popupCDP.send("Runtime.evaluate", { expression: "document.querySelector('#stop-sync').click()", userGesture: true });
+    await expect.poll(() => worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === "active" || tab.status === "pending"))).toBe(false);
+    // A new page loads the existing helper cache with no recording gesture.
+    await player.reload();
+    await expect(player.locator('[data-spotifixer]')).toContainText('Head shoulders');
+    await player.locator("audio").evaluate((audio, position) => { audio.currentTime = position; }, (second.start + second.end) / 2);
+    await expect(player.locator('[aria-current="true"]')).toHaveAttribute('data-lyric-index', '1');
+    await expect(popup.locator('#sync-status')).toContainText('Recording is off');
+    expect(await worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === 'active' || tab.status === 'pending'))).toBe(false);
+    // An uncached version can still start recording; helper failure releases it.
+    await player.locator('[data-testid="context-item-info-title"] a').evaluate(link => link.setAttribute('href', '/track/uncached-version'));
+    await expect(player.locator('[aria-current="true"]')).toHaveCount(0);
+    await expect(popup.locator('#start-sync')).toBeEnabled();
+    await popupCDP.send('Runtime.evaluate', { expression: "document.querySelector('#start-sync').click()", userGesture: true });
+    await expect.poll(() => worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === 'active' || tab.status === 'pending'))).toBe(true);
     helper.kill();
     await player.locator('[data-testid="context-item-info-title"] a').evaluate(link => link.setAttribute("href", "/track/another-version"));
     await expect(player.locator('[aria-current="true"]')).toHaveCount(0);
     await expect.poll(() => worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === "active" || tab.status === "pending")), { timeout: 10000 }).toBe(false);
-    const receipt = JSON.stringify({ passed: true, reusedCache, aligner: process.env.SPOTIFIXER_QA_ALIGNER || "auto",
+    const receipt = JSON.stringify({ passed: true, reusedCache, automaticCacheWithoutCapture: true,
+      aligner: process.env.SPOTIFIXER_QA_ALIGNER || "auto",
       mode: "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
       generatedCache: cacheFile, at: new Date().toISOString() }, null, 2);
     fs.writeFileSync(path.join(state, `browser-receipt-${receiptStamp}.json`), receipt);
     if (!fs.existsSync(path.join(state, "browser-receipt.json"))) fs.writeFileSync(path.join(state, "browser-receipt.json"), receipt);
     console.log(`Roundtrip receipt: ${state}`);
   } finally {
+    try {
+      const debug = { page: debugPlayer ? await debugPlayer.evaluate(() => ({ hidden: document.hidden,
+        position: document.querySelector('input')?.getAttribute('value'), duration: document.querySelector('input')?.getAttribute('max'),
+        current: document.querySelector('[data-lyric-index][aria-current="true"]')?.getAttribute('data-lyric-index') })) : null,
+        state: debugPopup ? await debugPopup.evaluate(() => chrome.runtime.sendMessage({ type: 'syncGetState' })) : null,
+        requests: debugWorker ? await debugWorker.evaluate(() => globalThis.cacheLookupRequests || []) : [] };
+      fs.writeFileSync(path.join(state, `final-debug-${receiptStamp}.json`), JSON.stringify(debug, null, 2));
+    } catch {}
     await context.close();
     helper.kill(); fs.closeSync(log);
+    if (!fs.existsSync(path.join(state, 'helper.log'))) fs.copyFileSync(helperLog, path.join(state, 'helper.log'));
   }
 });

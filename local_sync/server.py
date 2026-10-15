@@ -78,9 +78,9 @@ def make_server(manager,token,port=43128):
                 body = self.rfile.read(length)
                 if len(body) != length:
                     raise ValueError("Truncated request")
-                if self.path == "/sessions":
+                if self.path in ("/sessions","/cache"):
                     data = json.loads(body)
-                    result = manager.create(data["track"],data["lines"])
+                    result = manager.lookup(data["track"],data["lines"]) if self.path == "/cache" else manager.create(data["track"],data["lines"])
                 else:
                     parsed = urlsplit(self.path)
                     match = re.fullmatch(r"/sessions/([A-Za-z0-9_-]+)/(pcm|finish|cancel)",parsed.path)

@@ -74,13 +74,58 @@ test("plain lyrics do not poll the playback DOM while local sync is off", async 
 test("a late status reply cannot overwrite a newer cached prediction", async ({ page }) => {
   await setup(page);
   await page.evaluate(() => {
-    chrome.runtime.sendMessage = () => new Promise(resolve => { window.resolveOldStatus = resolve; });
+    chrome.runtime.sendMessage = message => message.type === 'syncLookupCache' ? Promise.resolve({ state: null })
+      : new Promise(resolve => { window.resolveOldStatus = resolve; });
     const output = document.createElement("div"); output.id = "replacement"; document.body.append(output);
     SpotifixerSync.attach(fixture.track, output);
     listeners[0]({ type: "syncState", state: fixture.state }, { id: "test" }, () => {});
     window.resolveOldStatus({ state: null });
   });
   await expect(page.locator('#replacement [aria-current="true"]')).toHaveText("first");
+});
+
+test("cache-only reply highlights on attachment and a late reply cannot replace a newer track", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => {
+    listeners[0]({ type: 'syncState', state: null }, { id: 'test' }, () => {});
+    chrome.runtime.sendMessage = message => message.type === 'syncLookupCache'
+      ? Promise.resolve({ state: fixture.state }) : Promise.resolve({ state: null });
+    const output = document.createElement('div'); output.id = 'cache-only'; document.body.append(output);
+    SpotifixerSync.attach(fixture.track, output);
+  });
+  await expect(page.locator('#cache-only [aria-current="true"]')).toHaveText('first');
+  await page.evaluate(() => {
+    chrome.runtime.sendMessage = message => message.type === 'syncLookupCache'
+      ? new Promise(resolve => { window.resolveOldCache = resolve; }) : Promise.resolve({ state: null });
+    const output = document.createElement('div'); output.id = 'pending-cache'; document.body.append(output);
+    SpotifixerSync.attach(fixture.track, output);
+    const replacement = document.createElement('div'); replacement.id = 'new-track'; document.body.append(replacement);
+    chrome.runtime.sendMessage = async () => ({ state: null });
+    SpotifixerSync.attach({ ...fixture.track, key: '["/track/other","Other","Artist"]' }, replacement);
+    window.resolveOldCache({ state: fixture.state });
+  });
+  await expect(page.locator('#new-track [aria-current="true"]')).toHaveCount(0);
+});
+
+test("automatic cache lookup waits for late duration metadata without polling the playback clock", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => {
+    listeners[0]({ type: 'syncState', state: null }, { id: 'test' }, () => {});
+    document.querySelector('input').setAttribute('max', '1');
+    window.cacheRequests = [];
+    chrome.runtime.sendMessage = async message => {
+      if (message.type === 'syncLookupCache') { cacheRequests.push(message); return { state: fixture.state }; }
+      return { state: null };
+    };
+    const output = document.createElement('div'); output.id = 'late-duration'; document.body.append(output);
+    SpotifixerSync.attach(fixture.track, output);
+  });
+  expect(await page.evaluate(() => cacheRequests.length)).toBe(0);
+  await page.locator('input').evaluate(input => input.setAttribute('max', '5000'));
+  await expect(page.locator('#late-duration [aria-current="true"]')).toHaveText('first');
+  expect(await page.evaluate(() => cacheRequests.map(message => message.track.duration))).toEqual([5]);
+  await page.locator('input').evaluate(input => input.setAttribute('max', '5000'));
+  expect(await page.evaluate(() => cacheRequests.length)).toBe(1);
 });
 
 test("provider timings highlight without a local helper and survive helper status updates", async ({ page }) => {

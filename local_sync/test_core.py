@@ -51,6 +51,20 @@ class Tests(unittest.TestCase):
         atomic(Path(self.temp.name)/"cache"/(key+".json"),{"schema":1,"key":key,"segments":[{"text":"hello","start":1.,"end":.5}]})
         self.assertEqual(self.create().status,"recording")
 
+    def test_cache_lookup_never_creates_or_cancels_a_recording(self):
+        session = self.create()
+        before = sorted(p.name for p in (Path(self.temp.name)/'jobs').iterdir())
+        self.assertEqual(self.manager.lookup(self.track,['hello'])['status'],'plain')
+        self.assertEqual(session.status,'recording')
+        self.assertEqual(before,sorted(p.name for p in (Path(self.temp.name)/'jobs').iterdir()))
+        key = identity(self.track,['hello'])
+        atomic(Path(self.temp.name)/'cache'/(key+'.json'),{'schema':1,'key':key,
+            'segments':[{'text':'hello','start':.2,'end':1.7}]})
+        self.assertEqual(self.manager.lookup(self.track,['hello'])['status'],'cached')
+        self.assertEqual(self.manager.lookup(self.track,['different'])['status'],'plain')
+        self.assertEqual(session.status,'recording')
+        self.assertEqual(len(self.manager.sessions),1)
+
     def test_natural_end_without_pause_completes_but_a_seek_to_end_fails(self):
         session = self.create()
         session.accept(bytes(32000),0,1.,False)
@@ -100,6 +114,14 @@ class Tests(unittest.TestCase):
             connection.request("GET","/health")
             response = connection.getresponse()
             self.assertEqual(json.loads(response.read())["protocol"],1)
+            connection.close()
+            connection = http.client.HTTPConnection("127.0.0.1",server.server_port)
+            connection.request("POST","/cache",body=json.dumps({"track":self.track,"lines":["hello"]}),
+                               headers={"X-Spotifixer-Key":"x"*32,"Content-Type":"application/json"})
+            response = connection.getresponse()
+            self.assertEqual(response.status,200)
+            self.assertEqual(json.loads(response.read())["status"],"plain")
+            self.assertFalse(self.manager.sessions)
             connection.close()
         finally:
             server.shutdown(); server.server_close(); thread.join()

@@ -1,6 +1,6 @@
 # Local timestamp learning (development preview)
 
-Spotifixer 1.2.3 can record the selected Spotify tab locally and generate lyric
+Spotifixer 1.2.4 can record the selected Spotify tab locally and generate lyric
 timestamps for later listens. **The first listen still displays plain lyrics.**
 This does not obtain future Spotify audio. No audio is uploaded and no paid API
 is used. Current timestamps are estimates, with occasional alignment errors.
@@ -55,19 +55,31 @@ exactly. Preparation peak working set fell from 330 MB to 66 MB on that same
 recording, with Linux child memory measured separately. This is a storage and
 memory improvement without a model-quality change.
 
-Reload the unpacked extension in Chrome or Edge (Chrome 116+). The new permissions
+Reload the unpacked extension in Chrome or Edge (Chrome 116+). The permissions
 enable explicit tab capture, its offscreen audio document, local settings and
 loopback access. Open Spotify's lyrics panel, or the **Spotifixer** button beside
-its disabled Lyrics control. Open the extension popup, paste the
-helper key, and choose **Start local sync**. Restart the song from the beginning
-and let it finish without interruption. When local alignment finishes, replay
-the song to see its current line highlighted. The popup reports progress.
+its disabled Lyrics control. Once the helper key has been saved in the extension,
+matching local timestamps load automatically when lyrics and duration are ready.
+This lookup creates no capture session and never records audio. The popup says
+that recording is off. The helper must be running for this local lookup.
+
+To learn a new song, open the extension popup, paste the helper key if needed,
+and choose **Start local sync**. Restart the song from the beginning and let it
+finish without interruption. When local alignment finishes, replay the song to
+see its current line highlighted. The popup reports progress. **Stop** releases
+capture; saved timings remain on disk and can load on a later panel/page opening.
 
 Pausing or seeking during recording invalidates that attempt. Restarting the
 song starts another attempt; interrupted recordings cannot enter the cache.
 Cached highlighting supports pause and seek, clears in gaps and on track changes,
 and keeps the original plain lyrics available. **Stop** releases capture. The
 helper key stays in extension local storage; it is never sent to the Spotify page.
+
+An authenticated read-only `/cache` lookup matches exact track, duration and lyric
+text. It does not create or cancel a learning session. Missing helpers and cache
+misses retain plain lyrics. Requests are bounded, aborted on newer track requests,
+and late responses cannot overwrite a newer track. Duration changes are observed
+without adding playback polling to plain lyrics.
 
 Natural completion can advance directly to another song. The recorder flushes
 its last partial packet before switching tracks and trims the model input at the
@@ -145,6 +157,16 @@ need a restart if metadata/lyrics arrive after the start of the track.
   absolute start difference .193 s, nearest-rank P95 1.113 s, max1.587 s. The
   other lines are unmatched/unscored; these provider timings are not manual
   annotations and never entered inference. See `provider_agreement.py`.
+- A fresh v1.2.4 controlled singing test passed capture, natural auto-next,
+  alignment, highlighting, stop/restart, page reload with automatic cache lookup
+  and no recording, then helper-failure recovery in 47.2 s. The browser suite
+  passed 62 tests with two opt-in checks skipped; 19 helper checks passed with
+  the compiled-builder opt-in skipped (that check was separately verified).
+
+Serving uses structural alignment checks, not calibrated model confidence. A
+logistic risk experiment was rejected because its fitting used annotations
+reserved for evaluation only. Its code and receipts are preserved under
+`experiments/cached-alignment` for auditing; it is not loaded by the helper.
 
 Versioned receipts are in ignored
 `experiments/cached-alignment/results/{nus-eight-v1,nus-fresh-v1}/normalized-v2/`.
