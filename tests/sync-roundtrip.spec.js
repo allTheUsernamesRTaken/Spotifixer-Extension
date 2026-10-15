@@ -18,7 +18,7 @@ test("real captured singing reaches local alignment and later-listen highlightin
   const deadline = Number(process.env.SPOTIFIXER_WORK_DEADLINE || Date.now() / 1000 + 540);
   if (!Number.isFinite(deadline) || deadline <= Date.now() / 1000) throw new Error("Actual-model test deadline has expired");
   const helper = spawn(python, ["-m", "local_sync.server", "--state", state, "--deadline", String(deadline),
-    "--aligner", process.env.SPOTIFIXER_QA_ALIGNER || "indexed"],
+    "--aligner", process.env.SPOTIFIXER_QA_ALIGNER || "auto"],
     { cwd: root, windowsHide: true, stdio: ["ignore", log, log] });
   const context = await chromium.launchPersistentContext("", { channel: "chromium", headless: true,
     ignoreDefaultArgs: ["--mute-audio"], args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`,
@@ -163,7 +163,8 @@ test("real captured singing reaches local alignment and later-listen highlightin
     await player.locator('[data-testid="context-item-info-title"] a').evaluate(link => link.setAttribute("href", "/track/another-version"));
     await expect(player.locator('[aria-current="true"]')).toHaveCount(0);
     await expect.poll(() => worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === "active" || tab.status === "pending")), { timeout: 10000 }).toBe(false);
-    const receipt = JSON.stringify({ passed: true, reusedCache, mode: "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
+    const receipt = JSON.stringify({ passed: true, reusedCache, aligner: process.env.SPOTIFIXER_QA_ALIGNER || "auto",
+      mode: "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
       generatedCache: cacheFile, at: new Date().toISOString() }, null, 2);
     fs.writeFileSync(path.join(state, `browser-receipt-${receiptStamp}.json`), receipt);
     if (!fs.existsSync(path.join(state, "browser-receipt.json"))) fs.writeFileSync(path.join(state, "browser-receipt.json"), receipt);

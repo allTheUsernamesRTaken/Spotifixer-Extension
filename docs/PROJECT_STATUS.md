@@ -13,7 +13,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Active extended work period (19:20 UTC)
+## Active extended work period (19:48 UTC)
 
 Owner renewed work until **20:00 Toronto October 15 / 00:00 UTC October 16**.
 One agent; one heavy job at a time. Caps stay cumulative. Native Goal exists;
@@ -86,12 +86,27 @@ Do not declare completion or reset the extended deadline.
   singing capture -> automatic next track -> indexed model -> cache -> replay
   highlight passed in 38.8 s. QA: local_sync/.state/qa-1792091873734/.
   This controlled test is not proof the corrected clock works on real Spotify.
-- Owned persistent helper NOW exec session 33036, python -m local_sync.server
+- REAL signed-in Edge Fireflies capture now PASSED with v1.2.2. Job
+  local_sync/.state/jobs/ffba1078c056b4171d8fd6eb/: 229.336 received seconds,
+  offset -0.787 s, automatic next-track tail flush, 31.99 s indexed alignment,
+  48/51 lines supported (three abstentions), cache persisted. Audio stays ignored.
+  This is completed-recording syncing, not first-listen prediction.
+- Actual Spotify replay loaded the cache, highlighted line 3 at 0:34, line 7 at
+  0:44, held line 7 while paused, sought to 1:54/line25, resumed to 2:37/line40.
+  Player left paused at 2:37. Source AZLyrics, no provider timestamps entered model.
+  Independent LRCLIB evaluation: 39 exact monotonically matched whole lines of
+  51 predicted / 45 provider lines. Median absolute start difference .193 s,
+  nearest-rank P95 1.113 s, max1.587 s. This is provider agreement, not manually
+  annotated accuracy; unmatched lines are not credited. Receipt in that job:
+  provider-agreement-v1.json; script cached-alignment/provider_agreement.py.
+  Screenshots artifacts/spotify-cache-{live,highlight}-20261015.jpg.
+- Owned persistent helper NOW exec session 7667, python -m local_sync.server
   --deadline 1792108800, default ignored state and localhost port 43128.
-  Old helper session87428/PID12544 stopped before QA; QA helper also cleaned up.
-  User was asked to reload v1.2.2/refresh/open lyrics/start sync again; awaiting
-  action. Saved key unchanged, never printed or inserted in runtime source.
-  Then pause+seek zero, allow metadata/clock to settle, play and monitor receipts.
+  Old helper session33036/PID1324 stopped before archive QA; QA helper cleaned up.
+  User completed reload and capture invocation. Saved key unchanged, never printed
+  or inserted in runtime source. No further user action is currently needed.
+  Caution: Home on Spotify's range input changes DOM but does not commit a seek;
+  use real Previous control or progressbar click. Initial Home attempt was rejected.
 - Matched cumulative v5 baseline completed: Jam01 17.96% coverage/precision,
   34/42 missed, RTF .3012, delivery P95 .441 s/max .970 s. Finite memory5 helps
   versus this matched run (31.76%) but still fails quality; neither integrated.
@@ -99,9 +114,35 @@ Do not declare completion or reset the extended deadline.
 - Owner authorized short local commits. 6071eeb adds local sync/provider fallbacks
   and reproducible experiment code; d10e16e fixes recording clocks/track endings.
   Preserve other dirty work and ignored evidence. No pushes or public rollout.
-- Next independent task: compact lossless pronunciation archive to reduce local
-  model deployment disk/dependency cost, validating byte-identical song subset
-  FSTs before any default change. Not started. Prioritize the live capture retry.
+- Compact lossless pronunciation archive built and verified: all134,547,312 states,
+  207,299 words, 417,256,912 total serving bytes versus ~5.26GB source+index.
+  local_sync/.state/lexicon-archive-v1/, builder cached-alignment/
+  build_pronunciation_archive.cc, reader local_sync/lexicon_archive.py.
+  Three real lyric-set subset FSTs are byte-identical to indexed originals;
+  verification: online-nus/.build/archive-verification-v1/verification.json.
+  Four archive unit tests plus opt-in compiled builder roundtrip/shared-state
+  refusal pass. Actual CSD model run archived-csd-v2 reproduces
+  old QA's L.fst and CTM SHA exactly; 9.53 s, Windows prep peak66,285,568 bytes
+  vs329,936,896 indexed. Linux largest child134332KiB (separate measurement).
+  Archived Fireflies run reproduces the real indexed CTM SHA exactly; Windows
+  prep peak74,285,056 bytes versus334,610,432, child142796KiB separately.
+  Default now auto-selects the prepared archive, with explicit indexed/legacy
+  options retained. Production helper restarted with archived backend, key/cache
+  preserved. No model job remains. Reader checks index/core and per-block CRC.
+- Fresh archive QA caught an empty-tail/full-final-packet acknowledgement race:
+  qa-1792093233927/ kept capture but never called finish. Interrupted safely;
+  all owned test descendants stopped. Boundary now waits for existing drain even
+  with zero tail bytes. Regression verified red on old code, green with fix.
+  New actual-model/default-archive auto-next roundtrip passed43.1s, QA
+  local_sync/.state/qa-1792093430366/. Full suite57passed/2opt-ins skipped.
+  Paused-to-playing unchanged range value no longer jumps backward1s; focused
+  animated-clock regression passes. These fixes are v1.2.3, commit0a07750.
+- Short local commits so far: 6071eeb, d10e16e, b9d6d7d, 0a07750. Archive/evidence
+  checkpoint follows. No competing writer or GPU job. Next independent work:
+  measure alignment-risk signals using acoustic per-frame likelihoods; the
+  installed Kaldi aligner exposes --write-per-frame-acoustic-loglikes. Current
+  structural support checks are not calibrated confidence. Keep research separate
+  until a measured quality improvement justifies changing predictions.
 - Edge extensions internal page is blocked by browser-tool URL policy; no bypass
   attempted. User completed reload. Spotify site interaction is available.
 - Downloads still ~2 GiB. New index adds ~1 GiB output; free C: ~38.4 GiB at 18:53.

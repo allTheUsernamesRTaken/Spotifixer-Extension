@@ -16,11 +16,11 @@ import subprocess
 import time
 from .core import ROOT,atomic
 from .convert import model_tokens,VOCABULARY
-from .fst_index import IndexedLexicon
 
 HERE=Path(__file__).resolve().parent
 VENDOR=VOCABULARY.parents[2]
 INDEX=ROOT/'experiments/online-nus/.build/lexicon-index'
+ARCHIVE=ROOT/'local_sync/.state/lexicon-archive-v1'
 
 
 def sha(path):
@@ -33,15 +33,15 @@ def linux(path):
     return '/mnt/'+value[0].lower()+value[2:]
 
 
-def run(config,output,deadline,index=INDEX):
+def run(config,output,deadline,index=INDEX,archive=None):
     config,output,index=Path(config),Path(output),Path(index)
     output.mkdir(parents=True,exist_ok=False)
     snapshot=output/'source';snapshot.mkdir()
-    for name in ['fast_nus.py','fast_nus.sh','launch_fast_nus.sh','fst_index.py','convert.py','core.py']:
+    for name in ['fast_nus.py','fast_nus.sh','launch_fast_nus.sh','fst_index.py','lexicon_archive.py','convert.py','core.py']:
         shutil.copyfile(HERE/name,snapshot/name)
     shutil.copyfile(config,output/'config.json')
     meta={'status':'preparing','started_at':datetime.now(timezone.utc).isoformat(),'pid':os.getpid(),
-          'mode':'completed recording / offline NUS with exact indexed lexicon',
+          'mode':'completed recording / offline NUS with exact '+('archived' if archive else 'indexed')+' lexicon',
           'deadline_epoch':deadline,'source_sha256':{p.name:sha(p) for p in snapshot.iterdir()}}
     atomic(output/'run.json',meta)
     began=time.perf_counter()
@@ -76,7 +76,12 @@ def run(config,output,deadline,index=INDEX):
                              'prepared_audio_sha256':sha(directory/'audio.wav'),'normalized_word_count':len(words)})
         (output/'wav.scp').write_text('\n'.join(wave_rows)+'\n',encoding='utf-8',newline='\n')
         (output/'text.int').write_text('\n'.join(text_rows)+'\n',encoding='ascii',newline='\n')
-        reader=IndexedLexicon(VOCABULARY.with_name('L.fst'),index)
+        if archive:
+            from .lexicon_archive import ArchivedLexicon
+            reader=ArchivedLexicon(archive)
+        else:
+            from .fst_index import IndexedLexicon
+            reader=IndexedLexicon(VOCABULARY.with_name('L.fst'),index)
         try:meta['lexicon']=reader.extract(all_ids,output/'L.fst',deadline=deadline)
         finally:reader.close()
         meta.update(inputs=receipts,prepared_seconds=time.perf_counter()-began,
@@ -114,7 +119,7 @@ def run(config,output,deadline,index=INDEX):
     return meta
 
 
-def align(session,deadline=None):
+def align(session,deadline=None,archive=None):
     """Manager adapter: same strict display-text/word checks as the old helper."""
     from .convert import convert_ctm
     period_end=min(deadline or time.time()+1800,time.time()+1800)
@@ -127,7 +132,7 @@ def align(session,deadline=None):
     sys.path.insert(0,str(ROOT/'experiments/streaming-alignment'))
     from recovery import process_lock
     with process_lock(ROOT/'experiments/cached-alignment/results/legacy.lock'):
-        run(config,output,period_end)
+        run(config,output,period_end,archive=archive)
     rows=[row.split() for row in (output/'ctm').read_text().splitlines()]
     words=[{'start':float(row[2]),'end':float(row[2])+float(row[3]),'word':row[4]} for row in rows]
     lines=[line.strip() for line in (output/'inputs/capture/lyrics.txt').read_text(encoding='utf-8').splitlines() if line.strip()]
@@ -140,12 +145,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--config',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--deadline',type=float,required=True);p.add_argument('--index',type=Path,default=INDEX)
+    p.add_argument('--archive',type=Path)
     args=p.parse_args()
     import sys
     sys.path.insert(0,str(ROOT/'experiments/streaming-alignment'))
     from recovery import process_lock
     with process_lock(ROOT/'experiments/cached-alignment/results/legacy.lock'):
-        run(args.config,args.output,args.deadline,args.index)
+        run(args.config,args.output,args.deadline,args.index,args.archive)
 
 
 if __name__=='__main__':main()

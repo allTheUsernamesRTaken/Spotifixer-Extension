@@ -110,11 +110,18 @@ def main():
     parser.add_argument("--port",type=int,default=43128)
     parser.add_argument("--state",type=Path,default=STATE)
     parser.add_argument("--deadline",type=float)
-    parser.add_argument("--aligner",choices=("indexed","legacy"),default="indexed")
+    parser.add_argument("--aligner",choices=("auto","archived","indexed","legacy"),default="auto")
     args = parser.parse_args()
-    if args.aligner == "indexed":
-        from .fast_nus import align,INDEX
-        if not (INDEX/"index.json").is_file():
+    if args.aligner == "auto":
+        from .fast_nus import ARCHIVE
+        args.aligner = "archived" if (ARCHIVE/"archive.json").is_file() else "indexed"
+    if args.aligner in ("indexed","archived"):
+        from .fast_nus import align,INDEX,ARCHIVE
+        if args.aligner == "archived":
+            if not (ARCHIVE/"archive.json").is_file():
+                parser.error("Prepare the lossless pronunciation archive first; see local_sync/README.md.")
+            align = partial(align,archive=ARCHIVE)
+        elif not (INDEX/"index.json").is_file():
             parser.error("Prepare the local pronunciation index first; see local_sync/README.md. Use --aligner legacy only for the older high-memory pipeline.")
     else:
         from .legacy import align

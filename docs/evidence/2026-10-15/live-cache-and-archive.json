@@ -1,0 +1,105 @@
+{
+  "date": "2026-10-15",
+  "deadline_utc": "2026-10-16T00:00:00Z",
+  "extension_version": "1.2.2",
+  "mode": "real signed-in Edge Spotify capture; completed recording; local inference; cached replay",
+  "first_listen_remains_plain": true,
+  "live": {
+    "song": "Fireflies",
+    "artist": "Owl City",
+    "lyrics_source": "AZLyrics plain text",
+    "job": "local_sync\\.state\\jobs\\ffba1078c056b4171d8fd6eb",
+    "capture": {
+      "samples": 3669376,
+      "sample_rate": 16000,
+      "position_offset": -0.787,
+      "last_position": 228.347,
+      "status": "ready_to_align",
+      "pcm_sha256": "31dc82577a710a1e91a77a226bb7968abb6738fc6dd563a1effb12a0ee49c9f7"
+    },
+    "alignment": {
+      "pipeline_seconds": 31.993461899997783,
+      "ctm_sha256": "c1cd9aa54aca2652129a9a322846c54c5f8b9bf45c698135e3f95121aefea289",
+      "peak_child_rss_kib": 142648,
+      "preparation_process_peak_working_set_bytes": 334610432
+    },
+    "supported_lines": 48,
+    "supplied_lines": 51,
+    "observed_ui": [
+      {
+        "position": "0:34",
+        "line_index": 3
+      },
+      {
+        "position": "0:44",
+        "line_index": 7,
+        "paused_holds": true
+      },
+      {
+        "position": "1:54",
+        "line_index": 25,
+        "progressbar_seek": true
+      },
+      {
+        "position": "2:37",
+        "line_index": 40,
+        "resumed_then_paused": true
+      }
+    ],
+    "limitations": [
+      "DOM clock jitter",
+      "brief resume transient observed",
+      "not manual ground-truth evaluation"
+    ]
+  },
+  "provider_agreement": {
+    "mode": "independent provider start-time agreement; not manual ground truth",
+    "matching": "monotonic exact normalized whole lines; unmatched lines not scored as correct",
+    "provider_id": 3653309,
+    "prediction_lines": 51,
+    "provider_lines": 45,
+    "matched_lines": 39,
+    "matched_timed_lines": 39,
+    "absolute_start_delta_seconds": {
+      "median": 0.1930000000000014,
+      "p95_nearest_rank": 1.1129999999999995,
+      "max": 1.5870000000000175
+    }
+  },
+  "archive": {
+    "files": {
+      "core.bin": {
+        "bytes": 72,
+        "sha256": "2878738dedc09d83b248b4ce433fc9bb2d9c8add4a7156766adf2912abb0c59d"
+      },
+      "words.idx": {
+        "bytes": 4975176,
+        "sha256": "a86a2970003b6b69ca80df42bf08b0c11d1e118209b4b531373125d7fc0e050a"
+      },
+      "lexicon.bin": {
+        "bytes": 412281664,
+        "sha256": "aa2fe67a3e095b2957325b76da566fa17bac893dfb90ceb498a3ba65c84827a0"
+      }
+    },
+    "words": 207299,
+    "source_states": 134547312,
+    "source_sha256": "9d4fe20604d1535f943716befde049b0d7f09c66e39d6c6d692833f2030be9cc",
+    "index_sha256": "a870c63ecab63105e23fc6aeb924b92db734bb2f380ef90e11e88dff44bc8d2d",
+    "builder_sha256": "93e9da7abf3afd5d7ee30dcb2a22f49585f20c6c98eaf6827a1ff93b02feb9a8",
+    "real_subset_verification": "experiments/online-nus/.build/archive-verification-v1/verification.json",
+    "captured_csd_ctm_identical": true,
+    "captured_fireflies_ctm_identical": true,
+    "fireflies_run": {
+      "pipeline_seconds": 23.019171499996446,
+      "ctm_sha256": "c1cd9aa54aca2652129a9a322846c54c5f8b9bf45c698135e3f95121aefea289",
+      "peak_child_rss_kib": 142796,
+      "preparation_process_peak_working_set_bytes": 74285056
+    },
+    "csd_run": {
+      "pipeline_seconds": 9.532762900002126,
+      "ctm_sha256": "a99015b25e42bc0c9668927a2c34f30f816b7981bf473729e1b386339f47d701",
+      "peak_child_rss_kib": 134332,
+      "preparation_process_peak_working_set_bytes": 66285568
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Local lyric sync — October 15 work period
 
-**Broad Goal unfinished.** Spotifixer 1.2.0 now has a working local timestamp
+**Broad Goal unfinished.** Spotifixer 1.2.3 now has a working local timestamp
 learning/cache feature. First listens remain plain; reliable first-listen sync
 has not met the gate. The owner extended this period to **00:00 UTC October 16 /
 20:00 Toronto October 15**, superseding the original eight-hour deadline.
@@ -30,11 +30,36 @@ ML-generated timings. Lyrics.com remains supported; AZLyrics raw HTML is the new
 fallback when it fails. The public Lyrics.com Fireflies page explicitly lacked
 lyrics. Direct HTTP and normal Edge returned AZLyrics lyrics. A headless extension
 fetch redirected to b.azlyrics.com and failed; that opt-in network check remains
-a recorded failure. No access restriction was bypassed. The live Edge display
-does not yet establish tab capture, generated timings or synchronized playback.
+a recorded failure. No access restriction was bypassed.
 
-Current default browser suite: **54 passed**, two opt-in checks skipped. The
-12 helper tests also pass. Frozen older evidence below remains historical.
+Real signed-in Edge Fireflies capture subsequently completed through automatic
+next-track playback. Its 229.336 received seconds produced 48 supported timings
+among 51 supplied lines after 31.99 s local computation. Cached replay highlighted
+the current line, held on pause and followed an actual progressbar seek/resume.
+Independent LRCLIB timing comparison matched 39 complete lines monotonically:
+median absolute start difference .193 s, nearest-rank P95 1.113 s, max1.587 s.
+Unmatched lines remain unscored. This is provider agreement, not manual accuracy;
+provider timestamps never entered inference. Audio and detailed receipts stay local.
+
+The lossless pronunciation archive replaces 5.26 GB of source/index serving files
+with 417 MB. Three real song-set subsets have identical FST hashes. Actual CSD and
+Fireflies model runs reproduce the indexed CTM hashes exactly. Fireflies archive
+preparation used 74.3 MB peak Windows working set versus 334.6 MB indexed; the
+largest Linux child was 142796 KiB (separate, not aggregate memory). Originals
+remain preserved; this changes storage/preparation, not model quality.
+
+A fresh automatic-next-track test exposed an empty-tail race after a full final
+packet. Its acknowledgement now finishes before track-epoch replacement, even
+when the worklet has no partial tail. The focused regression fails on the old
+code and passes with the fix. The failed QA recording is preserved. A fresh
+actual-model/default-archive roundtrip then passed in 43.1 s. A resume-clock fix
+also prevents the unchanged paused range value from briefly jumping back 1 s.
+
+Current default browser suite: **57 passed**, two opt-in checks skipped. Eighteen
+helper unit tests pass; the opt-in compiled archive builder also passes its
+roundtrip/shared-state-refusal test (19 helper tests including that opt-in).
+Compact receipt: docs/evidence/2026-10-15/live-cache-and-archive.json.
+Frozen older evidence below remains historical.
 
 The extension captures only rendered tab audio received so far. An authenticated
 loopback helper generates timestamps after an uninterrupted playthrough; later

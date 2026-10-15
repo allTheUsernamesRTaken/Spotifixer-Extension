@@ -1,6 +1,6 @@
 # Local timestamp learning (development preview)
 
-Spotifixer 1.2.2 can record the selected Spotify tab locally and generate lyric
+Spotifixer 1.2.3 can record the selected Spotify tab locally and generate lyric
 timestamps for later listens. **The first listen still displays plain lyrics.**
 This does not obtain future Spotify audio. No audio is uploaded and no paid API
 is used. Current timestamps are estimates, with occasional alignment errors.
@@ -17,9 +17,11 @@ Get-Content local_sync/.state/helper-key.txt
 The existing local installation needs its Python environment, FFmpeg, WSL
 Ubuntu-24.04, Singularity and the released NUS AutoLyrixAlign bundle under
 `experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign`. The helper never
-downloads these automatically. The default indexed backend reads only the
-original pronunciations needed for a song. Its state index is already prepared
-in this checkout. A fresh setup builds the ~1 GiB index once:
+downloads these automatically. The default selects the prepared lossless archive
+when present, otherwise the indexed backend. Both retain the original
+pronunciations needed for a song; `--aligner archived` / `--aligner indexed`
+select them explicitly. Their assets are already prepared in this checkout.
+A fresh setup builds the ~1 GiB index once:
 
 ```powershell
 & experiments/lyrics-alignment/.venv/Scripts/python.exe -m local_sync.fst_index --source experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign/data/lang_asru_PHON_final_mirex/L.fst --index experiments/online-nus/.build/lexicon-index --deadline ([DateTimeOffset]::UtcNow.AddMinutes(10).ToUnixTimeSeconds())
@@ -30,6 +32,28 @@ can resume with `--resume`. Measured setup took 8.65 s with cached source files.
 The older high-memory pipeline is available explicitly with `--aligner legacy`.
 This preview still targets the current Windows checkout rather than a one-click
 installation for other users.
+
+The optional serving archive replaces the 4.18 GB pronunciation FST and 1.08 GB
+offset index with 417 MB of independently compressed word subgraphs. It uses the
+Python standard library and preserves all 207,299 words and original float32
+weights. The archive builder refuses shared cross-word states rather than
+approximating them. Original assets remain preserved for reproduction.
+
+To prepare it in a fresh checkout, first compile
+`experiments/cached-alignment/build_pronunciation_archive.cc` in WSL with
+`g++ -O2 -std=c++17 -lz` (put `-lz` after the source argument), then run:
+
+```powershell
+& experiments/lyrics-alignment/.venv/Scripts/python.exe -m local_sync.pack_lexicon --source experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign/data/lang_asru_PHON_final_mirex/L.fst --index experiments/online-nus/.build/lexicon-index --output local_sync/.state/lexicon-archive-v1 --builder experiments/online-nus/.build/pack-lexicon-v1 --deadline ([DateTimeOffset]::UtcNow.AddMinutes(10).ToUnixTimeSeconds())
+```
+
+Preparation verifies source/index hashes and records archive hashes. Complete
+outputs are never overwritten. Readers verify the small index/core and each
+decompressed word block before use. Three real multi-song subsets reproduce
+the indexed FST bytes exactly; a captured CSD model run reproduces the CTM SHA
+exactly. Preparation peak working set fell from 330 MB to 66 MB on that same
+recording, with Linux child memory measured separately. This is a storage and
+memory improvement without a model-quality change.
 
 Reload the unpacked extension in Chrome or Edge (Chrome 116+). The new permissions
 enable explicit tab capture, its offscreen audio document, local settings and
@@ -112,7 +136,15 @@ need a restart if metadata/lyrics arrive after the start of the track.
 - Real Chromium tab capture of a CSD singing recording has reached the local
   NUS aligner and produced a cache. Saved-cache replay has exercised highlighting,
   pause/seek, stop/restart and helper-failure capture release. The harness uses
-  controlled Spotify-shaped markup; signed-in Spotify remains to be verified.
+  controlled Spotify-shaped markup.
+- Signed-in Edge also completed a real Fireflies recording through automatic
+  track advance, 31.99 s local alignment, cache and replay. Highlighting followed
+  pause, actual progressbar seek and resume. Of 51 supplied lines, 48 received
+  supported timings. This demonstrates the live integration, not general accuracy.
+- Independent LRCLIB timings agree with 39 exactly matched whole lines: median
+  absolute start difference .193 s, nearest-rank P95 1.113 s, max1.587 s. The
+  other lines are unmatched/unscored; these provider timings are not manual
+  annotations and never entered inference. See `provider_agreement.py`.
 
 Versioned receipts are in ignored
 `experiments/cached-alignment/results/{nus-eight-v1,nus-fresh-v1}/normalized-v2/`.
