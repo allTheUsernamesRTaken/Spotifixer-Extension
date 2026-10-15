@@ -1,0 +1,1216 @@
+{
+  "generated_at": "2026-10-15T09:08:36.856163+00:00",
+  "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+  "batches": [
+    {
+      "batch": "development-final",
+      "source_sha256": "56c6e8b4aff2cda22fbbe7e7b0fbab6f9927d8fd1b650498db23eb0cc257dc31",
+      "summary": {
+        "generated_at": "2026-10-15T08:56:10.694087+00:00",
+        "batch": "development-final",
+        "songs": [
+          {
+            "id": "jam01-w10",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "ac1b8e0d13722903e3dc4f106f6107f417df6b36225747c112853a621c747fd3",
+                "lyrics": "81036d1c46ecf7be91f14a53e165b540f5960f135868a3710a719aa0a476d2af",
+                "reference": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 242.55691609977325,
+              "line_count": 42,
+              "sung_seconds": 153.18747711150004,
+              "correct_seconds": 1.349848446003577,
+              "predicted_sung_seconds": 5.068436434699123,
+              "abstained_sung_seconds": 148.1190406768009,
+              "correct_line_coverage": 0.008811741478195814,
+              "accuracy_when_predicting": 0.2663244303040584,
+              "sung_abstention_rate": 0.9669135067025746,
+              "stable_acquisition_delay_seconds": {
+                "count": 1,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "unacquired_lines": 41,
+              "inference_seconds": {
+                "count": 122,
+                "p50": 0.2791699499994138,
+                "p95": 3.0613193999997748,
+                "max": 5.939461800000572
+              },
+              "end_to_end_seconds": {
+                "count": 122,
+                "p50": 0.31426879999708035,
+                "p95": 6.91596909999862,
+                "max": 12.59750079999867
+              },
+              "queue_seconds": {
+                "count": 122,
+                "p50": 0.0,
+                "p95": 4.91596909999862,
+                "max": 10.59750079999867
+              },
+              "real_time_factor": 0.35964980550814984,
+              "service_seconds": 87.23554769994007,
+              "events": 122,
+              "event_abstentions": 119,
+              "inference_errors": 0,
+              "incorrect_jumps": 1,
+              "revisions": 0,
+              "boundary_emission_coverage": 0.07142857142857142,
+              "first_emitted_boundary_error_seconds": {
+                "count": 3,
+                "p50": 1.2667506408999998,
+                "p95": 3.0359878539999983,
+                "max": 3.0359878539999983
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 3,
+                "p50": 1.2667506408999998,
+                "p95": 3.0359878539999983,
+                "max": 3.0359878539999983
+              },
+              "nonsung_seconds": 89.36943898827322,
+              "predicted_nonsung_seconds": 0.5960769653,
+              "nonsung_prediction_rate": 0.0066698076215764915,
+              "first_prediction_available_at": 42.42578719999801
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.7067540999996709,
+              "zero_audio_warmup_seconds": 2.5459580999995524,
+              "processing_wall_seconds": 87.67413400000078,
+              "peak_gpu_allocated_bytes": 513877504,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          },
+          {
+            "id": "jam02-w10",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "87f1a299408fafd083da9df374729a39624504d4c08f543a8072f80cc8fa7edd",
+                "lyrics": "a4c7cf5aea7328829222e1ccd6e81b83c78a0c541d65fcf847750e033e45b445",
+                "reference": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 216.55523809523808,
+              "line_count": 72,
+              "sung_seconds": 143.25390625040004,
+              "correct_seconds": 15.340065092800508,
+              "predicted_sung_seconds": 73.71356892510616,
+              "abstained_sung_seconds": 69.54033732529386,
+              "correct_line_coverage": 0.10708304921184424,
+              "accuracy_when_predicting": 0.20810368181177324,
+              "sung_abstention_rate": 0.48543414379040484,
+              "stable_acquisition_delay_seconds": {
+                "count": 4,
+                "p50": 1.626311295497917,
+                "p95": 2.00454008370178,
+                "max": 2.00454008370178
+              },
+              "unacquired_lines": 68,
+              "inference_seconds": {
+                "count": 109,
+                "p50": 0.4677542000026733,
+                "p95": 0.816349499997159,
+                "max": 3.4584899000001315
+              },
+              "end_to_end_seconds": {
+                "count": 109,
+                "p50": 0.48849470000277506,
+                "p95": 1.3782548000017414,
+                "max": 3.465016399997694
+              },
+              "queue_seconds": {
+                "count": 109,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 1.465016399997694
+              },
+              "real_time_factor": 0.2697661599593231,
+              "service_seconds": 58.4192750000293,
+              "events": 109,
+              "event_abstentions": 55,
+              "inference_errors": 0,
+              "incorrect_jumps": 9,
+              "revisions": 10,
+              "boundary_emission_coverage": 0.4444444444444444,
+              "first_emitted_boundary_error_seconds": {
+                "count": 32,
+                "p50": 0.3647827148000147,
+                "p95": 30.04649841310001,
+                "max": 30.135715942399997
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 32,
+                "p50": 0.35819290164999984,
+                "p95": 30.04649841310001,
+                "max": 30.135715942399997
+              },
+              "nonsung_seconds": 74.27246221593805,
+              "predicted_nonsung_seconds": 34.36363848919841,
+              "nonsung_prediction_rate": 0.46266997840047847,
+              "first_prediction_available_at": 12.27630770000178
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.7275776000024052,
+              "zero_audio_warmup_seconds": 2.6134749000011652,
+              "processing_wall_seconds": 58.8345382999978,
+              "peak_gpu_allocated_bytes": 513877504,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          },
+          {
+            "id": "jam01-w20",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "bf716a831780bee5d4cef590e9a67f39498c45f5717adf00d56064d8d683bc0e",
+              "input_hashes": {
+                "audio": "ac1b8e0d13722903e3dc4f106f6107f417df6b36225747c112853a621c747fd3",
+                "lyrics": "81036d1c46ecf7be91f14a53e165b540f5960f135868a3710a719aa0a476d2af",
+                "reference": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 242.55691609977325,
+              "line_count": 42,
+              "sung_seconds": 153.18747711150004,
+              "correct_seconds": 0.0,
+              "predicted_sung_seconds": 1.4556931999977678,
+              "abstained_sung_seconds": 151.73178391150228,
+              "correct_line_coverage": 0.0,
+              "accuracy_when_predicting": 0.0,
+              "sung_abstention_rate": 0.9904973093920842,
+              "stable_acquisition_delay_seconds": {
+                "count": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "unacquired_lines": 42,
+              "inference_seconds": {
+                "count": 122,
+                "p50": 0.560119299998405,
+                "p95": 3.357472899999266,
+                "max": 7.209902900001907
+              },
+              "end_to_end_seconds": {
+                "count": 122,
+                "p50": 0.7274380000017118,
+                "p95": 20.50583460001144,
+                "max": 24.489125300013256
+              },
+              "queue_seconds": {
+                "count": 122,
+                "p50": 0.0,
+                "p95": 18.50583460001144,
+                "max": 22.489125300013256
+              },
+              "real_time_factor": 0.5329356044699743,
+              "service_seconds": 129.26721670000552,
+              "events": 122,
+              "event_abstentions": 121,
+              "inference_errors": 0,
+              "incorrect_jumps": 0,
+              "revisions": 0,
+              "boundary_emission_coverage": 0.023809523809523808,
+              "first_emitted_boundary_error_seconds": {
+                "count": 1,
+                "p50": 47.64905731200001,
+                "p95": 47.64905731200001,
+                "max": 47.64905731200001
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 1,
+                "p50": 47.64905731200001,
+                "p95": 47.64905731200001,
+                "max": 47.64905731200001
+              },
+              "nonsung_seconds": 89.36943898827322,
+              "predicted_nonsung_seconds": 0.0,
+              "nonsung_prediction_rate": 0.0,
+              "first_prediction_available_at": 136.64742720000504
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.7150045999987924,
+              "zero_audio_warmup_seconds": 2.565904300001421,
+              "processing_wall_seconds": 129.78306429999793,
+              "peak_gpu_allocated_bytes": 564735488,
+              "peak_gpu_reserved_bytes": 704643072
+            }
+          },
+          {
+            "id": "jam02-w20",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "bf716a831780bee5d4cef590e9a67f39498c45f5717adf00d56064d8d683bc0e",
+              "input_hashes": {
+                "audio": "87f1a299408fafd083da9df374729a39624504d4c08f543a8072f80cc8fa7edd",
+                "lyrics": "a4c7cf5aea7328829222e1ccd6e81b83c78a0c541d65fcf847750e033e45b445",
+                "reference": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 216.55523809523808,
+              "line_count": 72,
+              "sung_seconds": 143.25390625040004,
+              "correct_seconds": 10.341723692296597,
+              "predicted_sung_seconds": 100.03532987940154,
+              "abstained_sung_seconds": 43.21857637099848,
+              "correct_line_coverage": 0.07219156505386894,
+              "accuracy_when_predicting": 0.10338071264186514,
+              "sung_abstention_rate": 0.30169213183935634,
+              "stable_acquisition_delay_seconds": {
+                "count": 3,
+                "p50": 1.7067080924015485,
+                "p95": 3.367913525102793,
+                "max": 3.367913525102793
+              },
+              "unacquired_lines": 69,
+              "inference_seconds": {
+                "count": 109,
+                "p50": 0.8592618000002403,
+                "p95": 1.3942075999984809,
+                "max": 3.347631700002239
+              },
+              "end_to_end_seconds": {
+                "count": 109,
+                "p50": 0.8763418000016827,
+                "p95": 1.6105008000013186,
+                "max": 3.355337300003157
+              },
+              "queue_seconds": {
+                "count": 109,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 1.355337300003157
+              },
+              "real_time_factor": 0.44937383438931844,
+              "service_seconds": 97.31425769994894,
+              "events": 109,
+              "event_abstentions": 36,
+              "inference_errors": 0,
+              "incorrect_jumps": 14,
+              "revisions": 12,
+              "boundary_emission_coverage": 0.5416666666666666,
+              "first_emitted_boundary_error_seconds": {
+                "count": 39,
+                "p50": 0.28067321780000043,
+                "p95": 2.7728280640000094,
+                "max": 15.245047607399982
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 39,
+                "p50": 0.3582823180999952,
+                "p95": 16.061696167000008,
+                "max": 17.045047607399994
+              },
+              "nonsung_seconds": 74.27246221593805,
+              "predicted_nonsung_seconds": 42.88516314700078,
+              "nonsung_prediction_rate": 0.5774032779782827,
+              "first_prediction_available_at": 15.355337300003157
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.749776100001327,
+              "zero_audio_warmup_seconds": 2.5952543999992486,
+              "processing_wall_seconds": 97.89644810000027,
+              "peak_gpu_allocated_bytes": 523467776,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          },
+          {
+            "id": "jam01-w30",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "e23c135d48de37e075ab6a00268a45dcc82135f818e568faf2085374572f89a4",
+              "input_hashes": {
+                "audio": "ac1b8e0d13722903e3dc4f106f6107f417df6b36225747c112853a621c747fd3",
+                "lyrics": "81036d1c46ecf7be91f14a53e165b540f5960f135868a3710a719aa0a476d2af",
+                "reference": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 242.55691609977325,
+              "line_count": 42,
+              "sung_seconds": 153.18747711150004,
+              "correct_seconds": 0.0,
+              "predicted_sung_seconds": 2.084972899996501,
+              "abstained_sung_seconds": 151.10250421150354,
+              "correct_line_coverage": 0.0,
+              "accuracy_when_predicting": 0.0,
+              "sung_abstention_rate": 0.9863894037599502,
+              "stable_acquisition_delay_seconds": {
+                "count": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "unacquired_lines": 42,
+              "inference_seconds": {
+                "count": 122,
+                "p50": 0.9617517500009853,
+                "p95": 3.53882159999921,
+                "max": 3.7298295000000508
+              },
+              "end_to_end_seconds": {
+                "count": 122,
+                "p50": 1.1556090999984008,
+                "p95": 22.37448669999867,
+                "max": 25.25610360000428
+              },
+              "queue_seconds": {
+                "count": 122,
+                "p50": 0.0,
+                "p95": 20.37448669999867,
+                "max": 23.25610360000428
+              },
+              "real_time_factor": 0.6748389723617011,
+              "service_seconds": 163.68685999999434,
+              "events": 122,
+              "event_abstentions": 121,
+              "inference_errors": 0,
+              "incorrect_jumps": 0,
+              "revisions": 0,
+              "boundary_emission_coverage": 0.023809523809523808,
+              "first_emitted_boundary_error_seconds": {
+                "count": 1,
+                "p50": 0.3509426880000035,
+                "p95": 0.3509426880000035,
+                "max": 0.3509426880000035
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 1,
+                "p50": 0.3509426880000035,
+                "p95": 0.3509426880000035,
+                "max": 0.3509426880000035
+              },
+              "nonsung_seconds": 89.36943898827322,
+              "predicted_nonsung_seconds": 0.0,
+              "nonsung_prediction_rate": 0.0,
+              "first_prediction_available_at": 89.15134459999899
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.7134019000004628,
+              "zero_audio_warmup_seconds": 2.482030700000905,
+              "processing_wall_seconds": 164.25124940000023,
+              "peak_gpu_allocated_bytes": 617747968,
+              "peak_gpu_reserved_bytes": 784334848
+            }
+          },
+          {
+            "id": "jam02-w30",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "e23c135d48de37e075ab6a00268a45dcc82135f818e568faf2085374572f89a4",
+              "input_hashes": {
+                "audio": "87f1a299408fafd083da9df374729a39624504d4c08f543a8072f80cc8fa7edd",
+                "lyrics": "a4c7cf5aea7328829222e1ccd6e81b83c78a0c541d65fcf847750e033e45b445",
+                "reference": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 216.55523809523808,
+              "line_count": 72,
+              "sung_seconds": 143.25390625040004,
+              "correct_seconds": 1.431420193500088,
+              "predicted_sung_seconds": 55.895148520864,
+              "abstained_sung_seconds": 87.35875772953602,
+              "correct_line_coverage": 0.009992189609112951,
+              "accuracy_when_predicting": 0.025609023884528754,
+              "sung_abstention_rate": 0.6098176309191714,
+              "stable_acquisition_delay_seconds": {
+                "count": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "unacquired_lines": 72,
+              "inference_seconds": {
+                "count": 109,
+                "p50": 1.3346708999997645,
+                "p95": 2.8011346999992384,
+                "max": 5.003210200000467
+              },
+              "end_to_end_seconds": {
+                "count": 109,
+                "p50": 1.3813601999972889,
+                "p95": 4.246115399997507,
+                "max": 5.070080199991935
+              },
+              "queue_seconds": {
+                "count": 109,
+                "p50": 0.0,
+                "p95": 2.2461153999975068,
+                "max": 3.070080199991935
+              },
+              "real_time_factor": 0.6933985722105173,
+              "service_seconds": 150.1590928999467,
+              "events": 109,
+              "event_abstentions": 65,
+              "inference_errors": 0,
+              "incorrect_jumps": 13,
+              "revisions": 6,
+              "boundary_emission_coverage": 0.3611111111111111,
+              "first_emitted_boundary_error_seconds": {
+                "count": 26,
+                "p50": 0.26919250484999857,
+                "p95": 0.8795153809000027,
+                "max": 0.9120106505999992
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 26,
+                "p50": 0.3316996765000013,
+                "p95": 30.821696167,
+                "max": 40.91790466310002
+              },
+              "nonsung_seconds": 74.27246221593805,
+              "predicted_nonsung_seconds": 22.33751047090389,
+              "nonsung_prediction_rate": 0.30075090827015166,
+              "first_prediction_available_at": 15.488897999999608
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.8073863999998139,
+              "zero_audio_warmup_seconds": 2.81163149999702,
+              "processing_wall_seconds": 150.5121220000001,
+              "peak_gpu_allocated_bytes": 523467776,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          }
+        ]
+      }
+    },
+    {
+      "batch": "evaluation",
+      "source_sha256": "576c84cfed1a50c84418dd6fbcb78513d527afd4e76c948a9719f952021e54ca",
+      "summary": {
+        "generated_at": "2026-10-15T09:06:54.672103+00:00",
+        "batch": "evaluation",
+        "songs": [
+          {
+            "id": "eval01",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "58a21506efe9c537d6c80979108277e0c01a4561d5fcb724878498db56780072",
+                "lyrics": "ae77ccb47c95198d579c5d8316ea16c22e3faafda711294dba89b52b740d4c04",
+                "reference": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 221.97845804988663,
+              "line_count": 37,
+              "sung_seconds": 124.69928550699996,
+              "correct_seconds": 4.332426500309417,
+              "predicted_sung_seconds": 23.812456114709356,
+              "abstained_sung_seconds": 100.8868293922906,
+              "correct_line_coverage": 0.034742993776545876,
+              "accuracy_when_predicting": 0.18193950592241528,
+              "sung_abstention_rate": 0.809040957870022,
+              "stable_acquisition_delay_seconds": {
+                "count": 1,
+                "p50": 2.5804318749009525,
+                "p95": 2.5804318749009525,
+                "max": 2.5804318749009525
+              },
+              "unacquired_lines": 36,
+              "inference_seconds": {
+                "count": 111,
+                "p50": 0.43213380000088364,
+                "p95": 3.6843141999997897,
+                "max": 4.547385099998792
+              },
+              "end_to_end_seconds": {
+                "count": 111,
+                "p50": 0.45732009999846923,
+                "p95": 7.543433700004243,
+                "max": 11.054729300001782
+              },
+              "queue_seconds": {
+                "count": 111,
+                "p50": 0.0,
+                "p95": 5.543433700004243,
+                "max": 9.054729300001782
+              },
+              "real_time_factor": 0.3762447146165736,
+              "service_seconds": 83.51822160000665,
+              "events": 111,
+              "event_abstentions": 88,
+              "inference_errors": 0,
+              "incorrect_jumps": 6,
+              "revisions": 2,
+              "boundary_emission_coverage": 0.2972972972972973,
+              "first_emitted_boundary_error_seconds": {
+                "count": 11,
+                "p50": 0.42870506290000066,
+                "p95": 54.83663787840001,
+                "max": 54.83663787840001
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 11,
+                "p50": 0.42870506290000066,
+                "p95": 54.83663787840001,
+                "max": 54.83663787840001
+              },
+              "nonsung_seconds": 97.27917254288667,
+              "predicted_nonsung_seconds": 13.446713485296051,
+              "nonsung_prediction_rate": 0.13822808247436427,
+              "first_prediction_available_at": 25.936614199999894
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.803335500000685,
+              "zero_audio_warmup_seconds": 2.871237999999721,
+              "processing_wall_seconds": 83.79635470000358,
+              "peak_gpu_allocated_bytes": 513877504,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          },
+          {
+            "id": "eval02",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "e63ff0aab75b566caae8361d0906eb5acab79e06222fc005a0188034aec614ba",
+                "lyrics": "172c9734c613c16d5d1ab797d59bb2c037cb84bd86f382b49cd377b5ade2ca10",
+                "reference": "e6ef88d1607ce1bbd034589083ec72d428aa2c2d914fe6f3a34b6e8a49cdded5"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 240.56163265306122,
+              "line_count": 42,
+              "sung_seconds": 180.22526359560004,
+              "correct_seconds": 71.43025944189688,
+              "predicted_sung_seconds": 126.99734723679359,
+              "abstained_sung_seconds": 53.22791635880644,
+              "correct_line_coverage": 0.396338770807273,
+              "accuracy_when_predicting": 0.562454736229342,
+              "sung_abstention_rate": 0.29534103763744435,
+              "stable_acquisition_delay_seconds": {
+                "count": 26,
+                "p50": 1.6919764075483492,
+                "p95": 3.908830642303954,
+                "max": 4.041345255200781
+              },
+              "unacquired_lines": 16,
+              "inference_seconds": {
+                "count": 121,
+                "p50": 0.4709441999984847,
+                "p95": 0.6976150999980746,
+                "max": 3.911836100000073
+              },
+              "end_to_end_seconds": {
+                "count": 121,
+                "p50": 0.4829133999955957,
+                "p95": 0.7451441000011982,
+                "max": 3.919760900000256
+              },
+              "queue_seconds": {
+                "count": 121,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 1.9197609000002558
+              },
+              "real_time_factor": 0.24438243934238446,
+              "service_seconds": 58.789038599941705,
+              "events": 121,
+              "event_abstentions": 47,
+              "inference_errors": 0,
+              "incorrect_jumps": 0,
+              "revisions": 26,
+              "boundary_emission_coverage": 0.8571428571428571,
+              "first_emitted_boundary_error_seconds": {
+                "count": 36,
+                "p50": 0.644854278549996,
+                "p95": 1.979865722700012,
+                "max": 2.495064697299995
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 36,
+                "p50": 0.6055790710499949,
+                "p95": 1.8825759887999993,
+                "max": 2.0149389647999953
+              },
+              "nonsung_seconds": 60.3363690574612,
+              "predicted_nonsung_seconds": 23.418161263204805,
+              "nonsung_prediction_rate": 0.38812679034269654,
+              "first_prediction_available_at": 28.33221500000218
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.8647649000013189,
+              "zero_audio_warmup_seconds": 3.1286917999968864,
+              "processing_wall_seconds": 59.10848729999998,
+              "peak_gpu_allocated_bytes": 493293568,
+              "peak_gpu_reserved_bytes": 593494016
+            }
+          },
+          {
+            "id": "eval03",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "92aad938c187739bd7caf73146fc476982896be66b4bb9ef5781a9334ed6f4b6",
+                "lyrics": "174e432d5713522e2e0d33091bb3a141a6f4ca4bb391b1fab2f34e7ec8e41187",
+                "reference": "4a1e56f3bd533ac581cdc3e71df1f9e2a1f263d2470ef6d8942777895e061d16"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 192.92165532879818,
+              "line_count": 46,
+              "sung_seconds": 104.25728416420003,
+              "correct_seconds": 7.7408686373895605,
+              "predicted_sung_seconds": 27.41199403488592,
+              "abstained_sung_seconds": 76.84529012931411,
+              "correct_line_coverage": 0.07424774872514497,
+              "accuracy_when_predicting": 0.2823898410140514,
+              "sung_abstention_rate": 0.7370735843098176,
+              "stable_acquisition_delay_seconds": {
+                "count": 3,
+                "p50": 1.1488903766035463,
+                "p95": 1.2604822752980311,
+                "max": 1.2604822752980311
+              },
+              "unacquired_lines": 43,
+              "inference_seconds": {
+                "count": 97,
+                "p50": 0.5582869999998366,
+                "p95": 3.595225799999753,
+                "max": 6.768115099999704
+              },
+              "end_to_end_seconds": {
+                "count": 97,
+                "p50": 1.3267272999983106,
+                "p95": 13.916955699998653,
+                "max": 17.305823199996667
+              },
+              "queue_seconds": {
+                "count": 97,
+                "p50": 0.0,
+                "p95": 11.916955699998653,
+                "max": 15.305823199996667
+              },
+              "real_time_factor": 0.6138763375120281,
+              "service_seconds": 118.43003920000046,
+              "events": 97,
+              "event_abstentions": 72,
+              "inference_errors": 0,
+              "incorrect_jumps": 10,
+              "revisions": 2,
+              "boundary_emission_coverage": 0.43478260869565216,
+              "first_emitted_boundary_error_seconds": {
+                "count": 20,
+                "p50": 0.3665710448999988,
+                "p95": 0.879795532199978,
+                "max": 0.9113964844000009
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 20,
+                "p50": 0.3332312011499994,
+                "p95": 0.879795532199978,
+                "max": 0.9113964844000009
+              },
+              "nonsung_seconds": 88.66437116459815,
+              "predicted_nonsung_seconds": 8.607094465115168,
+              "nonsung_prediction_rate": 0.09707500715407771,
+              "first_prediction_available_at": 23.998617900011595
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.9114001000016287,
+              "zero_audio_warmup_seconds": 2.8971822000021348,
+              "processing_wall_seconds": 118.67656809999971,
+              "peak_gpu_allocated_bytes": 513786368,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          },
+          {
+            "id": "eval04",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "a03da56d88690a96283cd7df460cb9b3c503d0c3558ff799a560e4b252c8c6d4",
+                "lyrics": "cd9755131853411f90ce78e626e3856b5f5f9c296675af75d06aff007d3d98fb",
+                "reference": "6f770c9dd7771fa69f4c53cf6109deabf35b9e0f7789b19021af6180f2bade9b"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 233.62498866213153,
+              "line_count": 58,
+              "sung_seconds": 171.22967529309992,
+              "correct_seconds": 24.611239277907245,
+              "predicted_sung_seconds": 50.23662154898488,
+              "abstained_sung_seconds": 120.99305374411504,
+              "correct_line_coverage": 0.14373232464395738,
+              "accuracy_when_predicting": 0.4899063376288002,
+              "sung_abstention_rate": 0.7066126448993548,
+              "stable_acquisition_delay_seconds": {
+                "count": 8,
+                "p50": 2.7239643727495633,
+                "p95": 5.883973009999821,
+                "max": 5.883973009999821
+              },
+              "unacquired_lines": 50,
+              "inference_seconds": {
+                "count": 117,
+                "p50": 0.3813049000018509,
+                "p95": 0.5977276999983587,
+                "max": 2.3441477000014856
+              },
+              "end_to_end_seconds": {
+                "count": 117,
+                "p50": 0.39404669999566977,
+                "p95": 0.6478502999962075,
+                "max": 2.403026600004523
+              },
+              "queue_seconds": {
+                "count": 117,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 0.40302660000452306
+              },
+              "real_time_factor": 0.2093948138001976,
+              "service_seconds": 48.9198609999803,
+              "events": 117,
+              "event_abstentions": 87,
+              "inference_errors": 0,
+              "incorrect_jumps": 4,
+              "revisions": 5,
+              "boundary_emission_coverage": 0.3103448275862069,
+              "first_emitted_boundary_error_seconds": {
+                "count": 18,
+                "p50": 0.534174804649993,
+                "p95": 1.3686465453999972,
+                "max": 1.3686465453999972
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 18,
+                "p50": 0.5728083800999997,
+                "p95": 1.3686465453999972,
+                "max": 1.3686465453999972
+              },
+              "nonsung_seconds": 64.12872706533159,
+              "predicted_nonsung_seconds": 8.838293104698757,
+              "nonsung_prediction_rate": 0.13782112181479422,
+              "first_prediction_available_at": 46.51240759999928
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.5914196000012453,
+              "zero_audio_warmup_seconds": 2.0630700000001525,
+              "processing_wall_seconds": 49.19222970000192,
+              "peak_gpu_allocated_bytes": 513877504,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          },
+          {
+            "id": "eval05",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "cd2104140d6b01d8d609dc112db6617821140d05904d23247435dc3aed450e05",
+                "lyrics": "b6467807f73d465c6f1cd9d338180228e13d1e2f30b36ee0d47b9090c4a55f08",
+                "reference": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 192.8,
+              "line_count": 82,
+              "sung_seconds": 130.80100250220002,
+              "correct_seconds": 5.660529138487689,
+              "predicted_sung_seconds": 75.80486245818568,
+              "abstained_sung_seconds": 54.996140044014346,
+              "correct_line_coverage": 0.0432758849718486,
+              "accuracy_when_predicting": 0.07467237529268078,
+              "sung_abstention_rate": 0.4204565637261789,
+              "stable_acquisition_delay_seconds": {
+                "count": 0,
+                "p50": null,
+                "p95": null,
+                "max": null
+              },
+              "unacquired_lines": 82,
+              "inference_seconds": {
+                "count": 97,
+                "p50": 0.8024005999977817,
+                "p95": 1.4547634000009566,
+                "max": 3.6694157000019914
+              },
+              "end_to_end_seconds": {
+                "count": 97,
+                "p50": 0.8458573000061733,
+                "p95": 3.2090236000003642,
+                "max": 5.154467799999111
+              },
+              "queue_seconds": {
+                "count": 97,
+                "p50": 0.0,
+                "p95": 1.2090236000003642,
+                "max": 3.154467799999111
+              },
+              "real_time_factor": 0.4176882287345287,
+              "service_seconds": 80.53029050001714,
+              "events": 97,
+              "event_abstentions": 52,
+              "inference_errors": 0,
+              "incorrect_jumps": 11,
+              "revisions": 1,
+              "boundary_emission_coverage": 0.4146341463414634,
+              "first_emitted_boundary_error_seconds": {
+                "count": 34,
+                "p50": 0.29131515500001015,
+                "p95": 0.5264492798000049,
+                "max": 0.742321472200004
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 34,
+                "p50": 0.3033502197000111,
+                "p95": 0.742321472200004,
+                "max": 9.252348022500001
+              },
+              "nonsung_seconds": 61.99899749779999,
+              "predicted_nonsung_seconds": 14.069192141793316,
+              "nonsung_prediction_rate": 0.22692612315695193,
+              "first_prediction_available_at": 31.37298130000272
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.8209935999984737,
+              "zero_audio_warmup_seconds": 2.7390924999999697,
+              "processing_wall_seconds": 80.78745060000074,
+              "peak_gpu_allocated_bytes": 513877504,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          },
+          {
+            "id": "eval06",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "2f1845d0431044fa27dae429d0d9b7c7ae6c1f5692c29a3f5aabc77e4f19029f",
+                "lyrics": "df4af5c0438422c3fdcbefb73146292d8d9b9439bb58c94233e6e50a7ad681eb",
+                "reference": "96c0b4b57c9935926cfb6c53d9af227e01f2012837d365bfdd8d465e8c8f15d9"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 183.37333333333333,
+              "line_count": 14,
+              "sung_seconds": 75.1246833799,
+              "correct_seconds": 23.58702574180181,
+              "predicted_sung_seconds": 39.27413341070596,
+              "abstained_sung_seconds": 35.85054996919404,
+              "correct_line_coverage": 0.3139717158277254,
+              "accuracy_when_predicting": 0.6005740596525063,
+              "sung_abstention_rate": 0.47721399087834343,
+              "stable_acquisition_delay_seconds": {
+                "count": 10,
+                "p50": 2.3372332226473436,
+                "p95": 5.289008507399508,
+                "max": 5.289008507399508
+              },
+              "unacquired_lines": 4,
+              "inference_seconds": {
+                "count": 92,
+                "p50": 0.3009609500004444,
+                "p95": 6.794324200000119,
+                "max": 10.178306600002543
+              },
+              "end_to_end_seconds": {
+                "count": 92,
+                "p50": 0.3719606499962538,
+                "p95": 22.560772799988627,
+                "max": 27.112486899983196
+              },
+              "queue_seconds": {
+                "count": 92,
+                "p50": 0.0,
+                "p95": 20.560772799988627,
+                "max": 25.112486899983196
+              },
+              "real_time_factor": 0.4370543734091915,
+              "service_seconds": 80.14411729995481,
+              "events": 92,
+              "event_abstentions": 69,
+              "inference_errors": 0,
+              "incorrect_jumps": 0,
+              "revisions": 9,
+              "boundary_emission_coverage": 0.8571428571428571,
+              "first_emitted_boundary_error_seconds": {
+                "count": 12,
+                "p50": 0.39319370269999965,
+                "p95": 1.2388079833999939,
+                "max": 1.2388079833999939
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 12,
+                "p50": 0.6198970794999994,
+                "p95": 3.706173706100003,
+                "max": 3.706173706100003
+              },
+              "nonsung_seconds": 108.24864995343333,
+              "predicted_nonsung_seconds": 21.49869918929735,
+              "nonsung_prediction_rate": 0.19860477889142927,
+              "first_prediction_available_at": 26.336606100001518
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.868983099997422,
+              "zero_audio_warmup_seconds": 2.7011559000020497,
+              "processing_wall_seconds": 80.36232050000035,
+              "peak_gpu_allocated_bytes": 513786368,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          },
+          {
+            "id": "eval07",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "fcf4151b2cd7e5177931dd3681a629d0410b82e285658fe8205a1c6674e22297",
+                "lyrics": "6701a2f817a6ca01437d0d26f29e2379f06056a5e9bd2fcd89db448bd21da028",
+                "reference": "830033126befb68bb95341064d5a90a7b7af0ca390bcd9d6b7f50cc5206f704d"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 220.71428571428572,
+              "line_count": 53,
+              "sung_seconds": 129.2385940553001,
+              "correct_seconds": 11.219107617193941,
+              "predicted_sung_seconds": 37.28780641639767,
+              "abstained_sung_seconds": 91.95078763890243,
+              "correct_line_coverage": 0.08680926699336718,
+              "accuracy_when_predicting": 0.30087872405012894,
+              "sung_abstention_rate": 0.7114808723434229,
+              "stable_acquisition_delay_seconds": {
+                "count": 7,
+                "p50": 2.0273160960010586,
+                "p95": 2.606034321303042,
+                "max": 2.606034321303042
+              },
+              "unacquired_lines": 46,
+              "inference_seconds": {
+                "count": 111,
+                "p50": 0.33300189999863505,
+                "p95": 3.2259776999999303,
+                "max": 3.5852531000018644
+              },
+              "end_to_end_seconds": {
+                "count": 111,
+                "p50": 0.35960879999765893,
+                "p95": 3.2326286999996228,
+                "max": 3.5927018000002136
+              },
+              "queue_seconds": {
+                "count": 111,
+                "p50": 0.0,
+                "p95": 1.2326286999996228,
+                "max": 1.5927018000002136
+              },
+              "real_time_factor": 0.26477199022657555,
+              "service_seconds": 58.438960700008465,
+              "events": 111,
+              "event_abstentions": 84,
+              "inference_errors": 0,
+              "incorrect_jumps": 6,
+              "revisions": 4,
+              "boundary_emission_coverage": 0.32075471698113206,
+              "first_emitted_boundary_error_seconds": {
+                "count": 17,
+                "p50": 0.6901593018000014,
+                "p95": 5.768383483899996,
+                "max": 5.768383483899996
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 17,
+                "p50": 0.6901593018000014,
+                "p95": 5.768383483899996,
+                "max": 5.768383483899996
+              },
+              "nonsung_seconds": 91.47569165898562,
+              "predicted_nonsung_seconds": 16.273886483590303,
+              "nonsung_prediction_rate": 0.17790394571989798,
+              "first_prediction_available_at": 47.90949609999734
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.8108026000008977,
+              "zero_audio_warmup_seconds": 2.759083199998713,
+              "processing_wall_seconds": 58.69002560000081,
+              "peak_gpu_allocated_bytes": 513877504,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          },
+          {
+            "id": "eval08",
+            "status": "complete",
+            "identity": {
+              "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+              "config_hash": "6ddcde33e6ab94fc452d5193432658b162bd1d1347568806b30ce7e1992ffafb",
+              "input_hashes": {
+                "audio": "627f5e33cb7b9d68d46a623edbfe1d9a6be563f1c5450dbdd206c520baba8c18",
+                "lyrics": "57f029454887e644105106d0924addbcd503347aecdf6e29792a82dafad32499",
+                "reference": "1aadd71d3464e5b3e8e88d243c764ae89bc4ac181d33629aa9482da532e5f6dd"
+              },
+              "checkpoint_sha256": "25a8566e1d0c1e2231d1c762132cd20e0f96a85d16145c3a00adf5d1ac670ead"
+            },
+            "metrics": {
+              "status": "complete",
+              "duration_seconds": 180.06149659863945,
+              "line_count": 26,
+              "sung_seconds": 106.50985145539993,
+              "correct_seconds": 23.789537738783906,
+              "predicted_sung_seconds": 43.35601700636879,
+              "abstained_sung_seconds": 63.15383444903114,
+              "correct_line_coverage": 0.22335528041502872,
+              "accuracy_when_predicting": 0.5487021036846936,
+              "sung_abstention_rate": 0.5929389027030636,
+              "stable_acquisition_delay_seconds": {
+                "count": 9,
+                "p50": 2.9529625783982283,
+                "p95": 3.7179262858009565,
+                "max": 3.7179262858009565
+              },
+              "unacquired_lines": 17,
+              "inference_seconds": {
+                "count": 91,
+                "p50": 0.3786906999994244,
+                "p95": 0.6540964000014355,
+                "max": 3.584057299998676
+              },
+              "end_to_end_seconds": {
+                "count": 91,
+                "p50": 0.3863722999994934,
+                "p95": 1.609105899999122,
+                "max": 3.5928762999974424
+              },
+              "queue_seconds": {
+                "count": 91,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 1.5928762999974424
+              },
+              "real_time_factor": 0.2138649263027783,
+              "service_seconds": 38.508838700035994,
+              "events": 91,
+              "event_abstentions": 66,
+              "inference_errors": 0,
+              "incorrect_jumps": 1,
+              "revisions": 8,
+              "boundary_emission_coverage": 0.3076923076923077,
+              "first_emitted_boundary_error_seconds": {
+                "count": 8,
+                "p50": 0.4649217224500042,
+                "p95": 1.612188110399991,
+                "max": 1.612188110399991
+              },
+              "final_revised_boundary_error_seconds_retrospective": {
+                "count": 8,
+                "p50": 0.42309051514999396,
+                "p95": 13.776617431600002,
+                "max": 13.776617431600002
+              },
+              "nonsung_seconds": 73.55164514323953,
+              "predicted_nonsung_seconds": 11.318344993607312,
+              "nonsung_prediction_rate": 0.15388296171438706,
+              "first_prediction_available_at": 36.23080670000127
+            },
+            "runtime": {
+              "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+              "torch": "2.8.0+cu128",
+              "whisper": "20250625",
+              "model_load_seconds": 0.8460295999975642,
+              "zero_audio_warmup_seconds": 2.725872700000764,
+              "processing_wall_seconds": 38.72616679999919,
+              "peak_gpu_allocated_bytes": 513877504,
+              "peak_gpu_reserved_bytes": 639631360
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

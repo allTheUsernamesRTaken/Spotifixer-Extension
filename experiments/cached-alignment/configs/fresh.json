@@ -1,0 +1,69 @@
+{
+  "split": "eight fresh artist groups frozen before new inference; pretraining overlap unknown",
+  "jobs": [
+    {
+      "id": "fresh01",
+      "audio": "experiments/cached-alignment/input/fresh/fresh01/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh01/lyrics.txt",
+      "reference": "experiments/cached-alignment/input/fresh/fresh01/reference.json",
+      "title": "Moon I mean \u2014 Wrong Concept",
+      "provenance": "https://www.jamendo.com/track/1206215/wrong-concept; BY-NC-ND"
+    },
+    {
+      "id": "fresh02",
+      "audio": "experiments/cached-alignment/input/fresh/fresh02/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh02/lyrics.txt",
+      "reference": "experiments/cached-alignment/input/fresh/fresh02/reference.json",
+      "title": "Pure Mids \u2014 The Leader",
+      "provenance": "https://www.jamendo.com/track/1543335/the-leader; BY-NC-ND"
+    },
+    {
+      "id": "fresh03",
+      "audio": "experiments/cached-alignment/input/fresh/fresh03/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh03/lyrics.txt",
+      "reference": "experiments/cached-alignment/input/fresh/fresh03/reference.json",
+      "title": "Quentin Hannappe \u2014 Keep On",
+      "provenance": "https://www.jamendo.com/track/1552064/keep-on; BY-NC-ND"
+    },
+    {
+      "id": "fresh04",
+      "audio": "experiments/cached-alignment/input/fresh/fresh04/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh04/lyrics.txt",
+      "reference": "experiments/cached-alignment/input/fresh/fresh04/reference.json",
+      "title": "Ridgway \u2014 Fire Inside",
+      "provenance": "https://www.jamendo.com/track/1401171/fire-inside; BY-ND"
+    },
+    {
+      "id": "fresh05",
+      "audio": "experiments/cached-alignment/input/fresh/fresh05/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh05/lyrics.txt",
+      "reference": "experiments/cached-alignment/input/fresh/fresh05/reference.json",
+      "title": "Slingshot miracle \u2014 Whistler",
+      "provenance": "https://www.jamendo.com/track/1544342/whistler; BY-NC-ND"
+    },
+    {
+      "id": "fresh06",
+      "audio": "experiments/cached-alignment/input/fresh/fresh06/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh06/lyrics.txt",
+      "reference": "experiments/cached-alignment/input/fresh/fresh06/reference.json",
+      "title": "Songwriterz \u2014 Back In Time",
+      "provenance": "https://www.jamendo.com/track/1537288/back-in-time; BY-ND"
+    },
+    {
+      "id": "fresh07",
+      "audio": "experiments/cached-alignment/input/fresh/fresh07/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh07/lyrics.txt",
+      "reference": "experiments/cached-alignment/input/fresh/fresh07/reference.json",
+      "title": "The.Madpix.Project \u2014 One Way Street",
+      "provenance": "https://www.jamendo.com/track/1530532/one-way-street; BY-NC-SA"
+    },
+    {
+      "id": "fresh08",
+      "audio": "experiments/cached-alignment/input/fresh/fresh08/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh08/lyrics.txt",
+      "reference": "experiments/cached-alignment/input/fresh/fresh08/reference.json",
+      "title": "The RINN \u2014 Voices",
+      "provenance": "https://www.jamendo.com/track/1530456/voices-2017-version; BY-NC-ND"
+    }
+  ]
+}

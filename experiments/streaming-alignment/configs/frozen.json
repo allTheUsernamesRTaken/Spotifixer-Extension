@@ -1,0 +1,262 @@
+{
+  "frozen_at": "2026-10-15T08:56:11.534723+00:00",
+  "rule": {
+    "rule": "Choose the window with maximum pooled correct-line coverage over both development mixes; break exact ties by smaller window. Freeze all other tracker and model settings. Never select or retune using evaluation results.",
+    "windows_seconds": [
+      10,
+      20,
+      30
+    ],
+    "stride_seconds": 2,
+    "evaluation_count": 8,
+    "dataset_selection": "evaluation-selection.json",
+    "prepared_before_evaluation_inference": true
+  },
+  "rule_sha256": "d591282eb1c92e286c0265a98cb0b326d9c39fb170e5fbde25c0050fd5a67504",
+  "development_manifest_sha256": "8f24e4c5b384dd595b37b9d0ffc420f5c0fbe3a41c952bab79f28df56bbbeb7f",
+  "code_hash": "e28025e3ccd9c9385b23437d0809a8d9d07bf198b134ffba8215b7f60f86e523",
+  "selected_window_seconds": 10,
+  "development_candidates": [
+    {
+      "song_count": 2,
+      "window_seconds": 10,
+      "duration_seconds": 459.1121541950113,
+      "line_count": 114,
+      "sung_seconds": 296.4413833619001,
+      "correct_seconds": 16.689913538804085,
+      "predicted_sung_seconds": 78.78200535980528,
+      "abstained_sung_seconds": 217.65937800209474,
+      "unacquired_lines": 109,
+      "events": 231,
+      "event_abstentions": 174,
+      "inference_errors": 0,
+      "incorrect_jumps": 10,
+      "revisions": 10,
+      "nonsung_seconds": 163.64190120421125,
+      "predicted_nonsung_seconds": 34.95971545449841,
+      "service_seconds": 145.65482269996937,
+      "failed_songs": 0,
+      "correct_line_coverage": 0.05630088940189835,
+      "accuracy_when_predicting": 0.2118493107985711,
+      "sung_abstention_rate": 0.7342408658792855,
+      "stable_acquisition_delay_seconds": {
+        "count": 5,
+        "p50": 1.3863757923999387,
+        "p95": 2.00454008370178,
+        "max": 2.00454008370178
+      },
+      "inference_seconds": {
+        "count": 231,
+        "p50": 0.36134669999955804,
+        "p95": 3.0160060999987763,
+        "max": 5.939461800000572
+      },
+      "end_to_end_seconds": {
+        "count": 231,
+        "p50": 0.41222969999944326,
+        "p95": 3.5912798999997904,
+        "max": 12.59750079999867
+      },
+      "queue_seconds": {
+        "count": 231,
+        "p50": 0.0,
+        "p95": 1.5912798999997904,
+        "max": 10.59750079999867
+      },
+      "real_time_factor": 0.3172532492749068,
+      "peak_gpu_allocated_bytes": 513877504,
+      "peak_gpu_reserved_bytes": 639631360,
+      "boundary_emission_coverage": 0.30701754385964913,
+      "first_emitted_boundary_error_seconds": {
+        "count": 35,
+        "p50": 0.3879254150000122,
+        "p95": 30.04649841310001,
+        "max": 30.135715942399997
+      },
+      "final_revised_boundary_error_seconds_retrospective": {
+        "count": 35,
+        "p50": 0.39284820560000355,
+        "p95": 30.04649841310001,
+        "max": 30.135715942399997
+      },
+      "nonsung_prediction_rate": 0.21363547598283913,
+      "model_load_seconds": {
+        "count": 2,
+        "p50": 0.717165850001038,
+        "p95": 0.7275776000024052,
+        "max": 0.7275776000024052
+      },
+      "zero_audio_warmup_seconds": {
+        "count": 2,
+        "p50": 2.579716500000359,
+        "p95": 2.6134749000011652,
+        "max": 2.6134749000011652
+      },
+      "first_prediction_available_at": [
+        42.42578719999801,
+        12.27630770000178
+      ]
+    },
+    {
+      "song_count": 2,
+      "window_seconds": 20,
+      "duration_seconds": 459.1121541950113,
+      "line_count": 114,
+      "sung_seconds": 296.4413833619001,
+      "correct_seconds": 10.341723692296597,
+      "predicted_sung_seconds": 101.49102307939931,
+      "abstained_sung_seconds": 194.95036028250075,
+      "unacquired_lines": 111,
+      "events": 231,
+      "event_abstentions": 157,
+      "inference_errors": 0,
+      "incorrect_jumps": 14,
+      "revisions": 12,
+      "nonsung_seconds": 163.64190120421125,
+      "predicted_nonsung_seconds": 42.88516314700078,
+      "service_seconds": 226.58147439995446,
+      "failed_songs": 0,
+      "correct_line_coverage": 0.034886234759170805,
+      "accuracy_when_predicting": 0.10189791548564815,
+      "sung_abstention_rate": 0.657635442365017,
+      "stable_acquisition_delay_seconds": {
+        "count": 3,
+        "p50": 1.7067080924015485,
+        "p95": 3.367913525102793,
+        "max": 3.367913525102793
+      },
+      "inference_seconds": {
+        "count": 231,
+        "p50": 0.7403875000018161,
+        "p95": 3.3069499999983236,
+        "max": 7.209902900001907
+      },
+      "end_to_end_seconds": {
+        "count": 231,
+        "p50": 0.8344071999999869,
+        "p95": 16.677961100020184,
+        "max": 24.489125300013256
+      },
+      "queue_seconds": {
+        "count": 231,
+        "p50": 0.0,
+        "p95": 14.677961100020184,
+        "max": 22.489125300013256
+      },
+      "real_time_factor": 0.4935209672182024,
+      "peak_gpu_allocated_bytes": 564735488,
+      "peak_gpu_reserved_bytes": 704643072,
+      "boundary_emission_coverage": 0.3508771929824561,
+      "first_emitted_boundary_error_seconds": {
+        "count": 40,
+        "p50": 0.2974652099500048,
+        "p95": 2.7728280640000094,
+        "max": 47.64905731200001
+      },
+      "final_revised_boundary_error_seconds_retrospective": {
+        "count": 40,
+        "p50": 0.3612050628499972,
+        "p95": 16.061696167000008,
+        "max": 47.64905731200001
+      },
+      "nonsung_prediction_rate": 0.26206712847636576,
+      "model_load_seconds": {
+        "count": 2,
+        "p50": 0.7323903500000597,
+        "p95": 0.749776100001327,
+        "max": 0.749776100001327
+      },
+      "zero_audio_warmup_seconds": {
+        "count": 2,
+        "p50": 2.5805793500003347,
+        "p95": 2.5952543999992486,
+        "max": 2.5952543999992486
+      },
+      "first_prediction_available_at": [
+        136.64742720000504,
+        15.355337300003157
+      ]
+    },
+    {
+      "song_count": 2,
+      "window_seconds": 30,
+      "duration_seconds": 459.1121541950113,
+      "line_count": 114,
+      "sung_seconds": 296.4413833619001,
+      "correct_seconds": 1.431420193500088,
+      "predicted_sung_seconds": 57.9801214208605,
+      "abstained_sung_seconds": 238.46126194103957,
+      "unacquired_lines": 114,
+      "events": 231,
+      "event_abstentions": 186,
+      "inference_errors": 0,
+      "incorrect_jumps": 13,
+      "revisions": 6,
+      "nonsung_seconds": 163.64190120421125,
+      "predicted_nonsung_seconds": 22.33751047090389,
+      "service_seconds": 313.84595289994104,
+      "failed_songs": 0,
+      "correct_line_coverage": 0.004828678699534299,
+      "accuracy_when_predicting": 0.024688119969770907,
+      "sung_abstention_rate": 0.804412863132279,
+      "stable_acquisition_delay_seconds": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "inference_seconds": {
+        "count": 231,
+        "p50": 1.1352994999979273,
+        "p95": 3.482241800000338,
+        "max": 5.003210200000467
+      },
+      "end_to_end_seconds": {
+        "count": 231,
+        "p50": 1.364261799997621,
+        "p95": 19.595571100006055,
+        "max": 25.25610360000428
+      },
+      "queue_seconds": {
+        "count": 231,
+        "p50": 0.0,
+        "p95": 17.595571100006055,
+        "max": 23.25610360000428
+      },
+      "real_time_factor": 0.6835932136238603,
+      "peak_gpu_allocated_bytes": 617747968,
+      "peak_gpu_reserved_bytes": 784334848,
+      "boundary_emission_coverage": 0.23684210526315788,
+      "first_emitted_boundary_error_seconds": {
+        "count": 27,
+        "p50": 0.29425720209999895,
+        "p95": 0.8795153809000027,
+        "max": 0.9120106505999992
+      },
+      "final_revised_boundary_error_seconds_retrospective": {
+        "count": 27,
+        "p50": 0.3417593383999957,
+        "p95": 30.821696167,
+        "max": 40.91790466310002
+      },
+      "nonsung_prediction_rate": 0.13650238909793994,
+      "model_load_seconds": {
+        "count": 2,
+        "p50": 0.7603941500001383,
+        "p95": 0.8073863999998139,
+        "max": 0.8073863999998139
+      },
+      "zero_audio_warmup_seconds": {
+        "count": 2,
+        "p50": 2.6468310999989626,
+        "p95": 2.81163149999702,
+        "max": 2.81163149999702
+      },
+      "first_prediction_available_at": [
+        89.15134459999899,
+        15.488897999999608
+      ]
+    }
+  ],
+  "evaluation_selection_sha256": "ebc71e401358a222f1e68a4721a84964fe6a88e66eceea24cd1cb65bfebff15f"
+}

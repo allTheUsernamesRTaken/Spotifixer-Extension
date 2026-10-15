@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotifixer · Causal alignment replay</title>
+<style>
+:root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#101715;color:#e6eeea}*{box-sizing:border-box}body{max-width:1140px;margin:auto;padding:36px 24px}h1{font-size:32px;line-height:1.2;margin:8px 0 18px}h2{font-size:18px;margin:0 0 12px}.eyebrow{color:#78d9a5;letter-spacing:.12em;font-size:12px;text-transform:uppercase}.muted,small{color:#acbfb4}header{border-bottom:1px solid #35493d;padding-bottom:24px;margin-bottom:24px}select,button,input{font:inherit}select,button{background:#1a2a21;border:1px solid #43604d;color:inherit;padding:9px 14px;border-radius:6px}button{cursor:pointer}button:hover{background:#2c4234}:focus-visible{outline:3px solid #78d9a5;outline-offset:3px}select,audio,input[type=range]{width:100%}label{display:block;margin-bottom:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}.card{background:#18221c;border:1px solid #35493d;border-radius:10px;padding:22px}.line{min-height:90px;font-size:23px}.correct{border-color:#78d9a5}.wrong{border-color:#e29a77}.tag{color:#78d9a5;font-size:13px}audio{margin:14px 0}#audit{white-space:pre-wrap;font-size:13px;max-height:260px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid #35493d}td:first-child{width:58%}#failures{display:flex;flex-wrap:wrap;gap:10px}.metrics{display:flex;gap:20px;flex-wrap:wrap;margin:18px 0}.metric strong{display:block;font-size:23px;color:#fff}.metric span{font-size:12px;color:#acbfb4}details{margin:24px 0}footer{margin-top:32px;font-size:13px;color:#acbfb4}@media(max-width:700px){.grid{grid-template-columns:1fr}body{padding:20px 15px}.line{min-height:60px}}
+</style></head>
+<body>
+<header><div class="eyebrow">Local experiment / first-listen alignment</div><h1>What was known when?</h1><p class="muted">The predicted line changes only after inference finishes. Reference timing is shown for comparison and never enters the model. All audio stays local.</p></header>
+<label for="song">Recording and configuration</label><select id="song"></select>
+<div class="metrics" id="metrics"></div>
+<audio id="audio" controls preload="metadata"></audio>
+<label for="playhead">Inspect time: <output id="clock">0.00 s</output></label><input id="playhead" type="range" min="0" max="1" step="0.01" value="0">
+<div class="grid"><section class="card" id="prediction-card"><h2>Available prediction</h2><div id="prediction" class="line">Abstaining</div><div id="uncertainty" class="tag"></div></section><section class="card"><h2>Annotated sung line</h2><div id="reference" class="line"></div><div id="reference-time" class="tag"></div></section></div>
+<p id="delay" class="muted"></p>
+<section class="card"><h2>Failure cases</h2><p class="muted">Jump to the three lowest-coverage lines, including missed lines. Selection uses evaluation only.</p><div id="failures"></div></section>
+<details><summary>Prediction audit at this time</summary><pre id="audit"></pre></details>
+<details><summary>All annotated intervals and coverage</summary><table><thead><tr><th>Line</th><th>Interval</th><th>Coverage</th></tr></thead><tbody id="lines"></tbody></table></details>
+<footer id="provenance"></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const dataset=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);let selected;let tail=false;
+const percent=value=>value===null?"n/a":(100*value).toFixed(1)+"%";
+const seconds=value=>value===null?"n/a":value.toFixed(2)+" s";
+function render(time){
+  const terminated=selected.run.status!=="complete"&&time>=(selected.events.at(-1)?.available_at??0);
+  const e=terminated?null:selected.events.filter(e=>e.available_at<=time).at(-1);
+  const refs=selected.evaluation.per_line.filter(r=>r.start<=time&&time<r.end);
+  $("clock").textContent=seconds(time);$("playhead").value=time;
+  $("prediction").textContent=e?.line_index!=null?`${e.line_index+1}. ${selected.lines[e.line_index]}`:"Abstaining";
+  $("reference").textContent=refs.length?refs.map(r=>`${r.line_index+1}. ${r.text}`).join(" / "):"No annotated singing";
+  $("reference-time").textContent=refs.map(r=>`${seconds(r.start)} – ${seconds(r.end)}`).join(" / ");
+  $("uncertainty").textContent=terminated?"Run terminated; remaining audio is scored as abstention":e?`${e.reason} · lexical support ${e.lexical_support==null?"n/a":e.lexical_support.toFixed(2)} (not a probability)`:"Waiting for received audio and a completed inference";
+  $("prediction-card").className="card "+(e?.line_index==null?"":refs.some(r=>r.line_index===e.line_index)?"correct":"wrong");
+  $("delay").textContent=e?`Prediction #${e.sequence} available at ${seconds(e.available_at)}; heard audio through ${seconds(e.prefix_end)}; inference ${seconds(e.inference_seconds)}; queue ${seconds(e.queue_seconds)}. ${e.revisions.length} boundary correction(s) in this event.`:"No prediction is available yet.";
+  $("audit").textContent=JSON.stringify(e||{status:"waiting"},null,2);
+  window.replayState={time,eventSequence:e?.sequence??null,predictedLine:e?.line_index??null,referenceLines:refs.map(r=>r.line_index)};
+}
+window.seekReplay=time=>{time=Math.max(0,Math.min(time,selected.horizon));tail=time>selected.evaluation.duration_seconds;if(tail)$("audio").pause();$("audio").currentTime=Math.min(time,selected.evaluation.duration_seconds);render(time)};
+function choose(){
+  selected=dataset.songs[Number($("song").value)];tail=false;$("audio").pause();$("audio").src=selected.audio_url;
+  selected.horizon=Math.max(selected.evaluation.duration_seconds,(selected.events.at(-1)?.available_at??0)+.01);
+  $("playhead").max=selected.horizon;const ev=selected.evaluation;
+  $("metrics").replaceChildren();
+  for(const [label,value] of [["Correct sung time",percent(ev.correct_line_coverage)],["Sung abstention",percent(ev.sung_abstention_rate)],["Accuracy when predicting",percent(ev.accuracy_when_predicting)],["Stable acquisition, p95",seconds(ev.stable_acquisition_delay_seconds.p95)],["Missed lines",`${ev.unacquired_lines}/${ev.line_count}`]]){
+    const div=document.createElement("div");div.className="metric";const strong=document.createElement("strong");strong.textContent=value;const span=document.createElement("span");span.textContent=label;div.append(strong,span);$("metrics").append(div);
+  }
+  $("failures").replaceChildren();
+  for(const line of [...ev.per_line].sort((a,b)=>a.coverage-b.coverage||a.line_index-b.line_index).slice(0,3)){
+    const button=document.createElement("button");button.textContent=`Line ${line.line_index+1} · ${percent(line.coverage)}`;button.onclick=()=>window.seekReplay(line.start);$("failures").append(button);
+  }
+  $("lines").replaceChildren();for(const line of ev.per_line){const row=document.createElement("tr");for(const value of [`${line.line_index+1}. ${line.text}`,`${seconds(line.start)} – ${seconds(line.end)}`,percent(line.coverage)]){const td=document.createElement("td");td.textContent=value;row.append(td)}$("lines").append(row)}
+  $("provenance").textContent=`${selected.provenance} | ${selected.run.gpu||"GPU unavailable"} | Status: ${selected.run.status}. Preloaded model, measured serial FIFO backlog. Delay quantiles include acquired lines only; missing lines remain in coverage. Unknown pretraining overlap. Development recordings influenced model choice.`;
+  render(0);
+}
+dataset.songs.forEach((song,index)=>{const option=document.createElement("option");option.value=index;option.textContent=song.title;$("song").append(option)});
+$("song").onchange=choose;$("playhead").oninput=e=>window.seekReplay(Number(e.target.value));$("audio").ontimeupdate=()=>{if(!tail)render($("audio").currentTime)};$("audio").onplay=()=>{tail=false};choose();
+</script></body></html>

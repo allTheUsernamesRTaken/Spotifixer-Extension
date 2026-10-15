@@ -1,0 +1,8 @@
+{
+  "rule": "Choose the window with maximum pooled correct-line coverage over both development mixes; break exact ties by smaller window. Freeze all other tracker and model settings. Never select or retune using evaluation results.",
+  "windows_seconds": [10, 20, 30],
+  "stride_seconds": 2,
+  "evaluation_count": 8,
+  "dataset_selection": "evaluation-selection.json",
+  "prepared_before_evaluation_inference": true
+}

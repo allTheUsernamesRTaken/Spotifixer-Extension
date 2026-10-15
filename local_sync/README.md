@@ -1,0 +1,126 @@
+# Local timestamp learning (development preview)
+
+Spotifixer 1.2.1 can record the selected Spotify tab locally and generate lyric
+timestamps for later listens. **The first listen still displays plain lyrics.**
+This does not obtain future Spotify audio. No audio is uploaded and no paid API
+is used. Current timestamps are estimates, with occasional alignment errors.
+
+## Run in this existing checkout
+
+From the repository root in PowerShell:
+
+```powershell
+& experiments/lyrics-alignment/.venv/Scripts/python.exe -m local_sync.server
+Get-Content local_sync/.state/helper-key.txt
+```
+
+The existing local installation needs its Python environment, FFmpeg, WSL
+Ubuntu-24.04, Singularity and the released NUS AutoLyrixAlign bundle under
+`experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign`. The helper never
+downloads these automatically. The default indexed backend reads only the
+original pronunciations needed for a song. Its state index is already prepared
+in this checkout. A fresh setup builds the ~1 GiB index once:
+
+```powershell
+& experiments/lyrics-alignment/.venv/Scripts/python.exe -m local_sync.fst_index --source experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign/data/lang_asru_PHON_final_mirex/L.fst --index experiments/online-nus/.build/lexicon-index --deadline ([DateTimeOffset]::UtcNow.AddMinutes(10).ToUnixTimeSeconds())
+```
+
+Do not rebuild a complete index; the command preserves it. An interrupted build
+can resume with `--resume`. Measured setup took 8.65 s with cached source files.
+The older high-memory pipeline is available explicitly with `--aligner legacy`.
+This preview still targets the current Windows checkout rather than a one-click
+installation for other users.
+
+Reload the unpacked extension in Chrome or Edge (Chrome 116+). The new permissions
+enable explicit tab capture, its offscreen audio document, local settings and
+loopback access. Open Spotify's lyrics panel, or the **Spotifixer** button beside
+its disabled Lyrics control. Open the extension popup, paste the
+helper key, and choose **Start local sync**. Restart the song from the beginning
+and let it finish without interruption. When local alignment finishes, replay
+the song to see its current line highlighted. The popup reports progress.
+
+Pausing or seeking during recording invalidates that attempt. Restarting the
+song starts another attempt; interrupted recordings cannot enter the cache.
+Cached highlighting supports pause and seek, clears in gaps and on track changes,
+and keeps the original plain lyrics available. **Stop** releases capture. The
+helper key stays in extension local storage; it is never sent to the Spotify page.
+
+## Lyric providers
+
+The v1.1 entry point assumed Spotify would open an empty native lyrics panel.
+The October 15 live page instead disables its Lyrics control for missing lyrics.
+The independent Spotifixer button handles that layout without modifying Spotify's
+disabled button. It supports closing with Escape, returning keyboard focus,
+replacing the footer, and changing tracks while a lookup is in flight.
+
+LRCLIB is tried first when title, artist and duration are available. Exact
+normalized title/artist and a duration within two seconds are required. Valid LRC
+timestamps highlight without a helper; plain-only records remain available for
+local timestamp learning. This is provider timing, separate from ML predictions.
+Requests identify the extension, run sequentially with spacing, and persist
+Retry-After cooldowns. See [LRCLIB API documentation](https://lrclib.net/docs).
+
+Lyrics.com remains the next source. If it has no usable lyric block or fails,
+AZLyrics is fetched as raw HTML from a bounded artist/song slug URL. Both visible
+headings must match before the comment-marked lyric block is read. Remote scripts,
+ads and other page markup are never inserted into Spotify. Source attribution
+appears in the fallback panel. AZLyrics has irregular URLs for some versions;
+those safely miss rather than displaying a different song.
+
+Public providers may reject automated requests. The actual extension fetched
+Fireflies from AZLyrics and displayed it inside signed-in Spotify in normal Edge.
+Direct HTTP also succeeded; headless extension fetch redirected to b.azlyrics.com
+and failed. Keep that environment-specific limit separate from the passing Edge
+display check. No challenge or access restriction is bypassed.
+
+The current learner requires English lyric lines without digits and a reliable
+Spotify duration. Alternate performances/transcription mismatches and very early
+vocals remain limitations. A captured prefix missing more than 750 ms is rejected;
+unsupported timings and suspicious early boundaries abstain. These structural
+checks are not calibrated model confidence. Automatic next-track recording may
+need a restart if metadata/lyrics arrive after the start of the track.
+
+## Evidence and checks
+
+- Eight previously inspected regression songs: 93.36% correct-line coverage,
+  99.23% accuracy while predicting; 15/358 lines never stably acquired.
+- Eight additional artist groups selected before new inference: 88.54% coverage,
+  94.90% accuracy while predicting; 5/293 lines never stably acquired.
+- Indexed backend regression: 93.35% / 99.23% on the first eight, 88.53% / 94.91%
+  on the second eight; the same complete normalized word sequences and missed-line
+  counts. These are inspected regression sets, not new held-out results.
+- Indexed eight-song pipeline times: 144.37/160.01 s versus the earlier
+  443.19/338.01 s. Largest child RSS was 170/171 MiB; preparation-process peak
+  working set was 335 MiB (separate measurements, not aggregate system memory).
+- A fresh controlled capture/align/highlight round trip passed in 40 s, with
+  8.31 s spent generating the captured clip's timestamps. A prior legacy run of
+  the same source clip took about 370 s; recordings and filesystem conditions
+  differ, so this is illustrative rather than an isolated speedup benchmark.
+- These scores use completed recordings and an ideal cached playback clock.
+  They do not measure first-listen performance or live Spotify latency.
+- Real Chromium tab capture of a CSD singing recording has reached the local
+  NUS aligner and produced a cache. Saved-cache replay has exercised highlighting,
+  pause/seek, stop/restart and helper-failure capture release. The harness uses
+  controlled Spotify-shaped markup; signed-in Spotify remains to be verified.
+
+Versioned receipts are in ignored
+`experiments/cached-alignment/results/{nus-eight-v1,nus-fresh-v1}/normalized-v2/`.
+The indexed runs are `fast-indexed-eight-v3` and `fast-indexed-fresh-v3` alongside
+them; the fresh browser run is `local_sync/.state/qa-1792089390695/`.
+The strict converter mirrors the upstream normalization (including `makin'` to
+`MAKING`) and records every change. It rejects different word sequences. Every
+song and line remains in coverage, including failed or unsupported predictions.
+
+```powershell
+npm test
+& experiments/lyrics-alignment/.venv/Scripts/python.exe -m unittest discover -s local_sync -p 'test_*.py' -v
+# Opt-in actual installed-model roundtrip (several minutes; no network model API)
+$env:SPOTIFIXER_MODEL_E2E='1'
+npm test -- --grep 'real captured singing'
+```
+
+The helper binds only 127.0.0.1:43128, authenticates mutations/status, rejects web
+page origins, and limits recording duration and packet size. Generated audio,
+weights and job artifacts remain ignored. Cache identity includes exact track key,
+duration and supplied lyric text. Model-generated training labels and reference
+evaluation annotations are kept separate.

@@ -1,0 +1,140 @@
+"""Local-only authenticated Spotifixer helper; standard-library HTTP transport.
+
+Run from repo root with the existing lyrics-alignment Python: -m local_sync.server
+Only explicit extension capture uploads audio to this loopback process. The
+helper makes no external network request and never downloads models.
+"""
+import argparse
+from functools import partial
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import hmac
+import json
+from pathlib import Path
+import re
+import secrets
+import threading
+from urllib.parse import urlsplit,parse_qs
+from .core import Manager,STATE
+
+
+def make_server(manager,token,port=43128):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self,*args):
+            pass
+
+        def reply(self,status,value):
+            payload = json.dumps(value,allow_nan=False).encode()
+            self.send_response(status)
+            origin = self.headers.get("Origin")
+            if origin and re.fullmatch(r"chrome-extension://[a-z]{32}",origin):
+                self.send_header("Access-Control-Allow-Origin",origin)
+                self.send_header("Vary","Origin")
+            self.send_header("Content-Type","application/json")
+            self.send_header("Cache-Control","no-store")
+            self.send_header("Content-Length",str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def check(self,authenticate=True):
+            origin = self.headers.get("Origin")
+            if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}" or (origin and not re.fullmatch(r"chrome-extension://[a-z]{32}",origin)):
+                self.reply(403,{"error":"Only the local extension may use this helper."})
+                return False
+            if authenticate and not hmac.compare_digest(self.headers.get("X-Spotifixer-Key",""),token):
+                self.reply(401,{"error":"Set the local helper key in the Spotifixer popup."})
+                return False
+            return True
+
+        def do_OPTIONS(self):
+            if not self.check(False): return
+            self.send_response(204)
+            if self.headers.get("Origin"):
+                self.send_header("Access-Control-Allow-Origin",self.headers["Origin"])
+            self.send_header("Access-Control-Allow-Methods","POST, GET, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers","X-Spotifixer-Key, Content-Type")
+            self.end_headers()
+
+        def do_GET(self):
+            if not self.check(self.path != "/health"): return
+            if self.path == "/health":
+                self.reply(200,{"ok":True,"protocol":1,"mode":"completed-recording cache"})
+                return
+            match = re.fullmatch(r"/sessions/([A-Za-z0-9_-]+)/status",self.path)
+            if not match:
+                self.reply(404,{"error":"Unknown endpoint"}); return
+            try:
+                with manager.lock:
+                    self.reply(200,manager.get(match[1]).summary())
+            except ValueError as error:
+                self.reply(400,{"error":str(error)})
+
+        def do_POST(self):
+            if not self.check(): return
+            try:
+                length = int(self.headers.get("Content-Length","0"))
+                if not 0 <= length <= 300000:
+                    raise ValueError("Request too large")
+                self.connection.settimeout(5)
+                body = self.rfile.read(length)
+                if len(body) != length:
+                    raise ValueError("Truncated request")
+                if self.path == "/sessions":
+                    data = json.loads(body)
+                    result = manager.create(data["track"],data["lines"])
+                else:
+                    parsed = urlsplit(self.path)
+                    match = re.fullmatch(r"/sessions/([A-Za-z0-9_-]+)/(pcm|finish|cancel)",parsed.path)
+                    if not match: raise ValueError("Unknown endpoint")
+                    sid,action = match.groups()
+                    with manager.lock:
+                        session = manager.get(sid)
+                        if action == "finish":
+                            result = manager.finish(sid)
+                        elif action == "cancel":
+                            result = session.fail("Recording stopped. Plain lyrics remain available.") if session.status == "recording" else session.summary()
+                        else:
+                            query = parse_qs(parsed.query,strict_parsing=True)
+                            result = session.accept(body,int(query["sequence"][0]),float(query["position"][0]),query["paused"][0] != "0")
+                self.reply(200,result)
+            except (ValueError,KeyError,TypeError,json.JSONDecodeError) as error:
+                self.reply(400,{"error":str(error)})
+            except Exception:
+                self.reply(500,{"error":"Local helper failed. Showing plain lyrics."})
+    server = ThreadingHTTPServer(("127.0.0.1",port),Handler)
+    server.daemon_threads = True
+    return server
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port",type=int,default=43128)
+    parser.add_argument("--state",type=Path,default=STATE)
+    parser.add_argument("--deadline",type=float)
+    parser.add_argument("--aligner",choices=("indexed","legacy"),default="indexed")
+    args = parser.parse_args()
+    if args.aligner == "indexed":
+        from .fast_nus import align,INDEX
+        if not (INDEX/"index.json").is_file():
+            parser.error("Prepare the local pronunciation index first; see local_sync/README.md. Use --aligner legacy only for the older high-memory pipeline.")
+    else:
+        from .legacy import align
+    args.state.mkdir(parents=True,exist_ok=True)
+    token_path = args.state/"helper-key.txt"
+    if not token_path.exists():
+        token_path.write_text(secrets.token_urlsafe(32))
+    token = token_path.read_text().strip()
+    if len(token) < 32:
+        raise ValueError("Invalid helper key file")
+    manager = Manager(args.state,partial(align,deadline=args.deadline))
+    server = make_server(manager,token,args.port)
+    print(f"Spotifixer local helper ({args.aligner}): http://127.0.0.1:{server.server_port}; key file: {token_path.resolve()}",flush=True)
+    try:
+        server.serve_forever(poll_interval=.25)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

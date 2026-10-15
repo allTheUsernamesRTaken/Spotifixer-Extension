@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-10-15T09:25:34.575715+00:00",
+  "diagnostic_source_sha256": "1fef4f61f4939b29293f2a26f011f699eea28902dc9272b0c1d973d15aa4b219",
+  "baseline_source_hashes": {
+    "engine.py": "0e8a93af4d701cf7da932aec326976a7a730173fbe2603a31b5cc1909774332d",
+    "evaluate.py": "f6f6be4dcc2120a17363d56cc554a058887c8c5d80a54f4143a1db151ee06f67",
+    "recovery.py": "14a51ac3e2c6e6543bc48d1ff0faf7c2f875f4eab53eeffee82e486fecd2ed1e"
+  },
+  "split": "evaluation",
+  "model_inference_runs": 0,
+  "warning": "Privileged annotation-based diagnostics and counterfactual schedules, not deployable model scores or new held-out results.",
+  "interpretation": {
+    "zero_delay": "Same frozen predictions at audio-prefix time, with all compute and queue delay removed. A counterfactual, not a speed optimization.",
+    "line_oracle": "Reference line active at prefix endpoint; two-second sampling retained. Latest-starting line wins annotation overlaps. Not a mathematical upper bound or prediction of future transitions.",
+    "word_oracle": "Perfect reference words and word times fed through unchanged lexical tracker; only words fully inside received window and completed by prefix endpoint. Recognition is replaced by an oracle.",
+    "recorded_schedule": "Original measured availability schedule reused. Oracle computation is not measured or represented as real inference latency."
+  },
+  "pooled": {
+    "recorded_baseline": {
+      "correct_line_coverage": 0.16864633192747666,
+      "correct_seconds": 172.37099409377046,
+      "sung_seconds": 1022.0856399527001,
+      "unacquired_lines": 294,
+      "line_count": 358
+    },
+    "recorded_predictions_zero_compute_delay": {
+      "correct_line_coverage": 0.23332350365967006,
+      "correct_seconds": 238.47660255400004,
+      "sung_seconds": 1022.0856399527001,
+      "unacquired_lines": 265,
+      "line_count": 358
+    },
+    "perfect_sampled_line_recorded_schedule": {
+      "correct_line_coverage": 0.46737421802756013,
+      "correct_seconds": 477.6964767300916,
+      "sung_seconds": 1022.0856399527001,
+      "unacquired_lines": 199,
+      "line_count": 358
+    },
+    "perfect_sampled_line_zero_delay": {
+      "correct_line_coverage": 0.6663081730194512,
+      "correct_seconds": 681.0240154263003,
+      "sung_seconds": 1022.0856399527001,
+      "unacquired_lines": 123,
+      "line_count": 358
+    },
+    "perfect_completed_words_recorded_schedule": {
+      "correct_line_coverage": 0.3849244828567293,
+      "correct_seconds": 393.4257863940823,
+      "sung_seconds": 1022.0856399527001,
+      "unacquired_lines": 226,
+      "line_count": 358
+    },
+    "perfect_completed_words_zero_delay": {
+      "correct_line_coverage": 0.5669151827004586,
+      "correct_seconds": 579.4358673093002,
+      "sung_seconds": 1022.0856399527001,
+      "unacquired_lines": 158,
+      "line_count": 358
+    },
+    "perfect_sampled_line_1s_zero_delay": {
+      "correct_line_coverage": 0.8241080669469932,
+      "correct_seconds": 842.3090209957003,
+      "sung_seconds": 1022.0856399527001,
+      "unacquired_lines": 75,
+      "line_count": 358
+    },
+    "perfect_sampled_line_0.5s_zero_delay": {
+      "correct_line_coverage": 0.9117679626157615,
+      "correct_seconds": 931.9049415585002,
+      "sung_seconds": 1022.0856399527001,
+      "unacquired_lines": 29,
+      "line_count": 358
+    },
+    "perfect_sampled_line_0.25s_zero_delay": {
+      "correct_line_coverage": 0.955061790716162,
+      "correct_seconds": 976.1549415585002,
+      "sung_seconds": 1022.0856399527001,
+      "unacquired_lines": 18,
+      "line_count": 358
+    }
+  },
+  "song_count": 8,
+  "input_receipts": [
+    {
+      "id": "eval01",
+      "hashes": {
+        "events": "c727e7390549ea808bef00d6493aea8d2d2cd32d609c24183d729e9d25ed1f07",
+        "run": "dc2648a6e8b8833b06c89ebfddfcb2520f8e76fa16044f86167653f8b399729a",
+        "reference_lines": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908",
+        "reference_words_source": "44b07f1395f22f56584c2e841f6bf05b327206cad86d679fd36ad1e2d177e11a"
+      }
+    },
+    {
+      "id": "eval02",
+      "hashes": {
+        "events": "2c5f2752dac2dce90d15d28ebda5305ac6e4d2e1115fc20871e5afb35898c1c2",
+        "run": "744ff8179139c74c16f8be03adabacfedbb723daff88cdcf06dad1356701aa20",
+        "reference_lines": "e6ef88d1607ce1bbd034589083ec72d428aa2c2d914fe6f3a34b6e8a49cdded5",
+        "reference_words_source": "4f93d00d8801fd29883e41d62ed7095a507ba7ab94a21e714f0d9d5ba903d252"
+      }
+    },
+    {
+      "id": "eval03",
+      "hashes": {
+        "events": "935f4dad667bc9c6587afbf581f73dbc5b37a7c0cc4e1984ce30d4e7af7631e9",
+        "run": "002079f3852b5ebf905a8f9f0406cb9d4f8d9dc0a4ba06dbe73e7556605c3207",
+        "reference_lines": "4a1e56f3bd533ac581cdc3e71df1f9e2a1f263d2470ef6d8942777895e061d16",
+        "reference_words_source": "c6c7c35bf0a526765d43a7c89437002d6541056725b7f11be7ee7c4cc4356df4"
+      }
+    },
+    {
+      "id": "eval04",
+      "hashes": {
+        "events": "988c1ba64106bbae923d71f970bf9b06d41c77aa6ae1923a9494927255c9807f",
+        "run": "83be3ae16a4f458da70a24e9deccd18fb3ce8569f42374e9989999c8ff0991bf",
+        "reference_lines": "6f770c9dd7771fa69f4c53cf6109deabf35b9e0f7789b19021af6180f2bade9b",
+        "reference_words_source": "437fdb391cb47fb5c3a9ab29e8fed5595b239d10839aa162ccb42d681ceaecc7"
+      }
+    },
+    {
+      "id": "eval05",
+      "hashes": {
+        "events": "39663e6bb3921fdb9ac91c2336cc8bd1b582da2172f152cce0a0b35982b3d312",
+        "run": "142dc1936b62f4855c40a6e14e40c6f7c514b5a144813b2bf4dd678eacc488b1",
+        "reference_lines": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7",
+        "reference_words_source": "62fef1b93d4831d448970ce53e75e0165abde1486d63fd15ea8c44b3edfbc287"
+      }
+    },
+    {
+      "id": "eval06",
+      "hashes": {
+        "events": "5d7013086be1b2e6471a04a94fbb3a7f8b8b77ec1bf3412b7f28ba3c574a2ff0",
+        "run": "11321d2e2edd21f2452ad58fd8dabb2cfffc46fc075985d7f96bf93fc1f5607e",
+        "reference_lines": "96c0b4b57c9935926cfb6c53d9af227e01f2012837d365bfdd8d465e8c8f15d9",
+        "reference_words_source": "3fc736f9238d14cd527f929e4d00bb18eec017fec821faccef04e63ce0913dda"
+      }
+    },
+    {
+      "id": "eval07",
+      "hashes": {
+        "events": "ad44f0ac64d2ea197d44df20408d5efb311a5b2565be33bbb20c3bf2e6f9ccd7",
+        "run": "9538310fef4cc09f1da30668a8b4405c874a87e00e1edcea2793cc305ac19338",
+        "reference_lines": "830033126befb68bb95341064d5a90a7b7af0ca390bcd9d6b7f50cc5206f704d",
+        "reference_words_source": "290479eb8c3c67f4661bd04046ecc0cb50ced7db702877e66f6894b249a69849"
+      }
+    },
+    {
+      "id": "eval08",
+      "hashes": {
+        "events": "2b2f8b6254b38f2f34c33833fce06d12e329cac72aff1fb688b08b1ddc33a52c",
+        "run": "cebf352bbd3809d90f4968c34d2b4fcf1e3ed10a1313a2f4cfd403c0c7af1460",
+        "reference_lines": "1aadd71d3464e5b3e8e88d243c764ae89bc4ac181d33629aa9482da532e5f6dd",
+        "reference_words_source": "30574f3974ef17c30e2d76afa1129696eee63c8b32c7dea73b5e1ec7021982f5"
+      }
+    }
+  ]
+}

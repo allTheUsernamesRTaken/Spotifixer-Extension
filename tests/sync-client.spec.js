@@ -1,0 +1,98 @@
+const path = require("node:path");
+const { test, expect } = require("@playwright/test");
+const root = path.join(__dirname, "..");
+
+async function setup(page) {
+  await page.route("https://open.spotify.com/**", route => route.fulfill({ contentType: "text/html", body: `
+    <div data-testid="context-item-info-title"><a href="/track/first">First</a></div>
+    <span data-testid="playback-position">0:00</span>
+    <div data-testid="playback-progressbar"><input type="range" min="0" max="5000" step="5000" value="200"></div>
+    <button data-testid="control-button-playpause" aria-label="Pause"></button>
+    <div data-spotifixer="lyrics" id="lyrics"></div>` }));
+  await page.goto("https://open.spotify.com/");
+  await page.evaluate(() => {
+    const key = JSON.stringify(["/track/first", "First", "Artist"]);
+    window.fixture = { track: { key, title: "First", artist: "Artist", lyrics: "first\nsecond" },
+      state: { status: "cached", track_key: key, timings: [{ text: "first", start: .1, end: 1 }, { text: "second", start: 1, end: 2 }] } };
+    window.listeners = [];
+    window.chrome = { runtime: { id: "test", onMessage: { addListener: listener => window.listeners.push(listener) },
+      sendMessage: async () => ({ state: window.fixture.state }) } };
+  });
+  await page.addScriptTag({ path: path.join(root, "experiments/streaming-input/extension/playback-clock.js") });
+  await page.addScriptTag({ path: path.join(root, "sync-client.js") });
+  await page.evaluate(() => SpotifixerSync.attach(window.fixture.track, document.querySelector("#lyrics")));
+}
+
+test("cached highlighting follows pause/seek and clears in gaps or on track changes", async ({ page }) => {
+  await setup(page);
+  await expect(page.locator('[aria-current="true"]')).toHaveText("first");
+  await page.evaluate(() => {
+    document.querySelector("button").setAttribute("aria-label", "Play");
+    document.querySelector("input").setAttribute("value", "1200");
+    document.querySelector('[data-testid="playback-position"]').textContent = "0:01";
+  });
+  await expect(page.locator('[aria-current="true"]')).toHaveText("second");
+  await page.waitForTimeout(250);
+  await expect(page.locator('[aria-current="true"]')).toHaveText("second");
+  await page.locator("input").evaluate(node => node.setAttribute("value", "3000"));
+  await page.locator('[data-testid="playback-position"]').evaluate(node => node.textContent = "0:03");
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+  await page.locator("input").evaluate(node => node.setAttribute("value", "200"));
+  await page.locator('[data-testid="playback-position"]').evaluate(node => node.textContent = "0:00");
+  await expect(page.locator('[aria-current="true"]')).toHaveText("first");
+  await page.locator("a").evaluate(node => node.setAttribute("href", "/track/other"));
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+});
+
+test("malformed cache, unknown clock and obsolete state keep plain lyrics", async ({ page }) => {
+  await setup(page);
+  await expect(page.locator('[aria-current="true"]')).toHaveText("first");
+  await page.evaluate(() => {
+    const state = { ...fixture.state, timings: [{ text: "wrong", start: 0, end: 4 }] };
+    listeners[0]({ type: "syncState", state }, { id: "test" }, () => {});
+  });
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+  await expect(page.locator("#lyrics")).toHaveText("first\nsecond");
+  await page.evaluate(() => listeners[0]({ type: "syncState", state: fixture.state }, { id: "test" }, () => {}));
+  await expect(page.locator('[aria-current="true"]')).toHaveText("first");
+  await page.locator("button").evaluate(node => node.setAttribute("aria-label", "Unknown"));
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+});
+
+test("plain lyrics do not poll the playback DOM while local sync is off", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => {
+    listeners[0]({ type: "syncState", state: null }, { id: "test" }, () => {});
+    const original = playbackSnapshot;
+    window.clockReads = 0;
+    window.playbackSnapshot = () => { window.clockReads++; return original(); };
+  });
+  await page.waitForTimeout(350);
+  expect(await page.evaluate(() => window.clockReads)).toBe(0);
+});
+
+test("a late status reply cannot overwrite a newer cached prediction", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => {
+    chrome.runtime.sendMessage = () => new Promise(resolve => { window.resolveOldStatus = resolve; });
+    const output = document.createElement("div"); output.id = "replacement"; document.body.append(output);
+    SpotifixerSync.attach(fixture.track, output);
+    listeners[0]({ type: "syncState", state: fixture.state }, { id: "test" }, () => {});
+    window.resolveOldStatus({ state: null });
+  });
+  await expect(page.locator('#replacement [aria-current="true"]')).toHaveText("first");
+});
+
+test("provider timings highlight without a local helper and survive helper status updates", async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => {
+    const output = document.createElement("div"); output.id = "provider"; document.body.append(output);
+    SpotifixerSync.attach({ ...fixture.track, timings: fixture.state.timings }, output);
+    listeners[0]({ type: "syncState", state: null }, { id: "test" }, () => {});
+  });
+  await expect(page.locator('#provider [aria-current="true"]')).toHaveText("first");
+  await page.locator("input").evaluate(node => node.setAttribute("value", "1500"));
+  await expect(page.locator('#provider [aria-current="true"]')).toHaveText("second");
+  await page.locator("input").evaluate(node => node.setAttribute("value", "3000"));
+  await expect(page.locator('#provider [aria-current="true"]')).toHaveCount(0);
+});

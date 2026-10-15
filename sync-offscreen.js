@@ -1,0 +1,160 @@
+const SERVICE = "http://127.0.0.1:43128";
+let active = null;
+let starting = false;
+
+async function api(session, path, body = null) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  try {
+    const response = await fetch(SERVICE + path, { method: body === null ? "GET" : "POST",
+      headers: { "X-Spotifixer-Key": session.key, ...(typeof body === "string" ? { "Content-Type": "application/json" } : {}) },
+      body, signal: controller.signal, credentials: "omit" });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Local helper request failed.");
+    return result;
+  } finally { clearTimeout(timeout); }
+}
+
+function publish(session, state, stopped = false) {
+  if (active !== session) return Promise.resolve();
+  session.state = state;
+  return chrome.runtime.sendMessage({ type: "syncProgress", state, stopped, captureToken: session.captureToken });
+}
+
+async function stop(session, reason = null) {
+  if (!session || session.stopping) return;
+  session.stopping = true;
+  clearInterval(session.clock); clearTimeout(session.watchdog);
+  session.queue.length = 0;
+  session.stream?.getTracks().forEach(track => track.stop());
+  session.source?.disconnect(); session.node?.disconnect();
+  if (session.context && session.context.state !== "closed") await session.context.close();
+  if (session.remote?.id && session.remote.status === "recording") {
+    void api(session, `/sessions/${session.remote.id}/cancel`, "").catch(() => {});
+  }
+  await publish(session, { status: "plain", track_key: session.snapshot?.track?.key,
+    reason: reason || "Local sync stopped.", timings: null }, true).catch(() => {});
+  if (active === session) active = null;
+}
+
+async function selectTrack(session, snapshot) {
+  const previous = session.remote;
+  session.epoch++;
+  session.node?.port.postMessage({ type: "reset", epoch: session.epoch });
+  session.queue.length = 0;
+  session.remote = null;
+  session.sequence = 0;
+  if (previous?.status === "recording") void api(session, `/sessions/${previous.id}/cancel`, "").catch(() => {});
+  const epoch = session.epoch;
+  const remote = await api(session, "/sessions", JSON.stringify({ track: snapshot.track, lines: snapshot.lines }));
+  if (active !== session || session.stopping || session.epoch !== epoch) return;
+  session.remote = remote;
+  session.remoteTrack = snapshot.track.key;
+  await publish(session, remote);
+}
+
+async function drain(session) {
+  if (session.processing) return;
+  session.processing = true;
+  try {
+    while (active === session && !session.stopping && session.queue.length) {
+      const packet = session.queue.shift();
+      if (packet.epoch !== session.epoch || !session.remote || session.remote.status !== "recording") continue;
+      const id = session.remote.id;
+      let remote = await api(session, `/sessions/${id}/pcm?sequence=${session.sequence}&position=${packet.position}&paused=${packet.paused ? 1 : 0}`, packet.pcm);
+      if (session.epoch !== packet.epoch || active !== session || session.stopping) continue;
+      session.sequence++;
+      if (remote.status === "ready_to_align") remote = await api(session, `/sessions/${id}/finish`, "");
+      if (session.epoch !== packet.epoch || active !== session || session.stopping) continue;
+      session.remote = remote;
+      await publish(session, remote);
+    }
+  } catch {
+    await stop(session, "Local helper disconnected. Plain lyrics remain available.");
+  } finally { session.processing = false; }
+}
+
+async function poll(session) {
+  if (session.polling || active !== session || session.stopping) return;
+  session.polling = true;
+  try {
+    const snapshot = await chrome.runtime.sendMessage({ type: "syncClock", captureToken: session.captureToken });
+    if (active !== session || session.stopping) return;
+    if (!snapshot?.track) {
+      if (session.remote?.status === "recording") void api(session, `/sessions/${session.remote.id}/cancel`, "").catch(() => {});
+      session.epoch++; session.remote = null; session.queue.length = 0;
+      await publish(session, { status: "plain", reason: "Waiting for this track's plain lyrics.", timings: null });
+      return;
+    }
+    const previous = session.snapshot;
+    const sought = previous?.track?.key === snapshot.track.key && Number.isFinite(previous.positionSeconds)
+      && Number.isFinite(snapshot.positionSeconds)
+      && Math.abs(snapshot.positionSeconds - previous.positionSeconds - (previous.paused === false ? (snapshot.wallMs - previous.wallMs) / 1000 : 0)) > 1;
+    session.snapshot = snapshot;
+    if (snapshot.track.key !== session.remoteTrack || !session.remote || (sought && session.remote.status !== "cached")) {
+      await selectTrack(session, snapshot);
+    } else if (snapshot.paused && session.sequence && session.remote.status === "recording"
+      && snapshot.positionSeconds < snapshot.track.duration - .5) {
+      session.remote = await api(session, `/sessions/${session.remote.id}/cancel`, "");
+      await publish(session, session.remote);
+    } else if (session.remote.status === "aligning" && Date.now() - session.lastStatusPoll > 3000) {
+      session.lastStatusPoll = Date.now();
+      const epoch = session.epoch;
+      const remote = await api(session, `/sessions/${session.remote.id}/status`);
+      if (active === session && epoch === session.epoch && !session.stopping) {
+        session.remote = remote;
+        await publish(session, remote);
+      }
+    }
+  } catch {
+    await stop(session, "Local sync lost the player or helper. Plain lyrics remain available.");
+  } finally { session.polling = false; }
+}
+
+async function start(message) {
+  if (starting || active) throw new Error("Local capture is already active.");
+  starting = true;
+  const session = { key: message.key, captureToken: message.captureToken, snapshot: message.snapshot,
+    queue: [], epoch: 0, sequence: 0, lastStatusPoll: 0 };
+  active = session;
+  try {
+    await selectTrack(session, message.snapshot);
+    session.stream = await navigator.mediaDevices.getUserMedia({ audio: { mandatory: {
+      chromeMediaSource: "tab", chromeMediaSourceId: message.streamId,
+    } }, video: false });
+    const context = session.context = new AudioContext({ sampleRate: 16000 });
+    if (context.sampleRate !== 16000) throw new Error("The browser did not provide 16 kHz audio.");
+    await context.audioWorklet.addModule("sync-pcm-worklet.js");
+    const node = session.node = new AudioWorkletNode(context, "sync-pcm");
+    node.port.postMessage({ type: "reset", epoch: session.epoch });
+    const source = session.source = context.createMediaStreamSource(session.stream);
+    const muted = context.createGain(); muted.gain.value = 0;
+    source.connect(context.destination);
+    source.connect(node).connect(muted).connect(context.destination);
+    node.port.onmessage = event => {
+      if (active !== session || session.stopping || event.data.epoch !== session.epoch || session.remote?.status !== "recording") return;
+      const snapshot = session.snapshot;
+      if (!session.sequence && snapshot.paused) return;
+      if (!Number.isFinite(snapshot.positionSeconds) || Date.now() - snapshot.wallMs > 750) { void stop(session, "Playback clock unavailable."); return; }
+      const position = Math.min(snapshot.track.duration, snapshot.positionSeconds + (snapshot.paused === false ? (Date.now() - snapshot.wallMs) / 1000 : 0));
+      session.queue.push({ pcm: event.data.pcm, epoch: session.epoch, position, paused: snapshot.paused !== false });
+      if (session.queue.length > 2) { void stop(session, "Local helper is too slow. Plain lyrics remain available."); return; }
+      void drain(session);
+    };
+    session.stream.getAudioTracks()[0].onended = () => { void stop(session, "Tab capture ended."); };
+    session.clock = setInterval(() => { void poll(session); }, 250);
+    session.watchdog = setTimeout(() => { void stop(session, "Local capture stopped after 20 minutes."); }, 1200000);
+    await poll(session);
+    if (active !== session || session.stopping) throw new Error("Local capture did not remain active.");
+    await context.resume();
+    return { ok: true };
+  } catch (error) { await stop(session, error.message); throw error; }
+  finally { starting = false; }
+}
+
+chrome.runtime.onMessage.addListener((message, sender, reply) => {
+  if (sender.id !== chrome.runtime.id || sender.url !== chrome.runtime.getURL("background.js")) return;
+  if (message?.type === "syncOffscreenStatus") { reply({ ready: true, active: Boolean(active) || starting }); return; }
+  if (message?.type === "syncOffscreenStart") { start(message).then(reply, error => reply({ ok: false, error: error.message })); return true; }
+  if (message?.type === "syncOffscreenStop") { stop(active).then(() => reply({ ok: true })); return true; }
+});

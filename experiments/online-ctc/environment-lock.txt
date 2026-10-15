@@ -1,0 +1,10 @@
+av==18.1.0
+ctranslate2==4.6.0
+faster-whisper==1.2.1
+flatbuffers==25.12.19
+huggingface_hub==0.36.2
+onnxruntime==1.31.0
+safetensors==0.8.0
+soxr==0.5.0.post1
+tokenizers==0.22.2
+transformers==4.57.1

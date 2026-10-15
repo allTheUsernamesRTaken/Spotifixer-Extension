@@ -1,0 +1,35 @@
+{
+  "model": "mikezzb/wav2vec2-base-singing",
+  "model_revision": "b78973e50eff425b5d00acae97103fd89e7fabe3",
+  "vocabulary_repository": "mikezzb/lyrics-sync",
+  "code_revision": "e3b845e9dd401772ac8d80fc606e5d7d58b5811a",
+  "license": "Apache-2.0",
+  "training": "Author's repository describes DALI vocal-stem adaptation; overlap unknown",
+  "downloaded_bytes_this_invocation": 377661608,
+  "files": [
+    {
+      "file": "config.json",
+      "url": "https://huggingface.co/mikezzb/wav2vec2-base-singing/resolve/b78973e50eff425b5d00acae97103fd89e7fabe3/config.json",
+      "sha256": "128320ce8cb1f45472a409d6fb48ef31eaf1713447dfd37843b3ac03c6d18749",
+      "bytes": 2340
+    },
+    {
+      "file": "preprocessor_config.json",
+      "url": "https://huggingface.co/mikezzb/wav2vec2-base-singing/resolve/b78973e50eff425b5d00acae97103fd89e7fabe3/preprocessor_config.json",
+      "sha256": "8cdfd65ff4115423185a1512bdae100e2e0cd744f5b322417429944aaafd0827",
+      "bytes": 215
+    },
+    {
+      "file": "vocab.json",
+      "url": "https://raw.githubusercontent.com/mikezzb/lyrics-sync/e3b845e9dd401772ac8d80fc606e5d7d58b5811a/vocab.json",
+      "sha256": "bc1063db52ee5551247303544e5cc3bcdee9681d6968e3bcf937451d7c7eaace",
+      "bytes": 268
+    },
+    {
+      "file": "pytorch_model.bin",
+      "url": "https://huggingface.co/mikezzb/wav2vec2-base-singing/resolve/b78973e50eff425b5d00acae97103fd89e7fabe3/pytorch_model.bin",
+      "sha256": "750a6754d5dc0262695479a5f0d9526534ec3e743c6a7483400ad95d41fe2f82",
+      "bytes": 377658785
+    }
+  ]
+}

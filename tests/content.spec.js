@@ -19,6 +19,12 @@ async function setup(page, options = {}) {
   await page.evaluate(({ options, firstPath, secondPath }) => {
     if (options.active === false) document.querySelector("button").setAttribute("data-active", "false");
     if (options.panel === false) document.querySelector("#panel").remove();
+    if (options.record) {
+      const clock = document.createElement("div");
+      clock.dataset.testid = "playback-progressbar";
+      clock.innerHTML = '<input type="range" max="10000" value="0">';
+      document.body.append(clock);
+    }
     window.pages = {
       "/serp.php": `<a class="result" href='artist/Test-Artist/1'>Test Artist</a>`,
       "/artist/Test-Artist/1": `<a href='https://www.lyrics.com${firstPath}'>First Song</a>
@@ -29,6 +35,7 @@ async function setup(page, options = {}) {
       ...options.pages,
     };
     window.requests = [];
+    window.azRequests = [];
     window.held = [];
     window.failures = options.failures || {};
     window.release = path => {
@@ -39,6 +46,16 @@ async function setup(page, options = {}) {
     window.chrome ||= {};
     window.chrome.runtime = {
       sendMessage(request, callback) {
+        if (request.type === "fetchLyricsRecord") {
+          queueMicrotask(() => callback({ success: true, record: options.record || null }));
+          return;
+        }
+        if (new URL(request.url).hostname === "www.azlyrics.com") {
+          window.azRequests.push(new URL(request.url).pathname);
+          queueMicrotask(() => callback(options.azPage ? { success: true, html: options.azPage }
+            : { success: false, error: "AZLyrics missing", retryable: false }));
+          return;
+        }
         const pathname = new URL(request.url).pathname;
         window.requests.push(pathname);
         const finish = () => {
@@ -271,4 +288,98 @@ test("unrelated mutations and elapsed idle time do not rescan the page", async (
   await page.clock.runFor(10000);
   expect(await page.evaluate(() => window.trackReads)).toBe(0);
   expect(await page.evaluate(() => window.requests)).toHaveLength(3);
+});
+
+test("disabled Spotify lyrics button has an independent accessible fallback", async ({ page }) => {
+  await setup(page, { active: false, panel: false });
+  await page.getByTestId("lyrics-button").evaluate(button => { button.disabled = true; });
+  const toggle = page.getByRole("button", { name: "Show Spotifixer lyrics" });
+  await expect(toggle).toBeVisible();
+  expect(await page.evaluate(() => window.requests)).toEqual([]);
+  await toggle.click();
+  await expect(page.locator(output)).toContainText("First & only");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("heading", { name: "First Song" })).toBeVisible();
+  // The original disabled control remains owned by Spotify.
+  await expect(page.getByTestId("lyrics-button")).toBeDisabled();
+  await page.getByRole("button", { name: "Close Spotifixer lyrics" }).press("Escape");
+  await expect(page.locator(output)).toHaveCount(0);
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await expect(page.locator(output)).toContainText("First & only");
+  expect(await page.evaluate(() => window.requests)).toHaveLength(3);
+});
+
+test("fallback follows album-linked tracks and survives replacement of the footer", async ({ page }) => {
+  await setup(page, { active: false, panel: false });
+  await page.evaluate(() => {
+    document.querySelector('[data-testid="lyrics-button"]').disabled = true;
+    document.querySelector('[data-testid="context-item-info-title"] a').setAttribute("href", "/album/current");
+    window.SpotifixerSync = { attach(track) { window.attachedTrack = track; } };
+  });
+  await page.getByRole("button", { name: "Show Spotifixer lyrics" }).click();
+  await expect(page.locator(output)).toContainText("First & only");
+  expect(JSON.parse(await page.evaluate(() => window.attachedTrack.key))[0]).toBe("/album/current");
+  await page.getByTestId("lyrics-button").evaluate(button => button.replaceWith(button.cloneNode(true)));
+  await expect(page.getByRole("button", { name: "Show Spotifixer lyrics" })).toHaveCount(1);
+  await changeTrack(page, "Second Song", "second");
+  await expect(page.locator(output)).toHaveText("Second song lyrics");
+  await expect(page.getByRole("heading", { name: "Second Song" })).toBeVisible();
+  await page.getByTestId("lyrics-button").evaluate(button => { button.disabled = false; });
+  await expect(page.locator(output)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Show Spotifixer lyrics" })).toHaveCount(0);
+});
+
+test("closing fallback during lookup keeps late lyrics hidden and reuses them", async ({ page }) => {
+  await setup(page, { active: false, panel: false, defer: [firstPath] });
+  await page.getByTestId("lyrics-button").evaluate(button => { button.disabled = true; });
+  await page.getByRole("button", { name: "Show Spotifixer lyrics" }).click();
+  await expect.poll(() => page.evaluate(() => window.held.length)).toBe(1);
+  await page.getByRole("button", { name: "Close Spotifixer lyrics" }).click();
+  await page.evaluate(path => window.release(path), firstPath);
+  await expect(page.locator(output)).toHaveCount(0);
+  await page.getByRole("button", { name: "Show Spotifixer lyrics" }).click();
+  await expect(page.locator(output)).toContainText("First & only");
+  expect(await page.evaluate(() => window.requests)).toHaveLength(3);
+});
+
+test("provider timestamps preserve offsets, repeated lines and instrumental gaps", async ({ page }) => {
+  await setup(page, { active: false, record: { plainLyrics: "unused", syncedLyrics:
+    "[ar:Artist]\n[offset:100]\n[00:01.00][00:05.00]first\n[00:03.00]\n[00:07.00]second\n[00:09.00]" } });
+  await page.evaluate(() => { window.SpotifixerSync = { attach(track) { window.timedTrack = track; } }; });
+  await page.getByTestId("lyrics-button").evaluate(button => button.setAttribute("data-active", "true"));
+  await expect(page.locator(output)).toHaveText("first\nfirst\nsecond");
+  expect(await page.evaluate(() => window.timedTrack.timings)).toEqual([
+    { text: "first", start: .9, end: 2.9, enabled: true },
+    { text: "first", start: 4.9, end: 6.9, enabled: true },
+    { text: "second", start: 6.9, end: 8.9, enabled: true },
+  ]);
+  expect(await page.evaluate(() => window.requests)).toEqual([]);
+});
+
+test("malformed or ambiguous provider timestamps retain plain lyrics", async ({ page }) => {
+  await setup(page, { record: { plainLyrics: "plain words", syncedLyrics: "[00:01.0]one\n[00:01.0]ambiguous" } });
+  await expect(page.locator(output)).toHaveText("plain words");
+  expect(await page.evaluate(() => window.requests)).toEqual([]);
+});
+
+test("AZLyrics fallback parses only its matching lyric block as plain text", async ({ page }) => {
+  await setup(page, { pages: { [firstPath]: "<h3>Lyrics currently unavailable</h3>" }, azPage: `
+    <h1>"First Song" lyrics</h1><div><div class="lyricsh"><h2>Test Artist Lyrics</h2></div>
+    <div class="ad">Advertisement</div><b>"First Song"</b>
+    <div><!-- Usage of azlyrics.com content by any third-party lyrics provider is prohibited -->
+    First &amp; only<br>Another line<script>window.azInjected=true</script><iframe src="about:blank"></iframe></div>
+    <div>Writer credits</div></div>` });
+  await expect(page.locator(output)).toHaveText("First & only\nAnother line");
+  expect(await page.evaluate(() => window.azRequests)).toEqual(["/lyrics/testartist/firstsong.html"]);
+  expect(await page.evaluate(() => window.azInjected)).toBeUndefined();
+  await expect(page.locator(`${output} script, ${output} iframe`)).toHaveCount(0);
+});
+
+test("AZLyrics slug collisions and missing lyric blocks cannot supply unrelated text", async ({ page }) => {
+  await setup(page, { pages: { [firstPath]: "<h3>Unavailable</h3>" }, azPage: `
+    <h1>"First Song" lyrics</h1><div><div class="lyricsh"><h2>Other Artist Lyrics</h2></div>
+    <div><!-- Usage of azlyrics.com content by any third-party lyrics provider is prohibited -->Wrong words</div></div>` });
+  await expect(page.locator(output)).toContainText("Lyrics unavailable");
+  await expect(page.locator(output)).not.toContainText("Wrong words");
 });

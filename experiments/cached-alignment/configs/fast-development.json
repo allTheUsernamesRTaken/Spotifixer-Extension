@@ -1,0 +1,23 @@
+{
+  "split": "known development recordings; no held-out claim",
+  "jobs": [
+    {
+      "id": "jam01",
+      "window": 10,
+      "audio": "experiments/lyrics-alignment/input/jamendo/jam01/audio.wav",
+      "lyrics": "experiments/lyrics-alignment/input/jamendo/jam01/lyrics.txt",
+      "reference": "experiments/lyrics-alignment/input/jamendo/jam01/reference.json",
+      "title": "Avercage \u00e2\u20ac\u201d Embers \u00c2\u00b7 10 s",
+      "provenance": "JamendoLyrics; Avercage \u00e2\u20ac\u201d Embers; CC BY-NC-SA; https://www.jamendo.com/track/1465148/embers"
+    },
+    {
+      "id": "jam02",
+      "window": 10,
+      "audio": "experiments/lyrics-alignment/input/jamendo/jam02/audio.wav",
+      "lyrics": "experiments/lyrics-alignment/input/jamendo/jam02/lyrics.txt",
+      "reference": "experiments/lyrics-alignment/input/jamendo/jam02/reference.json",
+      "title": "Rxbyn \u00e2\u20ac\u201d Bad Side \u00c2\u00b7 10 s",
+      "provenance": "JamendoLyrics; Rxbyn \u00e2\u20ac\u201d Bad Side; CC BY; https://www.jamendo.com/track/1556580/bad-side"
+    }
+  ]
+}

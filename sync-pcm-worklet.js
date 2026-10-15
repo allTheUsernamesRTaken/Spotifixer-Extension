@@ -1,0 +1,26 @@
+class SyncPCM extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.buffer = new Int16Array(16000);
+    this.used = 0;
+    this.epoch = 0;
+    this.port.onmessage = event => { if (event.data.type === "reset") { this.used = 0; this.epoch = event.data.epoch; } };
+  }
+  process(inputs) {
+    const channels = inputs[0];
+    if (!channels?.length) return true;
+    for (let i = 0; i < channels[0].length; i++) {
+      let value = 0;
+      for (const channel of channels) value += channel[i] / channels.length;
+      value = Math.max(-1, Math.min(1, value));
+      this.buffer[this.used++] = Math.round(value * (value < 0 ? 32768 : 32767));
+      if (this.used === 16000) {
+        const pcm = this.buffer.slice();
+        this.port.postMessage({ pcm: pcm.buffer, epoch: this.epoch }, [pcm.buffer]);
+        this.used = 0;
+      }
+    }
+    return true;
+  }
+}
+registerProcessor("sync-pcm", SyncPCM);

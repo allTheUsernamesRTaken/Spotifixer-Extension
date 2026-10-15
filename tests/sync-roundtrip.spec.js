@@ -1,0 +1,159 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
+const { test, expect, chromium } = require("@playwright/test");
+const root = path.resolve(__dirname, "..");
+const python = path.join(root, "experiments/lyrics-alignment/.venv/Scripts/python.exe");
+const sample = path.join(root, "experiments/lyrics-alignment/input/csd/en017a");
+
+test("real captured singing reaches local alignment and later-listen highlighting", async () => {
+  test.skip(process.env.SPOTIFIXER_MODEL_E2E !== "1", "Opt-in installed local NUS/WSL model; writes ignored audio receipts.");
+  test.setTimeout(600000);
+  const receiptStamp = Date.now();
+  const state = process.env.SPOTIFIXER_QA_STATE || path.join(root, "local_sync/.state", `qa-${Date.now()}`);
+  const reusedCache = fs.existsSync(path.join(state, "cache")) && fs.readdirSync(path.join(state, "cache")).length > 0;
+  fs.mkdirSync(state, { recursive: true });
+  const log = fs.openSync(path.join(state, "helper.log"), "w");
+  const deadline = Number(process.env.SPOTIFIXER_WORK_DEADLINE || Date.now() / 1000 + 540);
+  if (!Number.isFinite(deadline) || deadline <= Date.now() / 1000) throw new Error("Actual-model test deadline has expired");
+  const helper = spawn(python, ["-m", "local_sync.server", "--state", state, "--deadline", String(deadline),
+    "--aligner", process.env.SPOTIFIXER_QA_ALIGNER || "indexed"],
+    { cwd: root, windowsHide: true, stdio: ["ignore", log, log] });
+  const context = await chromium.launchPersistentContext("", { channel: "chromium", headless: true,
+    ignoreDefaultArgs: ["--mute-audio"], args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`,
+      "--enable-unsafe-extension-debugging"] });
+  try {
+    await expect.poll(() => fs.existsSync(path.join(state, "helper-key.txt"))).toBe(true);
+    const helperKey = fs.readFileSync(path.join(state, "helper-key.txt"), "utf8").trim();
+    const lyrics = fs.readFileSync(path.join(sample, "lyrics.txt"), "utf8").trim();
+    const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker");
+    const extensionId = new URL(worker.url()).hostname;
+    await worker.evaluate(async ({ helperKey, lyrics }) => {
+      await chrome.storage.local.set({ syncHelperKey: helperKey });
+      globalThis.fetch = async url => {
+        const pathname = new URL(url).pathname;
+        const html = pathname === "/serp.php" ? "<a href='/artist/CSD/1'>CSD</a>"
+          : pathname === "/artist/CSD/1" ? "<a href='/lyric/101/CSD/Head+shoulders'>Head shoulders</a>"
+          : `<pre id='lyric-body-text'>${lyrics}</pre>`;
+        return new Response(html, { status: 200 });
+      };
+    }, { helperKey, lyrics });
+    const audioBytes = fs.readFileSync(path.join(sample, "audio.wav"));
+    await context.route("https://open.spotify.com/fixture.wav", route => {
+      const range = /^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range || "");
+      if (!range) return route.fulfill({ contentType: "audio/wav", headers: { "Accept-Ranges": "bytes" }, body: audioBytes });
+      const start = Number(range[1]), end = Math.min(Number(range[2] || audioBytes.length - 1), audioBytes.length - 1);
+      return route.fulfill({ status: 206, contentType: "audio/wav", headers: { "Accept-Ranges": "bytes",
+        "Content-Range": `bytes ${start}-${end}/${audioBytes.length}` }, body: audioBytes.subarray(start, end + 1) });
+    });
+    await context.route("https://open.spotify.com/", route => route.fulfill({ contentType: "text/html", body: `<!doctype html><title>Head shoulders • CSD</title>
+      <style>body{background:#121212;color:#eee;font:18px system-ui;margin:30px}div[style*="--lyrics-color-background"]{font-size:36px}button{font:inherit;margin:6px;padding:8px}</style>
+      <div data-testid="context-item-info-title"><a href="/track/csd-fixture">Head shoulders</a></div>
+      <div data-testid="context-item-info-subtitles"><a>CSD</a></div>
+      <button data-testid="lyrics-button" data-active="true">Lyrics</button>
+      <div style="--lyrics-color-background:black"><span>Lyrics unavailable</span></div>
+      <span data-testid="playback-position">0:00</span>
+      <div data-testid="playback-progressbar"><input type="range" min="0" max="1" step="5000" value="0"></div>
+      <button id="toggle" data-testid="control-button-playpause" aria-label="Play">Play</button>
+      <audio src="/fixture.wav" preload="auto"></audio><script>
+      const audio=document.querySelector('audio'),button=document.querySelector('#toggle'),slider=document.querySelector('input');
+      button.onclick=()=>audio.paused?audio.play():audio.pause();
+      setInterval(()=>{if(Number.isFinite(audio.duration))slider.max=String(Math.round(audio.duration*1000));
+      slider.setAttribute('value',String(Math.round(audio.currentTime*1000)));button.setAttribute('aria-label',audio.paused?'Play':'Pause');
+      document.querySelector('[data-testid=playback-position]').textContent='0:'+String(Math.floor(audio.currentTime)).padStart(2,'0');},50);
+      </script>` }));
+    const player = await context.newPage();
+    await player.goto("https://open.spotify.com/");
+    await expect(player.locator("[data-spotifixer]")).toContainText("Head shoulders");
+    await expect.poll(() => player.locator("input").getAttribute("max")).not.toBe("1");
+    const cdp = await context.browser().newBrowserCDPSession();
+    const { targetInfos } = await cdp.send("Target.getTargets", { filter: [{ type: "tab", exclude: false }] });
+    const target = targetInfos.find(target => target.url === player.url());
+    await cdp.send("Extensions.triggerAction", { id: extensionId, targetId: target.targetId });
+    // Headless Chrome does not expose the native toolbar popup as a Page.
+    // Load its actual document and deliver a CDP user gesture while Spotify
+    // remains the active tab; triggerAction above grants invocation to that tab.
+    const popup = await context.newPage();
+    await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+    await player.bringToFront();
+    const popupCDP = await context.newCDPSession(popup);
+    await popupCDP.send("Runtime.evaluate", { expression: "document.querySelector('#start-sync').click()", userGesture: true });
+    await expect(popup.locator("#sync-status")).toContainText(reusedCache ? "Estimated sync" : "Learning", { timeout: 15000 });
+    await player.bringToFront();
+    await expect(player.locator('[aria-current="true"]')).toHaveCount(0);
+    if (reusedCache && process.env.SPOTIFIXER_MEASURE_CACHED === "1") {
+      await player.evaluate(() => {
+        const audio = document.querySelector("audio"); audio.currentTime = 0;
+        window.cachedPlaybackEvents = [];
+        window.cachedPlaybackTimer = setInterval(() => {
+          const selected = document.querySelector('[data-spotifixer] [aria-current="true"]');
+          window.cachedPlaybackEvents.push({ position: audio.currentTime, wallMs: Date.now(),
+            line_index: selected ? Number(selected.getAttribute("data-lyric-index")) : null });
+        }, 50);
+      });
+      await player.locator("#toggle").click();
+      await expect.poll(() => player.locator("audio").evaluate(audio => audio.ended), { timeout: 35000 }).toBe(true);
+      const events = await player.evaluate(() => { clearInterval(window.cachedPlaybackTimer); return window.cachedPlaybackEvents; });
+      const measurement = JSON.stringify({ mode: "50 ms sampled controlled-browser cached playback; not first-listen", events });
+      fs.writeFileSync(path.join(state, `cached-playback-events-${receiptStamp}.json`), measurement);
+      if (!fs.existsSync(path.join(state, "cached-playback-events.json"))) fs.writeFileSync(path.join(state, "cached-playback-events.json"), measurement);
+    }
+    if (!reusedCache) await player.locator("#toggle").click();
+    if (!reusedCache) {
+      await player.waitForTimeout(2300);
+      await player.locator("audio").evaluate(audio => audio.pause());
+      await expect.poll(() => popup.evaluate(() => chrome.runtime.sendMessage({ type: "syncGetState" }).then(x => x.state?.status))).toBe("plain");
+      expect(fs.existsSync(path.join(state, "cache"))).toBe(false);
+      await player.locator("audio").evaluate(audio => { audio.currentTime = 0; });
+      await player.locator("#toggle").click();
+    }
+    if (!reusedCache) await expect.poll(async () => {
+      const paths = fs.existsSync(path.join(state, "jobs")) ? fs.readdirSync(path.join(state, "jobs")) : [];
+      return paths.some(name => fs.existsSync(path.join(state, "jobs", name, "capture.json")));
+    }, { timeout: 60000, intervals: [500] }).toBe(true);
+    if (!reusedCache) await expect.poll(() => {
+      if (fs.existsSync(path.join(state, "cache")) && fs.readdirSync(path.join(state, "cache")).length) return "cached";
+      const jobs = fs.readdirSync(path.join(state, "jobs"));
+      if (jobs.some(job => fs.existsSync(path.join(state, "jobs", job, "failure.json")))) return "failed";
+      return "aligning";
+    }, { timeout: 480000, intervals: [3000] }).toBe("cached");
+    // Replay uses the measured generated cache, with no reference timestamps.
+    const cacheFile = path.join(state, "cache", fs.readdirSync(path.join(state, "cache"))[0]);
+    const cache = JSON.parse(fs.readFileSync(cacheFile, "utf8"));
+    await player.locator("audio").evaluate((audio, position) => { audio.currentTime = position; }, (cache.segments[0].start + cache.segments[0].end) / 2);
+    await player.waitForTimeout(1000);
+    const debug = { state: await popup.evaluate(() => chrome.runtime.sendMessage({ type: "syncGetState" })),
+      page: await player.evaluate(() => ({ hidden: document.hidden, position: document.querySelector("input").getAttribute("value"),
+        audioTime: document.querySelector("audio").currentTime, seeking: document.querySelector("audio").seeking,
+        duration: document.querySelector("input").getAttribute("max"), html: document.querySelector("[data-spotifixer]").outerHTML })) };
+    fs.writeFileSync(path.join(state, `ui-debug-${receiptStamp}.json`), JSON.stringify(debug, null, 2));
+    await expect(player.locator('[aria-current="true"]')).toHaveCount(1, { timeout: 10000 });
+    const second = cache.segments[1];
+    await player.locator("audio").evaluate((audio, position) => { audio.pause(); audio.currentTime = position; }, (second.start + second.end) / 2);
+    await expect(player.locator('[aria-current="true"]')).toHaveAttribute("data-lyric-index", "1");
+    const screenshotPath = path.join(state, `cached-replay-${receiptStamp}.png`);
+    await player.screenshot({ path: screenshotPath });
+    if (!fs.existsSync(path.join(state, "cached-replay.png"))) fs.copyFileSync(screenshotPath, path.join(state, "cached-replay.png"));
+    await player.waitForTimeout(300);
+    await expect(player.locator('[aria-current="true"]')).toHaveAttribute("data-lyric-index", "1");
+    await popupCDP.send("Runtime.evaluate", { expression: "document.querySelector('#stop-sync').click()", userGesture: true });
+    await expect.poll(() => worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === "active" || tab.status === "pending"))).toBe(false);
+    await expect(player.locator('[aria-current="true"]')).toHaveCount(0);
+    await expect(popup.locator("#start-sync")).toBeEnabled();
+    await popupCDP.send("Runtime.evaluate", { expression: "document.querySelector('#start-sync').click()", userGesture: true });
+    await expect(popup.locator("#sync-status")).toContainText("Estimated sync", { timeout: 20000 });
+    await expect(player.locator('[aria-current="true"]')).toHaveAttribute("data-lyric-index", "1");
+    helper.kill();
+    await player.locator('[data-testid="context-item-info-title"] a').evaluate(link => link.setAttribute("href", "/track/another-version"));
+    await expect(player.locator('[aria-current="true"]')).toHaveCount(0);
+    await expect.poll(() => worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === "active" || tab.status === "pending")), { timeout: 10000 }).toBe(false);
+    const receipt = JSON.stringify({ passed: true, reusedCache, mode: "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
+      generatedCache: cacheFile, at: new Date().toISOString() }, null, 2);
+    fs.writeFileSync(path.join(state, `browser-receipt-${receiptStamp}.json`), receipt);
+    if (!fs.existsSync(path.join(state, "browser-receipt.json"))) fs.writeFileSync(path.join(state, "browser-receipt.json"), receipt);
+    console.log(`Roundtrip receipt: ${state}`);
+  } finally {
+    await context.close();
+    helper.kill(); fs.closeSync(log);
+  }
+});

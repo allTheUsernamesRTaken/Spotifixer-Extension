@@ -6,6 +6,17 @@ const { test, expect, chromium } = require("@playwright/test");
 const { startServer } = require("../experiments/streaming-input/harness.cjs");
 const lab = path.join(__dirname, "../experiments/streaming-input");
 
+async function captureReady(worker) {
+  // A discovered service worker may still be evaluating its startup script.
+  await expect.poll(() => worker.evaluate(() => chrome.action.onClicked.hasListeners())).toBe(true);
+}
+
+async function captureSummary(worker) {
+  const state = await worker.evaluate(async () => chrome.storage.local.get(["capture", "captureError"]));
+  if (state.captureError) throw new Error(`Tab capture failed: ${state.captureError}`);
+  return state.capture;
+}
+
 test("Spotify song position ignores a looping video and range step rounding", async ({ page }) => {
   await page.route("https://open.spotify.com/**", route => route.fulfill({ contentType: "text/html", body: `
     <video></video><span data-testid="playback-position">3:03</span>
@@ -62,6 +73,7 @@ test("real tab capture automatically stops at 30 seconds and releases capture", 
       "--enable-unsafe-extension-debugging"] });
   try {
     const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker");
+    await captureReady(worker);
     const extensionId = new URL(worker.url()).hostname;
     const player = await context.newPage();
     await player.goto(url);
@@ -71,7 +83,7 @@ test("real tab capture automatically stops at 30 seconds and releases capture", 
     const { targetInfos } = await browserCDP.send("Target.getTargets", { filter: [{ type: "tab", exclude: false }] });
     const targetInfo = targetInfos.find(target => target.url === player.url());
     await browserCDP.send("Extensions.triggerAction", { id: extensionId, targetId: targetInfo.targetId });
-    const readSummary = () => worker.evaluate(async () => (await chrome.storage.local.get("capture")).capture);
+    const readSummary = () => captureSummary(worker);
     await expect.poll(readSummary).toMatchObject({ status: "recording" });
     const recording = await readSummary();
     await expect.poll(readSummary, { timeout: 40000, intervals: [500] }).toMatchObject({ status: "complete" });
@@ -106,6 +118,7 @@ test("real tab capture receives audio and records pause/seek snapshots", async (
       "--enable-unsafe-extension-debugging"] });
   try {
     const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker");
+    await captureReady(worker);
     const extensionId = new URL(worker.url()).hostname;
     const player = await context.newPage(); await player.goto(url); await player.getByRole("button", { name: "Play", exact: true }).click();
     // Invoke Chrome's actual toolbar action in this disposable test profile.
@@ -115,8 +128,7 @@ test("real tab capture receives audio and records pause/seek snapshots", async (
     const targetInfo = targetInfos.find(target => target.url === player.url());
     if (!targetInfo) throw new Error("Player tab target missing: " + JSON.stringify(targetInfos));
     await browserCDP.send("Extensions.triggerAction", { id: extensionId, targetId: targetInfo.targetId });
-    await expect.poll(async () => worker.evaluate(async () => (await chrome.storage.local.get(["capture", "captureError"]))))
-      .toMatchObject({ capture: { status: "recording" } });
+    await expect.poll(() => captureSummary(worker)).toMatchObject({ status: "recording" });
     await expect.poll(async () => worker.evaluate(async () => (await chrome.storage.local.get("capture")).capture?.chunks)).toBeGreaterThanOrEqual(2);
     await player.getByRole("button", { name: "Pause", exact: true }).click();
     await expect.poll(async () => worker.evaluate(async () => (await chrome.storage.local.get("capture")).capture?.chunks)).toBeGreaterThanOrEqual(4);

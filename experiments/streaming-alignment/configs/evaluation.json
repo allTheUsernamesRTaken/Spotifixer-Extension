@@ -1,0 +1,78 @@
+{
+  "split": "fixed eight-song evaluation; no post-evaluation tuning; pretraining overlap unknown",
+  "frozen_config_sha256": "1b99968c744be61deacfd13624fdfb41bab00e12735ead1c8e7674a591e78425",
+  "jobs": [
+    {
+      "id": "eval01",
+      "window": 10,
+      "audio": "experiments/streaming-alignment/input/evaluation/eval01/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval01/lyrics.txt",
+      "reference": "experiments/streaming-alignment/input/evaluation/eval01/reference.json",
+      "title": "Colour Out \u2014 Falling Star \u00b7 10 s",
+      "provenance": "JamendoLyrics, revision de188c963fd4539bc769b3feb83582e5a9595e36; CC BY-NC-ND; https://www.jamendo.com/track/1344500/falling-star"
+    },
+    {
+      "id": "eval02",
+      "window": 10,
+      "audio": "experiments/streaming-alignment/input/evaluation/eval02/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval02/lyrics.txt",
+      "reference": "experiments/streaming-alignment/input/evaluation/eval02/reference.json",
+      "title": "Cortez \u2014 Feel (Stripped) \u00b7 10 s",
+      "provenance": "JamendoLyrics, revision de188c963fd4539bc769b3feb83582e5a9595e36; CC BY; https://www.jamendo.com/track/1481500/feel-stripped"
+    },
+    {
+      "id": "eval03",
+      "window": 10,
+      "audio": "experiments/streaming-alignment/input/evaluation/eval03/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval03/lyrics.txt",
+      "reference": "experiments/streaming-alignment/input/evaluation/eval03/reference.json",
+      "title": "Explosive ear candy \u2014 Like The Sun \u00b7 10 s",
+      "provenance": "JamendoLyrics, revision de188c963fd4539bc769b3feb83582e5a9595e36; CC BY-NC-ND; https://www.jamendo.com/track/1396495/like-the-sun"
+    },
+    {
+      "id": "eval04",
+      "window": 10,
+      "audio": "experiments/streaming-alignment/input/evaluation/eval04/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval04/lyrics.txt",
+      "reference": "experiments/streaming-alignment/input/evaluation/eval04/reference.json",
+      "title": "HILA \u2014 Give Me The Same \u00b7 10 s",
+      "provenance": "JamendoLyrics, revision de188c963fd4539bc769b3feb83582e5a9595e36; CC BY-ND; https://www.jamendo.com/track/1559261/give-me-the-same"
+    },
+    {
+      "id": "eval05",
+      "window": 10,
+      "audio": "experiments/streaming-alignment/input/evaluation/eval05/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval05/lyrics.txt",
+      "reference": "experiments/streaming-alignment/input/evaluation/eval05/reference.json",
+      "title": "Jason Miller \u2014 Crowdpleaser \u00b7 10 s",
+      "provenance": "JamendoLyrics, revision de188c963fd4539bc769b3feb83582e5a9595e36; CC BY-NC-SA; https://www.jamendo.com/track/1144143/crowd-pleaser"
+    },
+    {
+      "id": "eval06",
+      "window": 10,
+      "audio": "experiments/streaming-alignment/input/evaluation/eval06/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval06/lyrics.txt",
+      "reference": "experiments/streaming-alignment/input/evaluation/eval06/reference.json",
+      "title": "KINEMATIC \u2014 Peyote \u00b7 10 s",
+      "provenance": "JamendoLyrics, revision de188c963fd4539bc769b3feb83582e5a9595e36; CC BY-ND; https://www.jamendo.com/track/1442030/peyote"
+    },
+    {
+      "id": "eval07",
+      "window": 10,
+      "audio": "experiments/streaming-alignment/input/evaluation/eval07/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval07/lyrics.txt",
+      "reference": "experiments/streaming-alignment/input/evaluation/eval07/reference.json",
+      "title": "LUNABLIND \u2014 Vision \u00b7 10 s",
+      "provenance": "JamendoLyrics, revision de188c963fd4539bc769b3feb83582e5a9595e36; CC BY-NC; https://www.jamendo.com/track/1492699/vision-radio-edit"
+    },
+    {
+      "id": "eval08",
+      "window": 10,
+      "audio": "experiments/streaming-alignment/input/evaluation/eval08/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval08/lyrics.txt",
+      "reference": "experiments/streaming-alignment/input/evaluation/eval08/reference.json",
+      "title": "Lower Loveday \u2014 Is It Right? \u00b7 10 s",
+      "provenance": "JamendoLyrics, revision de188c963fd4539bc769b3feb83582e5a9595e36; CC BY-SA; https://www.jamendo.com/track/1559614/is-it-right"
+    }
+  ]
+}

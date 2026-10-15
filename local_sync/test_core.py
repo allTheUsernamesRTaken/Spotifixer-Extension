@@ -1,0 +1,82 @@
+import http.client
+import json
+from pathlib import Path
+import tempfile
+import threading
+import time
+import unittest
+from local_sync.core import Manager,identity,atomic
+from local_sync.server import make_server
+from local_sync.legacy import restore_lines
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.manager = Manager(Path(self.temp.name),lambda session:[{"text":"hello","start":.2,"end":1.7}])
+        self.track = {"key":"track-one","duration":2.}
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def create(self):
+        return self.manager.get(self.manager.create(self.track,["hello"])["id"])
+
+    def test_pause_seek_gap_and_partial_start_never_promote(self):
+        for position,paused,sequence in [(1.,True,0),(8.,False,0),(1.,False,1)]:
+            session = self.create()
+            self.assertEqual(session.accept(bytes(32000),sequence,position,paused)["status"],"plain")
+            self.assertEqual(self.manager.finish(session.id)["status"],"plain")
+        track = {"key":"long","duration":20.}
+        session = self.manager.get(self.manager.create(track,["hello"])["id"])
+        self.assertEqual(session.accept(bytes(32000),0,5.,False)["status"],"plain")
+
+    def test_complete_capture_generates_exact_track_cache(self):
+        session = self.create()
+        session.accept(bytes(32000),0,1.,False)
+        session.accept(bytes(32000),1,2.,True)
+        self.assertEqual(session.status,"ready_to_align")
+        self.manager.finish(session.id)
+        deadline = time.monotonic()+2
+        while self.manager.active_job is not None and time.monotonic()<deadline:
+            time.sleep(.01)
+        cached = self.manager.create(self.track,["hello"])
+        self.assertEqual(cached["status"],"cached")
+        self.assertEqual(cached["timings"][0]["start"],.2)
+        self.assertNotEqual(identity(self.track,["hello"]),identity(self.track,["different"]))
+        self.assertEqual(self.manager.create({**self.track,"key":"other"},["hello"])["status"],"recording")
+
+    def test_corrupt_cache_falls_back_to_learning(self):
+        key = identity(self.track,["hello"])
+        atomic(Path(self.temp.name)/"cache"/(key+".json"),{"schema":1,"key":key,"segments":[{"text":"hello","start":1.,"end":.5}]})
+        self.assertEqual(self.create().status,"recording")
+
+    def test_legacy_spacing_is_restored_but_word_changes_are_rejected(self):
+        segments = [{"text":"Headshoulders","start":1.,"end":2.}]
+        self.assertEqual(restore_lines(segments,["Head shoulders"])[0]["text"],"Head shoulders")
+        with self.assertRaises(ValueError):
+            restore_lines(segments,["Head and shoulders"])
+
+    def test_http_rejects_missing_key_and_web_origin(self):
+        server = make_server(self.manager,"x"*32,0)
+        thread = threading.Thread(target=server.serve_forever,daemon=True); thread.start()
+        try:
+            connection = http.client.HTTPConnection("127.0.0.1",server.server_port)
+            connection.request("POST","/sessions",body=b'{}')
+            self.assertEqual(connection.getresponse().status,401)
+            connection.close()
+            connection = http.client.HTTPConnection("127.0.0.1",server.server_port)
+            connection.request("GET","/health",headers={"Origin":"https://example.com"})
+            self.assertEqual(connection.getresponse().status,403)
+            connection.close()
+            connection = http.client.HTTPConnection("127.0.0.1",server.server_port)
+            connection.request("GET","/health")
+            response = connection.getresponse()
+            self.assertEqual(json.loads(response.read())["protocol"],1)
+            connection.close()
+        finally:
+            server.shutdown(); server.server_close(); thread.join()
+
+
+if __name__ == "__main__":
+    unittest.main()

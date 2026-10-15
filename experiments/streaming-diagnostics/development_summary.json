@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-10-15T09:25:27.835383+00:00",
+  "diagnostic_source_sha256": "1fef4f61f4939b29293f2a26f011f699eea28902dc9272b0c1d973d15aa4b219",
+  "baseline_source_hashes": {
+    "engine.py": "0e8a93af4d701cf7da932aec326976a7a730173fbe2603a31b5cc1909774332d",
+    "evaluate.py": "f6f6be4dcc2120a17363d56cc554a058887c8c5d80a54f4143a1db151ee06f67",
+    "recovery.py": "14a51ac3e2c6e6543bc48d1ff0faf7c2f875f4eab53eeffee82e486fecd2ed1e"
+  },
+  "split": "development",
+  "model_inference_runs": 0,
+  "warning": "Privileged annotation-based diagnostics and counterfactual schedules, not deployable model scores or new held-out results.",
+  "interpretation": {
+    "zero_delay": "Same frozen predictions at audio-prefix time, with all compute and queue delay removed. A counterfactual, not a speed optimization.",
+    "line_oracle": "Reference line active at prefix endpoint; two-second sampling retained. Latest-starting line wins annotation overlaps. Not a mathematical upper bound or prediction of future transitions.",
+    "word_oracle": "Perfect reference words and word times fed through unchanged lexical tracker; only words fully inside received window and completed by prefix endpoint. Recognition is replaced by an oracle.",
+    "recorded_schedule": "Original measured availability schedule reused. Oracle computation is not measured or represented as real inference latency."
+  },
+  "pooled": {
+    "recorded_baseline": {
+      "correct_line_coverage": 0.05630088940189835,
+      "correct_seconds": 16.689913538804085,
+      "sung_seconds": 296.4413833619001,
+      "unacquired_lines": 109,
+      "line_count": 114
+    },
+    "recorded_predictions_zero_compute_delay": {
+      "correct_line_coverage": 0.09535647319993268,
+      "correct_seconds": 28.267604827899994,
+      "sung_seconds": 296.4413833619001,
+      "unacquired_lines": 99,
+      "line_count": 114
+    },
+    "perfect_sampled_line_recorded_schedule": {
+      "correct_line_coverage": 0.3805347460006837,
+      "correct_seconds": 112.80624652171196,
+      "sung_seconds": 296.4413833619001,
+      "unacquired_lines": 80,
+      "line_count": 114
+    },
+    "perfect_sampled_line_zero_delay": {
+      "correct_line_coverage": 0.6320919915022318,
+      "correct_seconds": 187.37822437289998,
+      "sung_seconds": 296.4413833619001,
+      "unacquired_lines": 45,
+      "line_count": 114
+    },
+    "perfect_completed_words_recorded_schedule": {
+      "correct_line_coverage": 0.320412106947798,
+      "correct_seconds": 94.98340822950631,
+      "sung_seconds": 296.4413833619001,
+      "unacquired_lines": 86,
+      "line_count": 114
+    },
+    "perfect_completed_words_zero_delay": {
+      "correct_line_coverage": 0.5324790957644254,
+      "correct_seconds": 157.84883975969996,
+      "sung_seconds": 296.4413833619001,
+      "unacquired_lines": 55,
+      "line_count": 114
+    },
+    "perfect_sampled_line_1s_zero_delay": {
+      "correct_line_coverage": 0.8008097282564186,
+      "correct_seconds": 237.39314365400003,
+      "sung_seconds": 296.4413833619001,
+      "unacquired_lines": 18,
+      "line_count": 114
+    },
+    "perfect_sampled_line_0.5s_zero_delay": {
+      "correct_line_coverage": 0.9040576104876068,
+      "correct_seconds": 268.0000886918,
+      "sung_seconds": 296.4413833619001,
+      "unacquired_lines": 7,
+      "line_count": 114
+    },
+    "perfect_sampled_line_0.25s_zero_delay": {
+      "correct_line_coverage": 0.9479111367819751,
+      "correct_seconds": 281.0000886918,
+      "sung_seconds": 296.4413833619001,
+      "unacquired_lines": 5,
+      "line_count": 114
+    }
+  },
+  "song_count": 2,
+  "input_receipts": [
+    {
+      "id": "jam01-w10",
+      "hashes": {
+        "events": "b9b74dd4dca46ed228a40fbc80bedcbf33438bee5b36183cc1e95bd4c9588086",
+        "run": "88edf4412f863290824931bfee024742b0136ab4f96ded7decad77fbda1634b0",
+        "reference_lines": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624",
+        "reference_words_source": "f556701680c2ebc3926ecac732d7d81c981b8f8942d468167ddb88eae7e79466"
+      }
+    },
+    {
+      "id": "jam02-w10",
+      "hashes": {
+        "events": "58bc59b3310bb13ba64fb1cb184bc63900ffb9b05f55278eb6f825a86bcf4946",
+        "run": "aa21aab3283180a267fbecc19ca75bac437537c2c00c848d610db823b0e3c113",
+        "reference_lines": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555",
+        "reference_words_source": "73b32b3141a6ad4ef19ae69b3b9feb983d87fbe2a8ccc7b38f32072eda1c1397"
+      }
+    }
+  ]
+}
