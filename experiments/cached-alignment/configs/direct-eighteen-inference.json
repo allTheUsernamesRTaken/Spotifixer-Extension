@@ -1,0 +1,95 @@
+{
+  "mode": "direct CPU runtime regression; audio and plain lyrics only",
+  "jobs": [
+    {
+      "id": "eval01",
+      "audio": "experiments/streaming-alignment/input/evaluation/eval01/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval01/lyrics.txt"
+    },
+    {
+      "id": "eval02",
+      "audio": "experiments/streaming-alignment/input/evaluation/eval02/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval02/lyrics.txt"
+    },
+    {
+      "id": "eval03",
+      "audio": "experiments/streaming-alignment/input/evaluation/eval03/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval03/lyrics.txt"
+    },
+    {
+      "id": "eval04",
+      "audio": "experiments/streaming-alignment/input/evaluation/eval04/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval04/lyrics.txt"
+    },
+    {
+      "id": "eval05",
+      "audio": "experiments/streaming-alignment/input/evaluation/eval05/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval05/lyrics.txt"
+    },
+    {
+      "id": "eval06",
+      "audio": "experiments/streaming-alignment/input/evaluation/eval06/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval06/lyrics.txt"
+    },
+    {
+      "id": "eval07",
+      "audio": "experiments/streaming-alignment/input/evaluation/eval07/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval07/lyrics.txt"
+    },
+    {
+      "id": "eval08",
+      "audio": "experiments/streaming-alignment/input/evaluation/eval08/audio.wav",
+      "lyrics": "experiments/streaming-alignment/input/evaluation/eval08/lyrics.txt"
+    },
+    {
+      "id": "fresh01",
+      "audio": "experiments/cached-alignment/input/fresh/fresh01/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh01/lyrics.txt"
+    },
+    {
+      "id": "fresh02",
+      "audio": "experiments/cached-alignment/input/fresh/fresh02/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh02/lyrics.txt"
+    },
+    {
+      "id": "fresh03",
+      "audio": "experiments/cached-alignment/input/fresh/fresh03/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh03/lyrics.txt"
+    },
+    {
+      "id": "fresh04",
+      "audio": "experiments/cached-alignment/input/fresh/fresh04/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh04/lyrics.txt"
+    },
+    {
+      "id": "fresh05",
+      "audio": "experiments/cached-alignment/input/fresh/fresh05/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh05/lyrics.txt"
+    },
+    {
+      "id": "fresh06",
+      "audio": "experiments/cached-alignment/input/fresh/fresh06/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh06/lyrics.txt"
+    },
+    {
+      "id": "fresh07",
+      "audio": "experiments/cached-alignment/input/fresh/fresh07/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh07/lyrics.txt"
+    },
+    {
+      "id": "fresh08",
+      "audio": "experiments/cached-alignment/input/fresh/fresh08/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/fresh/fresh08/lyrics.txt"
+    },
+    {
+      "id": "new01",
+      "audio": "experiments/cached-alignment/input/remaining/new01/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/remaining/new01/lyrics.txt"
+    },
+    {
+      "id": "new02",
+      "audio": "experiments/cached-alignment/input/remaining/new02/audio.wav",
+      "lyrics": "experiments/cached-alignment/input/remaining/new02/lyrics.txt"
+    }
+  ]
+}

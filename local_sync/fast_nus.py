@@ -16,6 +16,7 @@ import subprocess
 import time
 from .core import ROOT,atomic
 from .convert import model_tokens,VOCABULARY
+from .resources import ffmpeg,process_lock
 
 HERE=Path(__file__).resolve().parent
 VENDOR=VOCABULARY.parents[2]
@@ -33,11 +34,11 @@ def linux(path):
     return '/mnt/'+value[0].lower()+value[2:]
 
 
-def run(config,output,deadline,index=INDEX,archive=None,acoustic_scores=False):
+def run(config,output,deadline,index=INDEX,archive=None,acoustic_scores=False,runtime=None,ffmpeg_path=None):
     config,output,index=Path(config),Path(output),Path(index)
     output.mkdir(parents=True,exist_ok=False)
     snapshot=output/'source';snapshot.mkdir()
-    for name in ['fast_nus.py','fast_nus.sh','launch_fast_nus.sh','fst_index.py','lexicon_archive.py','convert.py','core.py']:
+    for name in ['fast_nus.py','fast_nus.sh','launch_fast_nus.sh','fst_index.py','lexicon_archive.py','convert.py','core.py','acoustic_support.py','resources.py','prepare_runtime.py']:
         shutil.copyfile(HERE/name,snapshot/name)
     shutil.copyfile(config,output/'config.json')
     meta={'status':'preparing','started_at':datetime.now(timezone.utc).isoformat(),'pid':os.getpid(),
@@ -47,15 +48,20 @@ def run(config,output,deadline,index=INDEX,archive=None,acoustic_scores=False):
     atomic(output/'run.json',meta)
     began=time.perf_counter()
     try:
+        vendor = Path(runtime).resolve() if runtime else VENDOR
+        vocabulary = vendor/'data/lang_asru_PHON_final_mirex/words.txt'
+        if runtime:
+            if not archive: raise ValueError('Standalone runtime requires the prepared pronunciation archive')
+            from .prepare_runtime import validate
+            validate(vendor)
+            shutil.copyfile(vendor/'runtime.json',output/'runtime-manifest.json')
+            meta['runtime_manifest_sha256']=sha(vendor/'runtime.json')
         if acoustic_scores:
             (output/'score-acoustics.flag').touch()
-        # Keep the existing ffmpeg binary and preprocessing; no download.
-        import sys
-        sys.path.insert(0,str(ROOT/'experiments/lyrics-alignment'))
-        from align import configure_ffmpeg
+        # Keep the exact existing preprocessing, with no experiment-package import.
         jobs=json.loads(config.read_text(encoding='utf-8'))['jobs']
-        dictionary={word:int(number) for word,number in (s.rsplit(None,1) for s in VOCABULARY.read_text().splitlines())}
-        oov=int((VOCABULARY.parent/'oov.int').read_text())
+        dictionary={word:int(number) for word,number in (s.rsplit(None,1) for s in vocabulary.read_text().splitlines())}
+        oov=int((vocabulary.parent/'oov.int').read_text())
         wave_rows=[];text_rows=[];all_ids=[];receipts=[];seen=set()
         for job in sorted(jobs,key=lambda j:j['id']):
             name=job['id']
@@ -64,7 +70,7 @@ def run(config,output,deadline,index=INDEX,archive=None,acoustic_scores=False):
             directory=output/'inputs'/name;directory.mkdir(parents=True)
             audio,lyrics=ROOT/job['audio'],ROOT/job['lyrics']
             if time.time()>=deadline:raise TimeoutError('Work-period deadline')
-            subprocess.run([configure_ffmpeg(),'-hide_banner','-loglevel','error','-i',str(audio),
+            subprocess.run([ffmpeg(ffmpeg_path),'-hide_banner','-loglevel','error','-i',str(audio),
                             '-ar','16000','-ac','1',str(directory/'audio.wav')],check=True,
                            timeout=max(1,min(180,int(deadline-time.time()))))
             lines=[s.strip() for s in lyrics.read_text(encoding='utf-8-sig').splitlines() if s.strip()]
@@ -88,11 +94,11 @@ def run(config,output,deadline,index=INDEX,archive=None,acoustic_scores=False):
         try:meta['lexicon']=reader.extract(all_ids,output/'L.fst',deadline=deadline)
         finally:reader.close()
         meta.update(inputs=receipts,prepared_seconds=time.perf_counter()-began,
-                    model_sha256=sha(VENDOR/'exp_asru_PHON/chain/cnn-tdnn_sp/final.mdl'))
+                    model_sha256=sha(vendor/'exp_asru_PHON/chain/cnn-tdnn_sp/final.mdl'))
         remaining=int(deadline-time.time())
         if remaining<30:raise TimeoutError('Insufficient time before deadline')
         command=['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',str(min(remaining,1800)),
-                 'bash',linux(snapshot/'launch_fast_nus.sh'),linux(VENDOR),linux(output)]
+                 'bash',linux(snapshot/'launch_fast_nus.sh'),linux(vendor),linux(output),'direct' if runtime else 'container']
         meta.update(status='running',command=command)
         atomic(output/'run.json',meta)
         tick=time.perf_counter()
@@ -124,7 +130,7 @@ def run(config,output,deadline,index=INDEX,archive=None,acoustic_scores=False):
     return meta
 
 
-def align(session,deadline=None,archive=None):
+def align(session,deadline=None,archive=None,acoustic_outliers=False,runtime=None,ffmpeg_path=None):
     """Manager adapter: same strict display-text/word checks as the old helper."""
     from .convert import convert_ctm
     period_end=min(deadline or time.time()+1800,time.time()+1800)
@@ -133,15 +139,23 @@ def align(session,deadline=None,archive=None):
     atomic(config,{'jobs':[{'id':'capture','audio':(session.directory/'audio.wav').relative_to(ROOT).as_posix(),
                            'lyrics':(session.directory/'lyrics.txt').relative_to(ROOT).as_posix()}]})
     output=session.directory/'alignment'
-    import sys
-    sys.path.insert(0,str(ROOT/'experiments/streaming-alignment'))
-    from recovery import process_lock
     with process_lock(ROOT/'experiments/cached-alignment/results/legacy.lock'):
-        run(config,output,period_end,archive=archive)
+        run(config,output,period_end,archive=archive,acoustic_scores=acoustic_outliers,
+            runtime=runtime,ffmpeg_path=ffmpeg_path)
     rows=[row.split() for row in (output/'ctm').read_text().splitlines()]
     words=[{'start':float(row[2]),'end':float(row[2])+float(row[3]),'word':row[4]} for row in rows]
     lines=[line.strip() for line in (output/'inputs/capture/lyrics.txt').read_text(encoding='utf-8').splitlines() if line.strip()]
-    result=convert_ctm(session.lines,words,(session.alignment_samples or session.samples)/16000,model_lines=lines)
+    vocabulary = None
+    if runtime:
+        vocabulary={s.rsplit(None,1)[0] for s in (Path(runtime)/'data/lang_asru_PHON_final_mirex/words.txt').read_text().splitlines()}
+    result=convert_ctm(session.lines,words,(session.alignment_samples or session.samples)/16000,model_lines=lines,vocabulary=vocabulary)
+    if acoustic_outliers:
+        from .acoustic_support import apply,read_scores,PROFILE
+        tick=time.perf_counter()
+        result['segments'],support=apply(result['segments'],read_scores(output/'frame-loglikes.txt')['capture'],
+                                        (session.alignment_samples or session.samples)/16000)
+        result['support']={**support,'postprocessing_seconds':time.perf_counter()-tick}
+        session.model_profile=PROFILE
     atomic(output/'alignment.json',result)
     return result['segments']
 
@@ -152,12 +166,11 @@ def main():
     p.add_argument('--deadline',type=float,required=True);p.add_argument('--index',type=Path,default=INDEX)
     p.add_argument('--archive',type=Path)
     p.add_argument('--acoustic-scores',action='store_true',help='Research only: retain aligned per-frame acoustic scores')
+    p.add_argument('--runtime',type=Path,help='Verified extracted CPU runtime; bypass Singularity for inference')
+    p.add_argument('--ffmpeg',type=Path,help='Local FFmpeg executable')
     args=p.parse_args()
-    import sys
-    sys.path.insert(0,str(ROOT/'experiments/streaming-alignment'))
-    from recovery import process_lock
     with process_lock(ROOT/'experiments/cached-alignment/results/legacy.lock'):
-        run(args.config,args.output,args.deadline,args.index,args.archive,args.acoustic_scores)
+        run(args.config,args.output,args.deadline,args.index,args.archive,args.acoustic_scores,args.runtime,args.ffmpeg)
 
 
 if __name__=='__main__':main()

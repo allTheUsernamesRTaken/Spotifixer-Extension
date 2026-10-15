@@ -41,6 +41,8 @@ def validate_segments(segments,lines,duration):
         raise ValueError("Incomplete timestamp cache")
     previous = -1.
     for segment,line in zip(segments,lines):
+        if not isinstance(segment,dict):
+            raise ValueError("Invalid timestamp cache line")
         start,end = segment.get("start"),segment.get("end")
         if segment.get("enabled") is False and start is None and end is None and segment.get("text")==line:
             continue
@@ -144,16 +146,37 @@ class Manager:
         key = identity(track,lines)
         result = {"track_key":track["key"],"duration_seconds":track["duration"],
                   "status":"plain","timings":None,"reason":None,"mode":"completed-recording cache lookup"}
+        # The same Spotify music video reported 228.346 then 228.394 seconds.
+        # Keep existing cache keys, but inspect only the two adjacent 100 ms bins.
+        # Exact track/lyrics and the stored duration still have to agree.
+        candidates = [key]
+        for step in [-1,1]:
+            duration = round(round(track['duration'],1)+step/10,1)
+            if 1 <= duration <= 1200:
+                adjacent = identity({**track,'duration':duration},lines)
+                if adjacent not in candidates: candidates.append(adjacent)
         with self.lock:
-            cache = self.state/"cache"/(key+".json")
-            if cache.is_file():
+            for candidate in candidates:
+                cache = self.state/"cache"/(candidate+".json")
+                if not cache.is_file(): continue
                 try:
+                    if cache.stat().st_size > 2*1024**2:
+                        raise ValueError("Timestamp cache exceeds local bound")
                     entry = json.loads(cache.read_text(encoding="utf-8"))
-                    if entry.get("schema") != 1 or entry.get("key") != key:
+                    if not isinstance(entry,dict) or entry.get("schema") != 1 or entry.get("key") != candidate:
                         raise ValueError("Stale cache format")
+                    if candidate != key:
+                        stored = entry.get('track')
+                        if (not isinstance(stored,dict) or stored.get('key') != track['key']
+                            or type(stored.get('duration')) not in (int,float) or not math.isfinite(stored['duration'])
+                            or abs(stored['duration']-track['duration']) > .1+1e-8
+                            or identity(stored,lines) != candidate):
+                            continue
                     result["timings"] = validate_segments(entry["segments"],lines,track["duration"])
                     result["status"] = "cached"
+                    result["reason"] = None
                     result["model_profile"] = entry.get("model_profile","NUS structural support checks")
+                    break
                 except (ValueError,KeyError,TypeError):
                     result["reason"] = "Timestamp cache needs rebuilding."
         return result

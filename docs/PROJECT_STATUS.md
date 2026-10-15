@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Active extended work period (23:12 UTC)
+## Active extended work period (23:44 UTC)
 
 Owner renewed work until **22:00 Toronto October 15 / 02:00 UTC October 16**.
 One agent; one heavy job at a time. Caps stay cumulative. Native Goal exists;
@@ -23,11 +23,19 @@ resumed work. Continue authorized work here; tools do not expose a resume setter
 Goal text has the old deadline; this file and owner's extension supersede it.
 Do not declare completion or reset the extended deadline.
 
-CURRENT: v1.2.4 automatic read-only cache lookup PASSED full-path QA47.2s,
-local_sync/.state/qa-1792095756703/. Full suite62passed/2opt-ins skipped;
-19helper tests pass with1compiled-builder opt-in skipped (previously passed).
-Production helper restarted as exec23975 with deadline1792116000, loopback43128.
-Old helper stopped first; no competing writer. Original Fireflies
+CURRENT: v1.2.5 committed9984b99;64browser tests pass/2opt-ins skipped.
+27helper tests pass/1compiled-builder opt-in skipped (previously passed).
+Default-model full capture/reload QA40.3s: local_sync/.state/qa-1792106289434/.
+Optional annotation-free outlier profile full QA40.0s: qa-1792106957747/.
+Production helper exec66055/PID32880, deadline1792116000, loopback43128;
+default original structural profile, no GPU job. Old helpers stopped first.
+Owner reloaded v1.2.5. NEW live cache-only replay PASSED in real Edge: AZLyrics
+51lines, visible Estimated sync label, paused2:44/line41, seek1:54/line25,
+no capture invocation. Screenshot artifacts/spotify-v125-cache-status-20261015.png.
+Found actual duration-jitter miss228.346 ->228.394; bounded adjacent-bin lookup
+now tolerates <=100ms with exact track+lyrics, preserves old keys/cache bytes,
+and rejects changed versions. Focused regression verified red then green.
+Original Fireflies
 cache is unchanged. The fitted risk gate below was REJECTED: fitting weights
 from evaluation-only annotations violates AGENTS.md even with nested folds.
 It was removed from serving before this QA. Preserve its evidence as a rejected
@@ -43,15 +51,29 @@ load, peak GPU1.012GB. Disjoint-interval rule barely changed precision
 97.1089% ->97.1279%, coverage90.9734% ->90.8896%,20 ->21 missed. Not integrated:
 extra dependency/compute is not justified by0.019 percentage points. Result:
 cached-alignment/results/agreement-evaluation-v1/. Predictions frozen before refs.
-Current causal experiment: stable progress floor12words/1.5s over memory5;
-Jam01 coverage31.76% ->51.40%, Jam02 64.16% ->64.22%, both fail release gate.
-Fixed comparison on eval01/eval05/fresh08 running exec87228, stream-v6 binary,
-one CPU model job at a time, output online-nus/results/*-fulllex-*-v6/.
-Next: finish/evaluate comparison, preserve receipt, then improve local usability.
-User reloaded v1.2.4. Real Edge now gets LRCLIB synced lyrics for Fireflies,
-45lines, recording off; pause/seek/resume highlights observed. This is provider
-sync, not a second ML cache demonstration. Automatic cache without recording
-is separately covered by actual-model controlled QA listed above.
+Stable causal progress floor12words/1.5s was rejected: Jam01 improved31.76%
+to51.40%, but fresh08 collapsed73.08% to3.56% after a wrong commitment.
+All five paired runs retained under online-nus/results/*-fulllex-*-v6/.
+Annotation-free bottom5% acoustic ranking: precision97.11% ->97.94%, but newer
+cohort coverage84.53% fails; not the serving rule. Frozen standard Tukey outlier
+criterion with same5% cap then passed all cohorts on18songs: pooled90.12%coverage,
+97.85%precision,33/754missed vs24baseline. Original8:92.68%/99.41%; next8:
+86.56%/95.87%; two newly selected artists93.10%/98.83%. References evaluation
+only after all predictions frozen; no fitted weights. Gain mainly one old hard
+song; new2 is a tiny test, now inspected, pretraining overlap unknown. Optional
+--acoustic-outliers profile; default remains structural. Library matches all
+frozen decisions exactly: cached-alignment/results/acoustic-outliers-library-v2/.
+Two new songs downloaded10,148,864bytes; cumulative downloads~2.01GiB below5cap.
+CURRENT JOB: exec35718 direct-eighteen-v1 native CPU runtime regression. One
+CPU model job; no GPU work. New extracted runtime local_sync/.state/cpu-runtime-v2/
+944,737,157bytes plus417MB archive; uses host Ubuntu24.04 libraries, no Singularity
+during inference. Runtime-v1 prototype and failed direct-csd-v1 preserved. V2
+added dynamically loaded MKL VML libraries after a safe loader failure.
+Direct CSD same recorded input completed5.04s and CTM/L.fst hashes match original;
+feature/acoustic score hashes differ, so full regression is required before
+selecting this backend. Python -S confirms no third-party Python import.
+Next: finish direct-runtime regression and isolated helper/capture verification,
+measure cache-only runtime cost, preserve compact receipts. Deadline stays02UTC.
 
 - Implemented exact indexed NUS pronunciation lookup in local_sync/fst_index.py;
   one-time 134,547,312-state index took 8.65 s, 1,076,378,624 bytes. Model/source

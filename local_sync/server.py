@@ -113,24 +113,37 @@ def main():
     parser.add_argument("--deadline",type=float)
     parser.add_argument("--aligner",choices=("auto","archived","indexed","legacy"),default="auto")
     parser.add_argument("--cache-only",action="store_true",help="Serve saved timings without model files or recording")
+    parser.add_argument("--acoustic-outliers",action="store_true",help="Experimental fixed acoustic outlier abstention for new recordings")
+    parser.add_argument("--runtime",type=Path,help="Verified local CPU runtime; inference does not invoke Singularity")
+    parser.add_argument("--archive",type=Path,help="Prepared lossless pronunciation archive")
+    parser.add_argument("--ffmpeg",type=Path,help="Local FFmpeg executable")
     args = parser.parse_args()
     if args.cache_only:
         align = None
         args.aligner = "cache only"
     elif args.aligner == "auto":
         from .fast_nus import ARCHIVE
-        args.aligner = "archived" if (ARCHIVE/"archive.json").is_file() else "indexed"
+        args.aligner = "archived" if ((args.archive or ARCHIVE)/"archive.json").is_file() else "indexed"
     if args.cache_only:
         pass
     elif args.aligner in ("indexed","archived"):
         from .fast_nus import align,INDEX,ARCHIVE
         if args.aligner == "archived":
-            if not (ARCHIVE/"archive.json").is_file():
+            if not ((args.archive or ARCHIVE)/"archive.json").is_file():
                 parser.error("Prepare the lossless pronunciation archive first; see local_sync/README.md.")
-            align = partial(align,archive=ARCHIVE)
+            align = partial(align,archive=args.archive or ARCHIVE)
         elif not (INDEX/"index.json").is_file():
             parser.error("Prepare the local pronunciation index first; see local_sync/README.md. Use --aligner legacy only for the older high-memory pipeline.")
+        if args.runtime:
+            if args.aligner != 'archived': parser.error('The standalone runtime requires the archived lexicon.')
+            from .prepare_runtime import validate
+            validate(args.runtime)
+        align = partial(align,acoustic_outliers=args.acoustic_outliers,runtime=args.runtime,ffmpeg_path=args.ffmpeg)
     else:
+        if args.runtime or args.archive or args.ffmpeg:
+            parser.error('Standalone runtime options require the indexed or archived backend.')
+        if args.acoustic_outliers:
+            parser.error("Acoustic outlier support requires the indexed or archived backend.")
         from .legacy import align
     args.state.mkdir(parents=True,exist_ok=True)
     token_path = args.state/"helper-key.txt"

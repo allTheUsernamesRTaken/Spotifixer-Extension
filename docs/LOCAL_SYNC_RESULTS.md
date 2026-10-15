@@ -1,11 +1,36 @@
 # Local lyric sync — October 15 work period
 
-**Broad Goal unfinished.** Spotifixer 1.2.4 now has a working local timestamp
+**Broad Goal unfinished.** Spotifixer 1.2.5 now has a working local timestamp
 learning/cache feature. First listens remain plain; reliable first-listen sync
 has not met the gate. The owner extended this period again to **02:00 UTC October
 16 / 22:00 Toronto October 15**, superseding the original and prior extensions.
 
 ## Extended-period changes
+
+v1.2.5 labels provider timestamps, locally saved estimates and learning for the
+next listen separately. Its fresh capture/alignment/reload test passed40.3s;
+64browser tests pass with2opt-ins skipped. Cache-only helper mode needs only the
+standard library and refuses new recordings. A real48ms Spotify duration change
+crossed the old rounding boundary and hid an existing cache; bounded neighboring
+bin lookup now handles <=100ms while retaining exact track/lyric checks and
+preserving old files. The regression failed before the fix and passes afterward.
+After the owner's reload, actual signed-in Edge automatically loaded51AZLyrics
+lines and the original ML timings without starting capture. It visibly showed
+Estimated sync; paused seek to1:54 selectedline25. Earlier LRCLIB provider sync
+and this real ML cache replay are separate observations.
+
+A frozen annotation-free acoustic outlier experiment passed18-song cohort checks:
+90.12%coverage/97.85%precision,33/754missed vs24baseline. It withholds lines below
+the standard lower Tukey fence in their own song, capped at5%ofsupported lines.
+The two newly selected artists scored93.10%/98.83%; pretraining overlap unknown.
+Most improvement comes from one earlier difficult song; this is not a calibrated
+probability or broad release validation. The optional --acoustic-outliers helper
+profile reproduces all frozen decisions and passed the actual-model browser
+roundtrip in40.0s. Existing caches/default structural profile are retained.
+
+The causal stable-progress-floor experiment improved one development song but
+locked onto the wrong position on another, collapsing73.1%coverage to3.6%.
+It was rejected for serving. All failed predictions and timing receipts remain.
 
 The helper now extracts exact song-specific pronunciations using a memory-mapped
 state index, instead of materializing the 4.18 GB global NUS lexicon. The acoustic

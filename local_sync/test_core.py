@@ -95,6 +95,27 @@ class Tests(unittest.TestCase):
         self.assertFalse((state/"jobs").exists())
         self.assertEqual((state/"cache"/(key+".json")).read_bytes(), before)
 
+    def test_cache_lookup_tolerates_observed_duration_jitter_but_not_other_versions(self):
+        original = {**self.track,'duration':228.346}
+        key = identity(original,['hello'])
+        path = Path(self.temp.name)/'cache'/(key+'.json')
+        atomic(path,{'schema':1,'key':key,'track':original,
+            'segments':[{'text':'hello','start':.2,'end':1.7}]})
+        before = path.read_bytes()
+        self.assertEqual(self.manager.lookup({**original,'duration':228.394},['hello'])['status'],'cached')
+        self.assertEqual(self.manager.lookup({**original,'duration':228.447},['hello'])['status'],'plain')
+        self.assertEqual(self.manager.lookup({**original,'key':'other version','duration':228.394},['hello'])['status'],'plain')
+        self.assertEqual(self.manager.lookup({**original,'duration':228.394},['different lyrics'])['status'],'plain')
+        self.assertEqual(path.read_bytes(),before)
+        self.assertFalse((Path(self.temp.name)/'jobs').exists())
+
+    def test_duration_neighbor_search_uses_the_existing_float_rounding_rule(self):
+        original = {**self.track,'duration':2.246}
+        key = identity(original,['hello'])
+        atomic(Path(self.temp.name)/'cache'/(key+'.json'),{'schema':1,'key':key,'track':original,
+            'segments':[{'text':'hello','start':.2,'end':1.7}]})
+        self.assertEqual(self.manager.lookup({**original,'duration':2.15},['hello'])['status'],'cached')
+
     def test_partial_boundary_packet_is_kept_and_model_input_excludes_next_track(self):
         import wave
         track = {"key":"fractional","duration":2.25}

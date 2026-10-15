@@ -58,7 +58,7 @@ def abstain(segments, acoustic, duration, fraction, outliers_only=False):
         for i,s in enumerate(segments)]
 
 
-def prepare_predictions(directory, plan, output):
+def prepare_predictions(directory, plan, output, verify_library=False):
     run = json.loads((directory/'run.json').read_text())
     if (run['status'] != 'complete' or digest(directory/'ctm') != run['ctm_sha256']
         or digest(directory/'frame-loglikes.txt') != run['frame_acoustic_scores_sha256']):
@@ -83,6 +83,12 @@ def prepare_predictions(directory, plan, output):
         selected = [{'word':r[4], 'start':float(r[2]), 'end':float(r[2])+float(r[3])} for r in rows if r[0] == job['id']]
         original = convert_ctm(lines, selected, duration, model_lines=model_lines)['segments']
         gated = abstain(original, scores[job['id']], duration, plan['fraction'], plan.get('outliers_only',False))
+        if verify_library:
+            from local_sync.acoustic_support import apply
+            actual,_ = apply(original,scores[job['id']],duration)
+            for accepted,expected in zip(actual,gated):
+                for key in ['text','start','end','enabled','mean_aligned_acoustic_score']:
+                    if accepted[key] != expected[key]: raise ValueError('Serving implementation differs from frozen prediction rule')
         with (output/(job['id']+'.json')).open('x') as saved:
             saved.write(json.dumps({'segments':gated,
             'mode':'annotation-free acoustic ranking; frozen before evaluation'}, indent=2))
@@ -90,16 +96,20 @@ def prepare_predictions(directory, plan, output):
     return prepared
 
 
-def run(directories, plan_path, evaluation_configs, output):
+def run(directories, plan_path, evaluation_configs, output, verify_library=False):
     output.mkdir(parents=True, exist_ok=False)
     source = output/'source'; source.mkdir()
     for p in [Path(__file__), plan_path, HERE/'evaluate_agreement.py', ROOT/'local_sync/convert.py',
               HERE.parent/'online-ctc/timeline.py', HERE.parent/'streaming-alignment/evaluate.py']:
         shutil.copyfile(p, source/p.name)
+    if verify_library:
+        shutil.copyfile(ROOT/'local_sync/acoustic_support.py',source/'acoustic_support.py')
     plan = json.loads(plan_path.read_text())
+    if verify_library and (plan.get('outliers_only') is not True or plan['fraction'] != .05):
+        raise ValueError('Library verification requires the frozen outlier profile')
     prepared = []
     for directory in directories:
-        prepared.extend(prepare_predictions(directory,plan,output))
+        prepared.extend(prepare_predictions(directory,plan,output,verify_library))
     # Every candidate prediction exists before opening any reference configuration.
     references = {}
     for path in evaluation_configs:
@@ -129,6 +139,8 @@ def run(directories, plan_path, evaluation_configs, output):
             and c['accuracy_when_predicting'] >= plan['cohort_gate']['accuracy_when_predicting'] for c in cohorts.values())
     result = {'mode':plan['mode'], 'baseline':baseline, 'candidate':candidate, 'passes_frozen_gate':passed,
         'cohorts':cohorts,
+        'library_predictions_identical':verify_library,
+        'library_sha256':digest(ROOT/'local_sync/acoustic_support.py') if verify_library else None,
         'reference_sha256':reference_hashes,
         'prediction_sha256':{job['id']:digest(output/(job['id']+'.json')) for job,*_ in prepared},
         'source_inference':{str(d):digest(d/'run.json') for d in directories},
@@ -144,5 +156,6 @@ if __name__ == '__main__':
     for name in ['plan','output']:
         p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--evaluation-configs',type=Path,nargs='+',required=True)
+    p.add_argument('--verify-library',action='store_true')
     args = p.parse_args()
-    run(args.input,args.plan,args.evaluation_configs,args.output)
+    run(args.input,args.plan,args.evaluation_configs,args.output,args.verify_library)
