@@ -1,0 +1,12 @@
+{
+  "recorded_on":"2026-10-15",
+  "frozen_before":"candidate predictions and reference evaluation",
+  "mode":"annotation-free within-song acoustic ranking; completed recording only",
+  "annotation_role":"evaluation only; no fitted weights or label-selected thresholds",
+  "rule":"Rank supported lines by mean aligned acoustic log-likelihood; abstain on the lowest floor(0.05 * supported line count), retaining every supplied line and original boundary",
+  "fraction":0.05,
+  "rationale":"A small fixed abstention budget tests whether raw acoustic evidence identifies suspect forced alignments without another model or learned calibration",
+  "integration_gate":{"correct_line_coverage":0.85,"accuracy_when_predicting":0.95,"minimum_precision_gain":0.005},
+  "data":"same sixteen inspected regression songs; no claim of held-out generalization",
+  "comparison":"unchanged structural support checks on the same acoustic-score run"
+}

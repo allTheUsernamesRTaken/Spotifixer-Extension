@@ -1,0 +1,114 @@
+"""Fixed annotation-free acoustic abstention experiment. No learned risk weights."""
+import argparse
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+import statistics
+import sys
+import wave
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from local_sync.convert import convert_ctm
+from local_sync.lexicon_archive import digest
+from evaluate_agreement import measure, aggregate, validate_reference_text
+
+
+def read_scores(path):
+    if path.stat().st_size > 64 * 1024**2:
+        raise ValueError('Acoustic score file exceeds local bound')
+    scores = {}
+    for match in re.finditer(r'(\S+)\s+\[([^\]]*)\]', path.read_text()):
+        values = [float(s) for s in match[2].split()]
+        if match[1] in scores or not values or not all(math.isfinite(s) for s in values):
+            raise ValueError('Invalid or duplicate acoustic scores')
+        scores[match[1]] = values
+    if not scores:
+        raise ValueError('Missing acoustic scores')
+    return scores
+
+
+def abstain(segments, acoustic, duration, fraction):
+    if not 0 <= fraction <= .1 or abs(len(acoustic)*.03-duration) > .12:
+        raise ValueError('Invalid fixed budget or mismatched acoustic frame count')
+    if not acoustic or not all(math.isfinite(x) for x in acoustic):
+        raise ValueError('Missing or nonfinite acoustic frames')
+    means = {}
+    for i, segment in enumerate(segments):
+        if not segment['enabled']:
+            continue
+        left, right = int(segment['start']/.03), min(len(acoustic), math.ceil(segment['end']/.03))
+        values = acoustic[left:right]
+        if left < 0 or not values:
+            raise ValueError('Supported line has no acoustic frames')
+        means[i] = statistics.fmean(values)
+    reject = set(sorted(means, key=lambda i:(means[i],i))[:math.floor(fraction*len(means))])
+    return [{**s, 'enabled':s['enabled'] and i not in reject,
+        'mean_aligned_acoustic_score':means.get(i),
+        'reason':'low_relative_acoustic_score' if i in reject else s.get('reason')}
+        for i,s in enumerate(segments)]
+
+
+def run(directory, plan_path, evaluation_configs, output):
+    output.mkdir(parents=True, exist_ok=False)
+    source = output/'source'; source.mkdir()
+    for p in [Path(__file__), plan_path, HERE/'evaluate_agreement.py', ROOT/'local_sync/convert.py',
+              HERE.parent/'online-ctc/timeline.py', HERE.parent/'online-ctc/evaluate.py']:
+        shutil.copyfile(p, source/p.name)
+    plan = json.loads(plan_path.read_text())
+    run = json.loads((directory/'run.json').read_text())
+    if (run['status'] != 'complete' or digest(directory/'ctm') != run['ctm_sha256']
+        or digest(directory/'frame-loglikes.txt') != run['frame_acoustic_scores_sha256']):
+        raise ValueError('Incomplete or changed acoustic inference')
+    jobs = json.loads((directory/'config.json').read_text())['jobs']
+    if any('reference' in job for job in jobs):
+        raise ValueError('Inference config must not contain annotations')
+    rows = [s.split() for s in (directory/'ctm').read_text().splitlines()]
+    scores = read_scores(directory/'frame-loglikes.txt')
+    prepared = []
+    for job in jobs:
+        with wave.open(str(ROOT/job['audio'])) as audio:
+            duration = audio.getnframes()/audio.getframerate()
+        lines = [s.strip() for s in (ROOT/job['lyrics']).read_text(encoding='utf-8-sig').splitlines() if s.strip()]
+        model_lines = [s.strip() for s in (directory/'inputs'/job['id']/'lyrics.txt').read_text().splitlines() if s.strip()]
+        selected = [{'word':r[4], 'start':float(r[2]), 'end':float(r[2])+float(r[3])} for r in rows if r[0] == job['id']]
+        original = convert_ctm(lines, selected, duration, model_lines=model_lines)['segments']
+        gated = abstain(original, scores[job['id']], duration, plan['fraction'])
+        (output/(job['id']+'.json')).write_text(json.dumps({'segments':gated,
+            'mode':'annotation-free acoustic ranking; frozen before evaluation'}, indent=2))
+        prepared.append((job, duration, original, gated))
+    # Every candidate prediction exists before opening any reference configuration.
+    references = {}
+    for path in evaluation_configs:
+        for job in json.loads(path.read_text())['jobs']:
+            if job['id'] in references:
+                raise ValueError('Duplicate evaluation song')
+            references[job['id']] = job['reference']
+    before, after = [], []
+    for job, duration, original, gated in prepared:
+        reference = json.loads((ROOT/references[job['id']]).read_text())
+        validate_reference_text(reference, [s['text'] for s in original])
+        for destination, segments in [(before,original),(after,gated)]:
+            destination.append({'id':job['id'], **measure(segments,reference,duration)})
+    baseline, candidate = aggregate(before), aggregate(after)
+    gate = plan['integration_gate']
+    passed = (candidate['correct_line_coverage'] >= gate['correct_line_coverage']
+        and candidate['accuracy_when_predicting'] >= gate['accuracy_when_predicting']
+        and candidate['accuracy_when_predicting']-baseline['accuracy_when_predicting'] >= gate['minimum_precision_gain'])
+    result = {'mode':plan['mode'], 'baseline':baseline, 'candidate':candidate, 'passes_frozen_gate':passed,
+        'source_inference':str(directory), 'inference_run_sha256':digest(directory/'run.json'),
+        'plan_sha256':digest(plan_path), 'evaluator_sha256':digest(Path(__file__))}
+    (output/'evaluation.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps({k:({m:result[k][m] for m in ['correct_line_coverage','accuracy_when_predicting','unacquired_lines']}
+        if k in ['baseline','candidate'] else result[k]) for k in ['baseline','candidate','passes_frozen_gate']}))
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ['input','plan','output']:
+        p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--evaluation-configs',type=Path,nargs='+',required=True)
+    args = p.parse_args()
+    run(args.input,args.plan,args.evaluation_configs,args.output)
