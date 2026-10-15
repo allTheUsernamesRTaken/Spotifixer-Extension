@@ -4,8 +4,9 @@ Updated October 15, 2026. **Feature incomplete.** The first benchmark is complet
 reliable first-listen syncing is not established. Local cache integration is
 implemented and controlled-browser verified.
 Native Goal created, launched **2026-10-15 09:42:49 UTC (05:42:49 Toronto)**.
-Work-period deadline EXTENDED by owner: **2026-10-16 00:00:00 UTC
-(October 15, 20:00 Toronto)**. This supersedes the original 17:42:49 UTC deadline;
+Work-period deadline EXTENDED again by owner: **2026-10-16 02:00:00 UTC
+(October 15, 22:00 Toronto)**. This supersedes the original 17:42:49 UTC deadline
+and the prior 00:00 UTC extension;
 preserve the extended absolute deadline across resumes. Budget stops are unfinished.
 One agent; GPT-6.1 Sol / High / Standard requested; no paid services or rollout.
 At launch: 44.1 GiB free on C:, GPU idle (RTX 4070 Laptop, 8188 MiB).
@@ -13,14 +14,44 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Active extended work period (19:48 UTC)
+## Active extended work period (23:12 UTC)
 
-Owner renewed work until **20:00 Toronto October 15 / 00:00 UTC October 16**.
+Owner renewed work until **22:00 Toronto October 15 / 02:00 UTC October 16**.
 One agent; one heavy job at a time. Caps stay cumulative. Native Goal exists;
 runtime status fluctuated active/blocked across usage interruptions; owner explicitly
 resumed work. Continue authorized work here; tools do not expose a resume setter.
 Goal text has the old deadline; this file and owner's extension supersede it.
 Do not declare completion or reset the extended deadline.
+
+CURRENT: v1.2.4 automatic read-only cache lookup PASSED full-path QA47.2s,
+local_sync/.state/qa-1792095756703/. Full suite62passed/2opt-ins skipped;
+19helper tests pass with1compiled-builder opt-in skipped (previously passed).
+Production helper restarted as exec23975 with deadline1792116000, loopback43128.
+Old helper stopped first; no competing writer. Original Fireflies
+cache is unchanged. The fitted risk gate below was REJECTED: fitting weights
+from evaluation-only annotations violates AGENTS.md even with nested folds.
+It was removed from serving before this QA. Preserve its evidence as a rejected
+experiment, never claim it as accepted quality evidence. Candidate code/profile
+moved under experiments/cached-alignment/; rejection receipt is
+docs/evidence/2026-10-15/risk-rejection.json. Serving retains structural checks.
+Native Goal active at22:57UTC. Allowance has reset (1%used; next reset beyond
+deadline); prior one-off same-chat heartbeat was verified for23:59UTC, then paused
+because manual continuation and actual reset made it unnecessary. No reset credit
+used, no competing writer. Keep current extended deadline across all resumes.
+Annotation-free agreement batch completed16/16,143.91s including21.40s shared
+load, peak GPU1.012GB. Disjoint-interval rule barely changed precision
+97.1089% ->97.1279%, coverage90.9734% ->90.8896%,20 ->21 missed. Not integrated:
+extra dependency/compute is not justified by0.019 percentage points. Result:
+cached-alignment/results/agreement-evaluation-v1/. Predictions frozen before refs.
+Current causal experiment: stable progress floor12words/1.5s over memory5;
+Jam01 coverage31.76% ->51.40%, Jam02 64.16% ->64.22%, both fail release gate.
+Fixed comparison on eval01/eval05/fresh08 running exec87228, stream-v6 binary,
+one CPU model job at a time, output online-nus/results/*-fulllex-*-v6/.
+Next: finish/evaluate comparison, preserve receipt, then improve local usability.
+User reloaded v1.2.4. Real Edge now gets LRCLIB synced lyrics for Fireflies,
+45lines, recording off; pause/seek/resume highlights observed. This is provider
+sync, not a second ML cache demonstration. Automatic cache without recording
+is separately covered by actual-model controlled QA listed above.
 
 - Implemented exact indexed NUS pronunciation lookup in local_sync/fst_index.py;
   one-time 134,547,312-state index took 8.65 s, 1,076,378,624 bytes. Model/source
@@ -143,6 +174,41 @@ Do not declare completion or reset the extended deadline.
   installed Kaldi aligner exposes --write-per-frame-acoustic-loglikes. Current
   structural support checks are not calibrated confidence. Keep research separate
   until a measured quality improvement justifies changing predictions.
+- Completed opt-in per-frame acoustic score instrumentation; CSD CTM unchanged.
+  Frozen risk plan/config commit b54c6f9. 16-song archived acoustic batch completed
+  in293.31s; scores/features use no annotation inputs. Results:
+  cached-alignment/results/risk-acoustics-sixteen-v1/.
+- Four outer artist folds, three inner folds, L2 logistic C=.1 with exposure
+  weights: baseline90.9463%coverage/97.1124%precision/20unacquired vs nested
+  gated88.4931%/98.4262%/32. Nonsung predicted164.47s ->35.29s. Frozen95%precision
+  and85%coverage gate passed; inspected regression data only. Some songs remain
+  poor (fresh08~91.4%precision), so this is not general release validation.
+  Receipts risk-nested-v1 (initial), risk-nested-v2 (same result plus bootstrap
+  and final candidate model). Paired artist bootstrap precision delta95%interval
+  [.00256,.03140], coverage[-.04606,-.00843], descriptive16-song sample.
+- Final candidate fit only after outer predictions frozen; group-OOF selected
+  threshold .8. Tiny stdlib local_sync/alignment_risk.py reproduces research
+  features within2.3e-16. Actual captured CSD retains all4lines, scores .925-.985.
+  Four research and two runtime risk tests pass. Candidate NOT integrated yet.
+  Active actual captured Fireflies acoustic-score run execsession noted in tool
+  history, output cached-alignment/results/acoustic-score-fireflies-v1/. Next:
+  inspect risk decisions/provider agreement, integrate only if warranted, retain
+  all original caches/results and report confidence limitations.
+- Extension v1.2.3 runtime ZIP produced:
+  artifacts/spotifixer-1.2.3-20261015-194734.zip + hash receipt, 27,689 bytes.
+  Next usability issue: replaying a local cache still requires starting capture.
+  Plan read-only cache lookup on lyric attachment, with no recording or user
+  toolbar gesture; keep explicit capture only for learning. Not implemented yet.
+- Automatic cache lookup now implemented through authenticated POST /cache,
+  no session creation or cancellation, no capture/audio context. Client observes
+  late duration metadata specifically, with no playback polling for plain lyrics.
+  Sender/key/input/race tests pass. Cached popup explicitly says recording is off.
+  A test fixture accidentally returned lyric HTML for localhost; it now passes
+  real helper fetches through. Existing-cache replay PASSED in5.0s with no capture
+  or inference. Full fresh capture/auto-next/cache/reload QA still being repaired:
+  stop handler must retain its original tab ID after offscreen stopped clears it.
+  Fix applied; current fresh run exec65986. All earlier failed receipts preserved.
+  Reused-QA logs now get unique names; existing helper.log files are preserved.
 - Edge extensions internal page is blocked by browser-tool URL policy; no bypass
   attempted. User completed reload. Spotify site interaction is available.
 - Downloads still ~2 GiB. New index adds ~1 GiB output; free C: ~38.4 GiB at 18:53.

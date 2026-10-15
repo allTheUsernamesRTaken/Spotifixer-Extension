@@ -1,0 +1,37 @@
+{
+  "mode": "inspected regression data and live provider integration; distinct from first-listen quality",
+  "agreement": {
+    "plan": "experiments/cached-alignment/configs/agreement-plan-v1.json",
+    "result": "experiments/cached-alignment/results/agreement-evaluation-v1/evaluation.json",
+    "plan_sha256": "b4ba2db4ca4f848e305c4b0bcab39849c1b5b49721cd22a77368fd7e8494da70",
+    "comparator_run_sha256": "d2910f229378b8843e41b0fd6c204a1373e0c04a9949c7d1ba777b2c8b0e729f",
+    "evaluator_sha256": "71fb43caf5404fed3996e896bc96cfaea305e03ff3a208a6984ade477356607f",
+    "songs": 16,
+    "line_count": 651,
+    "baseline": {"coverage":0.9097335146600564,"precision":0.9710889132558845,"unacquired":20},
+    "candidate": {"coverage":0.90889563,"precision":0.97127896,"unacquired":21},
+    "comparison_compute_seconds":143.9105552999972,
+    "shared_model_load_seconds":21.39639999999781,
+    "peak_gpu_allocated_bytes":1011915264,
+    "annotation_role":"evaluation only after every candidate prediction was written; no fitting",
+    "decision":"not integrated; 0.019 percentage point precision gain does not justify extra GPU dependency and compute"
+  },
+  "v124_actual_model_qa": {
+    "receipt":"local_sync/.state/qa-1792095756703/browser-receipt.json",
+    "passed":true,
+    "automaticCacheWithoutCapture":true,
+    "mode":"controlled Chromium capture of CSD singing, actual NUS model, cached highlighting, reload without recording, failure recovery",
+    "elapsed_seconds":47.2
+  },
+  "v124_signed_in_edge": {
+    "date":"2026-10-15",
+    "track":"Fireflies by Owl City music video",
+    "provider":"LRCLIB existing timestamps",
+    "line_count":45,
+    "observations":["panel opened without capture","paused at 2:39 on line34","progressbar seek to1:54 updated line21","resumed through2:44 and line35","left paused"],
+    "scope":"provider timestamps took priority; not another local ML cache demonstration",
+    "screenshot":"artifacts/spotify-v124-provider-source-20261015.png"
+  },
+  "deadline":"2026-10-16T02:00:00Z",
+  "goal":"unfinished"
+}

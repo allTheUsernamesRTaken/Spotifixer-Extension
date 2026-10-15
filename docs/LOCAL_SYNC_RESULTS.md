@@ -1,9 +1,9 @@
 # Local lyric sync — October 15 work period
 
-**Broad Goal unfinished.** Spotifixer 1.2.3 now has a working local timestamp
+**Broad Goal unfinished.** Spotifixer 1.2.4 now has a working local timestamp
 learning/cache feature. First listens remain plain; reliable first-listen sync
-has not met the gate. The owner extended this period to **00:00 UTC October 16 /
-20:00 Toronto October 15**, superseding the original eight-hour deadline.
+has not met the gate. The owner extended this period again to **02:00 UTC October
+16 / 22:00 Toronto October 15**, superseding the original and prior extensions.
 
 ## Extended-period changes
 
@@ -55,11 +55,31 @@ code and passes with the fix. The failed QA recording is preserved. A fresh
 actual-model/default-archive roundtrip then passed in 43.1 s. A resume-clock fix
 also prevents the unchanged paused range value from briefly jumping back 1 s.
 
-Current default browser suite: **57 passed**, two opt-in checks skipped. Eighteen
-helper unit tests pass; the opt-in compiled archive builder also passes its
-roundtrip/shared-state-refusal test (19 helper tests including that opt-in).
+Current default browser suite: **62 passed**, two opt-in checks skipped. Nineteen
+helper unit tests pass; the compiled archive builder also passed its separately
+enabled roundtrip/shared-state-refusal test. v1.2.4 saved-cache lookup now needs
+only the configured key and a running helper, with no audio capture gesture.
+The fresh singing roundtrip including reload/cache-only replay passed in47.2s.
+Missing helper/cache retains plain lyrics; read-only lookup leaves sessions alone.
 Compact receipt: docs/evidence/2026-10-15/live-cache-and-archive.json.
 Frozen older evidence below remains historical.
+
+An acoustic-risk logistic model was fitted and evaluated with nested artist
+folds, then rejected. That fitting violated the evaluation-only role of the
+reference annotations. Its apparent gain is not accepted serving evidence; the
+profile/code were moved out of local_sync, and no original Spotify cache changed.
+The rejection receipt preserves the exact mistake and the candidate artifacts.
+The frozen annotation-free CTC/NUS agreement experiment then completed all16songs
+in143.91s, including21.40s shared loading, peak GPU1.012GB. Precision changed
+97.1089% to97.1279%, coverage90.9734% to90.8896%, missed lines20 to21. Every gated
+prediction was saved before references were opened. The tiny precision gain does
+not justify the extra GPU dependency; this rule was not integrated.
+
+After the owner's v1.2.4 reload, normal signed-in Edge fetched existing LRCLIB
+timestamps for Fireflies (45lines), without recording. Paused seek from2:39 to1:54
+changed line34 to21; resume advanced toline35 at2:44. Provider timing took priority,
+so this is separate from the controlled cache-only replay verification.
+Receipt: docs/evidence/2026-10-15/agreement-and-v124.json.
 
 The extension captures only rendered tab audio received so far. An authenticated
 loopback helper generates timestamps after an uninterrupted playthrough; later
