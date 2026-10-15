@@ -1,0 +1,18 @@
+{
+  "mode": "completed-recording independent acoustic alignment agreement",
+  "annotation_role": "evaluation only; no fitting or threshold selection from reference annotations",
+  "primary": "unchanged NUS original pronunciations on full mix",
+  "comparator": "existing DALI-adapted singing CTC with symmetric received-window Demucs; whole recording available",
+  "prediction_rule": "Keep original NUS boundaries unless comparator line interval is disjoint by more than 1.0 seconds; otherwise abstain for that line",
+  "maximum_disjoint_gap_seconds": 1.0,
+  "comparator_failure": "abstain on all affected lines; preserve song and every line in coverage denominator",
+  "data": "same sixteen inspected artist groups; regression evidence only",
+  "integration_gate": {
+    "accuracy_when_predicting": 0.95,
+    "correct_line_coverage": 0.85,
+    "requires_precision_improvement_over_primary": true,
+    "requires_cost_measurement": true
+  },
+  "operating_constraint": "one heavy GPU job; no new model download; no public/cloud service",
+  "frozen_at": "2026-10-15T20:24:02.630827+00:00"
+}
