@@ -30,7 +30,7 @@ def read_scores(path):
     return scores
 
 
-def abstain(segments, acoustic, duration, fraction):
+def abstain(segments, acoustic, duration, fraction, outliers_only=False):
     if not 0 <= fraction <= .1 or abs(len(acoustic)*.03-duration) > .12:
         raise ValueError('Invalid fixed budget or mismatched acoustic frame count')
     if not acoustic or not all(math.isfinite(x) for x in acoustic):
@@ -44,7 +44,14 @@ def abstain(segments, acoustic, duration, fraction):
         if left < 0 or not values:
             raise ValueError('Supported line has no acoustic frames')
         means[i] = statistics.fmean(values)
-    reject = set(sorted(means, key=lambda i:(means[i],i))[:math.floor(fraction*len(means))])
+    candidates = sorted(means, key=lambda i:(means[i],i))
+    if outliers_only and len(means) >= 4:
+        q1, _, q3 = statistics.quantiles(means.values(), n=4, method='inclusive')
+        fence = q1 - 1.5*(q3-q1)
+        candidates = [i for i in candidates if means[i] < fence]
+    elif outliers_only:
+        candidates = []
+    reject = set(candidates[:math.floor(fraction*len(means))])
     return [{**s, 'enabled':s['enabled'] and i not in reject,
         'mean_aligned_acoustic_score':means.get(i),
         'reason':'low_relative_acoustic_score' if i in reject else s.get('reason')}
@@ -55,7 +62,7 @@ def run(directory, plan_path, evaluation_configs, output):
     output.mkdir(parents=True, exist_ok=False)
     source = output/'source'; source.mkdir()
     for p in [Path(__file__), plan_path, HERE/'evaluate_agreement.py', ROOT/'local_sync/convert.py',
-              HERE.parent/'online-ctc/timeline.py', HERE.parent/'online-ctc/evaluate.py']:
+              HERE.parent/'online-ctc/timeline.py', HERE.parent/'streaming-alignment/evaluate.py']:
         shutil.copyfile(p, source/p.name)
     plan = json.loads(plan_path.read_text())
     run = json.loads((directory/'run.json').read_text())
@@ -75,7 +82,7 @@ def run(directory, plan_path, evaluation_configs, output):
         model_lines = [s.strip() for s in (directory/'inputs'/job['id']/'lyrics.txt').read_text().splitlines() if s.strip()]
         selected = [{'word':r[4], 'start':float(r[2]), 'end':float(r[2])+float(r[3])} for r in rows if r[0] == job['id']]
         original = convert_ctm(lines, selected, duration, model_lines=model_lines)['segments']
-        gated = abstain(original, scores[job['id']], duration, plan['fraction'])
+        gated = abstain(original, scores[job['id']], duration, plan['fraction'], plan.get('outliers_only',False))
         (output/(job['id']+'.json')).write_text(json.dumps({'segments':gated,
             'mode':'annotation-free acoustic ranking; frozen before evaluation'}, indent=2))
         prepared.append((job, duration, original, gated))

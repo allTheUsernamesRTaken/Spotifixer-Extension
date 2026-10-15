@@ -16,5 +16,12 @@ class AcousticRank(unittest.TestCase):
         self.assertTrue(abstain(segments,[0.]*10,.3,.05)[0]['enabled'])
         with self.assertRaises(ValueError): abstain(segments,[],.3,.05)
 
+    def test_tukey_rule_does_not_force_rejection_when_song_has_no_outlier(self):
+        segments = [{'text':str(i),'start':i*.3,'end':(i+1)*.3,'enabled':True} for i in range(40)]
+        self.assertTrue(all(s['enabled'] for s in abstain(segments,[0.]*400,12.,.05,True)))
+        scores = [-100.]*10 + [0.]*390
+        result = abstain(segments,scores,12.,.05,True)
+        self.assertEqual([s['enabled'] for s in result], [False]+[True]*39)
+
 
 if __name__ == '__main__': unittest.main()

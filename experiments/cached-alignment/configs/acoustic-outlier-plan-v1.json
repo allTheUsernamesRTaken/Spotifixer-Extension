@@ -1,0 +1,14 @@
+{
+  "recorded_on":"2026-10-15",
+  "frozen_before":"outlier predictions and evaluation; two additional artist recordings downloaded afterward",
+  "mode":"annotation-free within-song acoustic outlier abstention; completed recording only",
+  "annotation_role":"evaluation only; no fitted weights or label-selected thresholds",
+  "rule":"Rank supported lines by mean aligned acoustic log-likelihood; reject only scores below the standard lower Tukey fence Q1 - 1.5 IQR, capped at floor(0.05 * supported line count)",
+  "fraction":0.05,
+  "outliers_only":true,
+  "rationale":"Fixed bottom-rank rejection discards lines even on uniformly confident songs; require an independent within-song outlier criterion before using the same abstention budget",
+  "integration_gate":{"correct_line_coverage":0.85,"accuracy_when_predicting":0.95,"minimum_precision_gain":0.005},
+  "additional_requirement":"Coverage >=0.85 and precision >=0.95 separately on each original eight-song cohort and the two remaining artist groups; no threshold changes after evaluation",
+  "data":"sixteen inspected songs plus the two remaining English artists excluding every prior selection and development artist; pretraining overlap unknown",
+  "comparison":"unchanged structural support checks on exactly the same acoustic-score inference"
+}
