@@ -1,0 +1,45 @@
+{
+  "mode": "completed-recording risk experiment; inspected regression data",
+  "frozen_before_acoustic_score_inspection": "2026-10-15T19:49:13.698406+00:00",
+  "purpose": "Test whether aligned acoustic scores can suppress wrong-line highlights without excessive abstention",
+  "data": "same eight old and eight additional Jamendo artist groups; no new held-out claim",
+  "reference_access": "evaluation labels only; never passed to aligner or feature extraction",
+  "features": [
+    "mean_aligned_acoustic_score",
+    "p10_aligned_acoustic_score",
+    "mean_relative_to_song_median",
+    "p10_relative_to_song_median",
+    "within_line_score_std",
+    "duration_per_word",
+    "duration_per_character",
+    "line_duration",
+    "log_word_count",
+    "zero_duration_word_fraction"
+  ],
+  "scores_are_probabilities": false,
+  "estimator": "L2 logistic regression C=0.1; duration-weighted soft correctness labels; standardized features",
+  "validation": "four fixed artist-group outer folds; three artist-group inner folds for threshold; no song appears in both fit and test",
+  "fold_rule": "sort song IDs; assign round robin",
+  "threshold_grid": [
+    0,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.97,
+    0.98,
+    0.99
+  ],
+  "inner_precision_target": 0.985,
+  "threshold_objective": "largest sung correct-line coverage subject to precision target; if none pass, abstain",
+  "integration_gate": {
+    "accuracy_when_predicting": 0.95,
+    "correct_line_coverage": 0.85,
+    "requires_improvement_over_ungated": true,
+    "requires_explicit_regression_label": true
+  },
+  "failure_policy": "retain existing serving predictions; preserve negative result; no scoring denominator changes"
+}
