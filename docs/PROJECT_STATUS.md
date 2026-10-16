@@ -102,10 +102,15 @@ chain output, no training or downloads. Extraction checks transition mapping/
 weights and exact selected pretrained parameter values after serialization;
 chain branch removed. Every causal graph must hash-identically to original
 control fromtransition-map-causal-v2. Same gates/config/songs, predictions frozen
-before references. CURRENTJOB exec33494: `python experiments/online-nus/compare_xent.py
+before references. COMPLETED exec33494: `python experiments/online-nus/compare_xent.py
 --deadline 1792288800`. Output`experiments/online-nus/results/xent-head-v1/`.
-Next: wait, check frozen hashes, evaluate with unchanged evaluator, then choose
-from evidence; don't assume the auxiliary head is better because normalized.
+All five predictions frozen then scored: coverage8.03/1.45/13.38/47.23/0%,
+precision39.45/25.35/65.61/75.63/0%. REJECTED for serving. Identical graph hashes
+and exact pretrained parameters confirmed. P95IPC+compute27-33ms. Receipt
+`docs/evidence/2026-10-16/xent-head-v1.json`. No model/helper job remains.
+Next: test original NUS decoding after received-prefix vocal separation,
+with measured separation/inference cost and unchanged quality gates; earlier
+separation failures involved a different CTC backend/cadence.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.

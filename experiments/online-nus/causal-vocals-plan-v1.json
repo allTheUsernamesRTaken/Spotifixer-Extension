@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-10-16T04:49:00Z",
+  "motivation": "Duration adaptation and the pretrained normalized head fail. Test accompaniment suppression with the stronger original NUS acoustic model; earlier causal Demucs tests used a different CTC backend.",
+  "model": "Existing installed htdemucs checkpoint955717e8. Seven-second rolling past PCM window, one-second cadence, split=false, shifts0. Select only newly received final packet samples; never revise or precompute a full-recording stem. No future source samples, no playback delay, no reference input.",
+  "decoder": "stream-v10 original chain model and original transitions, exact archived graphs with transition/selfloop scales1; recency memory5s, frames60, beam100, maxactive3000, no hard commitment. Raw control same one-second cadence and decoder.",
+  "songs": ["jam01", "jam02", "fresh03", "fresh08", "new01"],
+  "checks": ["bounded seven-second input", "exactly one output per newly received sample", "packet partition and prefix identity", "finite output", "future appended samples cannot change prior emitted packets"],
+  "evidence": "Actual separation GPU wall time, NUS IPC+compute, resampling, queue/backlog and model startup. All ten predictions frozen and hashed before reference evaluation.",
+  "gate": "Every separated causal song coverage>=85%, precision>=95%, P95 total service/backlog delay<2s. Missed lines retained; no reference-based fitting or threshold changes.",
+  "limits": "Received-window replay, not live Spotify or a causal Demucs architecture. Zero padding within the received window can harm its right edge. All songs inspected regression; no fresh heldout claim.",
+  "resources": "No downloads, existing local GPU and CPU, one combined model job, <=128MiB new outputs, models not packaged.",
+  "sources": ["https://github.com/facebookresearch/demucs/blob/main/demucs/apply.py", "https://arxiv.org/abs/1909.10200"],
+  "deadline_utc": "2026-10-18T02:00:00Z"
+}

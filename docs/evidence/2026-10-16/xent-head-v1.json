@@ -1,0 +1,120 @@
+{
+  "plan_commit": "517e2d8",
+  "reference_role": "evaluation only after all five predictions frozen and hashed",
+  "model": {
+    "pdfs": 5448,
+    "original_parameters": 23296016,
+    "selected_parameters": 21239240,
+    "unchanged_transition_model": true,
+    "exact_pretrained_parameters": true,
+    "source_sha256": "177dbd16e7359009117ac2e0a1827d1299129fe0db098859da852da872828799",
+    "original_sha256": "2f5008c47d37d15e4b3222058598454698d59ff31d6f98ca39c7d3d9495a6fbb",
+    "selected_sha256": "ef3ed676bd9eec4157cf1fb1c96f3fb7f28b70c08151f42ba639a169962d28c6",
+    "plan_commit": "517e2d8"
+  },
+  "mode": "causal received-PCM replay",
+  "limits": "inspected regression songs, no training or heldout claim",
+  "songs": [
+    {
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\xent-head-v1\\jam01",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\jam01",
+      "prediction_sha256": "6bc9f3f4a193e871dcb1ee72f820e8c3126d51983c1c0973271e9d477b5efbb0",
+      "run_sha256": "ef0c7f64d4507f1ac79b1ff91b054df63d1273c11044f015edb64e8ab8ac7c43",
+      "metrics": {
+        "correct_line_coverage": 0.080287425476157,
+        "accuracy_when_predicting": 0.3945305331010624,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.0035231999936513603,
+          "p95": 0.0281531999935396,
+          "max": 0.043410299986135215
+        },
+        "sung_abstention_rate": 0.7964988290130876,
+        "unacquired_lines": 38,
+        "real_time_factor": 0.051674561178578673
+      }
+    },
+    {
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\xent-head-v1\\jam02",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\jam02",
+      "prediction_sha256": "518ea83fc57bc73bda72823311ac49ae5f632682757408378be3671ff90198f2",
+      "run_sha256": "99c0e626d686b909488590185b65feb01ebfc0bbd61a9fa9adc571108aacd0e4",
+      "metrics": {
+        "correct_line_coverage": 0.014535882272292366,
+        "accuracy_when_predicting": 0.25354400672559246,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.0036449000181164593,
+          "p95": 0.030307599998195656,
+          "max": 0.04576549999183044
+        },
+        "sung_abstention_rate": 0.9426691939595937,
+        "unacquired_lines": 72,
+        "real_time_factor": 0.0550926609073129
+      }
+    },
+    {
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\xent-head-v1\\fresh03",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\fresh03",
+      "prediction_sha256": "7450197201cb99497a07206bf27bf229cc70bc354a9371ea5e4d68d344e2991e",
+      "run_sha256": "e1e0a4c81d369b9df723bae0f5d6d4e2c2d38761307cf0350fc1cffb93ada777",
+      "metrics": {
+        "correct_line_coverage": 0.13382890999275218,
+        "accuracy_when_predicting": 0.6561152757828909,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.0035543999983929098,
+          "p95": 0.028395399989676662,
+          "max": 0.04392600002756808
+        },
+        "sung_abstention_rate": 0.796028358228568,
+        "unacquired_lines": 25,
+        "real_time_factor": 0.05231189527742507
+      }
+    },
+    {
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\xent-head-v1\\fresh08",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\fresh08",
+      "prediction_sha256": "6869354731793634573002c888812c3949721e825197005e44a1d41a67a58222",
+      "run_sha256": "18c857cde45463bcca4f1533fc2d410fde02988ee16983e958065805047143d4",
+      "metrics": {
+        "correct_line_coverage": 0.47234125213124933,
+        "accuracy_when_predicting": 0.7563332627057324,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.0035491000016918406,
+          "p95": 0.02695730001141783,
+          "max": 0.05522380000911653
+        },
+        "sung_abstention_rate": 0.37548528483134574,
+        "unacquired_lines": 19,
+        "real_time_factor": 0.05102676480286978
+      }
+    },
+    {
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\xent-head-v1\\new01",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\new01",
+      "prediction_sha256": "288212f4d5e7fc0282c07d47140cf8e2ec7191c1b69b64db667177d2e7581a5c",
+      "run_sha256": "ce3450d8e4ccf24768ac46699f4cf5223050b3843860e1c0f006a4bf54962d9f",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": 0.0,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.0036324999964563176,
+          "p95": 0.03300519999174867,
+          "max": 0.05395929999940563
+        },
+        "sung_abstention_rate": 0.8532797887348046,
+        "unacquired_lines": 72,
+        "real_time_factor": 0.05750274337264715
+      }
+    }
+  ],
+  "decision": "rejected for serving; all five fail frozen causal quality gate"
+}
