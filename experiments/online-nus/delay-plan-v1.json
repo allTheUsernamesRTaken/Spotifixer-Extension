@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-16T00:11:00Z",
+  "mode": "received-packet replay of retrospective partial-path word alignment with intentional audio delay",
+  "annotation_role": "evaluation only after all prediction files for all delays are saved",
+  "hypothesis": "a partial Viterbi path may correct earlier line boundaries when additional rendered audio arrives; deliberate playback delay can make that past position actionable",
+  "songs": ["jam01", "jam02", "eval01", "eval05", "fresh08"],
+  "model": {"binary":"stream-v8", "frames":60, "stride_seconds":0.24, "beam":100, "max_active":3000, "score_memory":0, "commit_lag_words":0},
+  "alignment": "Kaldi best partial path, WordAlignLattice with original phone word-boundary metadata, complete supplied word-prefix validation; no reference boundaries",
+  "playback_delays_seconds": [0,15,30],
+  "prediction": "on each 0.24-second heard-clock decision use only the latest observation whose measured wall availability is at or before heard_position+delay; highlight a complete line only inside its first-to-last aligned word interval; gaps abstain",
+  "tail": "already received final alignment may be replayed while the delayed audio drains; final flush compute is measured; no future audio before it is received",
+  "quality_gate": "coverage>=0.85 and precision>=0.95; retain all missed lines; report each delay separately; no thresholds fitted to evaluation annotations",
+  "latency_gate": "P95 received-prefix delivery including IPC/compute below2seconds; intentional delay is additionally reported and must never be called ordinary first-listen latency",
+  "limits": "Preloaded lyric graph/model replay, inspected songs, no live buffering claim; zero-delay first-listen gate remains unchanged",
+  "sources": ["https://www.kaldi-asr.org/doc/word-align-lattice_8h_source.html", "https://www.kaldi-asr.org/doc/lattice-functions_8h_source.html"],
+  "deadline_utc": "2026-10-16T02:00:00Z"
+}
