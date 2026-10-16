@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (04:58 UTC October16)
+## Resumed work (05:00 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -134,11 +134,19 @@ Export3d10237 folds training-only standardization and expands40phoneme probabili
 to original5448PDFs. Actual full CPU model versus trained logits on100fixed
 validationframes/allPDFs passed maxlogprob1.34e-5. Outputs/receipts under
 `experiments/online-nus/results/phone-head-v1/` (training.json/export.json).
-CURRENTJOB exec34135: `python experiments/online-nus/compare_phone_head.py
+COMPLETED exec34135: `python experiments/online-nus/compare_phone_head.py
 --deadline 1792288800`; five causal replays at.24s, unchanged original-weight
 forward gate and graph, no references. Output`results/phone-head-causal-v1/`.
-Next: verify all prediction hashes, score once with unchanged evaluator, record
-decision and choose next work. No serving change or success claim from training CE.
+All five predictions frozen before references: coverage31.06/49.80/66.64/59.20/
+65.78%, precision46.37/69.87/99.60/80.56/76.40%. REJECTED; silver agreement and
+export parity do not imply causal timing accuracy. P95service24-28ms. Receipt
+`docs/evidence/2026-10-16/phone-head-v1.json`. Trained head remains research-only.
+No model/helper job running. Next: improve recovery in the working completed-
+recording learner: durable bounded pending alignment queue and restart recovery
+for newly queued completed captures, without rescanning/realigning historical
+experiments or altering original caches. Test duplicate finish, one worker,
+queue bounds, corrupt recording rejection, cache-only startup, process restart
+and UI queued labels before another actual-model integration check.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.

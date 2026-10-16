@@ -1,0 +1,504 @@
+{
+  "plan_commit": "487d971",
+  "reference_role": "evaluation only after all five predictions frozen and hashed",
+  "training": {
+    "status": "complete",
+    "plan_commit": "487d971",
+    "seed": 0,
+    "supervision": "fixed model-generated teacher transition labels only; no reference annotations",
+    "train": [
+      "eval01",
+      "eval02",
+      "eval03",
+      "eval04",
+      "eval05",
+      "eval06"
+    ],
+    "silver_validation": [
+      "eval07",
+      "eval08"
+    ],
+    "training_frames": 42172,
+    "validation_frames": {
+      "eval07": 7357,
+      "eval08": 6002
+    },
+    "feature_dimension": 256,
+    "classes": [
+      "BACKGROUND",
+      "AA",
+      "AE",
+      "AH",
+      "AO",
+      "AW",
+      "AY",
+      "B",
+      "CH",
+      "D",
+      "DH",
+      "EH",
+      "ER",
+      "EY",
+      "F",
+      "G",
+      "HH",
+      "IH",
+      "IY",
+      "JH",
+      "K",
+      "L",
+      "M",
+      "N",
+      "NG",
+      "OW",
+      "OY",
+      "P",
+      "R",
+      "S",
+      "SH",
+      "T",
+      "TH",
+      "UH",
+      "UW",
+      "V",
+      "W",
+      "Y",
+      "Z",
+      "ZH"
+    ],
+    "parameters": 10280,
+    "initial_validation": {
+      "eval07": {
+        "ce": 3.7884349822998047,
+        "accuracy": 0.03561234101653099
+      },
+      "eval08": {
+        "ce": 3.8520662784576416,
+        "accuracy": 0.014995002187788486
+      }
+    },
+    "curves": [
+      {
+        "step": 20,
+        "train_batch_ce": 1.4960951805114746,
+        "validation": {
+          "eval07": {
+            "ce": 1.2751270532608032,
+            "accuracy": 0.7046350836753845
+          },
+          "eval08": {
+            "ce": 1.4745798110961914,
+            "accuracy": 0.6636121273040771
+          }
+        }
+      },
+      {
+        "step": 40,
+        "train_batch_ce": 1.1664860248565674,
+        "validation": {
+          "eval07": {
+            "ce": 1.1600673198699951,
+            "accuracy": 0.7263830304145813
+          },
+          "eval08": {
+            "ce": 1.3208962678909302,
+            "accuracy": 0.6964345574378967
+          }
+        }
+      },
+      {
+        "step": 60,
+        "train_batch_ce": 0.9825466871261597,
+        "validation": {
+          "eval07": {
+            "ce": 1.188086748123169,
+            "accuracy": 0.7163246273994446
+          },
+          "eval08": {
+            "ce": 1.2593989372253418,
+            "accuracy": 0.7027657628059387
+          }
+        }
+      },
+      {
+        "step": 80,
+        "train_batch_ce": 0.9638686776161194,
+        "validation": {
+          "eval07": {
+            "ce": 1.1872986555099487,
+            "accuracy": 0.7191790342330933
+          },
+          "eval08": {
+            "ce": 1.2399998903274536,
+            "accuracy": 0.7024325728416443
+          }
+        }
+      },
+      {
+        "step": 100,
+        "train_batch_ce": 0.8615694046020508,
+        "validation": {
+          "eval07": {
+            "ce": 1.1911585330963135,
+            "accuracy": 0.7182275652885437
+          },
+          "eval08": {
+            "ce": 1.2515302896499634,
+            "accuracy": 0.7007664442062378
+          }
+        }
+      },
+      {
+        "step": 120,
+        "train_batch_ce": 0.8636423349380493,
+        "validation": {
+          "eval07": {
+            "ce": 1.1789785623550415,
+            "accuracy": 0.7189071774482727
+          },
+          "eval08": {
+            "ce": 1.2481423616409302,
+            "accuracy": 0.7059313654899597
+          }
+        }
+      },
+      {
+        "step": 140,
+        "train_batch_ce": 0.8486523628234863,
+        "validation": {
+          "eval07": {
+            "ce": 1.1938103437423706,
+            "accuracy": 0.717411994934082
+          },
+          "eval08": {
+            "ce": 1.2484575510025024,
+            "accuracy": 0.707430899143219
+          }
+        }
+      },
+      {
+        "step": 160,
+        "train_batch_ce": 0.791356086730957,
+        "validation": {
+          "eval07": {
+            "ce": 1.2185389995574951,
+            "accuracy": 0.712246835231781
+          },
+          "eval08": {
+            "ce": 1.2518587112426758,
+            "accuracy": 0.7005998492240906
+          }
+        }
+      },
+      {
+        "step": 180,
+        "train_batch_ce": 0.7298895716667175,
+        "validation": {
+          "eval07": {
+            "ce": 1.2435389757156372,
+            "accuracy": 0.7044991254806519
+          },
+          "eval08": {
+            "ce": 1.254983901977539,
+            "accuracy": 0.7014328837394714
+          }
+        }
+      },
+      {
+        "step": 200,
+        "train_batch_ce": 0.8299024105072021,
+        "validation": {
+          "eval07": {
+            "ce": 1.2289018630981445,
+            "accuracy": 0.7117031812667847
+          },
+          "eval08": {
+            "ce": 1.271176815032959,
+            "accuracy": 0.7025991678237915
+          }
+        }
+      },
+      {
+        "step": 220,
+        "train_batch_ce": 0.7280924320220947,
+        "validation": {
+          "eval07": {
+            "ce": 1.258193850517273,
+            "accuracy": 0.705722451210022
+          },
+          "eval08": {
+            "ce": 1.3101650476455688,
+            "accuracy": 0.696601152420044
+          }
+        }
+      },
+      {
+        "step": 240,
+        "train_batch_ce": 0.802521824836731,
+        "validation": {
+          "eval07": {
+            "ce": 1.2523306608200073,
+            "accuracy": 0.705042839050293
+          },
+          "eval08": {
+            "ce": 1.326439380645752,
+            "accuracy": 0.6947684288024902
+          }
+        }
+      },
+      {
+        "step": 260,
+        "train_batch_ce": 0.8654112815856934,
+        "validation": {
+          "eval07": {
+            "ce": 1.2850838899612427,
+            "accuracy": 0.6982465982437134
+          },
+          "eval08": {
+            "ce": 1.3511900901794434,
+            "accuracy": 0.6944352388381958
+          }
+        }
+      },
+      {
+        "step": 280,
+        "train_batch_ce": 0.6765680313110352,
+        "validation": {
+          "eval07": {
+            "ce": 1.2559261322021484,
+            "accuracy": 0.7093924283981323
+          },
+          "eval08": {
+            "ce": 1.3203707933425903,
+            "accuracy": 0.6969344019889832
+          }
+        }
+      },
+      {
+        "step": 300,
+        "train_batch_ce": 0.8478717803955078,
+        "validation": {
+          "eval07": {
+            "ce": 1.2702280282974243,
+            "accuracy": 0.7077613472938538
+          },
+          "eval08": {
+            "ce": 1.344067931175232,
+            "accuracy": 0.6921026706695557
+          }
+        }
+      },
+      {
+        "step": 320,
+        "train_batch_ce": 0.7509651184082031,
+        "validation": {
+          "eval07": {
+            "ce": 1.269909143447876,
+            "accuracy": 0.7034117579460144
+          },
+          "eval08": {
+            "ce": 1.371647596359253,
+            "accuracy": 0.6919360160827637
+          }
+        }
+      },
+      {
+        "step": 340,
+        "train_batch_ce": 0.7217404842376709,
+        "validation": {
+          "eval07": {
+            "ce": 1.289701223373413,
+            "accuracy": 0.7019165754318237
+          },
+          "eval08": {
+            "ce": 1.3941737413406372,
+            "accuracy": 0.69126957654953
+          }
+        }
+      },
+      {
+        "step": 360,
+        "train_batch_ce": 0.7339407801628113,
+        "validation": {
+          "eval07": {
+            "ce": 1.2948575019836426,
+            "accuracy": 0.7009651064872742
+          },
+          "eval08": {
+            "ce": 1.3840317726135254,
+            "accuracy": 0.69010329246521
+          }
+        }
+      },
+      {
+        "step": 380,
+        "train_batch_ce": 0.6521283388137817,
+        "validation": {
+          "eval07": {
+            "ce": 1.301543951034546,
+            "accuracy": 0.6986543536186218
+          },
+          "eval08": {
+            "ce": 1.3860646486282349,
+            "accuracy": 0.6952682733535767
+          }
+        }
+      },
+      {
+        "step": 400,
+        "train_batch_ce": 0.7324333190917969,
+        "validation": {
+          "eval07": {
+            "ce": 1.2792888879776,
+            "accuracy": 0.7021884322166443
+          },
+          "eval08": {
+            "ce": 1.4130467176437378,
+            "accuracy": 0.6907697916030884
+          }
+        }
+      }
+    ],
+    "deadline_epoch": 1792288800.0,
+    "source_sha256": {
+      "phone-head-plan-v1.json": "289a6b011519dda5493da9af89c5b98765d873f922dca62d1dd341920236ad03",
+      "prepare_phone_head.cc": "6394baf4d4bfc3d4855d49a90732c9cbed74e310bad45bf08250555b47d58dcd",
+      "prepare_phone_head.sh": "bf53860322b8ac9a62df9d363c8921dedfbc8c2806d001510f854769ff1c8acd",
+      "train_phone_head.py": "5eb18961da1d3f5c9d9182832b6b7cae95983198a70343ad81a51ade5e49204a"
+    },
+    "labels_sha256": "38e02125ce405e2bb2a8e734e8b911667ccd51bf3675c47e826afdca338b5270",
+    "features_sha256": "8998a7ecf8b88cecb47b89df77c3a9254bc72ff163009fd19777e7a788d4a060",
+    "torch": "2.8.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "selected_step": 120,
+    "final_validation": {
+      "eval07": {
+        "ce": 1.1789785623550415,
+        "accuracy": 0.7189071774482727
+      },
+      "eval08": {
+        "ce": 1.2481423616409302,
+        "accuracy": 0.7059313654899597
+      }
+    },
+    "training_seconds": 0.6530757000000449,
+    "peak_gpu_allocated_bytes": 77734400,
+    "head_sha256": "d3b3bf7732bb421dd8173e3699059e7e893ea3257cab632fee472119c978f0ca",
+    "fold_max_logit_error": 2.86102294921875e-06
+  },
+  "export": {
+    "passed": true,
+    "mode": "100 fixed validation frames, all5448outputs; exported full CPU model versus PyTorch-trained folded affine/logsoftmax",
+    "max_log_probability_error": 1.33514404296875e-05,
+    "model_sha256": "c22f5f3e85fa6ef204e9ff992cc8c484e1ee59b18399ce840a410a24cd7fa968",
+    "original_model_sha256": "2f5008c47d37d15e4b3222058598454698d59ff31d6f98ca39c7d3d9495a6fbb",
+    "source_sha256": "77333d5095a462788e1d04f6c70f1c7bd05eb16f690cbcafab2c6f62bd2ece47",
+    "head_sha256": "d3b3bf7732bb421dd8173e3699059e7e893ea3257cab632fee472119c978f0ca",
+    "reference_annotations_read": false
+  },
+  "mode": "causal received-PCM replay with teacher-trained phoneme head",
+  "limits": "inspected regression; teacher labels not human annotations; no fresh heldout claim",
+  "decision": "rejected for serving; causal quality gate failed",
+  "songs": [
+    {
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\phone-head-causal-v1\\jam01",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\jam01",
+      "run_sha256": "3dbd7ca07ca1d03d9d29326f9b86f0c988e9bde97c39d0c1ac22d8fcb7494fbe",
+      "prediction_sha256": "37ca0533447ba31295c1592490f7871b6ef7770a6837b80107fcc92cc87a940e",
+      "metrics": {
+        "correct_line_coverage": 0.31061658427306665,
+        "accuracy_when_predicting": 0.4636654314989252,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.003555600007530302,
+          "p95": 0.0279405999899609,
+          "max": 0.04022689998964779
+        },
+        "sung_abstention_rate": 0.3300846619750933,
+        "unacquired_lines": 25,
+        "real_time_factor": 0.05098655564432395
+      }
+    },
+    {
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\phone-head-causal-v1\\jam02",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\jam02",
+      "run_sha256": "b833ee1f885ddb9817eca36803cf6bf02967a6007499b93e8694ed5656fafc44",
+      "prediction_sha256": "d1de9323938aa9748c4c42b9fbe4e7e1204a6a356c94325e9bb19d3c5618c4dc",
+      "metrics": {
+        "correct_line_coverage": 0.49799563221413795,
+        "accuracy_when_predicting": 0.6986708602907359,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.0036127000057604164,
+          "p95": 0.02702010000939481,
+          "max": 0.04128239997953642
+        },
+        "sung_abstention_rate": 0.28722427037116094,
+        "unacquired_lines": 33,
+        "real_time_factor": 0.04913855509983143
+      }
+    },
+    {
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\phone-head-causal-v1\\fresh03",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\fresh03",
+      "run_sha256": "01712c4318d14d42c31523c10fde07e8c04e2df996bf66f0eafca212fe445897",
+      "prediction_sha256": "04bbd581a6c8e7de0c9bb51ffc9d8b1f58af0f8e8beeea2326a5dff452d47d66",
+      "metrics": {
+        "correct_line_coverage": 0.6664071433320072,
+        "accuracy_when_predicting": 0.995988204465413,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.0034377999982098117,
+          "p95": 0.024179699990781955,
+          "max": 0.04109779998543672
+        },
+        "sung_abstention_rate": 0.330908598772317,
+        "unacquired_lines": 6,
+        "real_time_factor": 0.04625034976669212
+      }
+    },
+    {
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\phone-head-causal-v1\\fresh08",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\fresh08",
+      "run_sha256": "72fff9064127db90266a72ed0f837212a79e260462703e1823ac283bda1e8fe0",
+      "prediction_sha256": "a72ad0ac35e84969fcf2dffd46c236c70bc36a34a911fd02de85e5629152b9c7",
+      "metrics": {
+        "correct_line_coverage": 0.5920293233690573,
+        "accuracy_when_predicting": 0.8056236033415625,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.003538100005243905,
+          "p95": 0.02544209998450242,
+          "max": 0.040445499995257705
+        },
+        "sung_abstention_rate": 0.2651291236832679,
+        "unacquired_lines": 11,
+        "real_time_factor": 0.047782458414991055
+      }
+    },
+    {
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\phone-head-causal-v1\\new01",
+      "control": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\new01",
+      "run_sha256": "0f3577f811a9b2ea9d1d9d70898202d92d345dddb414339d8fc235fdd0dd6428",
+      "prediction_sha256": "a83f90f1fd6e5bb123bd3c8462201c8a950ef1ae986f70de2befc54bd3820383",
+      "metrics": {
+        "correct_line_coverage": 0.6577956321789925,
+        "accuracy_when_predicting": 0.7639949666285837,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.0035376000159885734,
+          "p95": 0.02686659999017138,
+          "max": 0.04073550000612158
+        },
+        "sung_abstention_rate": 0.1390052802549681,
+        "unacquired_lines": 31,
+        "real_time_factor": 0.04921316780304537
+      }
+    }
+  ]
+}
