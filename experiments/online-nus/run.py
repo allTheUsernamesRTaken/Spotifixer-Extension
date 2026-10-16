@@ -68,6 +68,14 @@ def run(args):
           'source_sha256':{p.name:sha256(p) for p in source.iterdir()},'word_ids':word_ids,'words':words,
           'line_for_word':line_for_word}
     atomic_json(args.output/'run.json',meta)
+    vocals=None
+    if args.causal_vocals:
+        from causal_vocals import DemucsVocals
+        shutil.copyfile(HERE/'causal_vocals.py',source/'causal_vocals.py')
+        vocals=DemucsVocals()
+        meta['causal_vocals']=vocals.metadata
+        meta['source_sha256']['causal_vocals.py']=sha256(source/'causal_vocals.py')
+        atomic_json(args.output/'run.json',meta)
     if args.small_lexicon:
         from lexicon import write_lexicon
         meta['lexicon']=write_lexicon(lines,args.output,args.vowel_repeats)
@@ -103,6 +111,9 @@ def run(args):
             for endpoint,pcm,resample_seconds in received_packets(args.audio,args.stride):
                 if datetime.now(timezone.utc).timestamp()>=args.deadline: raise TimeoutError('Work-period deadline')
                 tick=perf_counter()
+                vocal_tick=perf_counter()
+                if vocals:pcm=vocals.push(pcm)
+                vocal_seconds=perf_counter()-vocal_tick if vocals else 0.
                 data=(pcm*32768).astype('<f4').tobytes()
                 proc.stdin.write(struct.pack('<I',len(pcm))+data);proc.stdin.flush()
                 observed=json.loads(proc.stdout.readline())
@@ -116,7 +127,8 @@ def run(args):
                        'inference_start':start,'inference_seconds':service,'service_seconds':service,
                        'queue_seconds':start-endpoint,'available_at':previous,'line_index':index,
                        'boundary':None,'revisions':[],'reason':'partial_nus' if index is not None else 'warming',
-                       'resample_seconds':resample_seconds}
+                       'resample_seconds':resample_seconds,'vocal_seconds':vocal_seconds,
+                       'vocal_window_start':max(0.,endpoint-7.) if vocals else None}
                 # Keep measured IPC service as the scoring service, not internal compute alone.
                 event['decoder_seconds']=observed['service_seconds'];event['service_seconds']=service
                 if args.forward_mass:
@@ -156,6 +168,7 @@ def run(args):
             if proc.poll() is None:
                 proc.kill();proc.wait(timeout=15)
             meta['finished_at']=utc_now()
+            if vocals:meta.update(vocals.resources())
             if (args.output/'events.jsonl').exists():meta['events_sha256']=sha256(args.output/'events.jsonl')
             atomic_json(args.output/'run.json',meta)
     if args.reference:
@@ -183,12 +196,14 @@ if __name__=='__main__':
     p.add_argument('--partial-word-times',action='store_true')
     p.add_argument('--known-duration',action='store_true',help='Supply WAV header duration as a declared player-metadata proxy')
     p.add_argument('--max-seconds',type=float)
+    p.add_argument('--causal-vocals',action='store_true')
     p.add_argument('--small-lexicon',action='store_true')
     p.add_argument('--reuse-graph',type=Path)
     p.add_argument('--model',type=Path,help='Research-only model override; forces recompilation of its transition graph')
     p.add_argument('--lexicon-archive',type=Path,help='Exact original song pronunciations from the prepared archive')
     p.add_argument('--vowel-repeats',type=int,default=4)
     args=p.parse_args()
+    if args.causal_vocals and args.stride != 1:p.error('Frozen causal vocal frontend uses one-second packets')
     if args.model and args.reuse_graph:p.error('Model overrides require a newly compiled matching graph')
     if args.forward_mass and (not args.endpoint_scores or args.score_memory or args.commit_lag_words):
         p.error('Forward mass requires endpoint scores, no discount and no commitment')
@@ -197,4 +212,7 @@ if __name__=='__main__':
         p.error('Partial word times require the cumulative decoder')
     if args.known_duration and (not args.score_memory or args.commit_lag_words or args.forward_mass):
         p.error('Duration prior requires recency without commitment or forward mass')
-    with process_lock(HERE.parent/'cached-alignment/results/legacy.lock'):run(args)
+    from contextlib import nullcontext
+    with process_lock(HERE.parent/'cached-alignment/results/legacy.lock'):
+        with process_lock(HERE.parent/'streaming-alignment/results/gpu.lock') if args.causal_vocals else nullcontext():
+            run(args)
