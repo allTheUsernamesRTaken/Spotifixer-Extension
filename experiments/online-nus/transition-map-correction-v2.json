@@ -1,0 +1,10 @@
+{
+  "original_plan_commit": "5983100",
+  "reason": "v1 paired graphs were identical: compile-train-graphs defaults transition-scale=0 and self-loop-scale=0. Learned probabilities never reached the decoder.",
+  "v1_decision": "invalid comparison, not evidence against transition adaptation; predictions and scores preserved",
+  "correction": "compile both original and adapted graphs with transition-scale=1 and self-loop-scale=1; assert pair graph hashes differ before scoring",
+  "unchanged": "same training split, MAP tau5, unchanged neural payload, five inspected causal regression songs, thresholds and quality gates",
+  "reference_role": "evaluation only after all corrected predictions saved and hashed; no parameter selection from annotations",
+  "output": "experiments/online-nus/results/transition-map-causal-v2",
+  "deadline_utc": "2026-10-18T02:00:00Z"
+}

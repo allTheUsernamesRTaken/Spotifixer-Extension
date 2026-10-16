@@ -14,7 +14,7 @@ def sha(path):
 
 
 def main():
-    directory = ROOT / 'experiments/online-nus/results/transition-map-causal-v1'
+    directory = ROOT / 'experiments/online-nus/results/transition-map-causal-v2'
     frozen = json.loads((directory / 'frozen.json').read_text())
     assert {(row['id'], row['model']) for row in frozen} == {
         (name, model) for name in ('jam01', 'jam02', 'fresh03', 'fresh08', 'new01')
@@ -45,7 +45,7 @@ def main():
         'decision': 'passes frozen regression gates' if accepted else 'rejected for serving; frozen causal quality gate failed',
         'limits': 'Inspected regression data, not fresh heldout generalization. Teacher transition likelihood is not alignment accuracy.',
         'songs': frozen}
-    (ROOT / 'docs/evidence/2026-10-16/transition-map-v1.json').write_text(json.dumps(receipt, indent=2) + '\n')
+    (ROOT / 'docs/evidence/2026-10-16/transition-map-v2.json').write_text(json.dumps(receipt, indent=2) + '\n')
 
 
 if __name__ == '__main__':

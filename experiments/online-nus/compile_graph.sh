@@ -20,7 +20,7 @@ singularity exec --bind /mnt/c:/mnt/c kaldi.simg /bin/bash -c '
       fstarcsort --sort_type=olabel > "$1/L.fst"
     lexicon="$1/L.fst"
   fi
-  compile-train-graphs --read-disambig-syms="$lang/phones/disambig.int" \
+  compile-train-graphs --transition-scale=1 --self-loop-scale=1 --read-disambig-syms="$lang/phones/disambig.int" \
     "$model/tree" "$model_file" "$lexicon" \
     "ark:$1/text.int" "ark:$1/graph.ark"
 ' bash "$output" "$model_path"

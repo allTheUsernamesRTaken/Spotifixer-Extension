@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--deadline', type=float, required=True)
     args = parser.parse_args()
-    output = HERE / 'results/transition-map-causal-v1'
+    output = HERE / 'results/transition-map-causal-v2'
     output.mkdir(parents=True, exist_ok=True)
     source = HERE / 'results/transition-map-v2'
     training = json.loads((source / 'run.json').read_text())
@@ -50,8 +50,11 @@ def main():
             assert run['status'] == 'complete' and run['model_override_sha256'] == sha(model)
             assert run['events_sha256'] == sha(directory / 'events.jsonl')
             frozen.append({'id': name, 'model': kind, 'output': str(directory.relative_to(ROOT)),
+                           'graph_sha256': run['graph_sha256'],
                            'run_sha256': sha(directory / 'run.json'),
                            'prediction_sha256': sha(directory / 'events.jsonl')})
+    for name in ('jam01', 'jam02', 'fresh03', 'fresh08', 'new01'):
+        assert len({row['graph_sha256'] for row in frozen if row['id'] == name}) == 2, 'Transition priors did not reach graph'
     target = output / 'frozen.json'
     if target.exists():
         assert json.loads(target.read_text()) == frozen
