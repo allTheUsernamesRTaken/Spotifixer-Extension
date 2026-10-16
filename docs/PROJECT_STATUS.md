@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (05:15 UTC October16)
+## Resumed work (05:18 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -184,10 +184,24 @@ MTG-Jamendo cafd8e20c265ed84f1e61f1c875327971f43a62f, downloaderreference
 ALT-Preprocess d43b63aac4f11ba80ba30bff04beefbd86921847. Metadata is CSV
 id,file,lang,start,end,wrd; official audio-low mirror supports per-file requests.
 Only format previews read; no new audio or metadata files downloaded yet.
-Native Goal API now reports PAUSED again after the interrupted turn, despite the
-owner's later explicit continue. No API resume setter. Continue authorized work
-in this turn, and request card Resume only for native continuation. Do not change
-its objective/deadline or manipulate Goal database. Current deadline staysSaturday.
+Owner clicked Resume after the interruption; native Goal verified ACTIVE again
+at05:18UTC. Continue this same chat with the Saturday deadline. No user action
+or extension reload is needed for the independent local training-data work.
+MulJam inventory completed:41,973,446metadata bytes (40MiB), pinned checksums
+under`experiments/online-nus/results/muljam-inventory-v1/`. All74official test
+identities resolve to65MTGartists; only file identities interpreted, no human
+test labels/text/times used. After exclusions/license/format checks:537eligible
+training artists and10validation artists. No new audio downloaded yet.
+Fixed cohort selected without outcomes:64training+10validation artists,1504/318
+weak line crops,7469.04s training audio; one song/artist, normalized artist names
+and full transcripts disjoint, all20prior benchmark artists excluded.
+Plan`experiments/online-nus/muljam-ctc-plan-v1.json`: matched linear/causal-temporal
+phoneme CTC heads on frozen NUS bottleneck. Metadata/selection scripts implemented;
+next download the fixed cohort (256MiB cap) and export training-only features.
+SOFA primary sources inspected, not downloaded: public English combined checkpoint
+1,218,211,678bytes, noncausal deeply downsampled UNet and whole-input normalization.
+No immediate causal-runtime advantage established; use existing bounded assets
+for this iteration. Preserve original shipping model/cache and failed receipts.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.
