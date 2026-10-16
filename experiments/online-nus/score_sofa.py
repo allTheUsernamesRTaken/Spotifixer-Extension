@@ -15,15 +15,15 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input',type=Path,required=True)
     parser.add_argument('--human-regression',action='store_true')
-    parser.add_argument('--family',choices=('ctc','heads'),default='ctc')
+    parser.add_argument('--family',choices=('ctc','heads','adapted'),default='ctc')
     parser.add_argument('--selection',type=Path)
     parser.add_argument('--receipt',type=Path)
     args=parser.parse_args(); args.input=args.input.resolve()
-    heads=args.family=='heads'
-    plan=HERE/('sofa-frame-plan-v1.json' if heads else 'sofa-causal-plan-v1.json')
-    variants=('raw_ctc','raw_edge','vocals_ctc','vocals_edge') if heads else ('context0','context240')
-    if args.selection is None: args.selection=HERE/('results/sofa-head-validation-v1/selection.json' if heads else 'results/sofa-validation-v2/selection.json')
-    if args.receipt is None: args.receipt=ROOT/('docs/evidence/2026-10-16/sofa-head-causal-v1.json' if heads else 'docs/evidence/2026-10-16/sofa-causal-v1.json')
+    heads=args.family!='ctc'; adapted=args.family=='adapted'
+    plan=HERE/('sofa-adaptation-plan-v1.json' if adapted else 'sofa-frame-plan-v1.json' if heads else 'sofa-causal-plan-v1.json')
+    variants=('head','full') if adapted else ('raw_ctc','raw_edge','vocals_ctc','vocals_edge') if heads else ('context0','context240')
+    if args.selection is None: args.selection=HERE/('results/sofa-adapted-validation-v1/selection.json' if adapted else 'results/sofa-head-validation-v1/selection.json' if heads else 'results/sofa-validation-v2/selection.json')
+    if args.receipt is None: args.receipt=ROOT/('docs/evidence/2026-10-16/sofa-adapted-causal-v1.json' if adapted else 'docs/evidence/2026-10-16/sofa-head-causal-v1.json' if heads else 'docs/evidence/2026-10-16/sofa-causal-v1.json')
     frozen_path=args.input/'frozen.json'; frozen=json.loads(frozen_path.read_text())
     experiment=json.loads((args.input/'experiment.json').read_text())
     if experiment['plan_sha256']!=sha256(plan): raise ValueError('Frozen SOFA plan changed')
@@ -69,20 +69,26 @@ def main():
             if sha256(references)!=old_interval['model_intervals_sha256']: raise ValueError('Frozen MODEL line intervals changed')
         report=evaluate_directory(directory,references)
         metrics={k:report[k] for k in ('correct_line_coverage','accuracy_when_predicting','unacquired_lines','sung_abstention_rate',
-                    'nonsung_prediction_rate','real_time_factor','end_to_end_seconds')}
+                    'nonsung_prediction_rate','real_time_factor','end_to_end_seconds','display_precision','displayed_seconds')}
         events=[json.loads(line) for line in (directory/'events.jsonl').read_text().splitlines()]
         ages=[e['latest_feature_age'] for e in events if e['latest_feature_age'] is not None]
         item={**row,'metrics':metrics,'latest_feature_age_seconds':{'p50':float(np.quantile(ages,.5)),'p95':float(np.quantile(ages,.95)),'max':max(ages)},
             'startup_roundtrip_seconds':metadata['startup_roundtrip_seconds'],'evaluation_sha256':sha256(directory/'evaluation.json')}
         if args.human_regression:
             item['passes_gate']=metrics['correct_line_coverage']>=.85 and (metrics['accuracy_when_predicting'] or 0)>=.95 and metrics['end_to_end_seconds']['p95']<2
+            if adapted: item['passes_gate']=item['passes_gate'] and (metrics['display_precision'] or 0)>=.95
         else: item['negative_log_line_mass']=line_nll(events,json.loads(references.read_text()),metadata['audio_info']['duration_seconds'])
         songs.append(item)
         print(json.dumps({k:v for k,v in item.items() if k in ('id','variant','metrics','negative_log_line_mass','passes_gate')}),flush=True)
-    receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'plan_commit':'dc2926a' if heads else '8b38ea7','plan_sha256':experiment['plan_sha256'],
+    receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'plan_commit':'a24451b' if adapted else 'dc2926a' if heads else '8b38ea7','plan_sha256':experiment['plan_sha256'],
         'frozen_predictions_sha256':sha256(frozen_path),'experiment_sha256':sha256(args.input/'experiment.json'),'songs':songs,'source_sha256':sha256(__file__),
         'evaluation_source_sha256':sha256(HERE.parent/'streaming-alignment/evaluate.py'),
         'nll_source_sha256':sha256(HERE/'select_phone_duration.py')}
+    if adapted:
+        receipt.update(display_precision_gate=.95,legacy_precision_denominator='predicted sung seconds',
+            display_precision_denominator='all physically displayed seconds, including lyric gaps',
+            amendments_sha256={n:sha256(HERE/n) for n in ('sofa-edge-label-amendment-v1.json',
+                'display-precision-amendment-v1.json','display-precision-union-amendment-v1.json','sofa-line-gap-amendment-v1.json')})
     if args.human_regression:
         receipt.update(mode=('Actual receivedPCM SOFA selected frontend/head replay' if heads else 'Actual receivedPCM SOFA selected rightcontext replay')+', human evaluation only after all5frozen',
             reference_role='Human evaluation only; never fitting/selection',selection_sha256=sha256(args.selection),selected=selection['selected'],

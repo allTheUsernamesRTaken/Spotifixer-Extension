@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "label_contract": {
+    "passed": true,
+    "examples": [
+      {
+        "samples": 3840,
+        "frames": 0,
+        "known_phone_frames": 0,
+        "known_edge_frames": 0
+      },
+      {
+        "samples": 7680,
+        "frames": 82,
+        "known_phone_frames": 71,
+        "known_edge_frames": 60
+      },
+      {
+        "samples": 11520,
+        "frames": 83,
+        "known_phone_frames": 22,
+        "known_edge_frames": 22
+      }
+    ],
+    "maximum_edge_target_error": 7.351364073038269e-09,
+    "single_boundary_mass_error": 6.761401869503914e-07,
+    "independent_quadrature_points_per_boundary": 20000,
+    "checks": [
+      "global native frame grid",
+      "teacher30ms phones",
+      "unit-mass uncertain boundaries",
+      "SPN ignore",
+      "initial no ready frames"
+    ]
+  },
+  "window_checks": [
+    {
+      "samples": 3840,
+      "max_pcm_error": 0.0
+    },
+    {
+      "samples": 96000,
+      "max_pcm_error": 0.0
+    },
+    {
+      "samples": 115200,
+      "max_pcm_error": 0.0
+    },
+    {
+      "samples": 192000,
+      "max_pcm_error": 0.0
+    }
+  ],
+  "maximum_received_pcm_error": 0.0,
+  "actual_fixture_sha256": "ac015bac1e67a8a28ed0d87b605ea6c9ffc51aea3b7b1ee998fa59d55840b121",
+  "gradient_smoke_loss": 4.151413917541504,
+  "gradient_parameters": 101504298,
+  "training_preprocessing_head_max_error": 0.0,
+  "base_model_sha256": "f75a1722b06087d6152f538b8b2cab5205cb089d053cdcbc46d3e73d393fb6f8",
+  "code_revision": "9549c6a86d16019c817eefe4bb8183405da524cc",
+  "limits": "MODEL labels only; gradients and protocol checks are not alignment quality"
+}

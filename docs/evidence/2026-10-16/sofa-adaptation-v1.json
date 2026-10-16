@@ -1,0 +1,52 @@
+{
+  "created_utc": "2026-10-16T17:05:04.660290+00:00",
+  "plan_commit": "a24451b",
+  "candidates": [
+    {
+      "kind": "head",
+      "steps": 2000,
+      "selected_step": 2000,
+      "selected_weak_loss": 1.8901492679725316,
+      "selected_state_sha256": "6a180db905cf904e0caaa6151fc4226efb1924fb51899b6d5de6fbc98396915c",
+      "state_bytes": 23469,
+      "stop_reason": "step_cap",
+      "wall_seconds": 346.38605189998634,
+      "drawn_training_windows": 8000,
+      "no_gradient_windows": 34,
+      "trainable_parameters": 5418,
+      "peak_gpu_allocated_bytes": 509544960,
+      "experiment_sha256": "0779296468a0459d03e8e93b96c2784a1810265ab724409589629d38254200df",
+      "host_process_memory": {
+        "measurement": "psutil unavailable; no dependency installed for metrics"
+      },
+      "curves_sha256": "d0fd3858912a4ce25ccc041e1caf3ee42bfbbc41e8621e78f93bd04e7afa8079",
+      "reference_role": "MODEL labels only; no human fitting/selection"
+    },
+    {
+      "kind": "full",
+      "steps": 2000,
+      "selected_step": 1900,
+      "selected_weak_loss": 1.7267433156073868,
+      "selected_state_sha256": "bca441721706a1451165ee3ebd7c4f636e6c00c013b236f19a6a1595da4d5357",
+      "state_bytes": 406054989,
+      "stop_reason": "step_cap",
+      "wall_seconds": 583.8354449000035,
+      "drawn_training_windows": 8000,
+      "no_gradient_windows": 34,
+      "trainable_parameters": 101504298,
+      "peak_gpu_allocated_bytes": 2070048768,
+      "experiment_sha256": "0779296468a0459d03e8e93b96c2784a1810265ab724409589629d38254200df",
+      "host_process_memory": {
+        "measurement": "psutil unavailable; no dependency installed for metrics"
+      },
+      "curves_sha256": "72bb1574d3a8f43d96e30aeeb5b78c9fbc10873c12495285d6b8465139c214d9",
+      "reference_role": "MODEL labels only; no human fitting/selection"
+    }
+  ],
+  "contract_sha256": "2577eaf1fc692005f912f7d935ed7fd06bf679da0bec3722dbd0f6e00c8d3b69",
+  "experiment_sha256": "0779296468a0459d03e8e93b96c2784a1810265ab724409589629d38254200df",
+  "validation_cache_preparation_seconds": 4.069201700011035,
+  "pcm_ram_bytes": 1138422540,
+  "validation_cache_bytes": 435830784,
+  "mode": "Offline training using MODEL labels, received-window inputs; no streaming accuracy claim"
+}

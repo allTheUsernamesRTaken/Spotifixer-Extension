@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-10-16T16:58:22.3108246Z",
+  "mode": "Native Windows process memory for actual training launcher and base Python child; high water marks and current snapshots",
+  "processes": [
+    {
+      "process_id": 9024,
+      "parent_id": 23040,
+      "working_set_bytes": 4493312,
+      "peak_working_set_bytes": 4530176
+    },
+    {
+      "process_id": 29360,
+      "parent_id": 9024,
+      "working_set_bytes": 4454150144,
+      "peak_working_set_bytes": 4478971904
+    }
+  ]
+}

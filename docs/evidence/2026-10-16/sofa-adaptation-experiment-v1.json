@@ -1,0 +1,32 @@
+{
+  "plan_commit": "a24451b",
+  "plan_sha256": "7b3b13f866e8a07a85cb96e518ba0956a812083fb31ee61c44c68471bf79c3ee",
+  "source_sha256": {
+    "train_sofa_frame.py": "35220748033aac65b60bad6eb3dda6a329e0146da1ac81a5051c5b5873a398cc",
+    "sofa_data.py": "a99404ff71145178f608b09cb3b1d7e73412e25ec5f842a42e52b81a61227d3b",
+    "sofa_heads.py": "83a67e468c41c7f599a2aba63f837809e5b4f2203365385f068ee1aec86468c5",
+    "sofa_stream.py": "794d7455b52509501dddcd54e3d535a118457ea50a1bc26ee36ab06714de8e8f",
+    "sofa-adaptation-plan-v1.json": "7b3b13f866e8a07a85cb96e518ba0956a812083fb31ee61c44c68471bf79c3ee",
+    "sofa-edge-label-amendment-v1.json": "4d509e2d0bbab479cc6b32bd27a53b96f340468866e756afc069886685cccbec",
+    "display-precision-amendment-v1.json": "332fc015c705b677cfc4fd98f7fbb2a4d6f583c6ef72f3f81c108594bc08e57d",
+    "display-precision-union-amendment-v1.json": "3dac4cf0f01d5f09232fdf4b71d33b3ab8b217cc9bea25d853b4013c88beb60e"
+  },
+  "selection_sha256": "a174ee2b2958dc8a802e2a6854269b37ff87fb717e40c3876b7b1410427dae20",
+  "teacher_manifest_sha256": "34da93bf5f00af6cb1fe2e5592515813cf0a3a7b4f90f41776128fa41f05d5fb",
+  "deadline_epoch": 1792288800.0,
+  "human_annotations_read": false,
+  "prior_evaluation_receipt_sha256": "71c386f61847cd4c41dd10055677a6dfd0e075ed1690d32a91ff5e0ea48750be",
+  "prior_evaluation_role": "Failure gate only, never fitting or parameter selection",
+  "torch_version": "2.8.0+cu128",
+  "cuda_version": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "library_versions": {
+    "numpy": "1.24.4",
+    "scipy": "1.15.3",
+    "soundfile": "0.14.0",
+    "librosa": "0.9.2",
+    "einops": "0.6.1"
+  },
+  "precision": "float32, no AMP/TF32",
+  "microbatching": "four independently preprocessed windows, gradient accumulation; no cross-example padding"
+}

@@ -1,0 +1,6 @@
+{
+  "timing": "Before any adapted selected-weight quality predictions. Acoustic fitting is already in progress and does not read/use this graph. Historical raw/vocals head-trial sources/predictions/scores remain frozen.",
+  "reason": "Frame-branch class0 denotes actual SP silence, unlike CTC blank. Assigning every wordSP to the preceding lyric line carries a highlight into line gaps/trailing instrumentals even when the model correctly recognizes silence. Known plain-lyric line breaks distinguish these states without timing annotations.",
+  "change": "SP between words of the same supplied line retains that line. LeadingSP, SP between different supplied lines and terminalSP map to the no-line category. Phone states, normalized transition rows, forward state masses, acoustic outputs and all thresholds unchanged. Both head/full candidates use identical mapping. No human timing/offset/threshold fitting; line text structure only.",
+  "verification": "Exhaustive path masses remain unchanged and stochastic. Unit cases require boundary/terminal SP to clear the line even when recent voice is present, while intra-line wordSP retains its line. Then exact received-prefix and trained-head parity contracts precede all20validation predictions and MODEL-only candidate selection. Keep95%overall display precision and all existing gates."
+}

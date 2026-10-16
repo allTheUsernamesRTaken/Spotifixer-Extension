@@ -7,10 +7,13 @@ class EdgeFilter(Filter):
     def __init__(self,pronunciations,classes,line_count):
         vocabulary={name:i for i,name in enumerate(classes)}
         labels=[0]; lines=[-1]
-        for word in pronunciations:
+        for word_index,word in enumerate(pronunciations):
             labels.extend(vocabulary[p] for p in word['phones'])
             lines.extend([word['line']]*len(word['phones']))
-            labels.append(0); lines.append(word['line'])
+            labels.append(0)
+            same_line=(word_index+1<len(pronunciations)
+                and pronunciations[word_index+1]['line']==word['line'])
+            lines.append(word['line'] if same_line else -1)
         if len(labels)<3 or min(labels)<0 or max(labels)>=len(classes): raise ValueError('Invalid word graph')
         self.labels=np.asarray(labels,dtype=np.int64)
         self.line_for_state=np.asarray(lines,dtype=np.int64)
@@ -70,5 +73,14 @@ def verify_edge():
         tracker.step(np.log(probabilities),frame*.03,boundary)
         maximum=max(maximum,float(np.abs(expected-np.exp(tracker.mass)).max())); previous=boundary
     if maximum>1e-12 or stochastic>1e-15: raise ValueError('Independent boundary graph contract failed')
+    # Silence denotes no current line at lyric boundaries, while a pause
+    # between words within one supplied line must retain that line.
+    for state in (3,5):
+        tracker.mass[:]=-np.inf; tracker.mass[state]=0.; tracker.last_voice=0.
+        if tracker.predict(.1)['line_index'] is not None: raise ValueError('Line/terminal SP kept an old highlight')
+    inline=EdgeFilter([{'phones':['A'],'line':0},{'phones':['B'],'line':0}],['SP','A','B'],1)
+    inline.mass[:]=-np.inf; inline.mass[2]=0.; inline.last_voice=0.
+    if inline.predict(.1)['line_index']!=0: raise ValueError('Within-line SP lost its current line')
     return {'passed':True,'maximum_state_mass_error':maximum,'maximum_row_sum_error':stochastic,
-            'enumerated_paths':len(paths),'checks':['optional word SP','repeated adjacent phone','absorbing terminal','open end','initial SP/phone mixture']}
+            'enumerated_paths':len(paths),'checks':['optional word SP','repeated adjacent phone','absorbing terminal','open end','initial SP/phone mixture',
+                'line/terminal silence clears highlight','intra-line silence retains line']}

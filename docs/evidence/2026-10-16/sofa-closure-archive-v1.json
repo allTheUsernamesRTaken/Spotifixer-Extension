@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-10-16T17:08:36.7254866Z",
+  "mode": "Byte-identical archive of already completed research only",
+  "copies": [
+    {
+      "source": "experiments/online-nus/results/sofa-adaptation-v1/receipt.json",
+      "archived": "docs/evidence/2026-10-16/sofa-adaptation-v1.json",
+      "sha256": "2238abda0bdc12052878eeeee8264b35edcffa22905685f4b8839966af653ddb"
+    },
+    {
+      "source": "experiments/online-nus/results/sofa-adaptation-v1/experiment.json",
+      "archived": "docs/evidence/2026-10-16/sofa-adaptation-experiment-v1.json",
+      "sha256": "0779296468a0459d03e8e93b96c2784a1810265ab724409589629d38254200df"
+    },
+    {
+      "source": "experiments/online-nus/results/sofa-adaptation-v1/head/curves.jsonl",
+      "archived": "docs/evidence/2026-10-16/sofa-adaptation-head-curves-v1.jsonl",
+      "sha256": "d0fd3858912a4ce25ccc041e1caf3ee42bfbbc41e8621e78f93bd04e7afa8079"
+    },
+    {
+      "source": "experiments/online-nus/results/sofa-adaptation-v1/full/curves.jsonl",
+      "archived": "docs/evidence/2026-10-16/sofa-adaptation-full-curves-v1.jsonl",
+      "sha256": "72bb1574d3a8f43d96e30aeeb5b78c9fbc10873c12495285d6b8465139c214d9"
+    },
+    {
+      "source": "experiments/online-nus/results/sofa-adaptation-v1/windows-memory.json",
+      "archived": "docs/evidence/2026-10-16/sofa-adaptation-memory-v1.json",
+      "sha256": "b8623cf34dd929e315aeac29ba01bf78a8d31afa1f3d77e22756e8c70f9e8b39"
+    },
+    {
+      "source": "experiments/online-nus/results/sofa-adapted-contract-v1/receipt.json",
+      "archived": "docs/evidence/2026-10-16/sofa-adapted-contract-v1.json",
+      "sha256": "af25f7085b3ec9f996b97ee0aec87e71819f8af5b7473f3511835d727db47eff"
+    },
+    {
+      "source": "experiments/online-nus/results/resource-inventory-20261016-1653.json",
+      "archived": "docs/evidence/2026-10-16/resource-inventory-20261016-1653.json",
+      "sha256": "ac6d4f253e95461d72f55d26fa8f146a193155c70be59e60482508ebb6f6ff90"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Freeze four received-only SOFA head/frontend candidates without references."""
+"""Freeze received-only SOFA frontend/head or adapted candidates, no references."""
 import argparse
 import json
 from pathlib import Path
@@ -8,6 +8,7 @@ from time import perf_counter,time
 import torch
 from prepare_muljam import HERE,ROOT,atomic_json,sha256
 from sofa_heads import SofaHeads,CLASSES
+from sofa_adapted import SofaAdapted
 from sofa_edge import EdgeFilter
 from phone_tracker import Filter,pronounce
 from duration_phone import line_log_probabilities
@@ -24,17 +25,22 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--selection',type=Path)
+    parser.add_argument('--adaptation',type=Path)
     parser.add_argument('--deadline',type=float,required=True)
     args=parser.parse_args(); args.output=args.output.resolve()
-    plan=HERE/'sofa-frame-plan-v1.json'; variants=list(VARIANTS)
-    contract=HERE/'results/sofa-head-contract-v2/receipt.json'
+    adapted=args.adaptation is not None
+    plan=HERE/('sofa-adaptation-plan-v1.json' if adapted else 'sofa-frame-plan-v1.json')
+    variants=['head','full'] if adapted else list(VARIANTS)
+    contract=HERE/('results/sofa-adapted-contract-v1/receipt.json' if adapted else 'results/sofa-head-contract-v2/receipt.json')
     checked=json.loads(contract.read_text())
     if not checked['passed'] or any(sha256(HERE/name)!=checksum for name,checksum in checked['source_sha256'].items()):
         raise ValueError('Exact passed source/received-prefix contract required')
+    if adapted and checked['training_receipt_sha256']!=sha256(args.adaptation/'receipt.json'):
+        raise ValueError('Contract used different selected weights')
     cohort=HERE/'results/muljam-cohort-v1'; jobs=[]
     if args.selection:
         selection=json.loads(args.selection.read_text()); variants=[selection['selected']]
-        if variants[0] not in VARIANTS or selection['plan_sha256']!=sha256(plan): raise ValueError('Frozen selection required')
+        if variants[0] not in (('head','full') if adapted else VARIANTS) or selection['plan_sha256']!=sha256(plan): raise ValueError('Frozen selection required')
         mode='selected regression'
         for identity in ('jam01','jam02','fresh03','fresh08','new01'):
             previous=json.loads((HERE/f'results/transition-map-causal-v2/original/{identity}/run.json').read_text())
@@ -52,6 +58,9 @@ def main():
     originals=[HERE/name for name in ('replay_sofa_heads.py','sofa_heads.py','sofa_edge.py','sofa_stream.py',
         'phone_tracker.py','duration_phone.py','capture_pcm.py','sofa-frame-plan-v1.json')]
     originals.append(HERE.parent/'online-ctc/acoustic.py')
+    if adapted:
+        originals.extend(HERE/name for name in ('sofa_adapted.py','sofa-adaptation-plan-v1.json',
+            'sofa-edge-label-amendment-v1.json','display-precision-amendment-v1.json','display-precision-union-amendment-v1.json','sofa-line-gap-amendment-v1.json'))
     for original in originals:
         target=source/original.name
         if target.exists() and sha256(target)!=sha256(original): raise ValueError('Frozen source changed; preserve before new attempt')
@@ -59,7 +68,8 @@ def main():
     experiment={'mode':mode,'plan_sha256':sha256(plan),'variants':variants,'jobs':[i for i,_,_ in jobs],
         'source_sha256':{p.name:sha256(p) for p in source.iterdir()},'contract_sha256':sha256(contract),
         'selection_sha256':sha256(args.selection) if args.selection else None,'reference_annotations_read':False,
-        'deadline_epoch':args.deadline,'packet_seconds':1.,'lookahead_seconds':.24,
+        'deadline_epoch':args.deadline,'packet_seconds':.24 if adapted else 1.,'lookahead_seconds':.24,
+        'adaptation_receipt_sha256':sha256(args.adaptation/'receipt.json') if adapted else None,
         'timing':'Actual frontend/resampling service charged separately to each head plus its tracking and independent queue; disk logging excluded; neural startup separately recorded'}
     exp_path=args.output/'experiment.json'
     if exp_path.exists() and json.loads(exp_path.read_text())!=experiment: raise ValueError('Frozen experiment changed')
@@ -68,8 +78,8 @@ def main():
     for identity,audio,lyrics in jobs:
         lines=[line.strip() for line in lyrics.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
         tokens,line_ids,words=pronounce(lines,CLASSES); info=audio_info(audio)
-        for frontend in ('raw','vocals'):
-            selected=[v for v in variants if v.startswith(frontend+'_')]
+        for frontend in (('head','full') if adapted else ('raw','vocals')):
+            selected=[v for v in variants if v==frontend] if adapted else [v for v in variants if v.startswith(frontend+'_')]
             if not selected: continue
             directories={v:args.output/v/identity for v in selected}
             if any(d.exists() for d in directories.values()):
@@ -81,7 +91,7 @@ def main():
                         raise ValueError('Preserve incomplete/changed candidate before a new attempt')
             else:
                 if time()>=args.deadline or shutil.disk_usage(args.output).free<3*1024**3: raise TimeoutError('SOFA deadline/disk')
-                worker=SofaHeads(args.deadline,vocals=frontend=='vocals')
+                worker=SofaAdapted(args.deadline,args.adaptation,frontend) if adapted else SofaHeads(args.deadline,vocals=frontend=='vocals')
                 trackers={v:(Filter(tokens,line_ids,len(lines)) if v.endswith('_ctc') else EdgeFilter(words,CLASSES,len(lines))) for v in selected}
                 available={v:0. for v in selected}; metadata={}; started=perf_counter(); sequence=0
                 torch.cuda.reset_peak_memory_stats()
@@ -90,6 +100,7 @@ def main():
                     metadata[v]={'status':'running','mode':mode,'variant':v,'lyrics':str(lyrics.resolve()),
                         'lyrics_sha256':sha256(lyrics),'audio_sha256':sha256(audio),'audio_info':info,
                         'model_sha256':worker.model_sha256,'code_revision':worker.code_revision,'separation':worker.separation,
+                        'adaptation':getattr(worker,'adaptation',None),
                         'experiment_sha256':sha256(exp_path),'startup_roundtrip_seconds':worker.load_seconds,
                         'startup_scope':'model readiness excludes imports; recorded separately',
                         'known_duration_input':False,'playback_delay':0,'reference_annotations_read':False,
@@ -97,7 +108,7 @@ def main():
                         'deadline_epoch':args.deadline}
                     atomic_json(directory/'run.json',metadata[v])
                 try:
-                    for endpoint,pcm,resampling in received_packets(audio,1.):
+                    for endpoint,pcm,resampling in received_packets(audio,.24 if adapted else 1.):
                         if info['sample_rate']!=16000:
                             tick=perf_counter(); pcm=render_pcm16(pcm); resampling+=perf_counter()-tick
                         heads,header=worker.push(pcm)

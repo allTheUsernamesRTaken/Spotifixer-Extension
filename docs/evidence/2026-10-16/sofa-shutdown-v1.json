@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-10-16T17:08:52.7107877Z",
+  "owner_decision": "SOFA track closed by owner on 2026-10-16; project redirected to training our own streaming alignment model, see AGENTS.md.",
+  "native_goal_status": "paused",
+  "native_goal_status_evidence": "update_goal returned paused at 2026-10-16T17:07:32Z",
+  "continuation_id": "spotifixer-reset-checkpoint",
+  "continuation_delete_status": "deleted",
+  "continuation_evidence": "Native automation_update returned deleteStatus deleted; automation.toml absent",
+  "continuation_automation_toml_present": false,
+  "python_processes": [],
+  "nvidia_smi_command": "nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv",
+  "nvidia_smi_exit_code": 0,
+  "nvidia_smi_output": [
+    "pid, process_name, used_gpu_memory [MiB]"
+  ],
+  "wsl_command": "wsl --list --running --quiet",
+  "wsl_exit_code": 0,
+  "wsl_running_output": [],
+  "completed_execs": [
+    "18139 validation",
+    "56728 selected regression",
+    "22879 adaptation completed before owner closure",
+    "21366 verification launched before owner closure and exited before shutdown inspection"
+  ],
+  "new_model_jobs_started_after_closure_request": 0,
+  "large_artifacts": "Preserved locally in ignored results directories; no weights or audio committed",
+  "free_disk_bytes": 23199535104
+}
