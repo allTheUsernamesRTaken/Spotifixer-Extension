@@ -18,8 +18,18 @@ from recovery import process_lock
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--deadline',type=float,required=True)
+    parser.add_argument('--output',type=Path,default=HERE/'results/sofa-contract-v2')
+    parser.add_argument('--full-precision',action='store_true')
     args=parser.parse_args()
-    output=HERE/'results/sofa-contract-v1'; output.mkdir(parents=True,exist_ok=False)
+    output=args.output.resolve(); output.mkdir(parents=True,exist_ok=False)
+    (output/'source.py').write_bytes(Path(__file__).read_bytes())
+    if args.full_precision:
+        torch.backends.cuda.matmul.allow_tf32=False
+        torch.backends.cudnn.allow_tf32=False
+        torch.set_float32_matmul_precision('highest')
+    precision={'matmul_allow_tf32':torch.backends.cuda.matmul.allow_tf32,
+               'cudnn_allow_tf32':torch.backends.cudnn.allow_tf32,
+               'float32_matmul_precision':torch.get_float32_matmul_precision()}
     asset=HERE/'results/sofa-assets-v1/combined.ckpt'
     inventory=HERE/'results/sofa-inventory-v1'; source=inventory/'source'
     pinned=json.loads((inventory/'receipt.json').read_text())
@@ -76,8 +86,9 @@ def main():
         torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize(); tick=perf_counter()
         on_gpu=gpu(values); torch.cuda.synchronize(); gpu_seconds=perf_counter()-tick
         gpu_error=max(float((a.cpu()-b).abs().max()) for a,b in zip(on_gpu,actual))
-        if gpu_error>1e-3: raise ValueError('Selected-source CPU/GPU tolerance failed')
-    receipt={'passed':True,'mode':'Actual saved16k tabcapture six-second prefix, received-only upsampling; source/inference contract only, not accuracy or live streaming',
+        branch_errors=[float((a.cpu()-b).abs().max()) for a,b in zip(on_gpu,actual)]
+    receipt={'passed':gpu_error<=1e-3,'precision':precision,'branch_cpu_gpu_max_logit_errors':branch_errors,
+             'mode':'Actual saved16k tabcapture six-second prefix, received-only upsampling; source/inference contract only, not accuracy or live streaming',
              'checkpoint_sha256':EXPECTED,'code_revision':pinned['code_revision'],'inventory_receipt_sha256':sha256(inventory/'receipt.json'),
              'unsafe_pickle_globals':unsafe,'strict_original_state_load':True,'strict_inference_state_load':True,
              'inference_parameters':sum(v.numel() for v in inference_state.values()),'original_wrapper_max_logit_error':wrapper_error,
@@ -87,6 +98,7 @@ def main():
              'fixture_sha256':sha256(fixture),'source_sha256':sha256(__file__),'elapsed_seconds':perf_counter()-started,
              'limits':'GroupNorm and symmetric context use the entire supplied window. Actual stream adapter/future invariance/availability/scoring remain required.'}
     atomic_json(output/'receipt.json',receipt); print(json.dumps(receipt),flush=True)
+    if not receipt['passed']: raise ValueError('Selected-source CPU/GPU tolerance failed; measurements preserved')
 
 
 if __name__=='__main__':
