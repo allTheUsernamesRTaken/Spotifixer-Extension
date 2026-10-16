@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (04:48 UTC October16)
+## Resumed work (04:54 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -108,16 +108,22 @@ All five predictions frozen then scored: coverage8.03/1.45/13.38/47.23/0%,
 precision39.45/25.35/65.61/75.63/0%. REJECTED for serving. Identical graph hashes
 and exact pretrained parameters confirmed. P95IPC+compute27-33ms. Receipt
 `docs/evidence/2026-10-16/xent-head-v1.json`. No model/helper job remains.
-CURRENTJOB exec69241: `python experiments/online-nus/compare_vocals.py
+COMPLETED exec69241: `python experiments/online-nus/compare_vocals.py
 --deadline 1792288800`. Plan4ff8d79, implementation72fcaf8. Original NUS after
 received-prefix vocal separation, paired raw1s cadence, memory5s. Existing
 htdemucsGPU checkpoint only; seven-second past window; only newly received final
 packet samples emitted; no future stem or playback delay. Three causal buffer
 contract tests pass. Output`experiments/online-nus/results/causal-vocals-v1/`;
 all10predictions freeze before scoring. One combined CPU/GPU model job, no helper.
-Next: wait for completion and evaluate original NUS after received-prefix separation,
-with measured separation/inference cost and unchanged quality gates; earlier
-separation failures involved a different CTC backend/cadence.
+All10predictions frozen before refs. Vocal coverage4.45/46.73/61.43/40.05/17.64%,
+all worse than matched raw28.64/48.54/69.10/57.66/51.95%; nonsung highlights96-99%.
+REJECTED. P95 totalservice205-343ms, peakGPU568,316,416bytes; cheap enough but wrong.
+Receipt`docs/evidence/2026-10-16/causal-vocals-v1.json`. No owned helper/model job.
+Next: frozen plan487d971 `experiments/online-nus/phone-head-plan-v1.json`:
+linear base-phoneme head over frozen256-dim NUS bottleneck, teacher-only labels,
+six training artists/two validation artists, fixed400-step AdamW recipe, then
+unchanged five-song causal gate. Check PDF-to-phone ambiguity before ordinary
+Kaldi export. Human references must never enter fitting or checkpoint selection.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.

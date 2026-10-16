@@ -1,0 +1,600 @@
+{
+  "plan_commit": "4ff8d79",
+  "implementation_commit": "72fcaf8",
+  "mode": "received-window vocal separation plus original NUS causal replay; no playback delay",
+  "reference_role": "evaluation only after all ten predictions completed and hashed",
+  "limits": "Inspected regression data, not live-browser or fresh heldout. Demucs architecture is noncausal; its wrapper receives past PCM only.",
+  "decision": "rejected for serving; frozen causal quality gate failed",
+  "songs": [
+    {
+      "id": "jam01",
+      "frontend": "raw",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\raw\\jam01",
+      "run_sha256": "b402276d636d1e6b8b15adb869ad710ab3c3b856bd475b7314402b1f2eaac0f4",
+      "prediction_sha256": "c4485122fda31596a44d1e4636857cf4f87281f524c90e9342d3824f1b419b4c",
+      "metrics": {
+        "correct_line_coverage": 0.2864400271550226,
+        "accuracy_when_predicting": 0.2864400271550226,
+        "unacquired_lines": 30,
+        "sung_abstention_rate": 0.0,
+        "nonsung_prediction_rate": 0.9882632070663451,
+        "end_to_end_seconds": {
+          "count": 243,
+          "p50": 0.054091099998913705,
+          "p95": 0.060891600005561486,
+          "max": 0.06855270000232849
+        },
+        "queue_seconds": {
+          "count": 243,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.04735090297389444
+      },
+      "vocal_seconds": {
+        "count": 243,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "decoder_seconds": {
+        "count": 243,
+        "p50": 0.049811262,
+        "p95": 0.056209925,
+        "max": 0.06120491
+      },
+      "frontend_readiness": null,
+      "decoder_readiness_seconds": 6.023021999993944,
+      "peak_gpu_allocated_bytes": null,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "113222980b213729a6d673bed343f4ffc2138b63d2a3b396304f82dc018379d8",
+      "passes_gate": false
+    },
+    {
+      "id": "jam01",
+      "frontend": "vocals",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\vocals\\jam01",
+      "run_sha256": "2a034f6c0fd95c3b723057686ea09bd432f04aeec4facc9715b42e0b43708cf3",
+      "prediction_sha256": "5033e1e537a24c96e5e235da9449fc807785b2fcd6c4d4733b7c53937e4006d3",
+      "metrics": {
+        "correct_line_coverage": 0.04449166967269122,
+        "accuracy_when_predicting": 0.04449166967269122,
+        "unacquired_lines": 40,
+        "sung_abstention_rate": 0.0,
+        "nonsung_prediction_rate": 0.9750168611857407,
+        "end_to_end_seconds": {
+          "count": 243,
+          "p50": 0.19025089999195188,
+          "p95": 0.20489120000274852,
+          "max": 0.27125369998975657
+        },
+        "queue_seconds": {
+          "count": 243,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.1866595969635868
+      },
+      "vocal_seconds": {
+        "count": 243,
+        "p50": 0.13654599999426864,
+        "p95": 0.14327010000124574,
+        "max": 0.1793820000020787
+      },
+      "decoder_seconds": {
+        "count": 243,
+        "p50": 0.053855776,
+        "p95": 0.060308989,
+        "max": 0.124324194
+      },
+      "frontend_readiness": {
+        "model": "htdemucs",
+        "torch": "2.8.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+        "window_seconds": 7,
+        "shifts": 0,
+        "split": false,
+        "load_warmup_seconds": 3.096916099995724
+      },
+      "decoder_readiness_seconds": 0.9936240000097314,
+      "peak_gpu_allocated_bytes": 568316416,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6",
+        "causal_vocals.py": "c3df5b395bc58e1c243e64799b9dca21152dc8565f5ccc83b469f29c91c5bcab"
+      },
+      "evaluation_sha256": "3a1a245392642e015bfe6b2843a049cdf6ed73d9d67d4ab13721c1fe731c1258",
+      "passes_gate": false
+    },
+    {
+      "id": "jam02",
+      "frontend": "raw",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\raw\\jam02",
+      "run_sha256": "9533b87b86274e23fe6df4eed2b740384529206f9808ce06521420a17066d532",
+      "prediction_sha256": "e3413fde82c4abf92bc796616a122aec258fca3fdab1f435b1e84c2963363948",
+      "metrics": {
+        "correct_line_coverage": 0.48543533091939434,
+        "accuracy_when_predicting": 0.4864380961906296,
+        "unacquired_lines": 40,
+        "sung_abstention_rate": 0.002061444773935371,
+        "nonsung_prediction_rate": 0.8821105531934139,
+        "end_to_end_seconds": {
+          "count": 217,
+          "p50": 0.0581697999878088,
+          "p95": 0.06390239999745972,
+          "max": 0.06661570000869688
+        },
+        "queue_seconds": {
+          "count": 217,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.05077164651661013
+      },
+      "vocal_seconds": {
+        "count": 217,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "decoder_seconds": {
+        "count": 217,
+        "p50": 0.054797475,
+        "p95": 0.060905722,
+        "max": 0.062546792
+      },
+      "frontend_readiness": null,
+      "decoder_readiness_seconds": 1.0118383999943035,
+      "peak_gpu_allocated_bytes": null,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "42fce3dd2373d72907b74cfbe4bb9aa7f630c688b637f94ce3c5a63b89905a28",
+      "passes_gate": false
+    },
+    {
+      "id": "jam02",
+      "frontend": "vocals",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\vocals\\jam02",
+      "run_sha256": "2eda0a4fa39f677847d1fff04e23c93a1ed8787610a5cda14854e26736fd261c",
+      "prediction_sha256": "cf1a84ed4140b523ccf2b7b91ca86adc584633c1d167161438440773ac80e9e3",
+      "metrics": {
+        "correct_line_coverage": 0.4673353749760373,
+        "accuracy_when_predicting": 0.4687631664486699,
+        "unacquired_lines": 40,
+        "sung_abstention_rate": 0.0030458695879403558,
+        "nonsung_prediction_rate": 0.9624213645226684,
+        "end_to_end_seconds": {
+          "count": 217,
+          "p50": 0.19584149999718647,
+          "p95": 0.22681930000544526,
+          "max": 0.24103119999927003
+        },
+        "queue_seconds": {
+          "count": 217,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.1962481580852905
+      },
+      "vocal_seconds": {
+        "count": 217,
+        "p50": 0.14025909999327268,
+        "p95": 0.1676965999940876,
+        "max": 0.17719170000054874
+      },
+      "decoder_seconds": {
+        "count": 217,
+        "p50": 0.053147221,
+        "p95": 0.06095693,
+        "max": 0.069161781
+      },
+      "frontend_readiness": {
+        "model": "htdemucs",
+        "torch": "2.8.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+        "window_seconds": 7,
+        "shifts": 0,
+        "split": false,
+        "load_warmup_seconds": 2.5902465999970445
+      },
+      "decoder_readiness_seconds": 0.9284963999962201,
+      "peak_gpu_allocated_bytes": 568316416,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6",
+        "causal_vocals.py": "c3df5b395bc58e1c243e64799b9dca21152dc8565f5ccc83b469f29c91c5bcab"
+      },
+      "evaluation_sha256": "1a9b6d1cb8013bdd7cacba0c26bdcba05d6305276874e79af7e21704f676d18a",
+      "passes_gate": false
+    },
+    {
+      "id": "fresh03",
+      "frontend": "raw",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\raw\\fresh03",
+      "run_sha256": "95bf64be3fd959d4b309818e4d8660b7970bb17933cd05bbc1006e2886214e43",
+      "prediction_sha256": "26aebc6fbf364306381d7bd3b13e7ef1028b9731eb3c1c6cf10a6cc9b39a4c96",
+      "metrics": {
+        "correct_line_coverage": 0.6910159874578872,
+        "accuracy_when_predicting": 0.6910159874578872,
+        "unacquired_lines": 10,
+        "sung_abstention_rate": 0.0,
+        "nonsung_prediction_rate": 0.9743455054995256,
+        "end_to_end_seconds": {
+          "count": 190,
+          "p50": 0.05918925000150921,
+          "p95": 0.0706101999967359,
+          "max": 0.07910509999783244
+        },
+        "queue_seconds": {
+          "count": 190,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.05274427517928281
+      },
+      "vocal_seconds": {
+        "count": 190,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "decoder_seconds": {
+        "count": 190,
+        "p50": 0.055441399,
+        "p95": 0.06606348,
+        "max": 0.07433781
+      },
+      "frontend_readiness": null,
+      "decoder_readiness_seconds": 1.1692570999875898,
+      "peak_gpu_allocated_bytes": null,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "74cbbdafe8d1da36f6aaa472b3e88c18eec2cb307e14d8a75393725f777ac58d",
+      "passes_gate": false
+    },
+    {
+      "id": "fresh03",
+      "frontend": "vocals",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\vocals\\fresh03",
+      "run_sha256": "8ef4f1c38f451056adfbb0dd826ee8a7feba9bcb4c50ef2d1379f14fbf71e0c3",
+      "prediction_sha256": "2c5894eee6a3d2c98e3fe9d67a845de13693a371ff792f231bd040b76a1a6203",
+      "metrics": {
+        "correct_line_coverage": 0.614266712420664,
+        "accuracy_when_predicting": 0.614266712420664,
+        "unacquired_lines": 13,
+        "sung_abstention_rate": 0.0,
+        "nonsung_prediction_rate": 0.9898255127239833,
+        "end_to_end_seconds": {
+          "count": 190,
+          "p50": 0.20295530000294093,
+          "p95": 0.22841989999869838,
+          "max": 0.2336104999994859
+        },
+        "queue_seconds": {
+          "count": 190,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.20240416772064604
+      },
+      "vocal_seconds": {
+        "count": 190,
+        "p50": 0.15290624999761349,
+        "p95": 0.16825919999973848,
+        "max": 0.17150399999809451
+      },
+      "decoder_seconds": {
+        "count": 190,
+        "p50": 0.0533428025,
+        "p95": 0.06122343,
+        "max": 0.065049273
+      },
+      "frontend_readiness": {
+        "model": "htdemucs",
+        "torch": "2.8.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+        "window_seconds": 7,
+        "shifts": 0,
+        "split": false,
+        "load_warmup_seconds": 2.630436599996756
+      },
+      "decoder_readiness_seconds": 1.0755008999985876,
+      "peak_gpu_allocated_bytes": 568316416,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6",
+        "causal_vocals.py": "c3df5b395bc58e1c243e64799b9dca21152dc8565f5ccc83b469f29c91c5bcab"
+      },
+      "evaluation_sha256": "98adedf8abfa4db3b3acb0a228f2af9f642fad3bed9c62b69c6839f1864662f1",
+      "passes_gate": false
+    },
+    {
+      "id": "fresh08",
+      "frontend": "raw",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\raw\\fresh08",
+      "run_sha256": "fb503c72e6fb1fe5726b2c8cb64d1ea398956afb9d7a2017f336a8437b73b1e1",
+      "prediction_sha256": "16e1612cadf54f00a886e0a91211f57e3d7d2375c738ec4e53efc6b68e1318e7",
+      "metrics": {
+        "correct_line_coverage": 0.5765648533822746,
+        "accuracy_when_predicting": 0.5765648533822746,
+        "unacquired_lines": 20,
+        "sung_abstention_rate": 0.0,
+        "nonsung_prediction_rate": 0.989638158264346,
+        "end_to_end_seconds": {
+          "count": 232,
+          "p50": 0.057903449996956624,
+          "p95": 0.06404209998436272,
+          "max": 0.06702349999977741
+        },
+        "queue_seconds": {
+          "count": 232,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.050508349149226396
+      },
+      "vocal_seconds": {
+        "count": 232,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "decoder_seconds": {
+        "count": 232,
+        "p50": 0.054611678999999996,
+        "p95": 0.059781685,
+        "max": 0.063080719
+      },
+      "frontend_readiness": null,
+      "decoder_readiness_seconds": 1.1475214999954915,
+      "peak_gpu_allocated_bytes": null,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "07caf2fd746af64257d713b38d70976c297afb76feff9733481ac003c7ff1ed8",
+      "passes_gate": false
+    },
+    {
+      "id": "fresh08",
+      "frontend": "vocals",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\vocals\\fresh08",
+      "run_sha256": "a159cb704a197145627320b4cd33d36cb54bfc6ba50cecd710dd6bb48c37b5e8",
+      "prediction_sha256": "ece299f0c4d09c55f496052dfb939568336ac11b0c5f62f5d75d8a50cf2c11cc",
+      "metrics": {
+        "correct_line_coverage": 0.40046456337733405,
+        "accuracy_when_predicting": 0.40046456337733405,
+        "unacquired_lines": 28,
+        "sung_abstention_rate": 0.0,
+        "nonsung_prediction_rate": 0.9882960506387987,
+        "end_to_end_seconds": {
+          "count": 232,
+          "p50": 0.20766715000354452,
+          "p95": 0.24508580000838265,
+          "max": 0.29822840000269935
+        },
+        "queue_seconds": {
+          "count": 232,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0036474099636905066
+        },
+        "real_time_factor": 0.20934349825453163
+      },
+      "vocal_seconds": {
+        "count": 232,
+        "p50": 0.1558580500059179,
+        "p95": 0.18043189999298193,
+        "max": 0.19440240001131315
+      },
+      "decoder_seconds": {
+        "count": 232,
+        "p50": 0.054675547500000005,
+        "p95": 0.069609125,
+        "max": 0.101828588
+      },
+      "frontend_readiness": {
+        "model": "htdemucs",
+        "torch": "2.8.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+        "window_seconds": 7,
+        "shifts": 0,
+        "split": false,
+        "load_warmup_seconds": 2.5495472000038717
+      },
+      "decoder_readiness_seconds": 1.020680400004494,
+      "peak_gpu_allocated_bytes": 568316416,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6",
+        "causal_vocals.py": "c3df5b395bc58e1c243e64799b9dca21152dc8565f5ccc83b469f29c91c5bcab"
+      },
+      "evaluation_sha256": "3db263e6c5a10f189aa93d4e3c1e32b576c29f38f17d3deda15200a9886262c9",
+      "passes_gate": false
+    },
+    {
+      "id": "new01",
+      "frontend": "raw",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\raw\\new01",
+      "run_sha256": "18c1f503d5f8bd37a1890cb3ee3b842350ac204d8a909e2287c08a056179e612",
+      "prediction_sha256": "b9b09a976c9781db582ea531ce97e242d2ec77eaa597bdaf2aab80bab081fd4a",
+      "metrics": {
+        "correct_line_coverage": 0.5194905868405971,
+        "accuracy_when_predicting": 0.5194905868405971,
+        "unacquired_lines": 41,
+        "sung_abstention_rate": 0.0,
+        "nonsung_prediction_rate": 0.9728274166736961,
+        "end_to_end_seconds": {
+          "count": 241,
+          "p50": 0.05802929999481421,
+          "p95": 0.06361029998515733,
+          "max": 0.06821050000144169
+        },
+        "queue_seconds": {
+          "count": 241,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.020300996601406496
+        },
+        "real_time_factor": 0.05025923493024763
+      },
+      "vocal_seconds": {
+        "count": 241,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "decoder_seconds": {
+        "count": 241,
+        "p50": 0.054328727,
+        "p95": 0.059837539,
+        "max": 0.064130217
+      },
+      "frontend_readiness": null,
+      "decoder_readiness_seconds": 1.1189083000062965,
+      "peak_gpu_allocated_bytes": null,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "6057b8a3169657e351f2aa949aaeaf7eb99ea9286cdffa6eb13d5cf823ba3959",
+      "passes_gate": false
+    },
+    {
+      "id": "new01",
+      "frontend": "vocals",
+      "output": "experiments\\online-nus\\results\\causal-vocals-v1\\vocals\\new01",
+      "run_sha256": "e8decc50bcbd7d9e4753b1cc25454a2aeb1e7dafd483567da4129ec119ed739b",
+      "prediction_sha256": "ffd59c9b69c0b34bb5d4f1364d7801da703287f25eeef0702c8657f6ea5c82d9",
+      "metrics": {
+        "correct_line_coverage": 0.17635995165579302,
+        "accuracy_when_predicting": 0.17635995165579302,
+        "unacquired_lines": 63,
+        "sung_abstention_rate": 0.0,
+        "nonsung_prediction_rate": 0.9698340321688791,
+        "end_to_end_seconds": {
+          "count": 241,
+          "p50": 0.27051590000337455,
+          "p95": 0.342829500004882,
+          "max": 0.4420300966255013
+        },
+        "queue_seconds": {
+          "count": 241,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.2153639966078913
+        },
+        "real_time_factor": 0.27961588994801206
+      },
+      "vocal_seconds": {
+        "count": 241,
+        "p50": 0.2160403000016231,
+        "p95": 0.28074620000552386,
+        "max": 0.32065480000164825
+      },
+      "decoder_seconds": {
+        "count": 241,
+        "p50": 0.05190148,
+        "p95": 0.066501739,
+        "max": 0.080534356
+      },
+      "frontend_readiness": {
+        "model": "htdemucs",
+        "torch": "2.8.0+cu128",
+        "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+        "window_seconds": 7,
+        "shifts": 0,
+        "split": false,
+        "load_warmup_seconds": 2.714263199988636
+      },
+      "decoder_readiness_seconds": 1.0934566000069026,
+      "peak_gpu_allocated_bytes": 568316416,
+      "source_sha256": {
+        "build.sh": "92b823c3c216bba70cc05c480cac846514b589a8325a0e58a655673208862888",
+        "compile_graph.sh": "2330484a0b075806db633d4e15a9339e656328848a2cf080c7ca0e72301308fc",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "7761a9cbcdb112c8d6d69520de832f012312c0471059d1a4db84fe21272d0fb2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "1436b8f4039106e486191e2f92ba2500cd5d814b7c86ca7fe6673c588f340c88",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6",
+        "causal_vocals.py": "c3df5b395bc58e1c243e64799b9dca21152dc8565f5ccc83b469f29c91c5bcab"
+      },
+      "evaluation_sha256": "3e0fb87c296d4ab3257a101fe6f3237f176105c55dfd2b46ddeabf10ebfaeee3",
+      "passes_gate": false
+    }
+  ]
+}
