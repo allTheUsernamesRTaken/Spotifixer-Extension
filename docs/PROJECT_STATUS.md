@@ -14,6 +14,41 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
+## Owner usage break (05:35 UTC October16)
+
+Owner stopped for usage and asked whether cloud is necessary before continuing.
+Local4070 remains sufficient for the current bounded feature/head experiments;
+quality/data access, not measured GPU exhaustion, are the present constraints.
+No cloud/service/account/spending change made. Deadline remainsSaturdayOct17
+22:00Toronto. Save checkpoint and pause native Goal for the owner's break.
+Shipping source/package staysv129; latest completed browser86passed/2opt-ins,
+helper33passed/1opt-in, real model recovery/capture receipts above remain valid.
+
+New research plan frozen9370a57; transport amendment4d9b496. Official direct
+mirrors both returned503 before any audio transfer. HF pinned repack metadata
+matches all74 selectedtrack/artist/duration identities, but oldchunk_nr does
+not map to its actual222TARs. Implemented bounded range-header index/resume;
+no full archives fetched, no audio bodies fetched yet. Actual206range support
+verified. Stopped owned acquisitionPID30580/exec79068 at owner's break; terminal1
+after explicit Stop-Process, not a model/data-quality failure. Checkpoint:
+222archive anchors,3056member identities,7complete archive indexes;
+networkheader4,596,736bytes/audio0. Originalmetadata41,973,446bytes,
+mirrormetadata5,041,108bytes, probes<32KiB; cumulative newdownloads~2.06GiB.
+Resumable command:
+`python experiments/online-nus/fetch_muljam_archive.py --deadline1792288800`.
+Use proper space before epoch. Currentcommand enforces40minute invocation,
+128MiBheader/512MiBselectedaudio limits and exactRange/member identity checks.
+Four I/Oworkers are not agents/model jobs. Brief localreplace PermissionError
+now has boundedretry. Completed/pending indexfiles preserved; no competingwriter.
+No helper/model/acquisition job running. No continuation scheduled.
+
+Training feature exporter implemented but NOT compiled/executed/verified:
+`export_bottleneck.cc`, `muljam_features.sh`, `prepare_muljam_features.py`.
+Python syntaxcheck passed. Next: finish bounded acquisition, inspect dataformat/
+duration/integrity, compile/export original256dimfeatures with build.sh, then
+implement matched linear/causaltemporalCTC training under frozen plan. Never use
+offline feature outputs as evidence of received-only causal inference.
+
 ## Resumed work (05:18 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;

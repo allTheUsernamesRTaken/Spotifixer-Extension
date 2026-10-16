@@ -19,11 +19,23 @@ from time import time, sleep
 import wave
 
 import requests
-from prepare_muljam import HERE, atomic_json, sha256, ffmpeg
+from prepare_muljam import HERE, atomic_json as write_atomic, sha256, ffmpeg
 from inspect_muljam_mirror import PIN, BASE
 
 HEADER_CAP = 128*1024**2
 AUDIO_CAP = 512*1024**2
+
+
+def atomic_json(path, value):
+    # Antivirus/OneDrive can briefly deny a replace on otherwise writable local
+    # files. Preserve atomic replacement, with a bounded transient-lock retry.
+    for attempt in range(5):
+        try:
+            return write_atomic(path,value)
+        except PermissionError:
+            if attempt == 4:
+                raise
+            sleep(.05*2**attempt)
 
 
 class Budget:
@@ -82,11 +94,12 @@ class Archive:
                     self.state['archive_bytes'] = int(expected.group(3))
                     self.state['etag'] = response.headers.get('ETag')
                     return bytes(content)
-            except (requests.RequestException, ValueError):
+            except (requests.RequestException, ValueError) as error:
                 self.fast_url = None
                 if attempt == 2:
                     raise
-                sleep(1+attempt)
+                if isinstance(error,requests.RequestException):
+                    sleep(1+attempt)
         raise AssertionError('Unreachable')
 
     def next(self):
@@ -95,7 +108,11 @@ class Archive:
         offset = self.state['offset']
         # PAX headers precede every audio member in this repack. Request header
         # blocks only, skipping audio by its checked declared length.
-        header = self.get(offset,512)
+        # One range normally contains PAX header+one metadata block+the next
+        # file header, all1536bytes. This avoids a separate round trip per PAX
+        # record without fetching any complete unselected audio body.
+        block = self.get(offset,1536)
+        header = block[:512]
         if header == bytes(512):
             self.state['complete'] = True
             atomic_json(self.path, self.state)
@@ -103,6 +120,12 @@ class Archive:
         info = tarfile.TarInfo.frombuf(header, 'utf-8', 'surrogateescape')
         if not 0 <= info.size <= 16*1024**2:
             raise ValueError('Unexpected member size')
+        advance = 512+((info.size+511)//512)*512
+        if info.type in (tarfile.XHDTYPE,tarfile.XGLTYPE) and advance+512 <= len(block):
+            offset += advance
+            info = tarfile.TarInfo.frombuf(block[advance:advance+512], 'utf-8', 'surrogateescape')
+            if not 0 <= info.size <= 16*1024**2:
+                raise ValueError('Unexpected post-PAX member size')
         self.state['offset'] = offset+512+((info.size+511)//512)*512
         if info.isreg():
             name = Path(info.name).name
