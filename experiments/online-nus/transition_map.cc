@@ -18,6 +18,8 @@ int main(int argc, char **argv) {
   try {
     ParseOptions po("MAP transitions from six fixed teacher artists; two silver-validation artists.\n"
                     "Usage: transition-map model-in alignments-rspecifier output-directory\n");
+    bool adapt_silence = true;
+    po.Register("adapt-silence", &adapt_silence, "Update released SIL/SPN phone families (IDs<=25)");
     po.Read(argc, argv);
     if (po.NumArgs() != 3) { po.PrintUsage(); return 1; }
     const std::string output = po.GetArg(3), model_path = output + "/final.mdl";
@@ -46,7 +48,8 @@ int main(int argc, char **argv) {
       if (path.empty()) KALDI_ERR << "Empty teacher path";
       for (int32 id : path) {
         if (id < 1 || id > transition.NumTransitionIds()) KALDI_ERR << "Invalid teacher transition";
-        if (train.count(key)) transition.Accumulate(1.0, id, &counts);
+        if (train.count(key) && (adapt_silence || transition.TransitionIdToPhone(id) > 25))
+          transition.Accumulate(1.0, id, &counts);
       }
       if (validation.count(key)) valid_paths[key] = path;
     }
@@ -86,6 +89,7 @@ int main(int argc, char **argv) {
     std::ofstream report(output + "/training.json");
     report << std::setprecision(12) << "{\"tau\":" << config.tau
            << ",\"share_for_pdfs\":false,\"training_frames\":" << counts.Sum()
+           << ",\"adapt_silence\":" << (adapt_silence ? "true" : "false")
            << ",\"training_transition_loglike_improvement\":" << improvement
            << ",\"changed_transitions\":" << changed
            << ",\"max_outgoing_normalization_error\":" << normalization_error

@@ -18,10 +18,11 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--deadline', type=float, required=True)
+    parser.add_argument('--speech-only', action='store_true')
     args = parser.parse_args()
-    output = HERE / 'results/transition-map-causal-v2'
+    output = HERE / ('results/transition-map-causal-v3' if args.speech_only else 'results/transition-map-causal-v2')
     output.mkdir(parents=True, exist_ok=True)
-    source = HERE / 'results/transition-map-v2'
+    source = HERE / ('results/transition-map-v3' if args.speech_only else 'results/transition-map-v2')
     training = json.loads((source / 'run.json').read_text())
     assert training['status'] == 'complete' and training['training']['serialized_acoustic_model_equal']
     models = {'original': ROOT / 'experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign/exp_asru_PHON/chain/cnn-tdnn_sp/final.mdl',
@@ -35,6 +36,8 @@ def main():
     for name in ('jam01', 'jam02', 'fresh03', 'fresh08', 'new01'):
         for kind, model in models.items():
             directory = output / kind / name
+            if args.speech_only and kind == 'original':
+                directory = HERE / 'results/transition-map-causal-v2/original' / name
             if time.time() >= args.deadline:
                 raise TimeoutError('Work deadline expired')
             if not (directory / 'run.json').exists():
@@ -48,6 +51,9 @@ def main():
                 subprocess.run(command, check=True, cwd=ROOT)
             run = json.loads((directory / 'run.json').read_text())
             assert run['status'] == 'complete' and run['model_override_sha256'] == sha(model)
+            assert run['frames_per_chunk'] == 60 and run['stride'] == .24 and run['beam'] == 100
+            assert run['max_active'] == 3000 and run['forward_mass'] and run['original_forward_weights']
+            assert run['source_sha256']['compile_graph.sh'] == sha(HERE / 'compile_graph.sh')
             assert run['events_sha256'] == sha(directory / 'events.jsonl')
             frozen.append({'id': name, 'model': kind, 'output': str(directory.relative_to(ROOT)),
                            'graph_sha256': run['graph_sha256'],
