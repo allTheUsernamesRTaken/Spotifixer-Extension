@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~08:26UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~08:35UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -24,15 +24,24 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-**exec90468 RUNNING**, one local GPU received-only SOFA validation job, no helper:
-`experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/online-nus/replay_sofa.py --output experiments/online-nus/results/sofa-validation-v1 --deadline 1792288800`.
+**exec11661 RUNNING**, one local GPU received-only SOFA validation job, no helper:
+`experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/online-nus/replay_sofa.py --output experiments/online-nus/results/sofa-validation-v2 --reuse-completed experiments/online-nus/results/sofa-validation-v1 --deadline 1792288800`.
 Plan frozen8b38ea7 `sofa-causal-plan-v1.json`: two right-context candidates0/.24s,
 same unchanged CTCbranch/phone filter; exact10independent MulJam validation artists.
 Actual16kreceivedPCM, <=6sacoustic/7sretainedhistory, global nativeframegrid,
 full service including resampling/compute/tracking, independent queues, no future.
-After all20predictions freeze, run`score_sofa.py --input experiments/online-nus/results/sofa-validation-v1`.
+Original90468 completed8songs then failed on near-silent firstpacket ofmj398190;
+allmelvaluesclampfloor, std0. Preserved originalpartial, no scoresread.
+Amendment9cd97bd: only formerly fatal constant-melstd<=1e-8 branch emits blank,
+nonfinite stillfails, allnormalinference unchanged. Contract62586 PASSED exactzero
+and actual one-quantum3840sample packets, previous normalstream hashes unchanged.
+`evidence/2026-10-16/sofa-stream-contract-v4.json`.
+v2reuses exact8completed eventbytes/timings (old code would have failed ifguard
+entered); source/model/input/event hashes verified, original provenance retained.
+Only final2songs recomputed. No quality-based replacement.
+After all20predictions freeze, run`score_sofa.py --input experiments/online-nus/results/sofa-validation-v2`.
 This selects minimum mean MODEL-CTM lineNLL only, never human timing fitting.
-Then`replay_sofa.py --selection experiments/online-nus/results/sofa-validation-v1/selection.json --output experiments/online-nus/results/sofa-causal-v1 --deadline 1792288800`.
+Then`replay_sofa.py --selection experiments/online-nus/results/sofa-validation-v2/selection.json --output experiments/online-nus/results/sofa-causal-v1 --deadline 1792288800`.
 Freeze all5regression predictions before`score_sofa.py --human-regression --input experiments/online-nus/results/sofa-causal-v1`.
 Source snapshots forbid changed-source resume; preserve partials before newattempt.
 No user reload or model acquisition needed. Continue from evidence afterward.

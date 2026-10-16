@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "silence_contracts": [
+    {
+      "name": "exactzero",
+      "frames": 82,
+      "prefix_end": 0.24,
+      "finite_blank": true,
+      "nonzero_pcm_samples": 0
+    },
+    {
+      "name": "observed_one_quantum",
+      "frames": 82,
+      "prefix_end": 0.24,
+      "finite_blank": true,
+      "nonzero_pcm_samples": 1
+    }
+  ],
+  "mode": "actual saved16ktabcapture received12seconds, no reference/lyric input",
+  "fixture_sha256": "ac015bac1e67a8a28ed0d87b605ea6c9ffc51aea3b7b1ee998fa59d55840b121",
+  "checks": [
+    {
+      "lookahead_seconds": 0.0,
+      "passed": true,
+      "runs": [
+        {
+          "future_changed": false,
+          "frames": 4134,
+          "prefix_frames": 2067,
+          "prefix_sha256": "a1f86cfc36359f7ac078efc22ab00918e2b7e572ef57c88a97dded778569455e",
+          "all_sha256": "4e04d2cb4c9ce545be7f8e7cbbd8b16fd736132f38ec67a547b0f75048338d7a",
+          "load_seconds": 4.886185399998794,
+          "first_service_seconds": 0.4568708000006154,
+          "warm_service_p50": 0.01901940000243485,
+          "warm_service_p95": 0.02113356000918429,
+          "max_service_seconds": 0.4568708000006154,
+          "total_service_seconds": 1.3713772000337485,
+          "latest_feature_age_p95": 0.005541950113378612,
+          "retained_pcm_samples": 112000,
+          "independent_same_window_max_error": 0.0,
+          "peak_gpu_allocated_bytes": 500170752
+        },
+        {
+          "future_changed": true,
+          "frames": 4134,
+          "prefix_frames": 2067,
+          "prefix_sha256": "a1f86cfc36359f7ac078efc22ab00918e2b7e572ef57c88a97dded778569455e",
+          "all_sha256": "725656df76b637b521ce579a24b9f888659559b620f9afa1ce2083eceb9b0d8d",
+          "load_seconds": 1.544478199997684,
+          "first_service_seconds": 0.015530399992712773,
+          "warm_service_p50": 0.018671500001801178,
+          "warm_service_p95": 0.020167299997410737,
+          "max_service_seconds": 0.020448800001759082,
+          "total_service_seconds": 0.9047717999928864,
+          "latest_feature_age_p95": 0.005541950113378612,
+          "retained_pcm_samples": 112000,
+          "independent_same_window_max_error": null,
+          "peak_gpu_allocated_bytes": 499843072
+        }
+      ]
+    },
+    {
+      "lookahead_seconds": 0.24,
+      "passed": true,
+      "runs": [
+        {
+          "future_changed": false,
+          "frames": 4051,
+          "prefix_frames": 1984,
+          "prefix_sha256": "535bfae62375d2c8d77f39a57947a1d092745f41953d1273e99b2c95d50950d7",
+          "all_sha256": "7bcea79ac7a206ffe47fe41f2c5ea46ec00fa3c1d7b0be55a7680bf43db7315f",
+          "load_seconds": 1.5087784999923315,
+          "first_service_seconds": 0.015562200002023019,
+          "warm_service_p50": 0.01860379999561701,
+          "warm_service_p95": 0.020512280004913917,
+          "max_service_seconds": 0.021723600002587773,
+          "total_service_seconds": 0.8980827999766916,
+          "latest_feature_age_p95": 0.24555102040816337,
+          "retained_pcm_samples": 112000,
+          "independent_same_window_max_error": 0.0,
+          "peak_gpu_allocated_bytes": 499843072
+        },
+        {
+          "future_changed": true,
+          "frames": 4051,
+          "prefix_frames": 1984,
+          "prefix_sha256": "535bfae62375d2c8d77f39a57947a1d092745f41953d1273e99b2c95d50950d7",
+          "all_sha256": "d4188658693c1b229f882de38987fdb210d936e30c2f50972cdd0cd11e964985",
+          "load_seconds": 1.487453399997321,
+          "first_service_seconds": 0.01597990001027938,
+          "warm_service_p50": 0.01859839999815449,
+          "warm_service_p95": 0.020435120005276985,
+          "max_service_seconds": 0.020653400002629496,
+          "total_service_seconds": 0.8844169999792939,
+          "latest_feature_age_p95": 0.24555102040816337,
+          "retained_pcm_samples": 112000,
+          "independent_same_window_max_error": null,
+          "peak_gpu_allocated_bytes": 499843072
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "sofa_stream.py": "794d7455b52509501dddcd54e3d535a118457ea50a1bc26ee36ab06714de8e8f",
+    "verify_sofa_stream.py": "8198f9a568353fd1a70483d43dd9de2320b40e5fac6406cb8a9df47557bb4f52"
+  },
+  "limits": "Window-end acoustics and rolling normalization may reduce quality; protocol tests are not line accuracy or live Spotify evidence"
+}

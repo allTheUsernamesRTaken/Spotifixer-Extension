@@ -15,7 +15,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input',type=Path,required=True)
     parser.add_argument('--human-regression',action='store_true')
-    parser.add_argument('--selection',type=Path,default=HERE/'results/sofa-validation-v1/selection.json')
+    parser.add_argument('--selection',type=Path,default=HERE/'results/sofa-validation-v2/selection.json')
     parser.add_argument('--receipt',type=Path,default=ROOT/'docs/evidence/2026-10-16/sofa-causal-v1.json')
     args=parser.parse_args(); args.input=args.input.resolve()
     frozen_path=args.input/'frozen.json'; frozen=json.loads(frozen_path.read_text())

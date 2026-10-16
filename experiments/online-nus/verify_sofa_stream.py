@@ -56,7 +56,19 @@ def main():
                 or runs[0]['independent_same_window_max_error']!=0 or max(r['retained_pcm_samples'] for r in runs)>8*16000):
             raise ValueError('Streaming contract failed')
         receipts.append({'lookahead_seconds':lookahead,'passed':True,'runs':runs})
-    receipt={'passed':True,'mode':'actual saved16ktabcapture received12seconds, no reference/lyric input',
+    silence=[]
+    quiet_fixture=HERE/'results/muljam-cohort-v1/audio/mj398190/audio.wav'
+    quiet,quiet_rate=sf.read(quiet_fixture,frames=3840,dtype='float32')
+    if quiet_rate!=16000: raise ValueError('Quiet fixture sample rate changed')
+    for name,packet in [('exactzero',np.zeros(3840,dtype=np.float32)),('observed_one_quantum',quiet)]:
+        worker=SofaStream(args.deadline,lookahead=0.)
+        values,header=worker.push(packet)
+        if not np.isfinite(values).all() or not np.all(values.argmax(-1)==0) or not np.allclose(values[:,0],0,atol=1e-7):
+            raise ValueError('Quiet received packet did not safely emit blank observations')
+        silence.append({'name':name,'frames':len(values),'prefix_end':header['prefix_end'],
+                        'finite_blank':True,'nonzero_pcm_samples':int(np.count_nonzero(packet))})
+        del worker; torch.cuda.empty_cache()
+    receipt={'passed':True,'silence_contracts':silence,'mode':'actual saved16ktabcapture received12seconds, no reference/lyric input',
              'fixture_sha256':sha256(fixture),'checks':receipts,'source_sha256':{name:sha256(HERE/name) for name in ('sofa_stream.py','verify_sofa_stream.py')},
              'limits':'Window-end acoustics and rolling normalization may reduce quality; protocol tests are not line accuracy or live Spotify evidence'}
     atomic_json(args.output/'receipt.json',receipt); print(json.dumps(receipt),flush=True)
