@@ -1,0 +1,211 @@
+{
+  "created_utc": "2026-10-16T07:54:42.427380+00:00",
+  "plan_commit": "1cb31ef",
+  "selected": {
+    "kind": "linear",
+    "variant": "ctc_raw"
+  },
+  "mode": "Actual received-PCM CPU replay of the one decoder selected on10independent MODEL-labeled validation artists",
+  "reference_role": "Human evaluation only after all5selected predictions frozen/hashed; no human fitting or selection",
+  "selection_path": "experiments\\online-nus\\results\\phone-duration-validation-v1\\selection.json",
+  "selection_sha256": "c8de2a3a57edc26d6835f6ca9111333b9a14f0292e32bf64554248b8fb7e7d91",
+  "silver_selection_ranking": [
+    {
+      "kind": "linear",
+      "variant": "ctc_raw",
+      "mean_per_song_sung_line_nll": 7.10534442409778,
+      "mean_silver_coverage": 0.49307740024013197
+    },
+    {
+      "kind": "temporal",
+      "variant": "hmm_prior",
+      "mean_per_song_sung_line_nll": 8.27209418450699,
+      "mean_silver_coverage": 0.49122418286084385
+    },
+    {
+      "kind": "linear",
+      "variant": "hmm_prior",
+      "mean_per_song_sung_line_nll": 9.004238095274726,
+      "mean_silver_coverage": 0.5215687919368897
+    },
+    {
+      "kind": "temporal",
+      "variant": "ctc_raw",
+      "mean_per_song_sung_line_nll": 11.362007399837598,
+      "mean_silver_coverage": 0.4070581251303418
+    },
+    {
+      "kind": "linear",
+      "variant": "hmm_raw",
+      "mean_per_song_sung_line_nll": 11.99492134973026,
+      "mean_silver_coverage": 0.4418439650462231
+    },
+    {
+      "kind": "temporal",
+      "variant": "hmm_raw",
+      "mean_per_song_sung_line_nll": 16.02345980841301,
+      "mean_silver_coverage": 0.2934816302831502
+    }
+  ],
+  "frozen_sha256": "dcf794c7210bc0c3ddd60e3b57af903f9e9efa47d261dad5bf9fba360919683a",
+  "songs": [
+    {
+      "kind": "linear",
+      "variant": "ctc_raw",
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\phone-duration-causal-v1\\linear\\ctc_raw\\jam01",
+      "run_sha256": "2c4f277dbab4d54e959db7b09dc78b1d09063ef9ab14624084e0864e448c0703",
+      "prediction_sha256": "955613bf5dfa9571f1c9c3c8c61705d5cb2f9a09517d05a8582dfbd499c8677c",
+      "metrics": {
+        "correct_line_coverage": 0.49083721328814006,
+        "accuracy_when_predicting": 0.6846246682775972,
+        "unacquired_lines": 17,
+        "sung_abstention_rate": 0.28305648915192366,
+        "nonsung_prediction_rate": 0.2911055606515624,
+        "real_time_factor": 0.06126116475503918,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.01472489997104276,
+          "p95": 0.015513099991949275,
+          "max": 0.034048000001348555
+        }
+      },
+      "passes_gate": false,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.4269160997732513
+      },
+      "startup_roundtrip_seconds": 5.545157400003518,
+      "head_load_seconds": 0.005712900005164556,
+      "evaluation_sha256": "68d9ec9c8a94db73f5a0bcfb4cf09c3dfc4861d67869e6aff7bc3943a9454ccd"
+    },
+    {
+      "kind": "linear",
+      "variant": "ctc_raw",
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\phone-duration-causal-v1\\linear\\ctc_raw\\jam02",
+      "run_sha256": "8458f906b9450734282746244d74a0a45cc82659d43df26311592eccdb973d58",
+      "prediction_sha256": "c6cfc0f5dc93bf81bd3adf4e644af6d4edef6292203f7d6d789182599f78c185",
+      "metrics": {
+        "correct_line_coverage": 0.6222052573764243,
+        "accuracy_when_predicting": 0.7175229544453983,
+        "unacquired_lines": 27,
+        "sung_abstention_rate": 0.1328427146176094,
+        "nonsung_prediction_rate": 0.45007408258883363,
+        "real_time_factor": 0.06634987417611898,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.016000700008589774,
+          "p95": 0.016962599998805672,
+          "max": 0.03212580000399612
+        }
+      },
+      "passes_gate": false,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.345238095238102
+      },
+      "startup_roundtrip_seconds": 0.7426685999962501,
+      "head_load_seconds": 0.005712900005164556,
+      "evaluation_sha256": "9dda0bc07cf936d3d2c84dc6f77fea2f8faa0eb7714e1f44f6a4f49559547496"
+    },
+    {
+      "kind": "linear",
+      "variant": "ctc_raw",
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\phone-duration-causal-v1\\linear\\ctc_raw\\fresh03",
+      "run_sha256": "3fba6455a216b4d6c7f0006ce6b7fe0d14f683220c9a63881776c1e094a5f552",
+      "prediction_sha256": "86940810b7d3c2198aa66d66b362ecdb7064bbae0f903892c0a3152e95116533",
+      "metrics": {
+        "correct_line_coverage": 0.8684649889867647,
+        "accuracy_when_predicting": 0.967707957775776,
+        "unacquired_lines": 5,
+        "sung_abstention_rate": 0.10255466847365381,
+        "nonsung_prediction_rate": 0.35957496137972167,
+        "real_time_factor": 0.06244030183091169,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.014906000011251308,
+          "p95": 0.015944700004183687,
+          "max": 0.038417899995693006
+        }
+      },
+      "passes_gate": true,
+      "latest_feature_age_seconds": {
+        "p50": 0.2700000000000031,
+        "p95": 0.27000000000001023,
+        "max": 0.27000000000001023
+      },
+      "startup_roundtrip_seconds": 0.8192264000099385,
+      "head_load_seconds": 0.005712900005164556,
+      "evaluation_sha256": "1efe21f611642f00398e6e8d7e212e3d14de9877d7c7999a97c4dc445d19726a"
+    },
+    {
+      "kind": "linear",
+      "variant": "ctc_raw",
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\phone-duration-causal-v1\\linear\\ctc_raw\\fresh08",
+      "run_sha256": "04475165c2d9943b1294c4faff1bac2dc0f8a85e655634f03c833e90303222ef",
+      "prediction_sha256": "beafbdb154d0f146e9b51f2177b2db477272db790a66be82f84b9a1545a6bc64",
+      "metrics": {
+        "correct_line_coverage": 0.7091098305767487,
+        "accuracy_when_predicting": 0.8385955889138409,
+        "unacquired_lines": 8,
+        "sung_abstention_rate": 0.15440786959636132,
+        "nonsung_prediction_rate": 0.327889795088749,
+        "real_time_factor": 0.06054123979150411,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.014851750005618669,
+          "p95": 0.01680879999184981,
+          "max": 0.04133520001778379
+        }
+      },
+      "passes_gate": false,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.3743083900226907
+      },
+      "startup_roundtrip_seconds": 0.8273871999990661,
+      "head_load_seconds": 0.005712900005164556,
+      "evaluation_sha256": "9bef6dc57dd63f0e183934858ff8724367dc00eb39d7ac43c5ca5b27e4372089"
+    },
+    {
+      "kind": "linear",
+      "variant": "ctc_raw",
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\phone-duration-causal-v1\\linear\\ctc_raw\\new01",
+      "run_sha256": "7641ad9c860dfc18c340258d353b6435f38e9e9b968975085eb13dc9009280b2",
+      "prediction_sha256": "5d62cc401dcec4535a3dff5c5bcf292e41d58b44b46767eeb19dae6e75cbb757",
+      "metrics": {
+        "correct_line_coverage": 0.7299994272787402,
+        "accuracy_when_predicting": 0.8081770632985399,
+        "unacquired_lines": 22,
+        "sung_abstention_rate": 0.09673330210674518,
+        "nonsung_prediction_rate": 0.647103594303047,
+        "real_time_factor": 0.06838963082330742,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.016381599998567253,
+          "p95": 0.01754169999912847,
+          "max": 0.04619820001244079
+        }
+      },
+      "passes_gate": false,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.3162585034013716
+      },
+      "startup_roundtrip_seconds": 0.7288266999967163,
+      "head_load_seconds": 0.005712900005164556,
+      "evaluation_sha256": "7206f9d8b32098cdefcfb903e2f7fd111608799701335a81fe8107370b5765c8"
+    }
+  ],
+  "source_sha256": "3b8e3c555ac27981705a1bc691f7f8d54ea05912404a0b04fe720c05d366d8e9",
+  "limits": "All5songs are inspected regression data; pretrained overlap unknown; silver teacher may be wrong; path mass is not calibrated correctness.",
+  "decision": "rejected for serving; fixed causal regression gate failed"
+}

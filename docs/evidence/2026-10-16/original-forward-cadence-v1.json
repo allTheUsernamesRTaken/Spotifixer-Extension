@@ -1,0 +1,156 @@
+{
+  "created_utc": "2026-10-16T07:57:22.784103+00:00",
+  "plan_commit": "fdad386",
+  "mode": "Actual receivedPCM original context-dependent HMM,24frame blocks",
+  "reference_role": "Evaluation only after all5predictions frozen; no fitting or confidence changes",
+  "frozen_sha256": "ae14a35e7add968e56a1f3504f4dd72ab9d72e675f3cad60f38b9b01d3d1808c",
+  "model_recipe_sha256": "5fba17af17e5f5617fc8b831e8c2b25e29f162a19ea611846e9d274f3217d8e8",
+  "songs": [
+    {
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\original-forward-cadence-v1\\jam01",
+      "run_sha256": "01672fc3ecce906bdebf339638c7d959ace5ef79edf34d8a59d65a7a429557ae",
+      "prediction_sha256": "a4e165b9c07cc9b1aea3433dab27c5c7b21e91a57671d486bfc9706b26c5d163",
+      "control_run_sha256": "d0ab505414fd9a9e69aff9087e1956aa52d2334253c365d25c723911983d3aeb",
+      "metrics": {
+        "correct_line_coverage": 0.5375257886880139,
+        "accuracy_when_predicting": 0.8055220830170119,
+        "unacquired_lines": 15,
+        "nonsung_prediction_rate": 0.46356859599895034,
+        "sung_abstention_rate": 0.3326988793717999,
+        "real_time_factor": 0.0711895536831165,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.017323099993518554,
+          "p95": 0.01815109999733977,
+          "max": 0.02993879999849014
+        }
+      },
+      "passes_gate": false,
+      "startup_roundtrip_seconds": 3.4293053000001237,
+      "latest_acoustic_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.4269160997732513
+      },
+      "evaluation_sha256": "dacddb49653752ac7ee411dd930e0a66c8a8452da15627c8221d47888de7c42b"
+    },
+    {
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\original-forward-cadence-v1\\jam02",
+      "run_sha256": "d81d07aec2b47ec553dd1351aca1707837a25c57bb534009ee1a987ab7cd3105",
+      "prediction_sha256": "c043b610c515085a156e255fbf526ded2fcca207af0418ea813dba25a92e30b3",
+      "control_run_sha256": "e5b9e953efc58f0d68927340dd48f666faa8f33feae5bfe6d8d4feaafeceab64",
+      "metrics": {
+        "correct_line_coverage": 0.7188024281685907,
+        "accuracy_when_predicting": 0.9318958652280235,
+        "unacquired_lines": 16,
+        "nonsung_prediction_rate": 0.4613113382533786,
+        "sung_abstention_rate": 0.22866657639616358,
+        "real_time_factor": 0.06862722292351847,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.01654529999359511,
+          "p95": 0.01796539999486413,
+          "max": 0.030920799996238202
+        }
+      },
+      "passes_gate": false,
+      "startup_roundtrip_seconds": 0.9007095999986632,
+      "latest_acoustic_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.345238095238102
+      },
+      "evaluation_sha256": "158e368bbfebfd91f23e12cd22a7b890865e0266d3188bd91cc9e572c376f03b"
+    },
+    {
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\original-forward-cadence-v1\\fresh03",
+      "run_sha256": "800dcecd8727c319c67a1c1452e0854c095910fa2478d8dc82123f8bed430a2f",
+      "prediction_sha256": "f94663529915d7bed23fccff2b657ec6b28727fb7eefcdc3b608886d947e5b4d",
+      "control_run_sha256": "7ac053bdb6bb74c698190c88b747d07c03a41a55aa49b133c31d1d4924766db6",
+      "metrics": {
+        "correct_line_coverage": 0.8886608865289187,
+        "accuracy_when_predicting": 0.9899202164755171,
+        "unacquired_lines": 4,
+        "nonsung_prediction_rate": 0.5996629032203916,
+        "sung_abstention_rate": 0.10229039498467773,
+        "real_time_factor": 0.06516366887964918,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.01580890000332147,
+          "p95": 0.017336400007479824,
+          "max": 0.027834300009999424
+        }
+      },
+      "passes_gate": true,
+      "startup_roundtrip_seconds": 0.9831324999977369,
+      "latest_acoustic_age_seconds": {
+        "p50": 0.2700000000000031,
+        "p95": 0.27000000000001023,
+        "max": 0.27000000000001023
+      },
+      "evaluation_sha256": "515c3a521a916e095ef2e8a6664b17434077263f762d6f3dceedc62f317c5744"
+    },
+    {
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\original-forward-cadence-v1\\fresh08",
+      "run_sha256": "8f61de2418bb9d6a41242fb5ac0860c5999a2f19f2a78e0130ff2dc1f9ae1729",
+      "prediction_sha256": "0dad06d444d30519ccf06f12bffef4926e9fbf8be1617d5b7b495600dd29e7c6",
+      "control_run_sha256": "0e1c8192f6087a8fda29cad979573e15ec56b26d19d2851a499beec44f80b13f",
+      "metrics": {
+        "correct_line_coverage": 0.7644225026965366,
+        "accuracy_when_predicting": 0.9043644479789126,
+        "unacquired_lines": 5,
+        "nonsung_prediction_rate": 0.5222035805508027,
+        "sung_abstention_rate": 0.15474065305764764,
+        "real_time_factor": 0.06689244486237418,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.0157837499937159,
+          "p95": 0.01823270000750199,
+          "max": 0.030666599996038713
+        }
+      },
+      "passes_gate": false,
+      "startup_roundtrip_seconds": 0.8499670999881346,
+      "latest_acoustic_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.3743083900226907
+      },
+      "evaluation_sha256": "bdd2f0bbcbc38e10a1d63a1dab61d1201dde94c4538a5fbae2492c8f4fd6040f"
+    },
+    {
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\original-forward-cadence-v1\\new01",
+      "run_sha256": "575fc098d782b21455db0fe4f3e63415f0a5e7381561e735b34a1b3fbba05054",
+      "prediction_sha256": "a1c0a150ec8aabbec2d05898f5561cdec6b3132346a2bda85c3995e1b87a5178",
+      "control_run_sha256": "a889cd0574ce0e3c117bb516b077f25748ab4518e8e5a0ceca602be390b634c5",
+      "metrics": {
+        "correct_line_coverage": 0.7324817627907759,
+        "accuracy_when_predicting": 0.9130618798915341,
+        "unacquired_lines": 20,
+        "nonsung_prediction_rate": 0.6948796371706571,
+        "sung_abstention_rate": 0.19777423751631165,
+        "real_time_factor": 0.0659388990249781,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.015630500012775883,
+          "p95": 0.01812820001214277,
+          "max": 0.035964399998192675
+        }
+      },
+      "passes_gate": false,
+      "startup_roundtrip_seconds": 0.8842361999995774,
+      "latest_acoustic_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.3162585034013716
+      },
+      "evaluation_sha256": "fd23fe6ca9058f38f3c10e0e220fb7199d1ee9d32e0af9d670e8baa406c72bdf"
+    }
+  ],
+  "decision": "rejected for serving; causal quality gate failed"
+}
