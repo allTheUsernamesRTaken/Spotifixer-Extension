@@ -1,0 +1,1199 @@
+{
+  "created_utc": "2026-10-16T16:41:14.382861+00:00",
+  "plan_commit": "dc2926a",
+  "plan_sha256": "846ca7bfa880a2ccf8b66ecdc8e1e29cd55adc40600aaf8302ad8bcef0598a1c",
+  "frozen_predictions_sha256": "dea8f5fdc16f3679316cb5af3e8926d682612f1a2712e10928d636512e68d9aa",
+  "experiment_sha256": "802d4693ea499db0f30670b532b379ceaf583f447348e8fe8f034bd2619ad415",
+  "songs": [
+    {
+      "id": "mj1339386",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj1339386",
+      "run_sha256": "3546db88f34f47645efb195fad1e564e96500d707bef72af63607f099ac6cdea",
+      "prediction_sha256": "9c4eba3582cb912cf6a2b5fd22f813bb17939fe322179dea5514d7333265d926",
+      "metrics": {
+        "correct_line_coverage": 0.010691437245543878,
+        "accuracy_when_predicting": 0.06324193247584135,
+        "unacquired_lines": 45,
+        "sung_abstention_rate": 0.8309438559672723,
+        "nonsung_prediction_rate": 0.08714717502762404,
+        "real_time_factor": 0.10616826092381579,
+        "end_to_end_seconds": {
+          "count": 263,
+          "p50": 0.10147460002917796,
+          "p95": 0.15550459999940358,
+          "max": 0.6389370999822859
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 5.083298199984711,
+      "evaluation_sha256": "6899f5a1b273830b0ac85195fb920fb34197865a7e26ca9b8b4e4099fa5d5df6",
+      "negative_log_line_mass": 26.952058580892576
+    },
+    {
+      "id": "mj1339386",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj1339386",
+      "run_sha256": "cafc5957ce5f34a471a66980ce91b95e95b814c68ecdf803db85dfdc6f069327",
+      "prediction_sha256": "6386281078165e498dbbd555e6ab36fcbeb3eaf0e0a2f53ce99511f4910539f4",
+      "metrics": {
+        "correct_line_coverage": 0.0382028860199095,
+        "accuracy_when_predicting": 0.0422800447443903,
+        "unacquired_lines": 43,
+        "sung_abstention_rate": 0.09643222350235924,
+        "nonsung_prediction_rate": 0.9087470581012516,
+        "real_time_factor": 0.10817902852671883,
+        "end_to_end_seconds": {
+          "count": 263,
+          "p50": 0.10201820003567263,
+          "p95": 0.15528750003431924,
+          "max": 0.6424233999860007
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 5.083298199984711,
+      "evaluation_sha256": "c4c08cb1241c146ccde82876658322897b11bcc3de8090e55c529734bf4c4f04",
+      "negative_log_line_mass": 25.798534637583156
+    },
+    {
+      "id": "mj1339386",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj1339386",
+      "run_sha256": "3a111ff41aaaf1491b06a5834c37ccc88351ff3c3e19807c4e07ac519f048932",
+      "prediction_sha256": "c6050c9c3d13f821bdca5f2ffe8804d12b242127f2f9815be7a70aa060fe8bb9",
+      "metrics": {
+        "correct_line_coverage": 0.012474661440372434,
+        "accuracy_when_predicting": 0.05132890699626694,
+        "unacquired_lines": 45,
+        "sung_abstention_rate": 0.7569661586349442,
+        "nonsung_prediction_rate": 0.253451311868989,
+        "real_time_factor": 0.9278005825124062,
+        "end_to_end_seconds": {
+          "count": 263,
+          "p50": 0.9265688999730628,
+          "p95": 0.9892344000982121,
+          "max": 1.6211999999901536
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 2.79815580000286,
+      "evaluation_sha256": "ddf2ed2c23cb042da93f973d757861ec9d8fc7d206bafcc09bd33c2060791710",
+      "negative_log_line_mass": 24.896911463060903
+    },
+    {
+      "id": "mj1339386",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj1339386",
+      "run_sha256": "25096ec08c62a11dfc9bab39274443bd34bc3c470c292d052ea34b6e181f66b4",
+      "prediction_sha256": "c2a57a53765464ba84595c6eae35f13292067d5d1cec6d7569e6ee9da0b1ab56",
+      "metrics": {
+        "correct_line_coverage": 0.024464840518781134,
+        "accuracy_when_predicting": 0.028387482349528495,
+        "unacquired_lines": 45,
+        "sung_abstention_rate": 0.13818209668785617,
+        "nonsung_prediction_rate": 0.8590566634979221,
+        "real_time_factor": 0.929360874575858,
+        "end_to_end_seconds": {
+          "count": 263,
+          "p50": 0.9276567000197247,
+          "p95": 0.9882644999888726,
+          "max": 1.6250069000194571
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 2.79815580000286,
+      "evaluation_sha256": "e1371e0a9c6a696f6c3e2564c4d74a55aecc95ddebd41f037824b84893db5e8f",
+      "negative_log_line_mass": 26.42893876090934
+    },
+    {
+      "id": "mj77931",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj77931",
+      "run_sha256": "39af64d65c6570f56e7ec1f77ecae5550a6a0af179d70ce97991dbbf334c72fd",
+      "prediction_sha256": "dc7596366e461d769c80ddb29e9fbaa95578ea8eed0e0e262bc0140f09b64ee4",
+      "metrics": {
+        "correct_line_coverage": 0.031302420108350756,
+        "accuracy_when_predicting": 0.05532911668157725,
+        "unacquired_lines": 13,
+        "sung_abstention_rate": 0.4342504998137191,
+        "nonsung_prediction_rate": 0.7964374452018773,
+        "real_time_factor": 0.09073975234060182,
+        "end_to_end_seconds": {
+          "count": 307,
+          "p50": 0.0902285999909509,
+          "p95": 0.10151150001911446,
+          "max": 0.13864319995627739
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.861465899972245,
+      "evaluation_sha256": "100622feab2da5f1864012fcc61d2b894bc09f0074f1eaa9868169e30c71f363",
+      "negative_log_line_mass": 16.687129638956243
+    },
+    {
+      "id": "mj77931",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj77931",
+      "run_sha256": "c3cd22f69f3b936d3c50afa143f4dfafbc7bbd62b5649088cfbf241145f4078e",
+      "prediction_sha256": "5cfa1ec1c7940e5850642cb970ce6ef5ebf6ccc3f6a15443fb50d222afbcf775",
+      "metrics": {
+        "correct_line_coverage": 0.028642426722569152,
+        "accuracy_when_predicting": 0.03112314158196243,
+        "unacquired_lines": 12,
+        "sung_abstention_rate": 0.07970644135844532,
+        "nonsung_prediction_rate": 0.9717591905153942,
+        "real_time_factor": 0.09345191013167362,
+        "end_to_end_seconds": {
+          "count": 307,
+          "p50": 0.0937139000161551,
+          "p95": 0.10702679998939857,
+          "max": 0.14297729995450936
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.861465899972245,
+      "evaluation_sha256": "9088956f3333b87855ae088e2bd24548b937df93e32acbddfbffd71555f3036d",
+      "negative_log_line_mass": 25.98670656896728
+    },
+    {
+      "id": "mj77931",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj77931",
+      "run_sha256": "9186ff7de678bfc38c081cd443f8b98607f29cdb867fb309bf17c418259808c1",
+      "prediction_sha256": "9467d3808e4a13ecb52ab2196f5a77c200f294a48e95e73c948600423716450d",
+      "metrics": {
+        "correct_line_coverage": 0.028970443176558124,
+        "accuracy_when_predicting": 0.09512945017476307,
+        "unacquired_lines": 14,
+        "sung_abstention_rate": 0.6954629389391374,
+        "nonsung_prediction_rate": 0.09886773329249632,
+        "real_time_factor": 1.2645291249049047,
+        "end_to_end_seconds": {
+          "count": 307,
+          "p50": 108.0721764001355,
+          "p95": 223.31749899999704,
+          "max": 225.89329450001242
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 2.4026818999846,
+      "evaluation_sha256": "5071d4db0b7b3056e93e79fde8aabe7463d0f73a02d53374ced5a1201553c62d",
+      "negative_log_line_mass": 15.825021848863694
+    },
+    {
+      "id": "mj77931",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj77931",
+      "run_sha256": "78c90029fb83cd34caf304019576ca3ff0fd76c4907308bf02af17b32e27ff20",
+      "prediction_sha256": "5340d6938cb0479a3b4a05380fece71c0210351a3b86ddca1799cd3a39a4e781",
+      "metrics": {
+        "correct_line_coverage": 0.20243622762414562,
+        "accuracy_when_predicting": 0.209906226158996,
+        "unacquired_lines": 13,
+        "sung_abstention_rate": 0.03558731282793001,
+        "nonsung_prediction_rate": 0.9540032838329849,
+        "real_time_factor": 1.26621350889201,
+        "end_to_end_seconds": {
+          "count": 307,
+          "p50": 108.14413680005237,
+          "p95": 223.2537007999781,
+          "max": 225.8709397999919
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 2.4026818999846,
+      "evaluation_sha256": "a7b13dbcfda78c8b2df07a0fd58c3f634ee07d6144e7797fe366dc6d008d365b",
+      "negative_log_line_mass": 21.711518557428878
+    },
+    {
+      "id": "mj1281248",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj1281248",
+      "run_sha256": "00a1619ceda747b02e19d764933db75daf0ceb46138c27f78f0045fa2efd76f6",
+      "prediction_sha256": "7f4ce27c4afdd315ec9dd3f1852ecdc4816319f7c44c245e73aed96762988218",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": 0.0,
+        "unacquired_lines": 37,
+        "sung_abstention_rate": 0.7665064642159591,
+        "nonsung_prediction_rate": 0.16938635984881303,
+        "real_time_factor": 0.0636448915673209,
+        "end_to_end_seconds": {
+          "count": 196,
+          "p50": 0.07460705000266898,
+          "p95": 0.0782640999823343,
+          "max": 0.0842123000184074
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276644147,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.1943925999803469,
+      "evaluation_sha256": "ae49d5e09218940c4a77c88fb39e89c722d776f162f14fde50584616ef22e2f1",
+      "negative_log_line_mass": 21.94114673226107
+    },
+    {
+      "id": "mj1281248",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj1281248",
+      "run_sha256": "fadbbd6ab04d3159b08750f1fb923fdb134458bfff624a427a3acbeaa16dd155",
+      "prediction_sha256": "c4a80495b57969034db255ae067a8a84cd8af342e9131508492366dfcd64e2f2",
+      "metrics": {
+        "correct_line_coverage": 0.03742613263296145,
+        "accuracy_when_predicting": 0.04264901262915984,
+        "unacquired_lines": 36,
+        "sung_abstention_rate": 0.12246192055164776,
+        "nonsung_prediction_rate": 0.9343565947601672,
+        "real_time_factor": 0.06122116863841287,
+        "end_to_end_seconds": {
+          "count": 196,
+          "p50": 0.0716338999918662,
+          "p95": 0.07532900001388043,
+          "max": 0.0817428000154905
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276644147,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.1943925999803469,
+      "evaluation_sha256": "f1b7efc0aabb2ecc24bbb62e12e1bc543246b2f7f5fe926ef527f339ee315407",
+      "negative_log_line_mass": 26.596898854859653
+    },
+    {
+      "id": "mj1281248",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj1281248",
+      "run_sha256": "e36601ee51eac429a65fa54d1d35aec9a342d33555777d5418d25872ab6ac614",
+      "prediction_sha256": "9c1dfe5ccd69b100ca3779fad6f80fc6b98af6a6ecaa833c5b88f421ee0667ec",
+      "metrics": {
+        "correct_line_coverage": 0.010949238345577227,
+        "accuracy_when_predicting": 0.03636192510676501,
+        "unacquired_lines": 36,
+        "sung_abstention_rate": 0.698881775004257,
+        "nonsung_prediction_rate": 0.3593050062927644,
+        "real_time_factor": 0.17355327992494338,
+        "end_to_end_seconds": {
+          "count": 196,
+          "p50": 0.1751368000113871,
+          "p95": 0.17938680000952445,
+          "max": 0.18061400001170114
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276644147,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.6611741000087932,
+      "evaluation_sha256": "fb76964da23e7df83f0461a649e53a01c6fc5690b3aaf05eb29b356e4e4d6f08",
+      "negative_log_line_mass": 22.170643764809657
+    },
+    {
+      "id": "mj1281248",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj1281248",
+      "run_sha256": "237d4c1860f7adbc7f656fbd9da56f6bdcc5c52b5044a3016f6b7c5086867c46",
+      "prediction_sha256": "773410af849aa216595275d7584888eae8c9914ca332243020b028b64db72054",
+      "metrics": {
+        "correct_line_coverage": 0.048356572554238426,
+        "accuracy_when_predicting": 0.05078517614232466,
+        "unacquired_lines": 36,
+        "sung_abstention_rate": 0.047821111839409985,
+        "nonsung_prediction_rate": 0.9155031054135087,
+        "real_time_factor": 0.17116136520347586,
+        "end_to_end_seconds": {
+          "count": 196,
+          "p50": 0.17196224998042453,
+          "p95": 0.17587999999523163,
+          "max": 0.1795779000094626
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276644147,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.6611741000087932,
+      "evaluation_sha256": "f5df30d62740bf9ad0616805825040bf52f8240b76f9e42ef790d0b74256ab1c",
+      "negative_log_line_mass": 25.807662088708458
+    },
+    {
+      "id": "mj1031839",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj1031839",
+      "run_sha256": "96f91da51b33221495992ff3352672d583c8f91cd68576db32e07381cc8ebb92",
+      "prediction_sha256": "182dca24296fd999f18d15c760247d3cec87a87b2d7b588b56df28ff57541cad",
+      "metrics": {
+        "correct_line_coverage": 0.019834973024436677,
+        "accuracy_when_predicting": 0.08774924547212902,
+        "unacquired_lines": 54,
+        "sung_abstention_rate": 0.7739584777314504,
+        "nonsung_prediction_rate": 0.5470633548462329,
+        "real_time_factor": 0.10542471281951496,
+        "end_to_end_seconds": {
+          "count": 271,
+          "p50": 0.10276619999785908,
+          "p95": 0.14992999995592982,
+          "max": 0.18722099997103214
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.3766600000089966,
+      "evaluation_sha256": "ce5ed0478e0c43fe5e58fa935d8091eb39edf317b1ccdb97c7f6fa08e3452ef8",
+      "negative_log_line_mass": 25.356084148486058
+    },
+    {
+      "id": "mj1031839",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj1031839",
+      "run_sha256": "d64cd6852a6397596d8082240726935ddf920bd001d97b84906137f77e19f72b",
+      "prediction_sha256": "37356d2d318a8bf7ab4284b360434eb5f35077804641746b895206b35cff0f8b",
+      "metrics": {
+        "correct_line_coverage": 0.022128829472385564,
+        "accuracy_when_predicting": 0.02547152004651785,
+        "unacquired_lines": 54,
+        "sung_abstention_rate": 0.13123247328889823,
+        "nonsung_prediction_rate": 0.9601842761956086,
+        "real_time_factor": 0.1020332962101758,
+        "end_to_end_seconds": {
+          "count": 271,
+          "p50": 0.09919069998431951,
+          "p95": 0.14680029996088706,
+          "max": 0.15611459998763166
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.3766600000089966,
+      "evaluation_sha256": "ea56cee726992ca3c8e3f863fc99e9e90d62f672a31eb501e06c517d60ee86c7",
+      "negative_log_line_mass": 26.747305225619556
+    },
+    {
+      "id": "mj1031839",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj1031839",
+      "run_sha256": "c08352334b063ab2f990dcdc07fa47b8f720ce00baddda995a2c3732c658feda",
+      "prediction_sha256": "9f3c818090c2d88239a64c50d13001965e72b6c01ac1a2d3673f5b9712c40f83",
+      "metrics": {
+        "correct_line_coverage": 0.036527775309746977,
+        "accuracy_when_predicting": 0.12530483959652514,
+        "unacquired_lines": 53,
+        "sung_abstention_rate": 0.7084887109918145,
+        "nonsung_prediction_rate": 0.5659435395603689,
+        "real_time_factor": 0.25559503864996336,
+        "end_to_end_seconds": {
+          "count": 271,
+          "p50": 0.20859729999210685,
+          "p95": 0.7308915000467096,
+          "max": 0.9037456999640199
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.7818840999971144,
+      "evaluation_sha256": "1b97698bb1022ac0747501780d096adbd91ba60aeda878a365b1de3052297bcb",
+      "negative_log_line_mass": 22.97431207374638
+    },
+    {
+      "id": "mj1031839",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj1031839",
+      "run_sha256": "9d607bb06f8485b435c9dc7e5fb9e132bd46727b76efd220c38b35e2f7b161ec",
+      "prediction_sha256": "c1db6cca2cf40feb1143b2bbe4dbaa29908cc9d3325b2489c65e1fabddb2608d",
+      "metrics": {
+        "correct_line_coverage": 0.003537580662119876,
+        "accuracy_when_predicting": 0.003815144965655377,
+        "unacquired_lines": 55,
+        "sung_abstention_rate": 0.07275327832472558,
+        "nonsung_prediction_rate": 0.9008927441510132,
+        "real_time_factor": 0.25068393604221045,
+        "end_to_end_seconds": {
+          "count": 271,
+          "p50": 0.2034064000181388,
+          "p95": 0.7225456000014674,
+          "max": 0.8894427999321124
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.7818840999971144,
+      "evaluation_sha256": "8517d809bcc2f5445e91ee002712fc5475de73e0ed5f81c5be5381d9d62dbc1d",
+      "negative_log_line_mass": 27.319167889408593
+    },
+    {
+      "id": "mj382152",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj382152",
+      "run_sha256": "9e52fed2cec2572256d9ce4278f2a08096fec4da899f8259f58911c826c53ace",
+      "prediction_sha256": "a53dcdcf4d5452e2b61479f91283d6898e3894f881615260be0bfdf281b3bad6",
+      "metrics": {
+        "correct_line_coverage": 0.002609051716570937,
+        "accuracy_when_predicting": 0.009257746897546392,
+        "unacquired_lines": 63,
+        "sung_abstention_rate": 0.7181763829315292,
+        "nonsung_prediction_rate": 0.17915472745404415,
+        "real_time_factor": 0.16807345282593236,
+        "end_to_end_seconds": {
+          "count": 283,
+          "p50": 0.1700276999908965,
+          "p95": 0.2534992999571841,
+          "max": 0.2728490000299644
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.7600964000157546,
+      "evaluation_sha256": "ae3c2ab50d1641f20a2237a7a349a7334062c1583515a4d343f537502a7cc7b6",
+      "negative_log_line_mass": 23.596030970889274
+    },
+    {
+      "id": "mj382152",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj382152",
+      "run_sha256": "e6ad0d9102df45173340f225441d5cc4531aa75d23685fc3784e831f632fd6dc",
+      "prediction_sha256": "ebb54c0daa4ab596dcf3067e61a69c036b0c0aed10578534970ed808009504bd",
+      "metrics": {
+        "correct_line_coverage": 0.003574265289912387,
+        "accuracy_when_predicting": 0.00401563809049062,
+        "unacquired_lines": 62,
+        "sung_abstention_rate": 0.10991349086548462,
+        "nonsung_prediction_rate": 0.9428468151345295,
+        "real_time_factor": 0.16246067194722266,
+        "end_to_end_seconds": {
+          "count": 283,
+          "p50": 0.16459790003136732,
+          "p95": 0.24716380002791993,
+          "max": 0.26481299998704344
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.7600964000157546,
+      "evaluation_sha256": "10ddedb5f02bc7fa23f82d66158e1067825c5db965411f76fc2526bf4e127d17",
+      "negative_log_line_mass": 27.415505832487717
+    },
+    {
+      "id": "mj382152",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj382152",
+      "run_sha256": "2a56a82b527ee2e296a1042caa8baf9ee0e69454e0efa8dbde9f46d544acab65",
+      "prediction_sha256": "25138467a813cedf2b181465685b5830ba61d4bb8467ef42d4ef32cfb73648fd",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": 0.0,
+        "unacquired_lines": 63,
+        "sung_abstention_rate": 0.8467419451059945,
+        "nonsung_prediction_rate": 0.058828554232952766,
+        "real_time_factor": 0.2859456846735244,
+        "end_to_end_seconds": {
+          "count": 283,
+          "p50": 0.2859846999926958,
+          "p95": 0.30441159999463707,
+          "max": 0.31422420003218576
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 2.347738100012066,
+      "evaluation_sha256": "00f6844a265b3a423003f20a2074526fecc29910b17806b729ddfd6cc99e7230",
+      "negative_log_line_mass": 27.588203611147538
+    },
+    {
+      "id": "mj382152",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj382152",
+      "run_sha256": "aec4142e04a585c5dd506336943c679a0748d9c77ae4d252900f2df5960c29b6",
+      "prediction_sha256": "6c512afc08011fb3726e65b092e04d13c94c681673f8b8cdc0f445520a0eb7cb",
+      "metrics": {
+        "correct_line_coverage": 0.003574265289912387,
+        "accuracy_when_predicting": 0.003863123951679089,
+        "unacquired_lines": 62,
+        "sung_abstention_rate": 0.07477333509869663,
+        "nonsung_prediction_rate": 0.8871971084885836,
+        "real_time_factor": 0.2806904535826806,
+        "end_to_end_seconds": {
+          "count": 283,
+          "p50": 0.27976399997714907,
+          "p95": 0.2944553999695927,
+          "max": 0.30703129997709766
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 2.347738100012066,
+      "evaluation_sha256": "a3c44cefd28d0446ba5b311a171744c475697de09f4fef7e7ea6d29f82e91ee4",
+      "negative_log_line_mass": 27.521065138337267
+    },
+    {
+      "id": "mj1179374",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj1179374",
+      "run_sha256": "d0ee730a0ac893c1439b7298f406876be03c755989be55efd9164b922feac481",
+      "prediction_sha256": "2ed50f04add045dc3f748444789a24d871125bd6800ec251466f061165177e25",
+      "metrics": {
+        "correct_line_coverage": 0.11715803746563784,
+        "accuracy_when_predicting": 0.1676173018744724,
+        "unacquired_lines": 17,
+        "sung_abstention_rate": 0.3010385195594141,
+        "nonsung_prediction_rate": 0.6724630391758089,
+        "real_time_factor": 0.13543555798942034,
+        "end_to_end_seconds": {
+          "count": 279,
+          "p50": 0.12433760002022609,
+          "p95": 0.1740634999878239,
+          "max": 0.17802280001342297
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.8133632999961264,
+      "evaluation_sha256": "ce43b13b357638ce32e7c3e0aaf7bf4d3c83600e24a504743c99ffd09aaee2a6",
+      "negative_log_line_mass": 22.113833348790198
+    },
+    {
+      "id": "mj1179374",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj1179374",
+      "run_sha256": "a6dea12ddd586094c7c6064eb7d3e14635f066696645b361955d97503541d743",
+      "prediction_sha256": "e535d93b6252e896f03aa96074b37e353a8c0f20349b95ca85751f2081b2b750",
+      "metrics": {
+        "correct_line_coverage": 0.025441664462824427,
+        "accuracy_when_predicting": 0.0266072163257072,
+        "unacquired_lines": 19,
+        "sung_abstention_rate": 0.04380585509641036,
+        "nonsung_prediction_rate": 0.9674040474223823,
+        "real_time_factor": 0.1321261651715543,
+        "end_to_end_seconds": {
+          "count": 279,
+          "p50": 0.1196786000218708,
+          "p95": 0.17013929999666288,
+          "max": 0.18018500003381632
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 1.8133632999961264,
+      "evaluation_sha256": "314b1944a14920e36897cf028b563c0ca57600c750e1ca16a9c7c8cfe4ee67bf",
+      "negative_log_line_mass": 26.647204168495048
+    },
+    {
+      "id": "mj1179374",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj1179374",
+      "run_sha256": "2824ab22985267b56b37a75a4ff17c13fa5454a85dbadc5ce6ff60b55c2683e5",
+      "prediction_sha256": "e0bece04fb999cb54357b6eb340199d61c1d4011f8aba8d93d892e186b4c2be4",
+      "metrics": {
+        "correct_line_coverage": 0.06670013829213937,
+        "accuracy_when_predicting": 0.2705718295414447,
+        "unacquired_lines": 18,
+        "sung_abstention_rate": 0.7534845426991408,
+        "nonsung_prediction_rate": 0.28105627938244526,
+        "real_time_factor": 0.2805882190296483,
+        "end_to_end_seconds": {
+          "count": 279,
+          "p50": 0.2830122000013944,
+          "p95": 0.2961662999878172,
+          "max": 0.3020508000336122
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 2.430654900002992,
+      "evaluation_sha256": "09721aa612038f4f5be2d6462d80df50fe1f348210c0ba7c1bd39c81aa25851a",
+      "negative_log_line_mass": 22.818401516158904
+    },
+    {
+      "id": "mj1179374",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj1179374",
+      "run_sha256": "327c3d38a12e22020d585ad22da1d985557554e19d7df8f7aace20ce8c0c2131",
+      "prediction_sha256": "257ae09225d0686e6101249253f15c36aa45e8477f8ecef3883c7adbcfe1a771",
+      "metrics": {
+        "correct_line_coverage": 0.04127734104688369,
+        "accuracy_when_predicting": 0.04269305240280724,
+        "unacquired_lines": 17,
+        "sung_abstention_rate": 0.033160228099091596,
+        "nonsung_prediction_rate": 0.9665306082473031,
+        "real_time_factor": 0.2770856068215853,
+        "end_to_end_seconds": {
+          "count": 279,
+          "p50": 0.27846329999738373,
+          "p95": 0.28833940002368763,
+          "max": 0.30311369997798465
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571431397
+      },
+      "startup_roundtrip_seconds": 2.430654900002992,
+      "evaluation_sha256": "1f90f593e67244bb6bab95c87f9bd5c9ba0ddaf7af508e4331a66279c44868fc",
+      "negative_log_line_mass": 26.356323229649316
+    },
+    {
+      "id": "mj31431",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj31431",
+      "run_sha256": "d68da9e43ca053dc13dc1981f2be3c2569fc7de7aaca6a872547ec4e52bb9360",
+      "prediction_sha256": "1bebbd6a9c2d69accad84127eaf93145cc232450591e016d21e9061dc56aafaa",
+      "metrics": {
+        "correct_line_coverage": 0.03963493952375568,
+        "accuracy_when_predicting": 0.17941220071029665,
+        "unacquired_lines": 20,
+        "sung_abstention_rate": 0.7790844805044466,
+        "nonsung_prediction_rate": 0.2386158099619789,
+        "real_time_factor": 0.10935044968548036,
+        "end_to_end_seconds": {
+          "count": 199,
+          "p50": 0.1009658999973908,
+          "p95": 0.15240980000817217,
+          "max": 0.2783178999670781
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276644147,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.951516899978742,
+      "evaluation_sha256": "8d8882dc0d401bfa5586e3e5c52bf6640caae659e46e6da26641ce7677768fdb",
+      "negative_log_line_mass": 24.985988058308017
+    },
+    {
+      "id": "mj31431",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj31431",
+      "run_sha256": "e6e4cadec130a1154a63f331681845e0cd5c8c2ced745a03106d105a76b736b5",
+      "prediction_sha256": "1d53785207352e6b0146f311e0bd8803bbb9f1661f060f3a3961d424dad22553",
+      "metrics": {
+        "correct_line_coverage": 0.03848567350270132,
+        "accuracy_when_predicting": 0.040058673358456226,
+        "unacquired_lines": 21,
+        "sung_abstention_rate": 0.03926739764143604,
+        "nonsung_prediction_rate": 0.9409053272029948,
+        "real_time_factor": 0.11301780550361856,
+        "end_to_end_seconds": {
+          "count": 199,
+          "p50": 0.1040917000209447,
+          "p95": 0.16166180002619512,
+          "max": 0.25731619997532107
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276644147,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.951516899978742,
+      "evaluation_sha256": "6521ecb761dd4b7b7df04228607580417dce8681f2b293edbe3bc6cea29a20c9",
+      "negative_log_line_mass": 26.462927728914664
+    },
+    {
+      "id": "mj31431",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj31431",
+      "run_sha256": "9f9f26957d344390c0f3e758e6cb50ee96431c040e24fd482813dd8535f998ce",
+      "prediction_sha256": "24d2d61106c3a192ebb4ac9d8881da3534bf542eb304447744eaec2b26197e61",
+      "metrics": {
+        "correct_line_coverage": 0.10048938772452776,
+        "accuracy_when_predicting": 0.3203807055661614,
+        "unacquired_lines": 18,
+        "sung_abstention_rate": 0.6863438216513452,
+        "nonsung_prediction_rate": 0.4956972735640648,
+        "real_time_factor": 0.3008486141353068,
+        "end_to_end_seconds": {
+          "count": 199,
+          "p50": 0.2819287999882363,
+          "p95": 0.360912600037409,
+          "max": 1.0092223999963608
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276644147,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 3.115403100004187,
+      "evaluation_sha256": "91a9a5bdd48bac3b37f60aca4034bd37597f24df3586e2819b17bdb049631f23",
+      "negative_log_line_mass": 4.938388962681481
+    },
+    {
+      "id": "mj31431",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj31431",
+      "run_sha256": "e8501a26b89034c020263c81defc3ced34533e21b4fcaf79e31121de33745ad2",
+      "prediction_sha256": "b92e41901ad98af6b426627fec067bb21550977d4accc3c1c7c30132e6f7e2a7",
+      "metrics": {
+        "correct_line_coverage": 0.10492102847263954,
+        "accuracy_when_predicting": 0.11094906813263977,
+        "unacquired_lines": 20,
+        "sung_abstention_rate": 0.05433159341900648,
+        "nonsung_prediction_rate": 0.9235586038303571,
+        "real_time_factor": 0.30306963046745555,
+        "end_to_end_seconds": {
+          "count": 199,
+          "p50": 0.2863221000006888,
+          "p95": 0.3595357000012882,
+          "max": 0.8868023999966681
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276644147,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 3.115403100004187,
+      "evaluation_sha256": "9eb4a366f8b91bea5eaeacf22be5af2d98f93d4378844370fbeeb3ca5f6a445b",
+      "negative_log_line_mass": 24.3260203175334
+    },
+    {
+      "id": "mj1157596",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj1157596",
+      "run_sha256": "bfb22b4a506f8225d3747c48d5ff73a40dabf7b961cc756ebf9a80ad31ad3471",
+      "prediction_sha256": "c11db5414d3abf7e1802127418dc7ffcda29ec06adb668b6e9e663c546877c1a",
+      "metrics": {
+        "correct_line_coverage": 0.01820029093928004,
+        "accuracy_when_predicting": 0.0531782229299583,
+        "unacquired_lines": 51,
+        "sung_abstention_rate": 0.6577491699327397,
+        "nonsung_prediction_rate": 0.3415744886755525,
+        "real_time_factor": 0.17322696227839937,
+        "end_to_end_seconds": {
+          "count": 191,
+          "p50": 0.15657680001459084,
+          "p95": 0.21628829999826849,
+          "max": 1.1316372999863233
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276643437,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 2.2736100000038277,
+      "evaluation_sha256": "420c81d78514a0c117d8109db490ee9ddf94082a92e0ded2acde067c7c30317b",
+      "negative_log_line_mass": 25.126322635105172
+    },
+    {
+      "id": "mj1157596",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj1157596",
+      "run_sha256": "50176bf03669461299363f3871603901763efea0c212a9cf0cef3034ac6ee2c6",
+      "prediction_sha256": "8536e8e881dec3de16ebf68968c2f5bac2748558aa8cb022de230baac7834f9d",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": 0.0,
+        "unacquired_lines": 52,
+        "sung_abstention_rate": 0.0,
+        "nonsung_prediction_rate": 0.9614494467345094,
+        "real_time_factor": 0.16787472107981613,
+        "end_to_end_seconds": {
+          "count": 191,
+          "p50": 0.15287329998682253,
+          "p95": 0.21170870002242737,
+          "max": 1.142762400006177
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276643437,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 2.2736100000038277,
+      "evaluation_sha256": "261abaa93c6cb4e62871f6055d5cd9d31e499e2a491cce6a64ac787b8399a09f",
+      "negative_log_line_mass": 27.46107036165197
+    },
+    {
+      "id": "mj1157596",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj1157596",
+      "run_sha256": "4362221e07203a875448d04c33a29b79567f348c2e702f2c4e572ca995145e5a",
+      "prediction_sha256": "681cd89a041df64170df364840d69161175666c83c0feb20cb732f1d14a21807",
+      "metrics": {
+        "correct_line_coverage": 0.0030871250444464426,
+        "accuracy_when_predicting": 0.005196021862815079,
+        "unacquired_lines": 52,
+        "sung_abstention_rate": 0.40586757986158417,
+        "nonsung_prediction_rate": 0.45222846890496016,
+        "real_time_factor": 0.3478552716802188,
+        "end_to_end_seconds": {
+          "count": 191,
+          "p50": 0.3459447000059299,
+          "p95": 0.36820900000748225,
+          "max": 0.41443610002170317
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276643437,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 3.0135788999905344,
+      "evaluation_sha256": "30f9effbbcafe663c7252fc91597e1359b4ab6db561b22efdb1bc029b2d55a0c",
+      "negative_log_line_mass": 24.703939276606057
+    },
+    {
+      "id": "mj1157596",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj1157596",
+      "run_sha256": "21c59ed5cf6e6d1414e44b708a8e46651142f9f2d49ad9518fbb36483bb4493e",
+      "prediction_sha256": "6c29f467edb03a95d237d081fe6e504e59b238166ae6b8666273e1cf33a3dd8e",
+      "metrics": {
+        "correct_line_coverage": 0.050256199976671946,
+        "accuracy_when_predicting": 0.052810446816760025,
+        "unacquired_lines": 50,
+        "sung_abstention_rate": 0.048366317538473425,
+        "nonsung_prediction_rate": 0.9036388754092244,
+        "real_time_factor": 0.336265372456709,
+        "end_to_end_seconds": {
+          "count": 191,
+          "p50": 0.33735549997072667,
+          "p95": 0.3569156000157818,
+          "max": 0.38292219999129884
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276643437,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 3.0135788999905344,
+      "evaluation_sha256": "f0bad3cd4524842cdc4f4107a0dc3b7897e154651a11ab2a9bec5c1f5567578c",
+      "negative_log_line_mass": 25.678117492120325
+    },
+    {
+      "id": "mj398190",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj398190",
+      "run_sha256": "daeda064888825ff42097e8bb67be74bc7c0b9c817d8e6a9cec8fe68bcefcb96",
+      "prediction_sha256": "9b9438122377f8e0e35b9bf9529e54c3a73915766a4805108c541ce4526b8b63",
+      "metrics": {
+        "correct_line_coverage": 0.051506181713543236,
+        "accuracy_when_predicting": 0.09598293886198836,
+        "unacquired_lines": 14,
+        "sung_abstention_rate": 0.46338190594890233,
+        "nonsung_prediction_rate": 0.5647419869592143,
+        "real_time_factor": 0.1355984336126631,
+        "end_to_end_seconds": {
+          "count": 244,
+          "p50": 0.12201554999046493,
+          "p95": 0.17070580000290647,
+          "max": 0.17733239999506623
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.2443083900226739,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.8947369999950752,
+      "evaluation_sha256": "8fefba696ceb50da88972cc7ffd2c74073f9f4441d0517a8c974672e16668d4c",
+      "negative_log_line_mass": 23.604718998363527
+    },
+    {
+      "id": "mj398190",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj398190",
+      "run_sha256": "00402e41c9863732bcc2db0e648d92019a3aa641d056c9c2ef69d7bfabfe85c6",
+      "prediction_sha256": "b326b83101473a25dddf551a4e7cee2f9c02056e08de4b8a8a51265c9b477e84",
+      "metrics": {
+        "correct_line_coverage": 0.050341690626590926,
+        "accuracy_when_predicting": 0.05208049913319518,
+        "unacquired_lines": 15,
+        "sung_abstention_rate": 0.0333869401319922,
+        "nonsung_prediction_rate": 0.9553616809017831,
+        "real_time_factor": 0.13362013890668104,
+        "end_to_end_seconds": {
+          "count": 244,
+          "p50": 0.12003294998430647,
+          "p95": 0.16757700001471676,
+          "max": 0.17515180000918917
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.2443083900226739,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.8947369999950752,
+      "evaluation_sha256": "2a232c97b559810626d7182e1247701e23195af2883b8ba04aa34a418affe0ac",
+      "negative_log_line_mass": 25.214465761983657
+    },
+    {
+      "id": "mj398190",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj398190",
+      "run_sha256": "ccfa993525c2907c0990a4cf6b1ce6a8b1040d4b535d4fade5d451ad0a072962",
+      "prediction_sha256": "f66ef01ae1400205a06d5ef17314c03c6a4585ef48cdbaa3bfaa70c6d4bc812d",
+      "metrics": {
+        "correct_line_coverage": 0.07986744936430604,
+        "accuracy_when_predicting": 0.14636507092708123,
+        "unacquired_lines": 14,
+        "sung_abstention_rate": 0.45432712286870813,
+        "nonsung_prediction_rate": 0.5580112607335269,
+        "real_time_factor": 0.32630270997983685,
+        "end_to_end_seconds": {
+          "count": 244,
+          "p50": 0.3258936999627622,
+          "p95": 0.34169880000990815,
+          "max": 0.352856299985433
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.2443083900226739,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 2.498682599980384,
+      "evaluation_sha256": "16a5e534b2820a2586f75f1889c21b0c675ac4c216cefc49b52c4c7b816c97e3",
+      "negative_log_line_mass": 20.06279071557535
+    },
+    {
+      "id": "mj398190",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj398190",
+      "run_sha256": "d06153fd37da30c63e81c252eda4c82d91344f7fafe00922870ea62e1a196d7f",
+      "prediction_sha256": "d704807a9e8609d63584f720e3eb02431f3144e9d3e65502ace609e5ba9f53d0",
+      "metrics": {
+        "correct_line_coverage": 0.06172129576384894,
+        "accuracy_when_predicting": 0.06252046724154108,
+        "unacquired_lines": 15,
+        "sung_abstention_rate": 0.01278255766395072,
+        "nonsung_prediction_rate": 0.9851458109471503,
+        "real_time_factor": 0.32354641118397803,
+        "end_to_end_seconds": {
+          "count": 244,
+          "p50": 0.323134949998348,
+          "p95": 0.33770810000714846,
+          "max": 0.35082770002190955
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.2443083900226739,
+        "p95": 0.24562358276642726,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 2.498682599980384,
+      "evaluation_sha256": "9a052f81784d805550a958a94da417854deb99db6a01eb27190d3b7e3af74aa3",
+      "negative_log_line_mass": 25.925598689375164
+    },
+    {
+      "id": "mj287501",
+      "variant": "raw_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_ctc\\mj287501",
+      "run_sha256": "18eac2f6c22d273bacf4e08f13c6683c729388cd806a195a66aee3a88e60cfa8",
+      "prediction_sha256": "b471dc76c9d67372e0de48d2d313a0977b80ff68a9dfcfcf9f63b8b425d3ac4e",
+      "metrics": {
+        "correct_line_coverage": 0.03391323497027086,
+        "accuracy_when_predicting": 0.08864011875418383,
+        "unacquired_lines": 38,
+        "sung_abstention_rate": 0.6174053527125929,
+        "nonsung_prediction_rate": 0.41786472982968864,
+        "real_time_factor": 0.15467367299709997,
+        "end_to_end_seconds": {
+          "count": 204,
+          "p50": 0.13928794999083038,
+          "p95": 0.18968619999941438,
+          "max": 0.19319069999619387
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276643934,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.7981570000119973,
+      "evaluation_sha256": "b5ce6bed638e38c2ce0ad90ea1675d16dde033a231ab701dba86204260527035",
+      "negative_log_line_mass": 25.851763734862786
+    },
+    {
+      "id": "mj287501",
+      "variant": "raw_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\raw_edge\\mj287501",
+      "run_sha256": "cab1bf1936e39fda9e41e392efaf707d36a7fcc37b8695f13e56a07fc1d7c46c",
+      "prediction_sha256": "3b30bd152ddfc710aebcaae49beca76c08c9745ba66076f225f2c727858727be",
+      "metrics": {
+        "correct_line_coverage": 0.0030830213609336216,
+        "accuracy_when_predicting": 0.0033840453422997662,
+        "unacquired_lines": 38,
+        "sung_abstention_rate": 0.08895388534054684,
+        "nonsung_prediction_rate": 0.9400298933964698,
+        "real_time_factor": 0.14899193367894434,
+        "end_to_end_seconds": {
+          "count": 204,
+          "p50": 0.13294070000119973,
+          "p95": 0.18252130001201294,
+          "max": 0.18785409998963587
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276643934,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 1.7981570000119973,
+      "evaluation_sha256": "e5d8bf7cc68d007291c613de6e1d966b33a14c5d8d6727414ea529b500d74465",
+      "negative_log_line_mass": 27.545834208018075
+    },
+    {
+      "id": "mj287501",
+      "variant": "vocals_ctc",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_ctc\\mj287501",
+      "run_sha256": "b4569a6e768e79e469c4dc0aae0d367112f399f72af3eeb7c384377026e26bdd",
+      "prediction_sha256": "0118b61a743b397e5d855e3b47afe6300e3e3b516f5866ef3a1a592e8af78d36",
+      "metrics": {
+        "correct_line_coverage": 0.03385409601391473,
+        "accuracy_when_predicting": 0.08016464970862718,
+        "unacquired_lines": 37,
+        "sung_abstention_rate": 0.5776929589667825,
+        "nonsung_prediction_rate": 0.4556415073416808,
+        "real_time_factor": 0.3467671327815267,
+        "end_to_end_seconds": {
+          "count": 204,
+          "p50": 0.34800450001785066,
+          "p95": 0.367184200003976,
+          "max": 0.4078448000072967
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276643934,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 2.448611700005131,
+      "evaluation_sha256": "ea0fa82e0015c06bede325e28d2f1d9c196d6fdb88d4b2ca51ccde560ba21319",
+      "negative_log_line_mass": 25.47404384172487
+    },
+    {
+      "id": "mj287501",
+      "variant": "vocals_edge",
+      "output": "experiments\\online-nus\\results\\sofa-head-validation-v1\\vocals_edge\\mj287501",
+      "run_sha256": "8897123f7e308a494411f4a99135cdb9cd4c16098b8ef5715ba5f052c63a8db5",
+      "prediction_sha256": "72a6b0eebc4df6cbfcdf83f0f11e3e3b613cb0483683114db77cdc4490ad02f3",
+      "metrics": {
+        "correct_line_coverage": 0.0030830213609336216,
+        "accuracy_when_predicting": 0.0033179728779614806,
+        "unacquired_lines": 38,
+        "sung_abstention_rate": 0.07081176539701257,
+        "nonsung_prediction_rate": 0.9009718585168491,
+        "real_time_factor": 0.3383150138624107,
+        "end_to_end_seconds": {
+          "count": 204,
+          "p50": 0.33944229996996,
+          "p95": 0.35427550005260855,
+          "max": 0.3722517999995034
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149659594,
+        "p95": 0.24562358276643934,
+        "max": 0.24571428571428555
+      },
+      "startup_roundtrip_seconds": 2.448611700005131,
+      "evaluation_sha256": "a45f3358557bb69f96c5eae2b8e879ad7bda78eb970f02ffd0b7aac6cb09eb19",
+      "negative_log_line_mass": 27.54583408760375
+    }
+  ],
+  "source_sha256": "3bdb979233f3fbd572edaab35b1283e5bc48c889b36a8f7cfdf36326c932a7e5",
+  "evaluation_source_sha256": "c9c0ca3faf4ecc85e913a196517e8d43cf2def596d75140527062dcd7d817942",
+  "nll_source_sha256": "aad83284538e9dfd92799836e8a45c56d67036592e21bfcb8e3277f825773671",
+  "mode": "Actual receivedPCM SOFA independent validation, MODEL timing labels only",
+  "reference_role": "MODEL-generated CTM only, no human annotation input",
+  "selected": "vocals_ctc",
+  "ranking": [
+    {
+      "variant": "vocals_ctc",
+      "mean_per_song_sung_line_nll": 21.14526570743748,
+      "mean_silver_coverage": 0.037292031471158914
+    },
+    {
+      "variant": "raw_ctc",
+      "mean_per_song_sung_line_nll": 23.621507684691494,
+      "mean_silver_coverage": 0.03248505667073899
+    },
+    {
+      "variant": "vocals_edge",
+      "mean_per_song_sung_line_nll": 25.86202462510745,
+      "mean_silver_coverage": 0.05436283732701752
+    },
+    {
+      "variant": "raw_edge",
+      "mean_per_song_sung_line_nll": 26.587645334858074,
+      "mean_silver_coverage": 0.02473265900907884
+    }
+  ],
+  "selection_rule": "Minimum equal-artist mean sung-line NLL,1e-12floor; lexical tie",
+  "quality_limit": "Silver validation is not true lyric accuracy"
+}

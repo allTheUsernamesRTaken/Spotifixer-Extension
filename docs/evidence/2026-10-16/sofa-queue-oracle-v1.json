@@ -1,0 +1,397 @@
+{
+  "created_utc": "2026-10-16T16:41:23.675133+00:00",
+  "mode": "OFFLINE zero-compute counterfactual of frozen received-only predictions",
+  "limits": "Removes actual compute and backlog, so NOT first-listen performance or a selectable runtime result. MODEL labels may be wrong. Original events unchanged.",
+  "selection_unchanged_sha256": "46ce93bd427a9eaea992213a0c979d9a756fd05b13b9f796c2d0bb49a3c7b799",
+  "frozen_predictions_sha256": "dea8f5fdc16f3679316cb5af3e8926d682612f1a2712e10928d636512e68d9aa",
+  "reference_role": "MODEL-generated CTM only, no human labels",
+  "songs": [
+    {
+      "id": "mj1339386",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 26.805696858128496,
+      "counterfactual_coverage": 0.015602182768426716,
+      "counterfactual_precision": 0.08903508771929824,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.15537055000313554
+    },
+    {
+      "id": "mj1339386",
+      "variant": "raw_edge",
+      "counterfactual_nll": 25.764141699359254,
+      "counterfactual_coverage": 0.03781415725155641,
+      "counterfactual_precision": 0.041617323633902935,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.15528525002882815
+    },
+    {
+      "id": "mj1339386",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 24.216810253363025,
+      "counterfactual_coverage": 0.015602182768426716,
+      "counterfactual_precision": 0.061089377068913694,
+      "actual_max_queue_seconds": 0.7052423999954271,
+      "actual_service_p95": 0.9819691000127931
+    },
+    {
+      "id": "mj1339386",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 26.33464112721332,
+      "counterfactual_coverage": 0.030282069018522678,
+      "counterfactual_precision": 0.03600475189618922,
+      "actual_max_queue_seconds": 0.7088681000128645,
+      "actual_service_p95": 0.9831114299799083
+    },
+    {
+      "id": "mj77931",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 16.688245079469443,
+      "counterfactual_coverage": 0.031625945677787475,
+      "counterfactual_precision": 0.05580275731271434,
+      "actual_max_queue_seconds": 0.0291493999941963,
+      "actual_service_p95": 0.10136087001592387
+    },
+    {
+      "id": "mj77931",
+      "variant": "raw_edge",
+      "counterfactual_nll": 25.980664877137908,
+      "counterfactual_coverage": 0.028938773822812014,
+      "counterfactual_precision": 0.03144654088050313,
+      "actual_max_queue_seconds": 0.03167619999686622,
+      "actual_service_p95": 0.10593236999411597
+    },
+    {
+      "id": "mj77931",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 15.310921549727714,
+      "counterfactual_coverage": 0.031625945677787475,
+      "counterfactual_precision": 0.06001412096964,
+      "actual_max_queue_seconds": 224.89329450001242,
+      "actual_service_p95": 0.9520525400148472
+    },
+    {
+      "id": "mj77931",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 25.474232253898098,
+      "counterfactual_coverage": 0.038695274711645834,
+      "counterfactual_precision": 0.04072575381803946,
+      "actual_max_queue_seconds": 224.8709397999919,
+      "actual_service_p95": 0.9583237000158987
+    },
+    {
+      "id": "mj1281248",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 21.932364199464786,
+      "counterfactual_coverage": 0.0,
+      "counterfactual_precision": 0.0,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.07813795000402024
+    },
+    {
+      "id": "mj1281248",
+      "variant": "raw_edge",
+      "counterfactual_nll": 26.596898854859614,
+      "counterfactual_coverage": 0.03742613263296145,
+      "counterfactual_precision": 0.04268064395357565,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.07523172499350039
+    },
+    {
+      "id": "mj1281248",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 22.130294359088293,
+      "counterfactual_coverage": 0.010943313635368794,
+      "counterfactual_precision": 0.03568879371877236,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.17912887498823693
+    },
+    {
+      "id": "mj1281248",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 25.767844394982227,
+      "counterfactual_coverage": 0.04836944626833024,
+      "counterfactual_precision": 0.050705517953424546,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.17574514999432722
+    },
+    {
+      "id": "mj1031839",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 25.354970995772295,
+      "counterfactual_coverage": 0.019834973024436677,
+      "counterfactual_precision": 0.08798686062881275,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.14962434997141827
+    },
+    {
+      "id": "mj1031839",
+      "variant": "raw_edge",
+      "counterfactual_nll": 26.729959157182357,
+      "counterfactual_coverage": 0.023431714799534563,
+      "counterfactual_precision": 0.02697600779442215,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.14663274998019915
+    },
+    {
+      "id": "mj1031839",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 22.942112335309616,
+      "counterfactual_coverage": 0.036549243626361964,
+      "counterfactual_precision": 0.12468422952002876,
+      "actual_max_queue_seconds": 0.40338509995399363,
+      "actual_service_p95": 0.7197756000241498
+    },
+    {
+      "id": "mj1031839",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 27.100290943360864,
+      "counterfactual_coverage": 0.011583624246271008,
+      "counterfactual_precision": 0.0124807659428962,
+      "actual_max_queue_seconds": 0.39018249994751386,
+      "actual_service_p95": 0.7112148000160232
+    },
+    {
+      "id": "mj382152",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 23.480839955449976,
+      "counterfactual_coverage": 0.003044744506221874,
+      "counterfactual_precision": 0.010779565692860512,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.2533490599627839
+    },
+    {
+      "id": "mj382152",
+      "variant": "raw_edge",
+      "counterfactual_nll": 27.410317638487285,
+      "counterfactual_coverage": 0.003574265289912387,
+      "counterfactual_precision": 0.004010496608406918,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.2470966200256953
+    },
+    {
+      "id": "mj382152",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 27.562446568848472,
+      "counterfactual_coverage": 0.0,
+      "counterfactual_precision": 0.0,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.3043543999927351
+    },
+    {
+      "id": "mj382152",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 27.515035041734947,
+      "counterfactual_coverage": 0.003574265289912387,
+      "counterfactual_precision": 0.0038534728829683405,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.29441427997371644
+    },
+    {
+      "id": "mj1179374",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 22.08787793180765,
+      "counterfactual_coverage": 0.11785123966942147,
+      "counterfactual_precision": 0.16849153209925166,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.1738065500219818
+    },
+    {
+      "id": "mj1179374",
+      "variant": "raw_edge",
+      "counterfactual_nll": 26.634253010949383,
+      "counterfactual_coverage": 0.025840220385674923,
+      "counterfactual_precision": 0.027031700288184433,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.16995786002953536
+    },
+    {
+      "id": "mj1179374",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 22.775722723956918,
+      "counterfactual_coverage": 0.0667768595041322,
+      "counterfactual_precision": 0.27071699798972526,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.29589675000461285
+    },
+    {
+      "id": "mj1179374",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 26.400727295444003,
+      "counterfactual_coverage": 0.03961432506887052,
+      "counterfactual_precision": 0.04095232670729623,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.2882827900117263
+    },
+    {
+      "id": "mj31431",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 24.971729250826296,
+      "counterfactual_coverage": 0.039591315453384394,
+      "counterfactual_precision": 0.18041766518315647,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.1522593200148549
+    },
+    {
+      "id": "mj31431",
+      "variant": "raw_edge",
+      "counterfactual_nll": 26.48223794654961,
+      "counterfactual_coverage": 0.0377131695590114,
+      "counterfactual_precision": 0.0392248788873262,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.15701383999548849
+    },
+    {
+      "id": "mj31431",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 4.883640628320365,
+      "counterfactual_coverage": 0.10247163999699499,
+      "counterfactual_precision": 0.33026634382566594,
+      "actual_max_queue_seconds": 0.009222399996360764,
+      "actual_service_p95": 0.34793135999352665
+    },
+    {
+      "id": "mj31431",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 24.315260628067843,
+      "counterfactual_coverage": 0.10404928254826847,
+      "counterfactual_precision": 0.11004290481487379,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.3539691100217169
+    },
+    {
+      "id": "mj1157596",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 25.093327388659223,
+      "counterfactual_coverage": 0.02351264695404346,
+      "counterfactual_precision": 0.06730115567641057,
+      "actual_max_queue_seconds": 0.13163729998632334,
+      "actual_service_p95": 0.2133499500050675
+    },
+    {
+      "id": "mj1157596",
+      "variant": "raw_edge",
+      "counterfactual_nll": 27.424867470577304,
+      "counterfactual_coverage": 0.0007125044531526903,
+      "counterfactual_precision": 0.0007125044531526903,
+      "actual_max_queue_seconds": 0.1427624000061769,
+      "actual_service_p95": 0.210473950006417
+    },
+    {
+      "id": "mj1157596",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 24.6477095865431,
+      "counterfactual_coverage": 0.00700629378933618,
+      "counterfactual_precision": 0.011734287987271275,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.36809780000476167
+    },
+    {
+      "id": "mj1157596",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 25.266378001041414,
+      "counterfactual_coverage": 0.06780667379171111,
+      "counterfactual_precision": 0.07155388471177936,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.3566123500058893
+    },
+    {
+      "id": "mj398190",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 23.59243763204181,
+      "counterfactual_coverage": 0.05188166890294549,
+      "counterfactual_precision": 0.09633408470755722,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.17068493500119075
+    },
+    {
+      "id": "mj398190",
+      "variant": "raw_edge",
+      "counterfactual_nll": 25.204349672640006,
+      "counterfactual_coverage": 0.05009264583732662,
+      "counterfactual_precision": 0.051769677760168976,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.16756071000854716
+    },
+    {
+      "id": "mj398190",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 19.981438509255344,
+      "counterfactual_coverage": 0.0798671011436969,
+      "counterfactual_precision": 0.1459257529768854,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.3415507950092433
+    },
+    {
+      "id": "mj398190",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 25.925598689375104,
+      "counterfactual_coverage": 0.06172129576384894,
+      "counterfactual_precision": 0.06252022522814056,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.3375570800009882
+    },
+    {
+      "id": "mj287501",
+      "variant": "raw_ctc",
+      "counterfactual_nll": 25.841496073465123,
+      "counterfactual_coverage": 0.03391323497027086,
+      "counterfactual_precision": 0.08874375720322704,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.18963920500391396
+    },
+    {
+      "id": "mj287501",
+      "variant": "raw_edge",
+      "counterfactual_nll": 27.545834371387052,
+      "counterfactual_coverage": 0.0030830213609336216,
+      "counterfactual_precision": 0.003376748673420061,
+      "actual_max_queue_seconds": 0.0,
+      "actual_service_p95": 0.18247247501130914
+    },
+    {
+      "id": "mj287501",
+      "variant": "vocals_ctc",
+      "counterfactual_nll": 25.459229328090757,
+      "counterfactual_coverage": 0.03391323497027086,
+      "counterfactual_precision": 0.07936780621886272,
+      "actual_max_queue_seconds": 0.054553700007488715,
+      "actual_service_p95": 0.3670070350039168
+    },
+    {
+      "id": "mj287501",
+      "variant": "vocals_edge",
+      "counterfactual_nll": 27.54583408760369,
+      "counterfactual_coverage": 0.0030830213609336216,
+      "counterfactual_precision": 0.0033317467872440703,
+      "actual_max_queue_seconds": 0.032984500001873585,
+      "actual_service_p95": 0.3542580550420098
+    }
+  ],
+  "summary": [
+    {
+      "variant": "raw_ctc",
+      "mean_counterfactual_nll": 23.58489853650851,
+      "mean_counterfactual_coverage": 0.03368579519269384,
+      "max_actual_queue_seconds": 0.13163729998632334
+    },
+    {
+      "variant": "raw_edge",
+      "mean_counterfactual_nll": 26.577352469912977,
+      "mean_counterfactual_coverage": 0.024862660539287606,
+      "max_actual_queue_seconds": 0.1427624000061769
+    },
+    {
+      "variant": "vocals_ctc",
+      "mean_counterfactual_nll": 20.99103258425036,
+      "mean_counterfactual_coverage": 0.03847558151123761,
+      "max_actual_queue_seconds": 224.89329450001242
+    },
+    {
+      "variant": "vocals_edge",
+      "mean_counterfactual_nll": 26.164584246272153,
+      "mean_counterfactual_coverage": 0.040877927806831485,
+      "max_actual_queue_seconds": 224.8709397999919
+    }
+  ],
+  "source_sha256": "998ba92dbec5f279b8c85bbf5d2da83fff51c1404c30451aebdf71a176655866"
+}

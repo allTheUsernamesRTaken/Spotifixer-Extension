@@ -23,6 +23,30 @@ def received_window(pcm,samples):
     return native,native_start//128
 
 
+def triangle_cdf(value):
+    value=np.asarray(value)
+    return np.where(value<=-1,0.,np.where(value<0,.5*(value+1)**2,
+        np.where(value<1,1-.5*(1-value)**2,1.)))
+
+
+def edge_targets(labels,frames):
+    period=128/44100; times=frames*period
+    indices=np.floor(times/.03+1e-8).astype(np.int64)
+    known=indices<len(labels)
+    valid=np.flatnonzero(known); known[valid]=labels[indices[valid]]>=0
+    mass=np.zeros(len(frames),dtype=np.float64)
+    if not len(frames): return mass.astype(np.float32),known
+    first=max(1,int(np.floor((times.min()-.015-2*period)/.03)))
+    last=min(len(labels),int(np.ceil((times.max()+.015+2*period)/.03))+1)
+    for boundary in range(first,last):
+        a,b=(boundary*.03-.015)/period,(boundary*.03+.015)/period
+        density=(triangle_cdf(b-(frames+.5))-triangle_cdf(a-(frames+.5)))/(b-a)
+        if labels[boundary-1]<0 or labels[boundary]<0: known[density>1e-12]=False
+        elif labels[boundary-1]!=labels[boundary]: mass+=density
+    if np.any(mass>1+1e-8): raise ValueError('Uncertain edge mass exceeds native probability')
+    return (.1+.8*mass).astype(np.float32),known
+
+
 def targets(labels,samples,origin):
     """Final packet's ready native frames and uncertain MODEL edge targets."""
     endpoint=samples/16000
@@ -33,15 +57,7 @@ def targets(labels,samples,origin):
     indices=np.floor(times/.03+1e-8).astype(np.int64)
     known=indices<len(labels); phone=np.full(len(frames),-1,dtype=np.int64)
     phone[known]=labels[indices[known]]
-    # Nearest 30ms teacher boundary. Half a teacher frame acknowledges that
-    # this supervision does not establish native2.9ms boundary precision.
-    boundary=np.floor(times/.03+.5).astype(np.int64)
-    edge=np.full(len(frames),.1,dtype=np.float32)
-    edge_known=(boundary>0)&(boundary<len(labels))
-    valid=np.flatnonzero(edge_known)
-    left,right=labels[boundary[valid]-1],labels[boundary[valid]]
-    edge_known[valid]=(left>=0)&(right>=0)
-    edge[valid[(left>=0)&(right>=0)&(left!=right)]]=.9
+    edge,edge_known=edge_targets(labels,frames)
     positions=frames-origin
     if np.any(positions<0): raise ValueError('Ready training frame lost by received window')
     return {'positions':positions,'phones':phone,'edges':edge,'edge_known':edge_known,
@@ -94,6 +110,17 @@ class Corpus:
 def verify_targets():
     labels=np.asarray([0,0,1,1,2,-1,2,2,0,0])
     examples=[]; maximum=0.
+    # Independently average the upstream rounded-index encoder over each
+    # uncertain boundary bin. Do not call the analytic triangle function.
+    period=128/44100; expected_mass=np.zeros(400); unknown_mass=np.zeros(400)
+    points=20000
+    for index in range(1,len(labels)):
+        x=((index*.03-.015)+(.03/points)*(np.arange(points)+.5))/period
+        rounded=np.round(x).astype(np.int64); fractional=x-rounded
+        values=np.bincount(rounded,weights=.5+fractional,minlength=400)/points
+        values+=np.bincount(rounded-1,weights=.5-fractional,minlength=400)/points
+        if labels[index-1]<0 or labels[index]<0: unknown_mass+=values
+        elif labels[index-1]!=labels[index]: expected_mass+=values
     for samples in (3840,7680,11520):
         result=targets(labels,samples,0)
         for frame,phone,edge,known in zip(range(result['first_frame'],result['end_frame']),
@@ -101,21 +128,18 @@ def verify_targets():
             t=frame*128/44100
             expected=labels[int(t/.03)] if int(t/.03)<len(labels) else -1
             if phone!=expected: raise ValueError('Independent MODEL phone grid failed')
-            # Enumerate actual teacher changes rather than rounding in this check.
-            boundaries=[i*.03 for i in range(1,len(labels)) if abs(t-i*.03)<=.015+1e-10]
-            if boundaries:
-                index=round(boundaries[0]/.03)
-                expected_known=labels[index-1]>=0 and labels[index]>=0
-                if bool(known)!=expected_known: raise ValueError('Independent MODEL edge mask failed')
-                if known:
-                    expected_edge=.9 if labels[index-1]!=labels[index] else .1
-                    maximum=max(maximum,abs(float(edge)-expected_edge))
-            elif known: raise ValueError('Out-of-range edge boundary accepted')
+            expected_known=expected>=0 and unknown_mass[frame]<=1e-12
+            if bool(known)!=expected_known: raise ValueError('Independent MODEL edge mask failed')
+            if known: maximum=max(maximum,abs(float(edge)-(.1+.8*expected_mass[frame])))
         examples.append({'samples':samples,'frames':len(result['positions']),'known_phone_frames':int(np.count_nonzero(result['phones']>=0)),
                          'known_edge_frames':int(np.count_nonzero(result['edge_known']))})
-    if maximum>1e-7 or examples[0]['frames']!=0: raise ValueError('Independent MODEL target contract failed')
+    single=np.r_[np.zeros(20,dtype=np.int64),np.ones(20,dtype=np.int64)]
+    edge,_=edge_targets(single,np.arange(400,dtype=np.int64))
+    mass_error=abs(float(((edge.astype(np.float64)-.1)/.8).sum())-1)
+    if maximum>1e-7 or mass_error>1e-5 or examples[0]['frames']!=0: raise ValueError('Independent MODEL target contract failed')
     return {'passed':True,'examples':examples,'maximum_edge_target_error':maximum,
-            'checks':['global native frame grid','teacher30ms phones','15ms uncertain edges','SPN ignore','initial no ready frames']}
+            'single_boundary_mass_error':mass_error,'independent_quadrature_points_per_boundary':points,
+            'checks':['global native frame grid','teacher30ms phones','unit-mass uncertain boundaries','SPN ignore','initial no ready frames']}
 
 
 if __name__=='__main__': print(json.dumps(verify_targets()))

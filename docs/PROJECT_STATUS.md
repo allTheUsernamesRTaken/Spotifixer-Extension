@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~16:30UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~16:42UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -24,8 +24,18 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-**exec18139 RUNNING**, one local GPU validation, no helper:
-`experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/online-nus/replay_sofa_heads.py --output experiments/online-nus/results/sofa-head-validation-v1 --deadline 1792288800`.
+**exec56728 RUNNING**, one local GPU selected regression, no helper:
+`experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/online-nus/replay_sofa_heads.py --selection experiments/online-nus/results/sofa-head-validation-v1/selection.json --output experiments/online-nus/results/sofa-head-causal-v1 --deadline 1792288800`.
+Validation18139 COMPLETE/all40frozen before MODEL scoring. Selected vocals_ctc
+by NLL21.145 vs raw_ctc23.622/vocals_edge25.862/raw_edge26.588. Mean silver coverage
+3.73/3.25/5.44/2.47% respectively. MODEL-only zero-compute counterfactual changes
+selected coverage only3.73->3.85%; acoustic quality, not just compute, fails.
+`results/sofa-head-validation-v1/{selection.json,queue-oracle.json}`.
+Actual max queue224.89s in vocals, .14s in raw; queue spikes exceeded final queue.
+Do not optimize separator speed merely to serve this inaccurate model.
+After all5regression freeze, score`score_sofa.py --family heads --human-regression --input experiments/online-nus/results/sofa-head-causal-v1`.
+Then launch conditional adaptation if failed; fitting command below performs its
+source/received-window/full-gradient contract before any optimizer step.
 Prior exec11661/86298/17002/19467 all COMPLETE, exit0.
 SOFA context validation selected context0 by MODEL NLL23.177 vs23.593 at240ms;
 silver coverage3.29/3.09%. All5selected human regression gates FAILED, coverage
@@ -72,6 +82,14 @@ never human timings. `sofa_data.py`/`train_sofa_frame.py` compile; independent
 label/edge-grid CPU contract passed. GPU/data/full-gradient contract is built into
 trainer BEFORE fitting and remains unrun while18139 owns the GPU. No trained
 adapted state exists yet. Execute only if the current selected regression fails.
+Pre-fit amendment`sofa-edge-label-amendment-v1.json`: pinned upstreambinarize
+encodes each boundary with total de-smoothed mass1 across adjacent nativeframes.
+Original prepared full-height30ms target would have inflated mass~10.34x.
+Corrected to the exact expected upstream triangular encoder under uniform+/-15ms
+MODEL uncertainty. Independent20k-point quadrature error7.35e-9, single-boundary
+mass error6.76e-7. No optimizer step used original targets. Phone/data/crops/
+optimizer/gates unchanged; original plan/source preserved. Trainer snapshots
+both plan and amendment before fitting. This correction uses source math only.
 Command: `train_sofa_frame.py --output experiments/online-nus/results/sofa-adaptation-v1 --deadline 1792288800`.
 Standalone protocol-only check uses`--contract-only` with a DIFFERENT fresh output.
 Best state held in CPU RAM, written once; final outputs<=512MiB. Interrupted

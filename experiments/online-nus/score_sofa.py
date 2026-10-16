@@ -80,9 +80,11 @@ def main():
         songs.append(item)
         print(json.dumps({k:v for k,v in item.items() if k in ('id','variant','metrics','negative_log_line_mass','passes_gate')}),flush=True)
     receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'plan_commit':'dc2926a' if heads else '8b38ea7','plan_sha256':experiment['plan_sha256'],
-        'frozen_predictions_sha256':sha256(frozen_path),'experiment_sha256':sha256(args.input/'experiment.json'),'songs':songs,'source_sha256':sha256(__file__)}
+        'frozen_predictions_sha256':sha256(frozen_path),'experiment_sha256':sha256(args.input/'experiment.json'),'songs':songs,'source_sha256':sha256(__file__),
+        'evaluation_source_sha256':sha256(HERE.parent/'streaming-alignment/evaluate.py'),
+        'nll_source_sha256':sha256(HERE/'select_phone_duration.py')}
     if args.human_regression:
-        receipt.update(mode='Actual receivedPCM SOFA selected rightcontext replay, human evaluation only after all5frozen',
+        receipt.update(mode=('Actual receivedPCM SOFA selected frontend/head replay' if heads else 'Actual receivedPCM SOFA selected rightcontext replay')+', human evaluation only after all5frozen',
             reference_role='Human evaluation only; never fitting/selection',selection_sha256=sha256(args.selection),selected=selection['selected'],
             limits='Previously inspected regression; pretrained overlap unknown; actual live Spotify not tested; cold startup separately reported',
             decision='passes fixed regression gates; further verification required' if all(row['passes_gate'] for row in songs) else 'rejected for serving; causal quality gate failed')

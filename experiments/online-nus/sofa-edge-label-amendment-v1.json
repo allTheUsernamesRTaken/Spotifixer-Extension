@@ -1,0 +1,8 @@
+{
+  "plan_commit": "a24451b",
+  "timing": "Before any adaptation optimizer step; original prepared target code was CPU-tested only and no adapted state exists.",
+  "reason": "Pinned SOFA binarize.py lines235-242 encodes each boundary with total de-smoothed edge mass1 split over adjacent native frames. A full-height0.9 target over an entire30ms uncertainty bin would supply about10.34units per boundary on the128/44100s grid and force excessive graph advances. This is a source/normalization correction, not an annotation-based quality adjustment.",
+  "replacement": "Keep MODEL30ms boundaries and +/-15ms uncertainty. For every known label change, analytically integrate the original unit triangular adjacent-frame encoder over a uniform boundary location within that30msbin. Native framek has triangle centered atk+0.5, support[k-0.5,k+1.5]. Add expected unit masses of nearby known changes, then target=0.1+0.8mass. Mask any output whose encoder support overlaps an unknown SPN boundary. Phone labels, data split, crops, optimizer, budgets, selection and quality gates unchanged. No human annotation enters this target.",
+  "contract": "Check analytic expected targets against independent midpoint quadrature of the original rounded-index/two-adjacent-frame encoder. A single isolated uncertain boundary must sum to1de-smoothed unit across the full native grid, including partial-bin tails. Retain independent phone-grid/unknown-mask/initial-empty checks. Require these contracts before fitting.",
+  "resources": "CPU arithmetic only, no new downloads/assets, original plan/old source commit preserved. Same one-agent/one-GPU and absolute deadline2026-10-18T02:00:00Z."
+}

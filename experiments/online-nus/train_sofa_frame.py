@@ -105,15 +105,22 @@ def main():
     parser.add_argument('--contract-only',action='store_true')
     args=parser.parse_args(); args.output.mkdir(parents=True,exist_ok=False)
     if shutil.disk_usage(args.output).free<3*1024**3 or time()>=args.deadline: raise TimeoutError('Adaptation deadline/disk')
+    condition_sha=None
     if not args.contract_only:
-        prerequisite=json.loads((HERE.parents[1]/'docs/evidence/2026-10-16/sofa-head-causal-v1.json').read_text())
+        condition=HERE.parents[1]/'docs/evidence/2026-10-16/sofa-head-causal-v1.json'
+        prerequisite=json.loads(condition.read_text()); condition_sha=sha256(condition)
+        if (len(prerequisite['songs'])!=5 or {s['id'] for s in prerequisite['songs']}!={'jam01','jam02','fresh03','fresh08','new01'}
+                or prerequisite['plan_sha256']!=sha256(HERE/'sofa-frame-plan-v1.json')
+                or prerequisite['frozen_predictions_sha256']!=sha256(HERE/'results/sofa-head-causal-v1/frozen.json')):
+            raise ValueError('Exact frozen head-trial regression receipt required')
         if all(song['passes_gate'] for song in prerequisite['songs']): raise ValueError('Adaptation condition not met; evaluate working candidate first')
-    sources=('train_sofa_frame.py','sofa_data.py','sofa_heads.py','sofa_stream.py','sofa-adaptation-plan-v1.json')
+    sources=('train_sofa_frame.py','sofa_data.py','sofa_heads.py','sofa_stream.py','sofa-adaptation-plan-v1.json','sofa-edge-label-amendment-v1.json')
     source=args.output/'source'; source.mkdir()
     for name in sources: shutil.copyfile(HERE/name,source/name)
     atomic_json(args.output/'experiment.json',{'plan_commit':'a24451b','plan_sha256':sha256(HERE/'sofa-adaptation-plan-v1.json'),
         'source_sha256':{name:sha256(source/name) for name in sources},'selection_sha256':SELECTION,
         'teacher_manifest_sha256':TEACHER,'deadline_epoch':args.deadline,'human_annotations_read':False,
+        'prior_evaluation_receipt_sha256':condition_sha,'prior_evaluation_role':'Failure gate only, never fitting or parameter selection',
         'torch_version':torch.__version__,'cuda_version':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),
         'precision':'float32, no AMP/TF32','microbatching':'four independently preprocessed windows, gradient accumulation; no cross-example padding'})
     torch.set_num_threads(4); torch.manual_seed(0)
