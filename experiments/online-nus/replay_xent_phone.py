@@ -42,6 +42,8 @@ def main():
             output.mkdir(parents=True); source=output/'source'; source.mkdir()
             for filename in ('replay_xent_phone.py','bottleneck.py','phone_tracker.py','stream_bottleneck.cc','launch_xent_phone.sh','mfcc-deterministic.conf','xent-phone-plan-v1.json'):
                 shutil.copyfile(HERE/filename,source/filename)
+            if args.frames == 24:
+                shutil.copyfile(HERE/'dense-cadence-amendment-v1.json',source/'dense-cadence-amendment-v1.json')
             lines=[line.strip() for line in lyrics.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
             tokens,line_ids,pronunciations=pronounce(lines,labels)
             tracker=Filter(tokens,line_ids,len(lines))

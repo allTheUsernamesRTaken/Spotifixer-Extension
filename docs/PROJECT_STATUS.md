@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~06:54UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~07:27UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -29,7 +29,7 @@ cached syncing works; reliable first-listen syncing is not established.
 ```
 
 Output`experiments/online-nus/results/muljam-dense-teacher-v1/manifest.json`;
-40/74songs complete in five batches,406,481,036bytes, cap1.25GiB;
+56/74songs complete in seven batches,562,889,809bytes, cap1.25GiB;
 preserve partials/check live handle before
 restart. Compiled label exporter db100a2 uses model transitions only, SPNignored.
 Dense trainer implemented, Python syntax passed, **not yet run**. New cadence
@@ -62,7 +62,8 @@ matched linear(10,280parameters) and causal temporal(90,408) frameCE heads
 over the untouched pretrained NUS256dim bottleneck,40classes. Original fullsong
 NUS model generates phone supervision; SPNignored, SILbackground, no human labels.
 Same64training/10weak-validation artists. One song/artist, no replacement.
-First five teacher batches complete:~178-352s/batch;406,481,036bytes so far.
+First seven teacher batches complete:~154-1612s/batch;562,889,809bytes so far.
+Batch06 needed long retry-beam decoding but completed successfully; batch07 active.
 All CTM word sequences and feature/teacher frame grids passed. Labels exporter
 independently matched55,531prior MODEL-generated frames exactly,40classes;
 `evidence/2026-10-16/dense-label-contract-v1.json` (no human annotations).
@@ -157,7 +158,9 @@ Creation-time inventory found11,389,286,594bytes of current new project files
 (10.61GiB), INCLUDING downloads, before last feature batches. This is a conservative
 current-files check, not a measurement of deleted temps/overwritten old files.
 `experiments/online-nus/results/resource-inventory-20261016.json`; latestC:free
-28,824,530,944bytes. Verify fresh allowance before any scheduling; lastcheck30%used.
+26,748,882,944bytes. Verify fresh allowance before any scheduling; lastcheck67%used,
+primary reset1792146865, no continuation scheduled. Replay provenance now reads
+the actual training plan and includes the cadence amendment in24frame snapshots.
 `.gitattributes` now preserves Bash LF; Git CRLF previously broke WSL startup.
 
 All earlier causal candidates failed and remain research-only: Whisper/CTC

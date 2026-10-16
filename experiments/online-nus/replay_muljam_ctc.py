@@ -79,6 +79,8 @@ def replay(name,kind,args,raw):
     source=output/'source'; source.mkdir()
     for filename in ('replay_muljam_ctc.py','bottleneck.py','launch_bottleneck.sh','stream_bottleneck.cc','muljam_head.py','phone_tracker.py','muljam-decoder-plan-v1.json','mfcc-deterministic.conf'):
         shutil.copyfile(HERE/filename,source/filename)
+    if args.frames == 24:
+        shutil.copyfile(HERE/'dense-cadence-amendment-v1.json',source/'dense-cadence-amendment-v1.json')
     lines=[line.strip() for line in lyrics.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
     tokens,line_ids,pronunciations=pronounce(lines,checkpoint['classes'])
     tracker=Filter(tokens,line_ids,len(lines))
@@ -90,7 +92,7 @@ def replay(name,kind,args,raw):
               'kind':kind,'lyrics':str(lyrics.resolve()),'lyrics_sha256':sha256(lyrics),'audio_sha256':sha256(audio),'audio_info':audio_info(audio),
               'head_sha256':sha256(args.training/kind/'best.pt'),'feature_model_sha256':sha256(raw),
               'source_sha256':{path.name:sha256(path) for path in source.iterdir()},'training_result_sha256':sha256(args.training/kind/'result.json'),
-              'plan_commit':'9370a57','decoder_plan_commit':'acce2f9','deadline_epoch':args.deadline,
+              'plan_commit':training_result['plan_commit'],'decoder_plan_commit':'acce2f9','deadline_epoch':args.deadline,
               'reference_role':'none read; separately evaluate only after all10predictions frozen',
               'stride':.24,'known_duration_input':False,'playback_delay':0}
     metadata['frames_per_chunk']=args.frames
