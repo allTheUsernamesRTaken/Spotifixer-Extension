@@ -69,6 +69,32 @@ class CausalityTests(unittest.TestCase):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_display_precision_counts_false_gap_highlights(self):
+        reference = [{"text": "a", "start": 1, "end": 3}]
+        result = evaluate([event(0, .5, 1, 0)], reference, 4)
+        self.assertEqual(result["accuracy_when_predicting"], 1)
+        self.assertEqual(result["displayed_seconds"], 3)
+        self.assertAlmostEqual(result["display_precision"], 2 / 3)
+        self.assertEqual(result["predicted_nonsung_seconds"], 1)
+
+    def test_display_precision_abstention_and_correct_gap_clearing(self):
+        reference = [{"text": "a", "start": 1, "end": 3}]
+        empty = evaluate([event(0, .5, 1, None)], reference, 4)
+        self.assertEqual(empty["displayed_seconds"], 0)
+        self.assertIsNone(empty["display_precision"])
+        result = evaluate([event(0, .5, 1, 0), event(1, 3, 3, None)], reference, 4)
+        self.assertEqual(result["displayed_seconds"], 2)
+        self.assertEqual(result["display_precision"], 1)
+        self.assertEqual(result["accuracy_when_predicting"], 1)
+
+    def test_display_precision_counts_overlapping_reference_time_once(self):
+        reference = [{"text": "a", "start": 1, "end": 3}, {"text": "b", "start": 2, "end": 4}]
+        result = evaluate([event(0, .5, 1, 0), event(1, 3, 3, 1)], reference, 4)
+        self.assertEqual(result["predicted_sung_seconds"], 4)
+        self.assertEqual(result["accuracy_when_predicting"], .75)
+        self.assertEqual(result["displayed_seconds"], 3)
+        self.assertEqual(result["display_precision"], 1)
+
     def test_prediction_is_not_credited_before_availability(self):
         reference = [{"text": "alpha", "start": 0, "end": 4}]
         result = evaluate([event(0, 1, 3, 0, 0)], reference, 4)

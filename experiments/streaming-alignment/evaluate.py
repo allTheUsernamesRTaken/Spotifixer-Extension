@@ -122,7 +122,13 @@ def evaluate(events, reference, duration, run_status="complete"):
         nonsung += right - left
         hallucinated += sum(max(0.0, min(right, b) - max(left, a)) for a, b, p in intervals if p is not None)
     service = [event["service_seconds"] for event in events]
+    # Count physical display time once, including gaps. The legacy sung-only
+    # denominator above counts each reference line, including overlaps, and is
+    # retained unchanged for historical comparisons.
+    displayed = sum(right-left for left,right,prediction in intervals if prediction is not None)
     return {"status": run_status, "duration_seconds": duration, "line_count": len(reference), **totals,
+            "displayed_seconds": displayed,
+            "display_precision": totals["correct_seconds"] / displayed if displayed else None,
             "correct_line_coverage": totals["correct_seconds"] / totals["sung_seconds"] if totals["sung_seconds"] else None,
             "accuracy_when_predicting": totals["correct_seconds"] / totals["predicted_sung_seconds"] if totals["predicted_sung_seconds"] else None,
             "sung_abstention_rate": totals["abstained_sung_seconds"] / totals["sung_seconds"] if totals["sung_seconds"] else None,
