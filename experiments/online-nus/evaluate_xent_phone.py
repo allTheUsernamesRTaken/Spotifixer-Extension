@@ -1,5 +1,6 @@
 """Score five frozen direct-phoneme replays; no fitting or threshold changes."""
 import json
+import argparse
 from pathlib import Path
 import sys
 from prepare_muljam import HERE,ROOT,sha256,atomic_json
@@ -8,7 +9,11 @@ from evaluate import evaluate_directory
 
 
 def main():
-    root=HERE/'results/xent-phone-causal-v1'
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input',type=Path,default=HERE/'results/xent-phone-causal-v1')
+    parser.add_argument('--receipt',type=Path,default=ROOT/'docs/evidence/2026-10-16/xent-phone-v1.json')
+    args=parser.parse_args()
+    root=args.input
     path=root/'frozen.json'
     frozen=json.loads(path.read_text())
     if len(frozen)!=5 or {row['id'] for row in frozen}!={'jam01','jam02','fresh03','fresh08','new01'}:
@@ -36,7 +41,7 @@ def main():
              'frozen_sha256':sha256(path),'songs':songs,'pretraining_overlap':'unknown',
              'decision':'passes fixed regression gates; further verification required' if all(row['passes_gate'] for row in songs)
                         else 'rejected for serving; fixed causal quality gate failed'}
-    target=ROOT/'docs/evidence/2026-10-16/xent-phone-v1.json'
+    target=args.receipt
     if target.exists(): raise FileExistsError('Do not overwrite evidence')
     atomic_json(target,receipt)
 

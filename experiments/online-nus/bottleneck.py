@@ -17,12 +17,14 @@ def exact(handle,size):
 
 
 class Bottleneck:
-    def __init__(self,raw,log,deadline,pdf_map=None,probe=None):
+    def __init__(self,raw,log,deadline,pdf_map=None,probe=None,frames=60):
         if deadline-time()<5: raise TimeoutError('Insufficient time for feature worker')
+        if frames not in (24,60): raise ValueError('Only frozen24/60frame block sizes are supported')
         self.command = ['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',str(min(1800,int(deadline-time()))),
                         'bash',linux(HERE/('launch_xent_phone.sh' if pdf_map else 'launch_bottleneck.sh')),linux(ROOT),linux(raw)]
         self.dimensions=40 if pdf_map else 256
-        if pdf_map: self.command.extend([linux(pdf_map),linux(probe) if probe else ''])
+        if pdf_map: self.command.extend([linux(pdf_map),linux(probe) if probe else '',str(frames)])
+        else: self.command.append(str(frames))
         self.log = log.open('w',encoding='utf-8')
         started = perf_counter()
         self.proc = subprocess.Popen(self.command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log)

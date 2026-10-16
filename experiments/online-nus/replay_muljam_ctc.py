@@ -92,13 +92,14 @@ def replay(name,kind,args,raw):
               'plan_commit':'9370a57','decoder_plan_commit':'acce2f9','deadline_epoch':args.deadline,
               'reference_role':'none read; separately evaluate only after all10predictions frozen',
               'stride':.24,'known_duration_input':False,'playback_delay':0}
+    metadata['frames_per_chunk']=args.frames
     metadata.update(head_load_seconds=head_load_seconds,startup_scope='model/head worker startup; Python/import cold start excluded',
                     acoustic_buffering='actual latest ready feature age recorded per packet, separately from compute/backlog')
     atomic_json(output/'run.json',metadata)
     state,previous_available,sequence=None,0.,0
     started=perf_counter()
     try:
-        with Bottleneck(raw,output/'worker.log',args.deadline) as worker:
+        with Bottleneck(raw,output/'worker.log',args.deadline,frames=args.frames) as worker:
             metadata['startup_roundtrip_seconds']=worker.load_seconds
             atomic_json(output/'run.json',metadata)
             for endpoint,pcm,resample_seconds in received_packets(audio,.24):
@@ -147,6 +148,7 @@ def main():
     parser.add_argument('--cohort',type=Path,default=HERE/'results/muljam-cohort-v1')
     parser.add_argument('--output',type=Path,default=HERE/'results/muljam-causal-v1')
     parser.add_argument('--deadline',type=float,required=True)
+    parser.add_argument('--frames',type=int,choices=(24,60),default=60)
     args=parser.parse_args()
     torch.set_num_threads(4)
     args.output.mkdir(parents=True,exist_ok=True)

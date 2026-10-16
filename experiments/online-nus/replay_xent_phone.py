@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--model',type=Path,default=HERE/'results/xent-phone-v1')
     parser.add_argument('--output',type=Path,default=HERE/'results/xent-phone-causal-v1')
     parser.add_argument('--deadline',type=float,required=True)
+    parser.add_argument('--frames',type=int,choices=(24,60),default=60)
     args=parser.parse_args()
     verification=json.loads((args.model/'receipt.json').read_text())
     if not verification['passed'] or verification['raw_sha256']!=sha256(args.model/'xent.raw') or verification['map_sha256']!=sha256(args.model/'pdf-map.txt'):
@@ -49,12 +50,12 @@ def main():
                       'model_sha256':verification['raw_sha256'],'map_sha256':verification['map_sha256'],
                       'verification_sha256':sha256(args.model/'receipt.json'),'plan_commit':'edc23a6','stride':.24,
                       'source_sha256':{p.name:sha256(p) for p in source.iterdir()},'deadline_epoch':args.deadline,'reference_labels_read':False,
-                      'startup_scope':'worker readiness; Python/import cold start excluded'}
+                      'startup_scope':'worker readiness; Python/import cold start excluded','frames_per_chunk':args.frames}
             atomic_json(output/'run.json',metadata)
             sequence,previous_available=0,0.
             started=perf_counter()
             try:
-                with Bottleneck(args.model/'xent.raw',output/'worker.log',args.deadline,pdf_map=args.model/'pdf-map.txt') as worker:
+                with Bottleneck(args.model/'xent.raw',output/'worker.log',args.deadline,pdf_map=args.model/'pdf-map.txt',frames=args.frames) as worker:
                     metadata['startup_roundtrip_seconds']=worker.load_seconds
                     for endpoint,pcm,resample in received_packets(audio,.24):
                         if time()>=args.deadline: raise TimeoutError('Work deadline')

@@ -1,0 +1,9 @@
+{
+  "parent_dense_plan_commit": "d472179",
+  "frozen_before_dense_fitting_or_quality_outcomes": true,
+  "motivation": "Annotation-free event telemetry from every prior60framechunk run reports latest acoustic feature ageP50.51s/P95.75s, despite32-49mscompute. This avoidable buffering limits current-line reaction. Reduce inference block size to24inputframes while retaining original NN right context, packet cadence, features, heads and gates. This changes actual information readiness, not metric definitions or retrospectively shifted timestamps.",
+  "change": "Dense trial causal replays use24framechunks instead of60. Rerun the unchanged pretrained xent-phone control at matched24framechunks. Training features/teacher labels remain unchanged; the NN output values must agree with60framechunks before using the smaller block. No future audio, intentional playback delay or prediction timestamp shift.",
+  "verification": "Before replay, compare actual received-PCM ready features from24and60chunks against common frame IDs; maxabsolute feature error<=1e-3. Repeat received-prefix future-replacement invariance at24. Record actual feature age, compute/IPC/backlog and frame counts. One CPUmodel at a time; wait for current teacher job before model tests.",
+  "evaluation": "Freeze/hash all10dense-trained24frame predictions plus5matched pretrained24frame controls BEFORE evaluation. Same five inspected regression songs, same85%coverage/95%precision/P95service+queue<2s and missed-line denominator. Existing60frame receipts remain frozen. No human-reference fitting or gate/score changes.",
+  "resources": "No new downloads, <=64MiBadditional outputs by reusing prepared model assets; cumulative global caps/deadline unchanged. No GPU/API/cloud/push/upload/publicrollout."
+}
