@@ -29,8 +29,8 @@ cached syncing works; reliable first-listen syncing is not established.
 ```
 
 Output `experiments/online-nus/results/muljam-cohort-v1/features/manifest.json`.
-Last observed:24/74songs complete, three8song batches, ~101-113s/batch,
-cohort1,147,188,132bytes. Poll the **same handle** before considering restart;
+Last observed:48/74songs complete, six8song batches, ~99-128s/batch,
+cohort1,482,438,948bytes. Poll the **same handle** before considering restart;
 an observation timeout is not process termination. Script resumes completed
 checksummed batches and preserves interrupted attempt folders.
 Windows model lock `experiments/cached-alignment/results/legacy.lock`; inherited

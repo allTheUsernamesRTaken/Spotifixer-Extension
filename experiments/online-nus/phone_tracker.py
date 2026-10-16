@@ -86,15 +86,18 @@ def verify_forward():
     from itertools import product
     tokens,line_ids = [1,1,2],[0,0,1]
     tracker = Filter(tokens,line_ids,2)
+    expected_labels=[0,1,0,1,0,2,0]
+    if tracker.labels.tolist()!=expected_labels or tracker.skip[3] or not tracker.skip[5]:
+        raise ValueError('Repeated-phone CTC graph topology failed')
     emissions = np.asarray([[.7,.2,.1],[.1,.8,.1],[.6,.3,.1],[.1,.2,.7]])
     paths = [(0,1.)]
     maximum = 0.
     for frame,probs in enumerate(emissions):
         following = []
         for state,weight in paths:
-            for target in range(state,min(state+3,len(tracker.labels))):
-                if target==state+2 and not tracker.skip[target]: continue
-                following.append((target,weight*probs[tracker.labels[target]]))
+            for target in range(state,min(state+3,len(expected_labels))):
+                if target==state+2 and (expected_labels[target]==0 or expected_labels[target]==expected_labels[state]): continue
+                following.append((target,weight*probs[expected_labels[target]]))
         paths = following
         expected = np.zeros(len(tracker.labels))
         for state,weight in paths: expected[state]+=weight
