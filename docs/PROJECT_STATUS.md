@@ -29,7 +29,7 @@ cached syncing works; reliable first-listen syncing is not established.
 ```
 
 Output`experiments/online-nus/results/muljam-dense-teacher-v1/manifest.json`;
-first8song batch running, cap1.25GiB, preserve partials/check live handle before
+16/74songs complete in two batches, cap1.25GiB, preserve partials/check live handle before
 restart. Compiled label exporter db100a2 uses model transitions only, SPNignored.
 Dense trainer implemented, Python syntax passed, **not yet run**. After teacher
 complete, run`train_dense_phone.py --deadline 1792288800`, then existing
@@ -40,43 +40,6 @@ refs. Trainer's3000step/weakframeCEselection recipe frozen ind472179; same heads
 artists, original frozenfeatures and direct decoder. Do not reuse failed lineCTC
 weights or alter confidence/quality gates.
 
-Prior exec23187 COMPLETED terminal0; all10predictions
-were frozen/hashed before independent evaluation. Both CTC heads REJECTED:
-linearcoverage1.77/1.06/12.38/28.74/5.22%, temporal0/1.36/1.75/2.08/.99%.
-P95service32-38ms; wrong predictions, not compute backlog. No serving changes.
-Receipt`evidence/2026-10-16/muljam-ctc-v1.json`; trained weights retained.
-Next frozen plan`experiments/online-nus/xent-phone-plan-v1.json`: existing pretrained
-xent state posteriors collapsed exactly to40basephones, direct frozen phone
-filter instead of the previously failed HMMgraph. No fit/download/gatechange.
-That direct xent-phone ablation also COMPLETED (exec71027terminal0), all5frozen
-before refs:coverage45.31/45.87/71.79/65.00/56.12%, precision61.12/62.54/88.96/
-72.18/64.54%. REJECTED. Exact pretrained21,239,240parameters preserved, all5448PDFs
-unambiguously mapped;100actualframe NumPyaggregation error4.76e-7, prefix220frames
-exactfutureinvariance. Receipt`evidence/2026-10-16/xent-phone-v1.json`.
-Next frozen plan`muljam-dense-phone-plan-v1.json`: same64/10artistcohort, existing
-fullsongNUS teacher generates dense phone labels (SPNignored); matched frameCE
-heads, same frozen causal decoder/gates. No new data or human-reference fitting.
-
-Last completed replay command (do not repeat completed runs):
-
-```powershell
-.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/replay_muljam_ctc.py --deadline 1792288800
-```
-
-Output `experiments/online-nus/results/muljam-causal-v1/`.
-Do NOT score references until all10predictions frozen.json exists/validates.
-Poll the **same handle** before considering restart; an observation timeout
-is not process termination. Trainer's latest/best own checkpoints preserved.
-Prior exec57322 COMPLETED terminal0:74/74features,64train/10valid,511,880training
-frames,1008.14s summed batch wall time. Cohort1,858,123,240bytes (<2GiB),
-maxfloat16crop quantizationerror.0075302; fullprecision original feature arks kept.
-All past/failed attempt folders preserved.
-Prior exec54604 COMPLETED terminal0:both3000step fits. Linear38.99s GPU, selected
-step3000, weakvalidationCTC25.140->3.919/PER.8415, peakallocated39,203,328bytes.
-Temporal47.08s, selectedstep400byfixedweakCE25.546->3.366/PER.8447, peakallocated
-86,532,096bytes. Later temporal checkpoints overfit. These are WEAK LABEL metrics,
-not causal lyric timing accuracy or totalVRAM. Model/head source and full curves
-saved under`experiments/online-nus/results/muljam-ctc-v1/`.
 Windows model lock `experiments/cached-alignment/results/legacy.lock`; inherited
 Linux lock `legacy-linux.lock` prevents overlapping orphan model children.
 
@@ -86,11 +49,29 @@ measuring memory/stopping processes. No browser reload/action is needed now.
 
 ## Current ML iteration
 
-Frozen plan9370a57 `experiments/online-nus/muljam-ctc-plan-v1.json`:
-matched linear(10,280parameters) and causal temporal(90,408) phoneme CTC heads
-over the untouched pretrained NUS256dim bottleneck. 39CMUbasephones+blank.
-64training/10weak-validation artists,1504/318crops,7469.04s training audio.
-One song/artist; fixed seed0 ordering, no outcome-based replacement.
+Frozen pland472179 `experiments/online-nus/muljam-dense-phone-plan-v1.json`:
+matched linear(10,280parameters) and causal temporal(90,408) frameCE heads
+over the untouched pretrained NUS256dim bottleneck,40classes. Original fullsong
+NUS model generates phone supervision; SPNignored, SILbackground, no human labels.
+Same64training/10weak-validation artists. One song/artist, no replacement.
+First teacher batches8/16song complete:351.81/236.95s;162,089,631bytes so far.
+All CTM word sequences and feature/teacher frame grids passed. Labels exporter
+independently matched55,531prior MODEL-generated frames exactly,40classes;
+`evidence/2026-10-16/dense-label-contract-v1.json` (no human annotations).
+
+Original features COMPLETE (exec57322):74songs,511,880training frames,
+1008.14s summed batch walltime, cohort1,858,123,240bytes (<2GiB). Fullprecision
+feature arks are reused; original CTClines had1504/318crops/7469.04strain seconds.
+
+Previous lineCTC trial9370a57 COMPLETED (exec54604/23187), all10frozen before refs,
+REJECTED:linearcoverage1.77/1.06/12.38/28.74/5.22%, temporal0/1.36/1.75/2.08/.99%.
+Training38.99/47.08s GPU, selectedsteps3000/400 by weakCE, not timing accuracy;
+P95service32-38ms. `evidence/2026-10-16/muljam-training-v1.json` and`muljam-ctc-v1.json`.
+Direct pretrained xent-phone ablationedc23a6 also COMPLETED (exec71027), all5frozen:
+coverage45.31/45.87/71.79/65.00/56.12%, precision61.12/62.54/88.96/72.18/64.54%.
+REJECTED. Exact21,239,240parameters,5448PDF->40groups, NumPyerror4.76e-7 and
+220frame exactfutureinvariance confirmed; `evidence/2026-10-16/xent-phone-v1.json`.
+All failed weights/receipts preserved; neither trial is served.
 
 Data acquisition COMPLETE:74exact tracks decoded/checksummed. Official mirrors
 returned503; pinned public HF repack used exact bounded TAR ranges, no fullarchive
@@ -119,17 +100,10 @@ Decoder frozen before training/quality outcomes: `muljam-decoder-plan-v1.json`,
 open-ended CTC log-sums, linepathmass.9, nonblank evidence.5 within1.2s of received
 endpoint; no hard commit/duration prior/playback delay. Mass isn't calibrated.
 
-Training is complete; replay command is already running. After exec23187
-completes, run evaluation (never start a competing trainer/replay):
-
-```powershell
-.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/train_muljam_ctc.py --deadline 1792288800
-.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/replay_muljam_ctc.py --deadline 1792288800
-.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/evaluate_muljam_ctc.py
-```
-
 Each head seed0, AdamWlr.001, batch16,3000steps/30min maximum,
-lowest mean weak-validation CTC loss selects checkpoint including initial.
+uniform training artist/128framewindows with pastcontext; lowest mean dense
+silver-validation frameCE selects checkpoint including initial. Teacher must
+finish before fitting. Use the dense trial commands in the owned-job section.
 No human reference input. Check CPU/GPU and trained causal parity before replay.
 All10predictions on jam01/jam02/fresh03/fresh08/new01 must complete/hash/freeze
 before evaluator reads references. Same per-song gates: coverage>=85%,

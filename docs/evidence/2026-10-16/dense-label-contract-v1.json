@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "mode": "independent previous model-generated label producer comparison, no human references",
+  "checked_frames": 55531,
+  "ignored_spn_frames": 0,
+  "classes": 40,
+  "source_alignment_sha256": "721ed8510ff4f0d668a2c1c69e66d3a8d950f835ee4fb04380fb45bf1d701c86",
+  "previous_labels_sha256": "38e02125ce405e2bb2a8e734e8b911667ccd51bf3675c47e826afdca338b5270",
+  "new_labels_sha256": "9798a43e19b67f8b9988a48b6bd8329b8b405b6f12d801d3e1b0b422c8a93f1f",
+  "label_binary_sha256": "e8e1a8cad91757c3e9ff11623152e22f237c65760927d3d698c543f9ce883dec"
+}
