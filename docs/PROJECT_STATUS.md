@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (04:12 UTC October16)
+## Resumed work (04:21 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -29,7 +29,17 @@ or Edge debugging modified. Synthetic provider/helper input; after reload/restar
 no key/helper calls/capture/offscreen, saved estimates still highlight. Native
 runtime.reload closed the headless test browser in two attempts; direct DevTools
 reload worked. Preserve separate real Edge evidence; no universal hot-reload claim.
-Next: choose a causal ML experiment from current evidence. v127 has77passing browser tests and an actual
+Original-weight forward sum v10 completed all five causal replays, frozen before
+annotation evaluation. Coverage53.10/69.08/80.93/68.06/73.10%, precision79.53/87.35/
+97.08/77.54/84.99%; none pass the frozen85%coverage+95%precision gate.
+P95 IPC+compute+gating31-35ms, negligible pruning; wrong paths/abstention remain,
+not compute backlog. Better than normalized-v7 but rejected for serving. Independent
+brute-force epsilon-path and invariance checks passed for both weighting modes.
+Receipt `docs/evidence/2026-10-16/weighted-forward-v10.json`; plan d16d9b0.
+No helper or model job remains. Next: address late provider arrival at new-track
+capture, and investigate learning a duration prior from existing model-generated
+training alignments without using reference annotations.
+v127 has77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.
 

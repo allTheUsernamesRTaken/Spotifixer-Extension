@@ -161,7 +161,8 @@ int main(int argc, char **argv) {
       toy.AddArc(4,fst::StdArc(32,0,.3,4));toy.AddArc(4,fst::StdArc(31,22,.9,5));
       toy.AddArc(5,fst::StdArc(32,0,.3,5));
       auto counts=PrefixCounts(toy);
-      ForwardDecoder normal(toy,counts,nullptr,100.,100),shifted(toy,counts,nullptr,100.,100),pruned(toy,counts,nullptr,100.,1);
+      for(bool normalized:{true,false}) {
+      ForwardDecoder normal(toy,counts,nullptr,100.,100,normalized),shifted(toy,counts,nullptr,100.,100,normalized),pruned(toy,counts,nullptr,100.,1,normalized);
       // Independent slow path enumeration splits epsilon choices once, then
       // each frontier chooses an emitting arc conditionally.
       struct Path {int32 state;double mass,voiced;};
@@ -173,9 +174,10 @@ int main(int argc, char **argv) {
         for(fst::ArcIterator<fst::VectorFst<fst::StdArc>> a(toy,p.state);!a.Done();a.Next()) {
           double w=std::exp(-double(a.Value().weight.Value()));all+=w;if(a.Value().ilabel) emitting+=w;
         }
-        if(emitting) result->push_back({p.state,p.mass*emitting/all,p.voiced*emitting/all});
+        double split=normalized ? emitting/all : 1.;
+        if(emitting) result->push_back({p.state,p.mass*split,p.voiced*split});
         for(fst::ArcIterator<fst::VectorFst<fst::StdArc>> a(toy,p.state);!a.Done();a.Next())
-          if(!a.Value().ilabel) {double q=std::exp(-double(a.Value().weight.Value()))/all;close({a.Value().nextstate,p.mass*q,p.voiced*q},result);}
+          if(!a.Value().ilabel) {double q=std::exp(-double(a.Value().weight.Value()))/(normalized ? all : 1.);close({a.Value().nextstate,p.mass*q,p.voiced*q},result);}
       };
       close({0,1.,0.},&paths);
       std::vector<std::vector<double>> logits={{.2,-.5},{-.3,.7},{.9,-.8},{-.6,.4}};
@@ -190,7 +192,7 @@ int main(int argc, char **argv) {
             if(a.Value().ilabel) emitting+=std::exp(-double(a.Value().weight.Value()));
           for(fst::ArcIterator<fst::VectorFst<fst::StdArc>> a(toy,p.state);!a.Done();a.Next()) {
             const auto &arc=a.Value();if(!arc.ilabel) continue;
-            double mass=p.mass*std::exp(-arc.weight.Value()+frame[arc.ilabel-31])/emitting;
+            double mass=p.mass*std::exp(-arc.weight.Value()+frame[arc.ilabel-31])/(normalized ? emitting : 1.);
             close({arc.nextstate,mass,mass},&next);
           }
         }
@@ -212,6 +214,7 @@ int main(int argc, char **argv) {
       auto cycle=toy;cycle.AddArc(1,fst::StdArc(0,0,0.,0));bool rejected=false;
       try {ForwardDecoder invalid(cycle,counts,nullptr,100.,100);} catch(const std::runtime_error&) {rejected=true;}
       if(!rejected) KALDI_ERR << "Epsilon cycle accepted";
+      }
       std::cout << "{\"passed\":true,\"checks\":[\"enumerated epsilon paths\",\"logit offset invariance\",\"duplicate path conservation\",\"cycle rejection\",\"pruned mass accounting\"]}" << std::endl;
       return 0;
     }
@@ -220,7 +223,7 @@ int main(int argc, char **argv) {
     OnlineNnet2FeaturePipelineConfig feature_opts;
     nnet3::NnetSimpleLoopedComputationOptions computation_opts;
     LatticeFasterDecoderConfig decoder_opts;
-    bool endpoint_scores=false,forward_mass=false,partial_word_times=false;
+    bool endpoint_scores=false,forward_mass=false,partial_word_times=false,original_forward_weights=false;
     double consonant_max=0.,vowel_max=0.;
     double score_memory=0.,known_duration=0.;
     int32 commit_lag_words=0;
@@ -231,6 +234,7 @@ int main(int argc, char **argv) {
     decoder_opts.Register(&po);
     po.Register("endpoint-scores", &endpoint_scores, "Report competing partial word-prefix costs");
     po.Register("forward-mass", &forward_mass, "Experimental locally normalized log-sum filter with no commitment");
+    po.Register("original-forward-weights", &original_forward_weights, "Use original graph costs in forward sums, without local normalization");
     po.Register("partial-word-times", &partial_word_times, "Align complete words on the received best partial path");
     po.Register("word-boundary-file", &word_boundary_file, "Original phone word-boundary metadata for partial alignment");
     po.Register("consonant-max", &consonant_max, "Experimental max seconds per consonant HMM; 0 disables");
@@ -245,6 +249,7 @@ int main(int argc, char **argv) {
     if(commit_lag_words<0 || commit_stability<=0 || commit_stability>10 || (commit_lag_words && score_memory<=0))
       KALDI_ERR << "Invalid causal commitment settings";
     if(forward_mass && (score_memory>0 || commit_lag_words)) KALDI_ERR << "Forward mass has no discount or commitment";
+    if(original_forward_weights && !forward_mass) KALDI_ERR << "Original forward weights require forward mass";
     if(partial_word_times && (forward_mass || score_memory>0 || word_boundary_file.empty()))
       KALDI_ERR << "Partial word times require the cumulative decoder and word-boundary metadata";
     if(!std::isfinite(known_duration) || known_duration<0 || (known_duration>0 && (score_memory<=0 || commit_lag_words)))
@@ -290,7 +295,7 @@ int main(int argc, char **argv) {
     std::unique_ptr<RecencyDecoder> recency;
     if (score_memory>0) recency.reset(new RecencyDecoder(active_graph,prefix_counts,&transition,score_memory,decoder_opts.beam,decoder_opts.max_active,known_duration));
     std::unique_ptr<ForwardDecoder> forward;
-    if(forward_mass) forward.reset(new ForwardDecoder(active_graph,prefix_counts,&transition,decoder_opts.beam,decoder_opts.max_active));
+    if(forward_mass) forward.reset(new ForwardDecoder(active_graph,prefix_counts,&transition,decoder_opts.beam,decoder_opts.max_active,!original_forward_weights));
     std::cout << std::setprecision(12)
               << "{\"ready\":true,\"load_seconds\":"
               << std::chrono::duration<double>(Clock::now()-init).count()

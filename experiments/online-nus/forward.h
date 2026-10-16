@@ -15,6 +15,7 @@ class ForwardDecoder {
   const std::vector<kaldi::int32> &counts_;
   const kaldi::TransitionModel *transition_;
   double beam_,max_pruned_=0.;
+  bool normalize_graph_;
   kaldi::int32 max_active_,frames_=0;
   const double absent_=-std::numeric_limits<double>::infinity();
   std::vector<double> current_,voice_,raw_,raw_voice_,all_weight_,emit_weight_;
@@ -41,14 +42,15 @@ class ForwardDecoder {
     while (!pending.empty()) {
       auto s=pending.top().second;pending.pop();queued_[s]=false;
       if (std::isfinite(emit_weight_[s])) {
-        current_[s]=raw_[s]+emit_weight_[s]-all_weight_[s];
-        voice_[s]=raw_voice_[s]+emit_weight_[s]-all_weight_[s];
+        double split=normalize_graph_ ? emit_weight_[s]-all_weight_[s] : 0.;
+        current_[s]=raw_[s]+split;
+        voice_[s]=raw_voice_[s]+split;
         frontier.push_back(s);
       }
       for (fst::ArcIterator<fst::VectorFst<fst::StdArc>> arcs(graph_,s);!arcs.Done();arcs.Next()) {
         const auto &arc=arcs.Value();
         if (arc.ilabel) continue;
-        double split=-arc.weight.Value()-all_weight_[s];
+        double split=-arc.weight.Value()-(normalize_graph_ ? all_weight_[s] : 0.);
         Seed(arc.nextstate,raw_[s]+split,raw_voice_[s]+split);
         if (!queued_[arc.nextstate]) {
           pending.push({rank_[arc.nextstate],arc.nextstate});queued_[arc.nextstate]=true;
@@ -76,8 +78,8 @@ class ForwardDecoder {
   }
  public:
   ForwardDecoder(const fst::VectorFst<fst::StdArc> &graph,const std::vector<kaldi::int32> &counts,
-                 const kaldi::TransitionModel *transition,double beam,kaldi::int32 max_active)
-      :graph_(graph),counts_(counts),transition_(transition),beam_(beam),max_active_(max_active),
+                 const kaldi::TransitionModel *transition,double beam,kaldi::int32 max_active,bool normalize_graph=true)
+      :graph_(graph),counts_(counts),transition_(transition),beam_(beam),normalize_graph_(normalize_graph),max_active_(max_active),
        current_(graph.NumStates(),absent_),voice_(graph.NumStates(),absent_),
        raw_(graph.NumStates(),absent_),raw_voice_(graph.NumStates(),absent_),
        all_weight_(graph.NumStates(),absent_),emit_weight_(graph.NumStates(),absent_),
@@ -113,7 +115,7 @@ class ForwardDecoder {
       for (fst::ArcIterator<fst::VectorFst<fst::StdArc>> arcs(graph_,s);!arcs.Done();arcs.Next()) {
         const auto &arc=arcs.Value();
         if (!arc.ilabel) continue;
-        double mass=current_[s]-arc.weight.Value()-emit_weight_[s]+likelihood(arc.ilabel);
+        double mass=current_[s]-arc.weight.Value()-(normalize_graph_ ? emit_weight_[s] : 0.)+likelihood(arc.ilabel);
         auto phone=transition_ ? transition_->TransitionIdToPhone(arc.ilabel) : arc.ilabel;
         Seed(arc.nextstate,mass,phone>25 ? mass : absent_);
       }

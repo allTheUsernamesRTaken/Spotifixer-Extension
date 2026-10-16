@@ -1,0 +1,175 @@
+{
+  "created_utc": "2026-10-16T04:20:04.243596+00:00",
+  "plan_commit": "d16d9b0",
+  "mode": "causal received-PCM replay; original-weight forward sum",
+  "reference_role": "evaluation only after all five predictions frozen and hashed",
+  "limits": "Inspected regression songs; transcript-conditioned mass is not calibrated correctness.",
+  "decision": "rejected for serving; fails frozen regression quality gate",
+  "songs": [
+    {
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\jam01-fulllex-weighted-forward-v10",
+      "prediction_sha256": "5aa88cedf8398c8a7bc7d1abb359662c331c336820b030d36cd012a7cb8a9673",
+      "run_sha256": "ea8b9b2cdf4527359d52c59fe9842478481a72ac202efbabe4a4ddc00a836545",
+      "metrics": {
+        "correct_line_coverage": 0.5309843861866586,
+        "accuracy_when_predicting": 0.795322396059244,
+        "unacquired_lines": 13,
+        "real_time_factor": 0.06138798735945135,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.0037690000026486814,
+          "p95": 0.03361210000002757,
+          "max": 0.042439799988642335
+        },
+        "sung_abstention_rate": 0.33236585714467265
+      },
+      "readiness_seconds": 1.0759668999962742,
+      "max_pruned_mass": 1.55431223448e-14,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "3a37c63f67253bbf2928f16ace73e51d3a4d011a88cfbac781f56b9b98300f69",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "81cc9386bfd89b92641942c978b116dd4fb6260685174529695981cdc4dbc54c",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "1f0141d17d3d813fca1f0b3f134dd2eb624f192bebc6224c75a92180c9801943",
+      "passes_gate": false
+    },
+    {
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\jam02-fulllex-weighted-forward-v10",
+      "prediction_sha256": "c7c6431606e76d10835dc9e6ed1212b8ff2bec31603325d2c25dcde4d5718a4b",
+      "run_sha256": "d599ca4e6a4a610fb93d76016b26982c4eb2388d0da4b5a74c751d7714160ce7",
+      "metrics": {
+        "correct_line_coverage": 0.6908251966825049,
+        "accuracy_when_predicting": 0.8734986976118861,
+        "unacquired_lines": 18,
+        "real_time_factor": 0.060959043134010286,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.0038232999941101298,
+          "p95": 0.03438620000088122,
+          "max": 0.04232900000351947
+        },
+        "sung_abstention_rate": 0.20912853267990444
+      },
+      "readiness_seconds": 1.0912532999936957,
+      "max_pruned_mass": 7.15205672464e-13,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "3a37c63f67253bbf2928f16ace73e51d3a4d011a88cfbac781f56b9b98300f69",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "81cc9386bfd89b92641942c978b116dd4fb6260685174529695981cdc4dbc54c",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "33aeaa2b4fe3ac301aa1addc79c33e9b13752ef09509c880b076fd30850c673b",
+      "passes_gate": false
+    },
+    {
+      "id": "eval01",
+      "output": "experiments\\online-nus\\results\\eval01-fulllex-weighted-forward-v10",
+      "prediction_sha256": "3105bf673e466922daed214e017448469dab6f59b194a152b9431c2056679bf9",
+      "run_sha256": "7d12682f0d0eb84038a35a938e19a379c461c1ab9506d465d7426f563013b209",
+      "metrics": {
+        "correct_line_coverage": 0.8092501950827157,
+        "accuracy_when_predicting": 0.9708126720002609,
+        "unacquired_lines": 0,
+        "real_time_factor": 0.05931677747249986,
+        "end_to_end_seconds": {
+          "count": 925,
+          "p50": 0.0038016999897081405,
+          "p95": 0.03349649999290705,
+          "max": 0.03944809999666177
+        },
+        "sung_abstention_rate": 0.16641982699366928
+      },
+      "readiness_seconds": 1.0731650999950944,
+      "max_pruned_mass": 1.42108547152e-14,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "3a37c63f67253bbf2928f16ace73e51d3a4d011a88cfbac781f56b9b98300f69",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "81cc9386bfd89b92641942c978b116dd4fb6260685174529695981cdc4dbc54c",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "97f7fd4323630510ad56dc41baa939a74d5caf886a22ae506aba4e78799b94c0",
+      "passes_gate": false
+    },
+    {
+      "id": "eval05",
+      "output": "experiments\\online-nus\\results\\eval05-fulllex-weighted-forward-v10",
+      "prediction_sha256": "dee3e291044d22f44e89edca46fbe333623d280a815bb7ad7bc5c8b893097519",
+      "run_sha256": "2fb7d043f0bf3aa66b31ad098efeadab515f7f76812e25363eb45875247ff139",
+      "metrics": {
+        "correct_line_coverage": 0.6805922608514731,
+        "accuracy_when_predicting": 0.7753532649010462,
+        "unacquired_lines": 45,
+        "real_time_factor": 0.053870907675566536,
+        "end_to_end_seconds": {
+          "count": 804,
+          "p50": 0.0036360500016598962,
+          "p95": 0.031005199998617172,
+          "max": 0.0493362999841338
+        },
+        "sung_abstention_rate": 0.12221655384615791
+      },
+      "readiness_seconds": 0.9121259999956237,
+      "max_pruned_mass": 0,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "3a37c63f67253bbf2928f16ace73e51d3a4d011a88cfbac781f56b9b98300f69",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "81cc9386bfd89b92641942c978b116dd4fb6260685174529695981cdc4dbc54c",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "b680b2ad615d09000094badf7a1f13f4d388e5c270830fe806dc04ce33cc2522",
+      "passes_gate": false
+    },
+    {
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\fresh08-fulllex-weighted-forward-v10",
+      "prediction_sha256": "b352733d60b077fcfa48031d21e0b7e39135b02b04df10ac90b08259b26ea4b7",
+      "run_sha256": "1d3e6fc4e810776dc4666ff20188b6c17518a5f1052f5707a444d7ed531c0e2a",
+      "metrics": {
+        "correct_line_coverage": 0.7310318606013309,
+        "accuracy_when_predicting": 0.8498933649106486,
+        "unacquired_lines": 7,
+        "real_time_factor": 0.05677201022485421,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.0035652499936986715,
+          "p95": 0.03378889999294188,
+          "max": 0.04695519998495001
+        },
+        "sung_abstention_rate": 0.13985460908006256
+      },
+      "readiness_seconds": 1.003962299990235,
+      "max_pruned_mass": 1.64313007645e-14,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "0c3142387478931a21aaf4b2726bd169374a1f26f3c2e477e8c53e4c806e453f",
+        "launch.sh": "3a37c63f67253bbf2928f16ace73e51d3a4d011a88cfbac781f56b9b98300f69",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "99593bdf076227006be1dab79f778e493e80e30486049cd60e1d3b7e08ef5807",
+        "run.py": "81cc9386bfd89b92641942c978b116dd4fb6260685174529695981cdc4dbc54c",
+        "stream.cc": "2ee7fb8b38f57c1aec04af9a6d91faea4f2b2f0ee150641e96a34b04c31efed6"
+      },
+      "evaluation_sha256": "83c26654763c3bb1c58896351d27a2548647b1178c952c17719be243a8b93476",
+      "passes_gate": false
+    }
+  ]
+}

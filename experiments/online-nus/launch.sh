@@ -15,11 +15,15 @@ commit_stability="${12:-1.5}"
 forward="${13:-false}"
 word_times="${14:-false}"
 known_duration="${15:-0}"
+original_weights="${16:-false}"
 vendor="$project/experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign"
 commit_options=()
 forward_options=()
 if test "$forward" = true; then
   forward_options+=("--forward-mass=true")
+fi
+if test "$original_weights" = true; then
+  forward_options+=("--original-forward-weights=true")
 fi
 word_time_options=()
 if test "$word_times" = true; then
