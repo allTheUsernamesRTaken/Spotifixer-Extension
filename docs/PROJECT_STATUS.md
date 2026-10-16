@@ -1,20 +1,37 @@
 # Spotifixer current state
 
-Updated October 15, 2026. **Feature incomplete.** The first benchmark is complete;
+Updated October 16, 2026. **Feature incomplete.** The first benchmark is complete;
 reliable first-listen syncing is not established. Local cache integration is
 implemented and controlled-browser verified.
 Native Goal created, launched **2026-10-15 09:42:49 UTC (05:42:49 Toronto)**.
-Work-period deadline EXTENDED again by owner: **2026-10-16 02:00:00 UTC
-(October 15, 22:00 Toronto)**. This supersedes the original 17:42:49 UTC deadline
-and the prior 00:00 UTC extension;
-preserve the extended absolute deadline across resumes. Budget stops are unfinished.
+Work-period deadline renewed by owner at04:10UTC October16: **provisionally
+2026-10-17 02:00:00 UTC (Friday October16, 22:00 Toronto)**. Owner said "tomorrow
+10pm" just after midnight; clarification Friday/Saturday is pending. Use the
+earlier Friday deadline unless clarified. This supersedes the expired October15
+deadline; preserve the absolute deadline across resumes. Budget stops unfinished.
 One agent; GPT-6.1 Sol / High / Standard requested; no paid services or rollout.
 At launch: 44.1 GiB free on C:, GPU idle (RTX 4070 Laptop, 8188 MiB).
 New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Budget checkpoint (04:02 UTC October 16)
+## Resumed work (04:12 UTC October16)
+
+Owner explicitly renewed and said continue. Use the earlier Friday10pm deadline
+above while date clarification is pending. Same single agent/model constraints;
+resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
+Goal API currently reports paused; no exposed resume setter. Owner asked to use
+the Goal card Resume if available; this turn continues under direct authorization.
+No automatic continuation is claimed. Usage19% consumed, actual reset timestamp
+1792127078, no scheduling needed now. Existing heartbeat remains paused.
+
+Next: make isolated-browser verification reproducible across extension reload and
+browser restart without manual Edge actions, then choose a causal ML experiment
+from current evidence. v127 already has77passing browser tests and an actual
+capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
+wait for a manual reload; it is separate from controlled-browser evidence.
+
+## Prior budget checkpoint (04:02 UTC October 16)
 
 The owner's **02:00 UTC / 22:00 Toronto October15** deadline has passed. A runtime
 interruption jumped the observed clock from00:3x to04:01; no new model experiment
