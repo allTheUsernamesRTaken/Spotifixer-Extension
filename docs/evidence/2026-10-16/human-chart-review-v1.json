@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "created_at": "2026-10-16T21:14:19.336892+00:00",
+  "feature_complete": false,
+  "manifest_sha256": "dc62606309f25b3d9628a979c2209dd81972361036b4c57d00bc77231f6dc45b",
+  "source_archive_sha256": "96dddd74a70dbc8cd5a25afae4dd0cbe224272d4d68c000729ce4baf07253702",
+  "builder_sha256": "28dfc290bf3ec29ee67707e67f663d6b0c22670faf13aae8ff552f4ac7212ee6",
+  "converter_sha256": "2fca2c7e6ad887800f804953801c5054da06701f72170d3543ad0a17919dd6a1",
+  "review_html_sha256": "3e9fdbf8e5b341361bda546b1b9ed3134f573336f31e557b63b3212a750d3747",
+  "yt_dlp": "2026.08.19",
+  "media_bytes": 14100194,
+  "wav_bytes": 27875326,
+  "free_bytes_after": 20975198208,
+  "songs": [
+    {
+      "id": "human01",
+      "artist": "Bloodbound",
+      "title": "Moria",
+      "edition": "Live",
+      "creator": "LDD",
+      "source_url": "https://www.youtube.com/watch?v=JtnoPkWKPHI",
+      "chart_url": "https://github.com/derco0n/UltrastarSongs/blob/528f05b60cc8d6bc84b818adf7b6890db713ef68/Bloodbound - Moria/Bloodbound - Moria.txt",
+      "chart_sha256": "6cc15ae2be116f5df63eac8d2149c7ab547a5541e1142b78b19ca9e3e88f8486",
+      "converted_sha256": "31ed46ab3211b8aaeaa190b94d6ff2c6fd1a1f3ce460c201f52c244c0d8c3e57",
+      "media_sha256": "e56233fcc95e68e33588642fe06a6852b1eb41b62f41680da1da4279dfcf68ee",
+      "wav_sha256": "85be249b0cbfe3085146d13f0c4e464975ccf24a0bcfed301d4d50a0ff092a08",
+      "duration": 320.5746875,
+      "automatic_alignment_applied": false
+    },
+    {
+      "id": "human02",
+      "artist": "Brothers of Metal",
+      "title": "Yggdrasil",
+      "edition": "Official",
+      "creator": "LDD",
+      "source_url": "https://www.youtube.com/watch?v=v5yYMjU8xDg",
+      "chart_url": "https://github.com/derco0n/UltrastarSongs/blob/528f05b60cc8d6bc84b818adf7b6890db713ef68/Brothers of Metal - Yggdrasil/Brothers of Metal - Yggdrasil.txt",
+      "chart_sha256": "eba4f6d3dda7b58ac523784070a799a8d15a8af0de421b5865d2bae7208b7a67",
+      "converted_sha256": "9a59bde34ebc58f5c71d8d039261b820b0247f7e431d5f67ff051b348a008b0a",
+      "media_sha256": "3b1076d0b4f9e44858ddfa5a7de5d456c6b0053221669a0221da6d96a280608b",
+      "wav_sha256": "baf5ed5dad370036e00e9ab18b0ad4e1a4f5ea25361ecb5a6ab4f86397a28492",
+      "duration": 272.741625,
+      "automatic_alignment_applied": false
+    },
+    {
+      "id": "human03",
+      "artist": "Powerwolf",
+      "title": "Demons are a girls best friend",
+      "edition": "Official",
+      "creator": "LDD",
+      "source_url": "https://www.youtube.com/watch?v=jhK2ev_O-pc",
+      "chart_url": "https://github.com/derco0n/UltrastarSongs/blob/528f05b60cc8d6bc84b818adf7b6890db713ef68/Powerwolf - Demons are a girls best friend/Powerwolf - Demons are a girls best friend.txt",
+      "chart_sha256": "fd7c8c709867a7dcd65c87d3691e41a6040784a7c083898e47a1b68ad06c81b9",
+      "converted_sha256": "555fd9000f84a06b771c72de124638332d4a11b2726f098054e6277253522e14",
+      "media_sha256": "0d965fcb3b8566b12cebef41a9256648f490dc25c300f6b4c749150f5c2371cc",
+      "wav_sha256": "9bb20691567f5c63b7116129a46d92fcc5ad4763fd5a6fd149d804990afe3dc2",
+      "duration": 277.7803125,
+      "automatic_alignment_applied": false
+    }
+  ],
+  "converter_unit_tests_passed": 4,
+  "browser_qa": {
+    "status": "passed",
+    "excerpts": 9,
+    "songs": 3,
+    "real_seek": true,
+    "export_identity_verified": true,
+    "persistence_verified": true,
+    "synthetic_browser_checks_only": true,
+    "receipt_sha256": "f3c90cf7f5a0cb1bfb46c3331214e9e3df0e139a385c8ed892340f666dabbbe8"
+  },
+  "human_listening_reviews_for_these_charts": 0,
+  "limitations": [
+    "Community chart/source-link provenance is not word-by-word accuracy certification.",
+    "Three metal-heavy candidates are not a genre-representative training corpus.",
+    "One thousand-song sufficiency and streaming quality remain unmeasured."
+  ],
+  "test_data_consumed": false,
+  "paid_compute": false,
+  "external_upload": false,
+  "work_period_deadline_epoch": 1792288800
+}

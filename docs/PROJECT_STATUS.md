@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated 2026-10-16T21:00Z. **Feature incomplete; data-source redesign in progress.**
+Updated 2026-10-16T21:14Z. **Feature incomplete; human-chart review pilot ready.**
 Starting commit`2d7b623`; previous chat remains paused. This chat's Goal was
 created separately and reports PAUSED after interruption. Owner said continue;
 no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
@@ -34,7 +34,11 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   UltraStar notes:748charts,465explicitlyEnglish/281artist strings,2021latest
   commit,2.29MBtext archive. Individual manual provenance/recording match still
   unverified; none includes explicitYouTubeID. Second collection has12source
-  URLs across29infofiles (some staging/non-English);160,870bytes. No audio yet.
+  URLs across29infofiles (some staging/non-English);160,870bytes. Three finished
+  English charts now have audio from those exact linked videos: Bloodbound–Moria
+  (Live), Brothers of Metal–Yggdrasil and Powerwolf–Demons are a girls best friend.
+  Source media14,100,194bytes +16kPCM27,875,326bytes; about19.6GiB remains free.
+  Frozen charts/audio/hashes at`results/human-review-v2/`; listening still pending.
   DALI is human-karaoke origin with automatic audio/global timing adjustment;
   its105v1ground-truth songs verify global parameters, not every word. MUSDB18
   has45English songs with explicitly manually corrected word timestamps. HSD is
@@ -68,16 +72,40 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
 - Combined focused suite: **16 tests PASSED** after the final source edits;
   compileall and diff checks passed. Compact receipt:
   `docs/evidence/2026-10-16/custom-pilot-start-v1.json`.
+- New supplied-chart converter uses the official UltraStar **15/BPM seconds per
+  tick** plus GAP milliseconds. Preserves note/singing ends and melismas; rejects
+  unsupported timing modes. Four independent clock/gap/mode/melisma tests pass.
+  New review puts lyric/play/verdict above the fold, offers early/middle/late/
+  intro checks and optional offset diagnosis. Browser QA passed real seeking,
+  highlight start/end, export source hashes, persistence and no page errors for
+  all9lyric excerpts. This verifies UI behavior, **not lyric/timing accuracy**.
+  `qa-fixture-export.json` is synthetic browser QA, never a listening judgment.
+  Failed download attempt`human-review-v1` preserved; corrected selector uses
+  explicit non-DRM audio-only formats and installed Node runtime. No ASR labels
+  or automatic acoustic offset correction were used for the new three charts.
+  Compact source/hash/verification receipt:
+  `docs/evidence/2026-10-16/human-chart-review-v1.json`.
 
 ## Owned jobs and next action
 
-- No training, teacher or replay job running. One loopback audit server remains:
+- No training, teacher or replay job running. Two loopback audit servers remain:
   exec29359/PID10508 (venv wrapper21556),`serve_audit.py --directory
   experiments/streaming-pilot/results/audit-v1 --port8794`.
   User exported review; do not request it again.
-- Next: acquire a few finished English human karaoke charts with explicit source
-  recordings; implement note/time conversion, check edition/global offset/starts/
-  singing ends/gaps; rebuild artist-held-out pilot on stronger supervision.
+- New human-chart UI:`http://127.0.0.1:8795/quick.html`, exec30536/PID37768
+  (wrapper24024), same server with`--directory
+  experiments/streaming-pilot/results/human-review-v2 --port8795`.
+  Export`spotifixer-human-karaoke-review.json`; unreviewed checks stay unreviewed.
+  Keep the three inspected recordings as regression data, never untouched test.
+- Next: ingest actual listening judgments and diagnose recording/global offset/
+  singing ends/gaps; broaden genres/source pairing before rebuilding roughly200
+  training songs. Three mostly metal songs do not establish corpus reliability.
+  [Source/data-scale notes](research/HUMAN_TIMED_SOURCES.md) distinguish planning
+  estimates from evidence:1000songs (~50–67h whole music at3–4min/song) is a
+  credible pretrained-adaptation target, not a verified sufficient sample size.
+  Current prototype initializes only the CNN, unlike the paper's full pretrained
+  context encoder. Compare nested50/100/200 before500/1000; preserve artist-held
+  development/test boundaries and measure actual first-listen quality/latency.
   Reuse model/trainer/evaluator after repairing data, then matched initialization/
   scaling trials and actual availability scoring against strongest NUS forward.
 - Strongest old regression baseline remains original NUS weighted forward v10:
