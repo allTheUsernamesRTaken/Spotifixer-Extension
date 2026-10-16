@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "feature_complete": false,
+  "selection_sha256": "6249f9a31b454c9add257a77c4061005361cbf9758855a109007047a6827d51b",
+  "weak_pilot_counts": {
+    "valid": 20,
+    "train": 200
+  },
+  "untouched_test_artists": 19,
+  "identity_audit": {
+    "schema": 1,
+    "passed_identity_and_split_contracts": true,
+    "selection_sha256": "6249f9a31b454c9add257a77c4061005361cbf9758855a109007047a6827d51b",
+    "audio_receipts_sha256": "0b989085d672854c1fe5e0e1101784b86614ab9427a24e8b500e7e6af361c0af",
+    "source_sha256": "d9169248cb0a98b0ca398ce5131c4ef201d2910ef1c65b485d34bee08967904b",
+    "artists": {
+      "valid": 20,
+      "train": 200,
+      "test": 19
+    },
+    "verified_audio_and_lyrics": 220,
+    "duplicate_audio_payloads": 0,
+    "test_labels_or_audio_used": false,
+    "teacher_comparison_songs": 74,
+    "flag_counts": {
+      "teacher_end_disagreement": 972,
+      "teacher_start_disagreement": 884,
+      "long_line_or_gap_in_label": 208,
+      "weak_line_overlap": 12,
+      "teacher_unknown_word": 37
+    },
+    "listening_review_songs": [
+      "mj776",
+      "mj356765",
+      "mj801597",
+      "mj1031839",
+      "mj1157596",
+      "mj382152"
+    ],
+    "human_listening_audits_completed": 0,
+    "limitation": "Identity/hash checks and teacher agreement do not prove recording edition, lyric correctness or sung boundaries. Waveform is not a vocal detector."
+  },
+  "owner_review_sha256": "5adea308f51061df735c5ed7ce1a2e5e2e17efac48b19cdbaf679efa91468345",
+  "human_listening_spotchecks": 3,
+  "supervision_decision": "Do not fit main pilot on unverified MulJam labels. Source human-authored/corrected timed lyrics. Two reviewed songs quarantined in prospective exclusions.",
+  "human_candidate_inventory": {
+    "repo": "razzertronic/usdx-songs",
+    "commit": "e278c5851844b88734eaab0dcb34a3218a77e5f1",
+    "commit_date": "2021-04-16T14:30:06Z",
+    "archive_sha256": "a4e81cf10d0614a006e3461d06cedc15f1ca221515a7b3c02733888431bea305",
+    "downloaded_bytes": 2287331,
+    "song_chart_files": 748,
+    "english_chart_files": 465,
+    "distinct_english_artist_strings": 281,
+    "english_with_explicit_youtube_id": 0
+  },
+  "test_data_consumed": false,
+  "public_release": false,
+  "paid_compute": false,
+  "smokes": [
+    {
+      "status": "complete",
+      "step": 100,
+      "elapsed_seconds": 38.22147479999694,
+      "peak_gpu_bytes": 395587072,
+      "meaning": "weak-label engineering smoke; not a quality or scaling experiment",
+      "best_sha256": "3fd2bda8a1c3b8209ad8c345cf1fb8af669d807495bc3884c94c0b0544a4377c"
+    },
+    {
+      "status": "complete",
+      "step": 100,
+      "elapsed_seconds": 36.764802699995926,
+      "peak_gpu_bytes": 395587072,
+      "meaning": "weak-label engineering smoke; not a quality or scaling experiment",
+      "best_sha256": "9d25cba2be8e1221040534843f58dd77cc631a02171922c1bf576d3da485b485"
+    },
+    {
+      "status": "complete",
+      "step": 1000,
+      "elapsed_seconds": 321.90937859998667,
+      "peak_gpu_bytes": 396189184,
+      "meaning": "weak-label engineering smoke; not a quality or scaling experiment",
+      "best_sha256": "0fb37c3ad5e315e44a21a8e9c88dc224c873fc976ae3a27bf0b2913dd82434c5"
+    }
+  ]
+}

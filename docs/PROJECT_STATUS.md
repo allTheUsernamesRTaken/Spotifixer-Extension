@@ -1,113 +1,87 @@
-SOFA track closed by owner on 2026-10-16; project redirected to training our own streaming alignment model, see AGENTS.md.
+# Spotifixer current work period
 
-# Final SOFA checkpoint
+Updated 2026-10-16T21:00Z. **Feature incomplete; data-source redesign in progress.**
+Starting commit`2d7b623`; previous chat remains paused. This chat's Goal was
+created separately and reports PAUSED after interruption. Owner said continue;
+no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
 
-Updated 2026-10-16T17:09Z. **Stopped by owner. Feature objective remains
-incomplete.** No new model job or work on the redirected model was started after
-the closure request. Do not execute the future-work commands in historical
-checkpoints or resume SOFA adaptation.
+- Deadline unchanged: **October17,2026,22:00 America/Toronto =
+  2026-10-18T02:00:00Z (1792288800)**. Checkpoint unfinished work then.
+- Current owner direction is in AGENTS.md. One agent/one heavy GPU job. Old
+  storage caps removed; local first. Paid cloud needs approved plan/max charge/
+  total ceiling. No paid run, external upload, push or rollout authorized/used.
+- Latest steering prioritizes human-authored/corrected timed lyrics. YouTube
+  acquisition permitted; open-source-only data is not required for private work.
+  Preserve source terms and recording identity. Do not resume SOFA variations.
+- Exact previous closure: [SOFA archive](PROJECT_STATUS_20261016_SOFA_CLOSED.md).
 
-## Shutdown and authority
+## Data and decisions
 
-- Native Goal **PAUSED** via update_goal at 17:07UTC, as explicitly requested.
-  The feature is not marked complete.
-- Same-chat continuation `spotifixer-reset-checkpoint` **DELETED** via the native
-  automation tool. Its local automation.toml is absent; no continuation remains.
-- At 17:08:52UTC, Windows process inspection found **zero Python processes**,
-  nvidia-smi listed **zero CUDA compute processes**, and WSL listed **zero running
-  distributions**. No owned helper, training, replay or verification job remains.
-  Exact commands/output: [shutdown receipt](evidence/2026-10-16/sofa-shutdown-v1.json).
-- Previous work-period deadline remains recorded for history:
-  **Saturday October 17, 2026, 22:00 America/Toronto =
-  2026-10-18T02:00:00Z, epoch1792288800**. The owner's explicit stop takes
-  precedence; this deadline does not authorize restarting work.
-- One agent; local compute only. No paid API/cloud, new downloads, external
-  uploads, pushes or public rollout during closure. New-direction implementation
-  has not begun. General project constraints remain in AGENTS.md.
+- Acquired original weak pilot:200train/20dev distinct artists,19 official test
+  artists reserved.50/200nested subsets. Source/selection/receipts/audio remain
+  frozen in`experiments/streaming-pilot/results/pilot-v1/`. No test audio/text/
+  timings consumed.220payloads/lyrics hashes, artist/name separation and zero
+  exact audio duplicates checked. Transfer290,813,208audio+21,122,560header bytes.
+- NUS/MulJam timing disagreement was frequent:884starts/972ends>.75s on74songs.
+  These are model comparisons, not accuracy. Owner completed **three listening
+  spot checks**: one extra word; one clip correct; one Spanish/non-English song
+  labeled English. Original exported review preserved at`results/owner-review-v1/`.
+  SHA256`5adea308f51061df735c5ed7ce1a2e5e2e17efac48b19cdbaf679efa91468345`.
+  `exclusions.json` quarantines mj776/mj1031839 prospectively; no large fit ran.
+- **MulJam is no longer the presumed primary supervision.** Do not proceed with
+  its unverified200-song fit. Keep diagnostics as engineering evidence only.
+- [Inspected human sources](research/HUMAN_TIMED_SOURCES.md): downloaded archived
+  UltraStar notes:748charts,465explicitlyEnglish/281artist strings,2021latest
+  commit,2.29MBtext archive. Individual manual provenance/recording match still
+  unverified; none includes explicitYouTubeID. Second collection has12source
+  URLs across29infofiles (some staging/non-English);160,870bytes. No audio yet.
+  DALI is human-karaoke origin with automatic audio/global timing adjustment;
+  its105v1ground-truth songs verify global parameters, not every word. MUSDB18
+  has45English songs with explicitly manually corrected word timestamps. HSD is
+  Chinese/Japanese, not English. YouTube auto captions/auto sync are excluded.
+- LRCLIB12-song availability probe stopped on the **first HTTP503**. This is an
+  access gap, not zero lyric coverage. No retry storm. Production extension
+  already fetches matched LRCLIB timestamps; no shipped files changed.
 
-## Completed validation and regression
+## Implemented and verified
 
-The referenced `replay_sofa_heads.py` **exec18139 had already exited 0**:
-all40 frozen validation predictions completed at 16:41UTC. Frozen MODEL-only
-selection and all5 selected regression predictions/scoring also completed before
-the owner's message, at approximately16:48UTC. No further selection/regression
-run was needed.
+- New5,524,766parameter acoustic prototype: speech-CNN initialization or matched
+  scratch CNN, projection/threeuniGRUs/characterCTC/singing head. <=8s received
+  windows,240ms packets/context. Head initializations identical; front ends differ.
+- Stream shape/finite-gradient/future-replacement/exact-window-parity/reset
+  contracts passed3tests. CTC tracker exhaustive paths, repeat ambiguity after
+  seek, silence, lexical expiry and input contracts passed5tests. Review guard
+  passed4tests; coarse judgments never create exact whole-song human references.
+- Matched100step smoke fits both COMPLETE (~38/~37s,396MBpeak allocated GPU):
+  blank-dominated, no useful accuracy claim. Scratch1000step overfit diagnostic
+  COMPLETE321.9s: training weakCER55.7%, dev87.9%; best checkpoint selected by weak
+  dev loss, not final training loss. This is NOT a pretrained-vs-scratch result
+  or scaling result. Preserved`results/{smoke-*,overfit-scratch-v2}`; no serving.
+- Received replay harness implemented/compiles, not exercised end to end yet.
+  Tracker thresholds/recovery remain experimental; no verified feature quality.
+- Offline unprompted Whisper triage of same3clips COMPLETE (online-ctc venv).
+  Model disagreement is not human truth. Original wrong-venv failed attempt
+  retained. No new model download needed. All large outputs/audio stay ignored.
+- Audit UI initially hid lyrics below fold and Python static server could not
+  seek audio. Fixed with short3clip page and byte-range loopback server. Browser
+  confirmed requested58s->actual59s after1s playback;4HTTP range tests passed.
+- Combined focused suite: **16 tests PASSED** after the final source edits;
+  compileall and diff checks passed. Compact receipt:
+  `docs/evidence/2026-10-16/custom-pilot-start-v1.json`.
 
-- Selected **vocals_ctc**, MODEL line NLL21.1453. Other candidates:
-  raw_ctc23.6215, vocals_edge25.8620, raw_edge26.5876.
-  Silver coverage respectively3.73%,3.25%,5.44%,2.47%.
-- Selected regression **failed all5 gates**. Human evaluation only, after all
-  predictions froze; no human timing used for fitting or selection.
-  Order jam01/jam02/fresh03/fresh08/new01: coverage
-  **0/1.15/8.24/4.22/2.33%**; sung-only precision
-  **0/2.43/19.84/14.48/11.28%**. Service+queue P95
-  .337/.385/.344/.366/.421 seconds.
-- Validation vocals queue peaked224.89s. MODEL-only zero-compute counterfactual
-  improved selected coverage only3.73->3.85%; it is neither actual availability
-  nor first-listen accuracy.
-- Tracked receipts: `evidence/2026-10-16/sofa-head-validation-v1.json`,
-  `sofa-head-causal-v1.json`, `sofa-queue-oracle-v1.json`.
-  Original source snapshots, frozen events, evaluations and hashes remain intact
-  in ignored `experiments/online-nus/results/sofa-head-*-v1/` directories.
+## Owned jobs and next action
 
-## Work that had already run before the stop
+- No training, teacher or replay job running. One loopback audit server remains:
+  exec29359/PID10508 (venv wrapper21556),`serve_audit.py --directory
+  experiments/streaming-pilot/results/audit-v1 --port8794`.
+  User exported review; do not request it again.
+- Next: acquire a few finished English human karaoke charts with explicit source
+  recordings; implement note/time conversion, check edition/global offset/starts/
+  singing ends/gaps; rebuild artist-held-out pilot on stronger supervision.
+  Reuse model/trainer/evaluator after repairing data, then matched initialization/
+  scaling trials and actual availability scoring against strongest NUS forward.
+- Strongest old regression baseline remains original NUS weighted forward v10:
+  five coverages53.10/69.08/80.93/68.06/73.10%; none passes old gates. Compare at
+  all-displayed-time precision with actual compute/queue, not old sung-only score.
 
-Adaptation **exec22879 completed before the owner's message**, receipt timestamp
-17:05:04UTC. Both stages ran2000 steps on existing64 training/10 weak-validation
-songs with MODEL labels only. This records already-performed work, not authority
-to continue the closed plan.
-
-| Stage | Selected step | Weak validation loss | Selected state bytes | Peak allocated GPU bytes |
-| --- | ---: | ---: | ---: | ---: |
-| Head only | 2000 | 1.8901493 | 23,469 | 509,544,960 |
-| Full model | 1900 | 1.7267433 | 406,054,989 | 2,070,048,768 |
-
-No adapted lyric-quality validation, candidate selection, human regression or
-serving promotion was run. Weak validation loss is not lyric accuracy.
-States, training curves and frozen source remain locally preserved at
-`experiments/online-nus/results/sofa-adaptation-v1/`.
-Training receipt SHA256:
-`2238abda0bdc12052878eeeee8264b35edcffa22905685f4b8839966af653ddb`.
-
-Verification **exec21366 was launched before the closure instruction** and had
-already exited0 by the first shutdown process inspection; its receipt was written
-17:05:44UTC. Both selected states passed received-prefix future-replacement and
-same-window head parity checks on an actual controlled-browser CSD capture, plus
-the47-path boundary graph contract. This is a source/causality check, **not lyric
-accuracy or authenticated live Spotify evidence**. No job was launched afterward.
-
-Small receipts, curves, exact experiment/source hashes and memory observations
-are archived under `docs/evidence/2026-10-16/sofa-adaptation-*` and
-`sofa-adapted-contract-v1.json`. [Copy manifest](evidence/2026-10-16/sofa-closure-archive-v1.json)
-checks that archived files are byte-identical to their originals. Large weights,
-audio and original outputs remain ignored; nothing was deleted.
-
-Pending adapted replay/scoring support, loader/verifier and line-boundary silence
-mapping changes are committed as archived research. The adapted replay/scoring
-path has not been exercised end to end. Original benchmark source snapshots are
-preserved, including the previous line/silence mapping.
-
-## Maintained feature and evaluation evidence
-
-The shipped extension remainsv1.2.9. Existing completed-recording capture,
-alignment and cached replay are separate from reliable first-listen syncing,
-which remains unverified. No research model was integrated into the extension.
-Earlier provider, helper and browser verification remains in the historical record.
-
-The additive all-displayed-time precision metric passed10 focused evaluation
-tests and preserved every preexisting score field across45 frozen reports.
-Those checks finished before closure; no additional tests or experiments were
-started for this checkpoint. Receipt:
-`evidence/2026-10-16/display-precision-contract-v1.json`.
-
-Free disk at shutdown:23,199,535,104bytes. The last full resource inventory
-(16:52UTC, before the406MB selected full state) counted13,452,198,359 current new
-bytes including downloads; this is a creation-time inventory, not cumulative
-historical writes. No new download occurred during closure.
-
-## Historical record
-
-The exact prior checkpoint, including now-superseded jobs and proposed commands,
-is preserved in [PROJECT_STATUS_20261016_1708.md](PROJECT_STATUS_20261016_1708.md).
-Older checkpoint: [PROJECT_STATUS_20261016_0600.md](PROJECT_STATUS_20261016_0600.md).
-**Those are archives, not continuation instructions. Stop here.**
+Keep every historical receipt/state intact. No feature promotion or success claim.

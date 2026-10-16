@@ -1,5 +1,26 @@
 # Spotifixer project context
 
+## Current work period and archived research
+
+The new work period starts from committed checkpoint `2d7b623` in a new chat.
+The previous chat must remain paused. Native Goals belong to their own chats;
+do not transfer or resume the previous chat's Goal.
+
+The owner's new work-period direction authorizes implementation now and
+supersedes conflicting older restrictions. Training a custom streaming model is
+the primary investigation. Compare pretrained initialization/features with
+training from scratch under comparable conditions; neither must win.
+
+The owner closed the previous SOFA experiments on 2026-10-16. Preserve their
+evidence and archived states. Existing models may be reused as teachers,
+baselines or components when justified; the blanket closure of borrowed models
+is superseded. Do not resume an indefinite series of small SOFA variations or
+execute future-work commands from historical checkpoints as current authority.
+
+Preserve the work-period deadline: **Saturday October 17, 2026, 22:00
+America/Toronto = 2026-10-18T02:00:00Z, epoch 1792288800**. At that time preserve
+a resumable checkpoint; an unfinished feature is not complete.
+
 ## Broad goal
 
 Build useful automatic lyric syncing for songs whose lyrics have no timestamps
@@ -7,11 +28,45 @@ in the Spotify web player. Spotifixer already fetches missing lyrics from
 lyrics.com. Extend it so listeners can follow the current sung line, including
 obscure songs. Start with English and the existing Chrome/Edge extension.
 
-The owner wants substantial, defensible ML engineering and SWE experience for
-their resume: a working feature, measured tradeoffs, maintainable code and
-reproducible evidence. Difficulty is acceptable. Complexity, training and
-infrastructure are useful when they solve a measured problem. Expected use is
-personal/small scale, roughly 300 users, so ongoing cost matters.
+Prioritize substantial, defensible ML/SWE resume value and a working feature:
+measured tradeoffs, maintainable code and reproducible evidence. A larger
+training effort, additional appropriate data and reasonably priced cloud compute
+are acceptable when justified. Expected use is personal/small scale, roughly
+300 users, so ongoing cost matters.
+
+## Data/model pilot
+
+Start with roughly 200 training songs rather than collecting thousands. Inspect
+the strongest existing baseline and reusable evaluation, teacher, capture and
+extension infrastructure. Build and manually audit a small data pipeline for
+exact recording matches, lyric correctness, timing offsets, sung-line starts,
+singing ends and instrumental gaps. Teacher agreement alone is not proof of
+accurate labels. Choose public datasets/assets by recording identity,
+supervision quality and access/usage terms. Keep separate development and
+untouched artist-held-out test sets. Previously inspected songs are regression
+data, never an untouched test set.
+
+Latest owner steering: prioritize human-authored or manually corrected timed
+lyrics over unverified model-generated supervision. Reconsider MulJam as the
+primary training source after the owner's listening audit found wrong words and
+a non-English recording labeled English. Investigate archived community karaoke
+charts, DALI's actual human/automatic provenance, human-verified research corpora
+and uploader-timed captions. Ordinary YouTube acquisition is permitted within the
+existing no-DRM/no-paid-run/no-upload boundaries. Open-source-only data is not a
+requirement for this private project; still record source access/usage terms.
+Do not label an entire repository or any non-ASR caption track human-authored
+without provenance, or call global timing checks word-by-word manual validation.
+
+Implement a concrete streaming design: explain received-audio matching to
+supplied lyrics, silence/repeated sections, lost-position recovery and seeking.
+Train a useful baseline and compare pretrained versus scratch initialization
+under comparable conditions. Separate data, acoustic-model and tracker effects;
+use a data-scaling experiment to decide whether more collection is worthwhile.
+Evaluate actual first-listen highlighting against the strongest baseline at
+comparable display precision and measured latency, including compute/backlog,
+abstention, missed lines, drift and recovery. Lower training loss or better
+offline alignment alone is not success. Repair labels or change model/tracker
+when diagnosis supports it; scale only when evidence supports it.
 
 ## Ownership during an active autonomous build
 
@@ -40,8 +95,10 @@ intentional playback delay, and cached timestamps after a completed recording
 distinct. Investigate their tradeoffs without silently substituting an offline
 demo for first-listen syncing. Do not bypass DRM or extract encrypted streams.
 
-Reference annotations are for evaluation only. Measure predictions when actually
-available, including compute/backlog, abstention and missed lines. Label offline,
+Held-out reference annotations are for evaluation only. Training annotations may
+supervise training songs; never fit or select on untouched test references.
+Measure predictions when actually available, including compute/backlog,
+abstention and missed lines. Label offline,
 oracle, synthetic, replay and live-browser results accurately. Previously
 inspected recordings are development/regression data for future iterations.
 
@@ -57,10 +114,15 @@ deployment when warranted; actual public rollout can await final approval.
 Read [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for current evidence and
 pointers. Preserve dirty/untracked work and frozen benchmark receipts. Keep audio,
 weights and large outputs ignored. Reuse the local Python/GPU setup first; isolate
-incompatible dependencies. Use one agent and one heavy GPU job at a time. No paid
-APIs/cloud, purchases, public rollout, pushes, account changes or external uploads
-without authorization. Existing work-period caps are 5 GiB new downloads and
-15 GiB new outputs; check free space.
+incompatible dependencies. Use one agent and one heavy GPU job at a time. The old
+5 GiB download and 15 GiB output caps are removed. Inspect storage and estimate
+requirements before acquisition; preserve existing assets and leave operating
+headroom.
+
+Cloud is available, but before the first paid run prepare a concrete run plan,
+estimated maximum charge and proposed total spending ceiling for owner approval.
+Continue useful local work while waiting. No paid run, purchases, public rollout,
+pushes, account changes or external uploads without authorization.
 
 Keep a compact checkpoint in PROJECT_STATUS.md: evidence, decisions, next action,
 owned jobs/commands, outputs and the current work-period deadline. Reuse simple
