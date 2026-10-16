@@ -21,6 +21,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--selection',type=Path)
+    parser.add_argument('--reuse-completed',type=Path)
     parser.add_argument('--deadline',type=float,required=True)
     args=parser.parse_args(); args.output=args.output.resolve()
     contexts={'context0':0.,'context240':.24}; jobs=[]
@@ -41,19 +42,41 @@ def main():
     args.output.mkdir(parents=True,exist_ok=True); source=args.output/'source'; source.mkdir(exist_ok=True)
     originals=[HERE/name for name in ('replay_sofa.py','sofa_stream.py','phone_tracker.py','duration_phone.py','sofa-causal-plan-v1.json')]
     originals.append(HERE.parent/'online-ctc/acoustic.py')
+    if args.reuse_completed: originals.append(HERE/'sofa-silence-amendment-v1.json')
     for original in originals:
         target=source/original.name
         if target.exists() and sha256(target)!=sha256(original): raise ValueError('Frozen replay source changed')
         if not target.exists(): shutil.copyfile(original,target)
     experiment={'mode':mode,'plan_sha256':sha256(HERE/'sofa-causal-plan-v1.json'),'contexts':contexts,'jobs':[id for id,_,_ in jobs],
         'source_sha256':{p.name:sha256(p) for p in source.iterdir()},'selection_sha256':sha256(args.selection) if args.selection else None,
-        'reference_annotations_read':False,'deadline_epoch':args.deadline,'timing':'One acoustic service perpacket shared across candidates; fullservice charged separately. Disklogging excluded.'}
+        'reference_annotations_read':False,'deadline_epoch':args.deadline,'timing':'One acoustic service perpacket shared across candidates; fullservice charged separately. Disklogging excluded.',
+        'reuse_completed_root':str(args.reuse_completed.resolve()) if args.reuse_completed else None}
     exp_path=args.output/'experiment.json'
     if exp_path.exists() and json.loads(exp_path.read_text())!=experiment: raise ValueError('Frozen SOFA experiment changed')
     if not exp_path.exists(): atomic_json(exp_path,experiment)
     frozen=[]; classes=['BACKGROUND','AA','AE','AH','AO','AW','AY','B','CH','D','DH','EH','ER','EY','F','G','HH','IH','IY','JH','K','L','M','N','NG','OW','OY','P','R','S','SH','T','TH','UH','UW','V','W','Y','Z','ZH']
     for identity,audio,lyrics in jobs:
         dirs={v:args.output/v/identity for v in contexts}
+        if args.reuse_completed and not any(d.exists() for d in dirs.values()):
+            old_root=args.reuse_completed.resolve()
+            old_experiment=json.loads((old_root/'experiment.json').read_text())
+            if (old_experiment['plan_sha256']!=experiment['plan_sha256'] or old_experiment['contexts']!=contexts
+                    or old_experiment['source_sha256']['sofa_stream.py']!='1b2bd226568d8e50ef0d48ce0b5f54a2c6158c02d1aeae866b02b60fbeb1963b'):
+                raise ValueError('Reuse restricted to frozen pre-guard SOFA control')
+            old_dirs={v:old_root/v/identity for v in contexts}
+            old_meta={v:json.loads((d/'run.json').read_text()) for v,d in old_dirs.items() if (d/'run.json').exists()}
+            if len(old_meta)==len(contexts) and all(m['status']=='complete' for m in old_meta.values()):
+                for v,d in old_dirs.items():
+                    m=old_meta[v]
+                    if (m['experiment_sha256']!=sha256(old_root/'experiment.json') or m['events_sha256']!=sha256(d/'events.jsonl')
+                            or m['audio_sha256']!=sha256(audio) or m['lyrics_sha256']!=sha256(lyrics)):
+                        raise ValueError('Completed replay/input changed before reuse')
+                    dirs[v].mkdir(parents=True)
+                    shutil.copyfile(d/'events.jsonl',dirs[v]/'events.jsonl')
+                    shutil.copyfile(d/'pronunciations.json',dirs[v]/'pronunciations.json')
+                    m.update(experiment_sha256=sha256(exp_path),reused_from=str(d.relative_to(ROOT)),
+                        reused_run_sha256=sha256(d/'run.json'),reuse_reason='Only new branch replaces a formerly fatal constant-mel guard; completed old replay never entered it')
+                    atomic_json(dirs[v]/'run.json',m)
         if any(d.exists() for d in dirs.values()):
             for variant,directory in dirs.items():
                 meta=json.loads((directory/'run.json').read_text())

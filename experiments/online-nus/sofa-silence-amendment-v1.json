@@ -1,0 +1,9 @@
+{
+  "parent_plan_commit": "8b38ea7",
+  "before_any_validation_or_human_scores": true,
+  "failure": "Validationexec90468 completed8songs then failed before first packet of mj398190. Its3840sample16kPCM prefix has one nonzero quantization unit; all mel values are pinned clampfloor, zero variance. Original inference normalization would divide by zero. No timing reference was opened.",
+  "change": "Only the formerly fatal std<=1e-8 branch emits40class normalized blank logits (blank0,other-40 before logsoftmax), with the original output frame count. Nonfinite variance still fails. All regular observations, NN weights, mel config, window/context, graph/gates/scoring remain identical. Explicitly abstain when no spectral evidence survives the pinned model floor; no fitted threshold or human tuning.",
+  "reuse": "Preserve original partial trial in sofa-validation-v1. Reuse exact completed8song eventbytes/timings into v2, recording old run hashes/source provenance. These source1b2bd226568d8e50ef0d48ce0b5f54a2c6158c02d1aeae866b02b60fbeb1963b runs completed and therefore never entered the branch which formerly raised. Check exact source recipe, all input/event hashes and status before reuse. Recompute failed mj398190 and remaining mj287501. No outcome-based selection/replacement. Freeze/hash all20v2predictions before MODEL-CTM scoring.",
+  "verification": "Repeat received-prefix contract under new source in a fresh output; add exactzero and one-quantum3840sample packet tests requiring finite blank outputs and original frame clocks. Independent original/minimal parity remains required on normal nonconstant inputs. No serving or model accuracy claim.",
+  "resources": "No new downloads/weights. Extra duplicateevents~30MiB only, retain oldfailure. Same globalcaps and October18 02:00UTC deadline."
+}

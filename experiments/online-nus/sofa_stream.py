@@ -63,7 +63,13 @@ class SofaStream:
         waveform=torch.from_numpy(native_pcm).to(self.device)[None]
         features=self.extractor(waveform)
         std=features.std()
-        if not torch.isfinite(std) or std<=1e-8: raise ValueError('Invalid received mel normalization')
+        if not torch.isfinite(std): raise ValueError('Invalid received mel normalization')
+        if std<=1e-8:
+            # No spectral evidence survives the pinned mel floor. Normalizing
+            # this constant window would divide by zero; abstain explicitly.
+            blank=torch.full((features.shape[-1]*4,40),-40.,device=self.device)
+            blank[:,0]=0.
+            return blank.log_softmax(-1)
         features=(features-features.mean())/std
         features=features.repeat_interleave(4,dim=-1).transpose(1,2)
         output=self.model(features).log_softmax(-1)[0]
