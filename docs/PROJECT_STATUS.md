@@ -93,8 +93,16 @@ but all5causal comparisons failed quality: coverage27.85/43.36/58.47/56.64/57.86
 precision54.51/58.28/77.49/65.38/79.30%. P95IPC+compute+gate30-35ms with no backlog;
 latency is not the limiting factor. All predictions frozen before refs; no fit.
 Rejected for serving; docs/evidence/2026-10-15/forward-v7.json. Sources retained.
-Next: investigate received-prefix retrospective alignment with explicit playback
-delay, and continue usability/recovery checks within02UTC. Broad Goal unfinished.
+Received-prefix word alignment with explicit0/15/30s playback delay was frozen
+bf19e57; all15predictions saved before refs. At15s eval05 reaches94.14%coverage/
+98.58%precision, but jam01 is18.20%/26.64%, fresh08 is80.72%/82.93%. Neither
+delay passes across5songs; wrong lyric paths survive extra context. Not integrated.
+This is causal packet replay with delayed heard-clock quality, not live buffering.
+Actual model IPC/compute/queue and acoustic prefix lag are reported separately;
+source word alignments use original Kaldi metadata, no annotation boundaries.
+Receipt docs/evidence/2026-10-15/delayed-v8.json; four causal replay checks pass.
+Next: inspect a soft known-duration progress prior (Spotify already supplies
+duration) and continue usability/recovery work before02UTC. Broad Goal unfinished.
 
 - Implemented exact indexed NUS pronunciation lookup in local_sync/fst_index.py;
   one-time 134,547,312-state index took 8.65 s, 1,076,378,624 bytes. Model/source

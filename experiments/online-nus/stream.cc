@@ -17,6 +17,7 @@
 #include "online2/online-nnet2-feature-pipeline.h"
 #include "fstext/fstext-lib.h"
 #include "lat/lattice-functions.h"
+#include "lat/word-align-lattice.h"
 #include "nnet3/nnet-utils.h"
 #include "recency.h"
 #include "forward.h"
@@ -206,17 +207,19 @@ int main(int argc, char **argv) {
     OnlineNnet2FeaturePipelineConfig feature_opts;
     nnet3::NnetSimpleLoopedComputationOptions computation_opts;
     LatticeFasterDecoderConfig decoder_opts;
-    bool endpoint_scores=false,forward_mass=false;
+    bool endpoint_scores=false,forward_mass=false,partial_word_times=false;
     double consonant_max=0.,vowel_max=0.;
     double score_memory=0.;
     int32 commit_lag_words=0;
     double commit_stability=1.5;
-    std::string phone_symbols;
+    std::string phone_symbols,word_boundary_file;
     feature_opts.Register(&po);
     computation_opts.Register(&po);
     decoder_opts.Register(&po);
     po.Register("endpoint-scores", &endpoint_scores, "Report competing partial word-prefix costs");
     po.Register("forward-mass", &forward_mass, "Experimental locally normalized log-sum filter with no commitment");
+    po.Register("partial-word-times", &partial_word_times, "Align complete words on the received best partial path");
+    po.Register("word-boundary-file", &word_boundary_file, "Original phone word-boundary metadata for partial alignment");
     po.Register("consonant-max", &consonant_max, "Experimental max seconds per consonant HMM; 0 disables");
     po.Register("vowel-max", &vowel_max, "Experimental max seconds per vowel HMM; 0 disables");
     po.Register("phone-symbol-table", &phone_symbols, "Phone labels for optional duration prior");
@@ -228,12 +231,16 @@ int main(int argc, char **argv) {
     if(commit_lag_words<0 || commit_stability<=0 || commit_stability>10 || (commit_lag_words && score_memory<=0))
       KALDI_ERR << "Invalid causal commitment settings";
     if(forward_mass && (score_memory>0 || commit_lag_words)) KALDI_ERR << "Forward mass has no discount or commitment";
+    if(partial_word_times && (forward_mass || score_memory>0 || word_boundary_file.empty()))
+      KALDI_ERR << "Partial word times require the cumulative decoder and word-boundary metadata";
     TransitionModel transition;
     nnet3::AmNnetSimple model;
     bool binary;
     Input ki(po.GetArg(1), &binary);
     transition.Read(ki.Stream(), binary);
     model.Read(ki.Stream(), binary);
+    std::unique_ptr<WordBoundaryInfo> word_boundary;
+    if(partial_word_times) word_boundary.reset(new WordBoundaryInfo(WordBoundaryInfoNewOpts(),word_boundary_file));
     nnet3::SetBatchnormTestMode(true, &model.GetNnet());
     nnet3::SetDropoutTestMode(true, &model.GetNnet());
     nnet3::CollapseModel(nnet3::CollapseModelConfig(), &model.GetNnet());
@@ -298,6 +305,22 @@ int main(int argc, char **argv) {
         decoder.GetBestPath(&best, false);
         GetLinearSymbolSequence(best, &alignment, &words, &weight);
       }
+      std::vector<int32> timed_words,timed_starts,timed_lengths;
+      bool word_times_ok=false;
+      if(partial_word_times && decoded_frames>0) {
+        CompactLattice compact,aligned;
+        ConvertLattice(best,&compact);
+        // A forced partial final word may make WordAlignLattice return false
+        // while still producing usable complete words. Validate the output
+        // independently and omit zero-label silence/partial arcs.
+        WordAlignLattice(compact,transition,*word_boundary,500000,&aligned);
+        word_times_ok=CompactLatticeToWordAlignment(aligned,&timed_words,&timed_starts,&timed_lengths);
+        size_t ordinal=0;
+        for(auto word:timed_words) if(word) {
+          if(ordinal>=stage_words.size() || word!=stage_words[ordinal]) word_times_ok=false;
+          ++ordinal;
+        }
+      }
       int32 last_phone = forward ? (forward->VoiceMass()>=.5 ? 26 : 1) : recency ? recency->BestPhone() : (alignment.empty() ? -1 : transition.TransitionIdToPhone(alignment.back()));
       if(recency && commit_lag_words && decoded_frames>0) {
         double received_time=decoded_frames*.03;
@@ -334,6 +357,12 @@ int main(int argc, char **argv) {
         if (!first) std::cout << ',';
         first=false;
         std::cout << '[' << p.first << ',' << p.second-minimum << ']';
+      }
+      std::cout << "],\"word_times_ok\":" << (word_times_ok ? "true" : "false") << ",\"word_times\":[";
+      first=true;
+      if(word_times_ok) for(size_t i=0;i<timed_words.size();++i) if(timed_words[i]) {
+        if(!first) std::cout << ',';first=false;
+        std::cout << '[' << timed_words[i] << ',' << timed_starts[i]*.03 << ',' << (timed_starts[i]+timed_lengths[i])*.03 << ']';
       }
       std::cout << "]}" << std::endl;
       if (!count) break;

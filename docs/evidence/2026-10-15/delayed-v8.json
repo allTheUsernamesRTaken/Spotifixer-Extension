@@ -1,0 +1,446 @@
+{
+  "created_utc": "2026-10-16T00:15:21.960672+00:00",
+  "mode": "causal received-prefix path replay; explicit delayed heard-clock quality study; no live buffering",
+  "plan_commit": "bf19e57",
+  "reference_role": "evaluation only after all fifteen predictions saved and hashed",
+  "decision": "rejected for integration; neither 15 nor30 seconds passes quality across all five songs; zero-delay requires complete past lines and abstains",
+  "songs": [
+    {
+      "id": "jam01-heard-delay0-v8",
+      "delay_seconds": 0.0,
+      "quality": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": null,
+        "unacquired_lines": 42,
+        "line_count": 42
+      },
+      "source_delivery_seconds": {
+        "count": 1011,
+        "p50": 0.008932100012316369,
+        "p95": 0.3797591000038665,
+        "max": 0.8787534000002779
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 1011,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.7569160997732638
+      },
+      "source_real_time_factor": 0.27867209926193515,
+      "readiness_seconds": 3.310890200009453,
+      "prediction_sha256": {
+        "events.jsonl": "8142b0553e65cc98b0bcd5e51a807ae0c64054fd69914393e54c920246e3bbbe",
+        "decisions.jsonl": "9e1e3b6d2fc4d503702073096e9ab42afb76277df056ce173ddae852fd0f23a5",
+        "run.json": "22d9ef1d7c9737db7123674c4723f53f156529778246c09fe2e560477babcf42"
+      }
+    },
+    {
+      "id": "jam01-heard-delay15-v8",
+      "delay_seconds": 15.0,
+      "quality": {
+        "correct_line_coverage": 0.1819820183008332,
+        "accuracy_when_predicting": 0.2664253582235521,
+        "unacquired_lines": 34,
+        "line_count": 42
+      },
+      "source_delivery_seconds": {
+        "count": 1011,
+        "p50": 0.008932100012316369,
+        "p95": 0.3797591000038665,
+        "max": 0.8787534000002779
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 1011,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.7569160997732638
+      },
+      "source_real_time_factor": 0.27867209926193515,
+      "readiness_seconds": 3.310890200009453,
+      "prediction_sha256": {
+        "events.jsonl": "128ec2c4a07d88d6d9d48fbfb764f5686b5320d06d112fb828588d9a5e8b223a",
+        "decisions.jsonl": "98cbd8ac96695934cbed8bd3acae39622ab722fbc456cee2b0abd1484c3274a2",
+        "run.json": "e64849ace91f47fe40e71a8bf6163468d43dcb3d6bb09c4c5063bf062b356514"
+      }
+    },
+    {
+      "id": "jam01-heard-delay30-v8",
+      "delay_seconds": 30.0,
+      "quality": {
+        "correct_line_coverage": 0.13140726245047998,
+        "accuracy_when_predicting": 0.21844651359205564,
+        "unacquired_lines": 36,
+        "line_count": 42
+      },
+      "source_delivery_seconds": {
+        "count": 1011,
+        "p50": 0.008932100012316369,
+        "p95": 0.3797591000038665,
+        "max": 0.8787534000002779
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 1011,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.7569160997732638
+      },
+      "source_real_time_factor": 0.27867209926193515,
+      "readiness_seconds": 3.310890200009453,
+      "prediction_sha256": {
+        "events.jsonl": "4bf00d9ba936812b8d6667662b37e3f71d66790e8efa8b5abcf228d0cfe6841b",
+        "decisions.jsonl": "433c7d82df1d6b2b54fb88d5e72af4a2dc7b6fad6396c0e7a60dbc26ef22a565",
+        "run.json": "cad8c6993d57ab604321c7197400d73cd76473c8214151b7faefb880cbb490ee"
+      }
+    },
+    {
+      "id": "jam02-heard-delay0-v8",
+      "delay_seconds": 0.0,
+      "quality": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": null,
+        "unacquired_lines": 72,
+        "line_count": 72
+      },
+      "source_delivery_seconds": {
+        "count": 903,
+        "p50": 0.0072169000050053,
+        "p95": 0.11513779999222606,
+        "max": 0.3008006000018213
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 903,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.7200000000000273
+      },
+      "source_real_time_factor": 0.1425222971807983,
+      "readiness_seconds": 0.9515189999947324,
+      "prediction_sha256": {
+        "events.jsonl": "f89f60bafead5bf19b91c7ad1306abd739e4742c05634f22df9cea01fa3092be",
+        "decisions.jsonl": "bf89941181d093105f22b3f45c2b519dfdddab12929dcf1063f638e63852a118",
+        "run.json": "ef7899bf92b24c968549ffa2dfe98bcf8026826210645705f4ad1c4bfca0c2e1"
+      }
+    },
+    {
+      "id": "jam02-heard-delay15-v8",
+      "delay_seconds": 15.0,
+      "quality": {
+        "correct_line_coverage": 0.6904251291839376,
+        "accuracy_when_predicting": 0.9760611337463969,
+        "unacquired_lines": 21,
+        "line_count": 72
+      },
+      "source_delivery_seconds": {
+        "count": 903,
+        "p50": 0.0072169000050053,
+        "p95": 0.11513779999222606,
+        "max": 0.3008006000018213
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 903,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.7200000000000273
+      },
+      "source_real_time_factor": 0.1425222971807983,
+      "readiness_seconds": 0.9515189999947324,
+      "prediction_sha256": {
+        "events.jsonl": "30e1ce1920ffe25182d2d6b4cba223bdc9fbe7b341aa773be078a6f11cff11a1",
+        "decisions.jsonl": "fb9726d2d5f7a1bbc8e95508b14c061f6e207d1cd370093707560c436c20a107",
+        "run.json": "cb1cb9c4e7f3f032314b886a50c5c10173c01d2497326c6c3e90c874e7b8cf37"
+      }
+    },
+    {
+      "id": "jam02-heard-delay30-v8",
+      "delay_seconds": 30.0,
+      "quality": {
+        "correct_line_coverage": 0.690425141050155,
+        "accuracy_when_predicting": 0.878797281985079,
+        "unacquired_lines": 21,
+        "line_count": 72
+      },
+      "source_delivery_seconds": {
+        "count": 903,
+        "p50": 0.0072169000050053,
+        "p95": 0.11513779999222606,
+        "max": 0.3008006000018213
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 903,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.7200000000000273
+      },
+      "source_real_time_factor": 0.1425222971807983,
+      "readiness_seconds": 0.9515189999947324,
+      "prediction_sha256": {
+        "events.jsonl": "f02fafdf4b35dbca17d73c4427f55fc7da393ce840d09f86816c856765c3db3e",
+        "decisions.jsonl": "148f815b63226a5a64d4c791338047bd285fe02e763d007dec3b0972af44e0a6",
+        "run.json": "8a16984e6cf1ca1c32983e3a329ea8b642fa5f9090abfe1423b79677b62d02ac"
+      }
+    },
+    {
+      "id": "eval01-heard-delay0-v8",
+      "delay_seconds": 0.0,
+      "quality": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": null,
+        "unacquired_lines": 37,
+        "line_count": 37
+      },
+      "source_delivery_seconds": {
+        "count": 925,
+        "p50": 0.007782599990605377,
+        "p95": 0.12428859999636188,
+        "max": 0.3504014000209281
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 925,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.7200000000000273
+      },
+      "source_real_time_factor": 0.1453972537856647,
+      "readiness_seconds": 0.9052430000010645,
+      "prediction_sha256": {
+        "events.jsonl": "143a26761667a30549c22846598855a2389549e1a962465e4b80ee76de951049",
+        "decisions.jsonl": "fcf82bc18441ceba586647c7aa38203ccad25aec28d1eacb2120f637aee87cfb",
+        "run.json": "4b2986a1eaf4e4794f779ca7be7da795fbfe1e5695f6be7a47c6278d064cf951"
+      }
+    },
+    {
+      "id": "eval01-heard-delay15-v8",
+      "delay_seconds": 15.0,
+      "quality": {
+        "correct_line_coverage": 0.8231021015381891,
+        "accuracy_when_predicting": 0.9776343528483995,
+        "unacquired_lines": 1,
+        "line_count": 37
+      },
+      "source_delivery_seconds": {
+        "count": 925,
+        "p50": 0.007782599990605377,
+        "p95": 0.12428859999636188,
+        "max": 0.3504014000209281
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 925,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.7200000000000273
+      },
+      "source_real_time_factor": 0.1453972537856647,
+      "readiness_seconds": 0.9052430000010645,
+      "prediction_sha256": {
+        "events.jsonl": "c15236a465aabde206850279990754ff905473e8e732e4b8bf47cfe3edac7fb1",
+        "decisions.jsonl": "088bee27a79a7d43b28075385ed91904e44937e7a3f3e0d18c6679af57172367",
+        "run.json": "615b596aeb492a96345f03a3ab9880e8d678b288f1c8188e4fab0b18b77216d4"
+      }
+    },
+    {
+      "id": "eval01-heard-delay30-v8",
+      "delay_seconds": 30.0,
+      "quality": {
+        "correct_line_coverage": 0.8235028388676898,
+        "accuracy_when_predicting": 0.9781105720468887,
+        "unacquired_lines": 1,
+        "line_count": 37
+      },
+      "source_delivery_seconds": {
+        "count": 925,
+        "p50": 0.007782599990605377,
+        "p95": 0.12428859999636188,
+        "max": 0.3504014000209281
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 925,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.7200000000000273
+      },
+      "source_real_time_factor": 0.1453972537856647,
+      "readiness_seconds": 0.9052430000010645,
+      "prediction_sha256": {
+        "events.jsonl": "b3ca598b1675561cf89c332cadb494579254f5edf71b176f7c8db6a0c434d17c",
+        "decisions.jsonl": "76f77ecab5deb0fc09f6967e7ad4b68791329c2d6b34cf936207eebcd64cd81d",
+        "run.json": "b37747acfbe9ea1b5383890dcc53224bef1ab86e9780755804a508c34a856082"
+      }
+    },
+    {
+      "id": "eval05-heard-delay0-v8",
+      "delay_seconds": 0.0,
+      "quality": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": null,
+        "unacquired_lines": 82,
+        "line_count": 82
+      },
+      "source_delivery_seconds": {
+        "count": 804,
+        "p50": 0.007742449997749645,
+        "p95": 0.06007579999277368,
+        "max": 0.10129180000512861
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 804,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.8000000000000114
+      },
+      "source_real_time_factor": 0.08972762396236802,
+      "readiness_seconds": 0.8952004000020679,
+      "prediction_sha256": {
+        "events.jsonl": "f18113d928c34c62e81ca4bbf5724642d796fb0993c4f6af85106f84be9423f6",
+        "decisions.jsonl": "ad4b7f77061f8248b8d2e95d3b0d820d09cdb63a21584cc305d2c75887964ec4",
+        "run.json": "e7f8ab7dea3e85fe8f9b5ee543b4e0616760d4ed7c830e5c101d4e793a53e73a"
+      }
+    },
+    {
+      "id": "eval05-heard-delay15-v8",
+      "delay_seconds": 15.0,
+      "quality": {
+        "correct_line_coverage": 0.9413969747184079,
+        "accuracy_when_predicting": 0.9857831782261632,
+        "unacquired_lines": 12,
+        "line_count": 82
+      },
+      "source_delivery_seconds": {
+        "count": 804,
+        "p50": 0.007742449997749645,
+        "p95": 0.06007579999277368,
+        "max": 0.10129180000512861
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 804,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.8000000000000114
+      },
+      "source_real_time_factor": 0.08972762396236802,
+      "readiness_seconds": 0.8952004000020679,
+      "prediction_sha256": {
+        "events.jsonl": "11529fa72986b0b69e71dfe5f5bb4bfc69ad23cd5f8b084161dbd544eb0f8dd9",
+        "decisions.jsonl": "62cd60947bb322042456a041f6fb301edda379eadda9653ee202eba549c33102",
+        "run.json": "cd6aa810349f6b23817919fc8414165bcf2d6e6c0c89b7783f287eee3fc18495"
+      }
+    },
+    {
+      "id": "eval05-heard-delay30-v8",
+      "delay_seconds": 30.0,
+      "quality": {
+        "correct_line_coverage": 0.9413970557577142,
+        "accuracy_when_predicting": 0.985783129713796,
+        "unacquired_lines": 12,
+        "line_count": 82
+      },
+      "source_delivery_seconds": {
+        "count": 804,
+        "p50": 0.007742449997749645,
+        "p95": 0.06007579999277368,
+        "max": 0.10129180000512861
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 804,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.8000000000000114
+      },
+      "source_real_time_factor": 0.08972762396236802,
+      "readiness_seconds": 0.8952004000020679,
+      "prediction_sha256": {
+        "events.jsonl": "4503f1da806a6a1f4b22f0f2f367cf9d0418b647e64dd9b5cb7a4ce0ca86737d",
+        "decisions.jsonl": "49b249327aafea9186f3c11f83ac91b8e902fab721229509144ff4bcf0770477",
+        "run.json": "b8f15721752c6201385f62411baa94f73f704af13c689fcb8cefa59c103a6407"
+      }
+    },
+    {
+      "id": "fresh08-heard-delay0-v8",
+      "delay_seconds": 0.0,
+      "quality": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": null,
+        "unacquired_lines": 46,
+        "line_count": 46
+      },
+      "source_delivery_seconds": {
+        "count": 964,
+        "p50": 0.00666639998962637,
+        "p95": 0.07661930000176653,
+        "max": 0.2585627999942517
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 964,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.8243083900227077
+      },
+      "source_real_time_factor": 0.10509185417820967,
+      "readiness_seconds": 0.88037689999328,
+      "prediction_sha256": {
+        "events.jsonl": "7d5450d1a76141e28b4d32a4c9ac97ed1ae4230e5c7e2daaac9090030f52d4e2",
+        "decisions.jsonl": "96565278e50c26d4d098d1d6f350dcd9d4411537d72fdf3a31385761c63d7290",
+        "run.json": "6e07ef5312f27fbad05463d602b4bfe0ba40a6b2aaf8d39592901be67151ee1f"
+      }
+    },
+    {
+      "id": "fresh08-heard-delay15-v8",
+      "delay_seconds": 15.0,
+      "quality": {
+        "correct_line_coverage": 0.8071996943069799,
+        "accuracy_when_predicting": 0.8293476298617478,
+        "unacquired_lines": 4,
+        "line_count": 46
+      },
+      "source_delivery_seconds": {
+        "count": 964,
+        "p50": 0.00666639998962637,
+        "p95": 0.07661930000176653,
+        "max": 0.2585627999942517
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 964,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.8243083900227077
+      },
+      "source_real_time_factor": 0.10509185417820967,
+      "readiness_seconds": 0.88037689999328,
+      "prediction_sha256": {
+        "events.jsonl": "b061fbc1de7d6fe82bf74ec97b333252487982483908abb6cfb7606971780aaf",
+        "decisions.jsonl": "b49751e6f493154848a0f1ad676e7cf1f781e46843db51be343cc3f9e05712a0",
+        "run.json": "135bd79be5005c50b92e6954f01c7106aecee60396eed6c6db721fa1b538e194"
+      }
+    },
+    {
+      "id": "fresh08-heard-delay30-v8",
+      "delay_seconds": 30.0,
+      "quality": {
+        "correct_line_coverage": 0.8071999158448487,
+        "accuracy_when_predicting": 0.829347648768358,
+        "unacquired_lines": 4,
+        "line_count": 46
+      },
+      "source_delivery_seconds": {
+        "count": 964,
+        "p50": 0.00666639998962637,
+        "p95": 0.07661930000176653,
+        "max": 0.2585627999942517
+      },
+      "source_acoustic_prefix_lag_seconds": {
+        "count": 964,
+        "p50": 0.480000000000004,
+        "p95": 0.7200000000000024,
+        "max": 0.8243083900227077
+      },
+      "source_real_time_factor": 0.10509185417820967,
+      "readiness_seconds": 0.88037689999328,
+      "prediction_sha256": {
+        "events.jsonl": "0d671c71ed3ab847736babdbc08a1d2b1d1ebc41a299de603bf826a58cdd215f",
+        "decisions.jsonl": "c382e9c6da551ca94c10eae18b3ec20f9e9e98d81492f758d5e86314f23386ca",
+        "run.json": "86bfa858d23d2df6af57e3d883e2911150d82b01e53e829d2902524695f110f8"
+      }
+    }
+  ],
+  "limits": "Quality view does not measure acoustic inference latency; source delivery and model lag are reported separately. Intentional audio delay is additional. All songs are inspected regression data. Initial graph/model readiness excluded from warm playback decisions.",
+  "observed_tradeoff": "At15s delay eval05 reaches94.14%coverage/98.58%precision, but jam01 is18.20%/26.64% and fresh08 is80.72%/82.93%; delay does not repair a wrong lyric path."
+}

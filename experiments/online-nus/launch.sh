@@ -13,15 +13,20 @@ max_active="${10:-10000}"
 commit_lag="${11:-0}"
 commit_stability="${12:-1.5}"
 forward="${13:-false}"
+word_times="${14:-false}"
+vendor="$project/experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign"
 commit_options=()
 forward_options=()
 if test "$forward" = true; then
   forward_options+=("--forward-mass=true")
 fi
+word_time_options=()
+if test "$word_times" = true; then
+  word_time_options+=("--partial-word-times=true" "--word-boundary-file=$vendor/data/lang_asru_PHON_final_mirex/phones/word_boundary.int")
+fi
 if test "$commit_lag" != 0; then
   commit_options+=("--commit-lag-words=$commit_lag" "--commit-stability=$commit_stability")
 fi
-vendor="$project/experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign"
 cd "$vendor"
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 exec singularity exec --bind /mnt/c:/mnt/c kaldi.simg \
@@ -32,5 +37,6 @@ exec singularity exec --bind /mnt/c:/mnt/c kaldi.simg \
   --endpoint-scores="$scores" \
   "${commit_options[@]}" \
   "${forward_options[@]}" \
+  "${word_time_options[@]}" \
   --consonant-max="$consonant" --vowel-max="$vowel" --phone-symbol-table="$vendor/data/lang_asru_PHON_final_mirex/phones.txt" \
   "$vendor/exp_asru_PHON/chain/cnn-tdnn_sp/final.mdl" "$output/graph.ark"

@@ -57,6 +57,7 @@ def run(args):
           'score_memory_seconds':args.score_memory,'max_active':args.max_active,
           'commit_lag_words':args.commit_lag_words,'commit_stability_seconds':args.commit_stability,
           'forward_mass':args.forward_mass,
+          'partial_word_times':args.partial_word_times,
           'source_sha256':{p.name:sha256(p) for p in source.iterdir()},'word_ids':word_ids,'words':words,
           'line_for_word':line_for_word}
     atomic_json(args.output/'run.json',meta)
@@ -82,7 +83,7 @@ def run(args):
         meta['graph_sha256']=sha256(args.output/'graph.ark')
     command=['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',
              str(min(1800,max(1,int(args.deadline-datetime.now(timezone.utc).timestamp())))),
-             'bash',linux(HERE/'launch.sh'),linux(ROOT),linux(args.output),str(args.frames),str(args.beam),str(args.endpoint_scores).lower(),args.binary,str(args.consonant_max),str(args.vowel_max),str(args.score_memory),str(args.max_active),str(args.commit_lag_words),str(args.commit_stability),str(args.forward_mass).lower()]
+             'bash',linux(HERE/'launch.sh'),linux(ROOT),linux(args.output),str(args.frames),str(args.beam),str(args.endpoint_scores).lower(),args.binary,str(args.consonant_max),str(args.vowel_max),str(args.score_memory),str(args.max_active),str(args.commit_lag_words),str(args.commit_stability),str(args.forward_mass).lower(),str(args.partial_word_times).lower()]
     with (args.output/'decoder.log').open('w') as log:
         tick=perf_counter()
         proc=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
@@ -131,11 +132,14 @@ def run(args):
                 if events%100==0:
                     atomic_json(args.output/'progress.json',{'prefix_end':endpoint,'events':events,'queue_seconds':event['queue_seconds']})
                 if args.max_seconds and endpoint>=args.max_seconds: break
+            flush_tick=perf_counter()
             proc.stdin.write(struct.pack('<I',0));proc.stdin.flush()
-            flush=proc.stdout.readline()
+            flush=json.loads(proc.stdout.readline())
+            flush_service=perf_counter()-flush_tick
             proc.stdin.close();proc.wait(timeout=30)
             if proc.returncode: raise RuntimeError('Decoder failed: '+str(proc.returncode))
-            atomic_json(args.output/'flush.json',json.loads(flush))
+            atomic_json(args.output/'flush.json',{**flush,'available_at':max(endpoint,previous)+flush_service,
+                        'measured_service_seconds':flush_service,'input_finished':True})
             meta.update(status='partial' if args.max_seconds else 'complete',events=events,processing_seconds=perf_counter()-replay_started)
         except Exception as error:
             meta.update(status='failed',error=f'{type(error).__name__}: {error}')
@@ -167,6 +171,7 @@ if __name__=='__main__':
     p.add_argument('--commit-stability',type=float,default=1.5)
     p.add_argument('--endpoint-scores',action='store_true')
     p.add_argument('--forward-mass',action='store_true')
+    p.add_argument('--partial-word-times',action='store_true')
     p.add_argument('--max-seconds',type=float)
     p.add_argument('--small-lexicon',action='store_true')
     p.add_argument('--reuse-graph',type=Path)
@@ -175,4 +180,6 @@ if __name__=='__main__':
     args=p.parse_args()
     if args.forward_mass and (not args.endpoint_scores or args.score_memory or args.commit_lag_words):
         p.error('Forward mass requires endpoint scores, no discount and no commitment')
+    if args.partial_word_times and (args.forward_mass or args.score_memory):
+        p.error('Partial word times require the cumulative decoder')
     with process_lock(HERE.parent/'cached-alignment/results/legacy.lock'):run(args)
