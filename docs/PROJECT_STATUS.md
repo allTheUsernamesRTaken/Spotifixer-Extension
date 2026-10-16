@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (04:36 UTC October16)
+## Resumed work (04:39 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -71,15 +71,23 @@ confirms compile-train-graphs defaults both transition/self-loop scales to0;
 therefore the learned update was absent. V1 comparison is INVALID, not evidence
 against adaptation. Preserved receipt's rejection field is superseded by
 `experiments/online-nus/transition-map-correction-v2.json`, commit9bca2a6.
-CURRENTJOB exec37567: `python experiments/online-nus/run_transition_comparison.py
+COMPLETED exec37567: `python experiments/online-nus/run_transition_comparison.py
 --deadline 1792288800`. Ten paired original/adapted causal replays, exact archived
 lexicons, samev10forward config, no references. Output
 `experiments/online-nus/results/transition-map-causal-v2/`; explicit compiler
 transition-scale1/self-loop-scale1, asserts original/adapted graph hashes differ.
 Freezes all10predictions
 before evaluation. Inspect this owned job before starting another heavy job.
-Next: wait for completion, verify frozen hashes, score with unchanged
-streaming-alignment/evaluate.py and only then choose whether to serve or reject.
+All10 predictions completed and hashed before unchanged evaluation. V2 learned
+coverage0/.50/9.06/12.75/10.70%, severe abstention, compared with original
+52.48/67.83/85.01/72.90/68.18%. REJECTED for serving despite silver-likelihood
+improvement. P95compute/IPC35-42ms; graph pairs differ as required. Receipt
+`docs/evidence/2026-10-16/transition-map-v2.json`. No helper/model jobs remain.
+Next: inspect annotation-free line/voice-mass diagnostics to separate path failure
+from gate failure, then choose the next causal approach. Do not retune gates from
+these evaluation-only references. Existing shipping completed-recording behavior
+and original Fireflies cache remain unchanged. C:free30,754,504,704bytes at04:37UTC;
+no new downloads in this period. One continuation still verified05:06UTC.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.

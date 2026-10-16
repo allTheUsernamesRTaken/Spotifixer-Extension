@@ -1,0 +1,292 @@
+{
+  "plan_commit": "5983100",
+  "implementation_commit": "ec7cca0",
+  "mode": "causal received-PCM replay; paired original and teacher-MAP transition models",
+  "reference_role": "evaluation only after all ten predictions completed and hashed",
+  "training": {
+    "status": "complete",
+    "deadline_epoch": 1792288800.0,
+    "plan_commit": "5983100",
+    "model_sha256": "2f5008c47d37d15e4b3222058598454698d59ff31d6f98ca39c7d3d9495a6fbb",
+    "teacher_sha256": "721ed8510ff4f0d668a2c1c69e66d3a8d950f835ee4fb04380fb45bf1d701c86",
+    "binary_sha256": "fe87e389fcec0f8db08cbaac5aa9cfb3bbd0f111e01ad007c9701133fbc85b94",
+    "reference_role": "none read; teacher transition IDs only",
+    "train": [
+      "eval01",
+      "eval02",
+      "eval03",
+      "eval04",
+      "eval05",
+      "eval06"
+    ],
+    "silver_validation": [
+      "eval07",
+      "eval08"
+    ],
+    "source_sha256": {
+      "transition_map.cc": "b33efbe3e70ad9ba80d6f428c50490009e869dd2e6c5c56969bbcb3ad9c18b51",
+      "fit_transitions.py": "bc377e6a3a1bfa62dfc911e1415f1c074127541d54df3aa7631dd5cc512429da"
+    },
+    "training_wall_seconds": 4.967148099996848,
+    "max_map_formula_error": 3.9736666679335286e-08,
+    "adapted_model_sha256": "cf4e00f7a2afa077b796607500b4e3c1d6855718de6d84a918cef2f38f0218b4",
+    "training": {
+      "tau": 5,
+      "share_for_pdfs": false,
+      "training_frames": 42172,
+      "training_transition_loglike_improvement": 15875.8310547,
+      "changed_transitions": 3236,
+      "max_outgoing_normalization_error": 5.96046447754e-08,
+      "serialized_acoustic_model_equal": true,
+      "validation": [
+        {
+          "id": "eval07",
+          "frames": 7357,
+          "original_loglike_per_frame": -0.69314718056,
+          "adapted_loglike_per_frame": -0.349935685345
+        },
+        {
+          "id": "eval08",
+          "frames": 6002,
+          "original_loglike_per_frame": -0.69314718056,
+          "adapted_loglike_per_frame": -0.35022665996
+        }
+      ]
+    }
+  },
+  "silver_validation_pass": true,
+  "decision": "rejected for serving; frozen causal quality gate failed",
+  "limits": "Inspected regression data, not fresh heldout generalization. Teacher transition likelihood is not alignment accuracy.",
+  "songs": [
+    {
+      "id": "jam01",
+      "model": "original",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\jam01",
+      "graph_sha256": "88ec3a9c8b3bf3898e9444ed5334860fafd22393be014f233215b00cd5e2608e",
+      "run_sha256": "d0ab505414fd9a9e69aff9087e1956aa52d2334253c365d25c723911983d3aeb",
+      "prediction_sha256": "c4952f944de86cc18bc385c6be57d3ca27c88d7bdef680ee203c57d8e63a46c2",
+      "metrics": {
+        "correct_line_coverage": 0.5248463489020675,
+        "accuracy_when_predicting": 0.7934306812080436,
+        "unacquired_lines": 13,
+        "sung_abstention_rate": 0.33851014167619675,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.0036764999967999756,
+          "p95": 0.035567600003560074,
+          "max": 0.05042689999390859
+        },
+        "real_time_factor": 0.061523022471812724
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "81bb7bc15e6ba9bfac5f6e3715e535165121260216195f16696983a47b88238b"
+    },
+    {
+      "id": "jam01",
+      "model": "adapted",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\adapted\\jam01",
+      "graph_sha256": "67928a929677e1a97b0671bd5c5eaba3381a9424cc0f716d39fb2cb512271e97",
+      "run_sha256": "e2b8c6c8ded1d15c96c2f788aa44f19991b4c50c8fe194df79331cb0d3ac7776",
+      "prediction_sha256": "7f4081aa97aed6af3453b1ede29dca46d9ba162727549338e875a0186fdff267",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": null,
+        "unacquired_lines": 42,
+        "sung_abstention_rate": 1.0,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.0037305000005289912,
+          "p95": 0.04142310000315774,
+          "max": 0.05503740000131074
+        },
+        "real_time_factor": 0.06369527922927835
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "f2706df09bbf65f09e14a66c386db572612fae37d7ba1c96125ba7ffa2e23417"
+    },
+    {
+      "id": "jam02",
+      "model": "original",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\jam02",
+      "graph_sha256": "53f0a3ecc5f14d956e9cdd1c11df9d04b4b55018a63417c47e2d9476ac506381",
+      "run_sha256": "e5b9e953efc58f0d68927340dd48f666faa8f33feae5bfe6d8d4feaafeceab64",
+      "prediction_sha256": "6e1b5d28eaa724e2dfc480d603bbedf9120d03454aaf859d8747e397172cd4a3",
+      "metrics": {
+        "correct_line_coverage": 0.6782982518378972,
+        "accuracy_when_predicting": 0.8656334732259865,
+        "unacquired_lines": 18,
+        "sung_abstention_rate": 0.2164140218491558,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.00230470001406502,
+          "p95": 0.03657060000114143,
+          "max": 0.08303629999863915
+        },
+        "real_time_factor": 0.06080495866012184
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "681d9dd71efabc8bf05600c368665fff7191a9d4a1f39813f2703e986ed32c36"
+    },
+    {
+      "id": "jam02",
+      "model": "adapted",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\adapted\\jam02",
+      "graph_sha256": "1fcf9f663f8a4c325ecad59145d0b594662ad37c5443abeac72c6697d0d52f32",
+      "run_sha256": "f32dedebca04891703154c7ed25cb053ee2d6c4708bc92e34b31a9d891fbf77a",
+      "prediction_sha256": "68b6f34d6636d434a709f391ce86aa95a14d1fed39f28f0ee2829dc5a4aff4eb",
+      "metrics": {
+        "correct_line_coverage": 0.0050045022769131114,
+        "accuracy_when_predicting": 0.2573340901987319,
+        "unacquired_lines": 72,
+        "sung_abstention_rate": 0.9805525094904904,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.0022981000074651092,
+          "p95": 0.03729299998667557,
+          "max": 0.04730130000098143
+        },
+        "real_time_factor": 0.06251625875482361
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "56ae90a0120ebab580281b793742517a27e47cabfde96b10b9ccfda16825d4da"
+    },
+    {
+      "id": "fresh03",
+      "model": "original",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\fresh03",
+      "graph_sha256": "141b56a07af3557a2abf416a409143b3fd7a98b8bbff17d920006db656096900",
+      "run_sha256": "7ac053bdb6bb74c698190c88b747d07c03a41a55aa49b133c31d1d4924766db6",
+      "prediction_sha256": "d7a545656df1674e2758b16cfcec8e8d47d625942d87e8a7e04ee1492d535c20",
+      "metrics": {
+        "correct_line_coverage": 0.8501289357007207,
+        "accuracy_when_predicting": 0.9734209124254946,
+        "unacquired_lines": 5,
+        "sung_abstention_rate": 0.12665844256167103,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.0032841000211192295,
+          "p95": 0.03841680000186898,
+          "max": 0.051521899993531406
+        },
+        "real_time_factor": 0.060209369996808114
+      },
+      "passes_gate": true,
+      "evaluation_sha256": "6dcb310993348c799d536190dee1f9c3859227fb5999dbaa17dccf6486bdee6b"
+    },
+    {
+      "id": "fresh03",
+      "model": "adapted",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\adapted\\fresh03",
+      "graph_sha256": "51b2625cae2f0f1f56aaa83a8229f258f1ff24c304f2312f97812e1f08a3ed1c",
+      "run_sha256": "004249469a3a7701266461b84fd5955f2e205c330c1349aa8f60fd63b990d941",
+      "prediction_sha256": "1cac53ffbd6449ba27167466c5aa1277cb629955401dc6f34a581d4b8a01a23b",
+      "metrics": {
+        "correct_line_coverage": 0.09059781049792066,
+        "accuracy_when_predicting": 0.5840157003267555,
+        "unacquired_lines": 24,
+        "sung_abstention_rate": 0.8448709333546489,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.003925600001821294,
+          "p95": 0.037998800005880184,
+          "max": 0.05594439998094458
+        },
+        "real_time_factor": 0.0689561672983196
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "12f00253d3a3bafde31bda9295474b3c2c9d73958623645e14e933a89440cbd1"
+    },
+    {
+      "id": "fresh08",
+      "model": "original",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\fresh08",
+      "graph_sha256": "cd565e87265b53e50f4060ed247ac344c4f1acf55315caf2e6ab9c8e4e0cf7e6",
+      "run_sha256": "0e1c8192f6087a8fda29cad979573e15ec56b26d19d2851a499beec44f80b13f",
+      "prediction_sha256": "6a4ddec57368c05ae2a72e7634f5d918cd4b61fc583c8c5056eb0e71a2ca2786",
+      "metrics": {
+        "correct_line_coverage": 0.7289543078107469,
+        "accuracy_when_predicting": 0.8488017319931266,
+        "unacquired_lines": 7,
+        "sung_abstention_rate": 0.14119601747390192,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.0036576999991666526,
+          "p95": 0.03475289999914821,
+          "max": 0.049163099989527836
+        },
+        "real_time_factor": 0.059516610067674953
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "46c47ed37f1f7d776ecf8a8a2ecb7d630815e2ef859ef6458485be4417e5a870"
+    },
+    {
+      "id": "fresh08",
+      "model": "adapted",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\adapted\\fresh08",
+      "graph_sha256": "41adcf81b5b05bd4819e828fc785049eca2ddfb51556be2ac583ac52adf5a614",
+      "run_sha256": "5c15dabfed4a995d983e18c8e24f063e199644875d90e7f24d1ab61ea6f65475",
+      "prediction_sha256": "2ddd0a71e478f5c183f1fa996a3e3b3909f42413dd846678d0cd99601d08e254",
+      "metrics": {
+        "correct_line_coverage": 0.12750920532620758,
+        "accuracy_when_predicting": 0.5252266725028251,
+        "unacquired_lines": 40,
+        "sung_abstention_rate": 0.7572301408102579,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.0038192500069271773,
+          "p95": 0.03722700002253987,
+          "max": 0.049870899980305694
+        },
+        "real_time_factor": 0.06412702627758773
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "dc0faa968567052950832c00efd8b622ac0c3a20a91dc8b28534791d2370f18f"
+    },
+    {
+      "id": "new01",
+      "model": "original",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\original\\new01",
+      "graph_sha256": "c654e32de3d5fe652cab49683ca7dbd61fb423fb008c603ace3b732ced759015",
+      "run_sha256": "a889cd0574ce0e3c117bb516b077f25748ab4518e8e5a0ceca602be390b634c5",
+      "prediction_sha256": "bfc6911b66dc917c191d966cdce7a003ee7bc86c07944c5159bdb4282991fc2b",
+      "metrics": {
+        "correct_line_coverage": 0.6817513007941723,
+        "accuracy_when_predicting": 0.8488113076878644,
+        "unacquired_lines": 26,
+        "sung_abstention_rate": 0.1968164247820383,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.003850799985229969,
+          "p95": 0.035862100005033426,
+          "max": 0.05473400001937989
+        },
+        "real_time_factor": 0.0628630414605564
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "b83940630b94d5cafbc5c365e1a29231d95bc4acf99deffb2302e899ee79524d"
+    },
+    {
+      "id": "new01",
+      "model": "adapted",
+      "output": "experiments\\online-nus\\results\\transition-map-causal-v2\\adapted\\new01",
+      "graph_sha256": "a3a918e9bd4ab5b1dd88633f8ccb02ff4480c164f39c0028e4b68b9fb5b05718",
+      "run_sha256": "169ae640fbbb3a3f792fbb7fdfb3f24970eba07c189cb5d6a16cbab1b4dd52ad",
+      "prediction_sha256": "4c15aa82eda7fb18c8f2a142de8f27436b1ccc79462f54661afa51f5809a014f",
+      "metrics": {
+        "correct_line_coverage": 0.10700727941096479,
+        "accuracy_when_predicting": 0.7365459737928208,
+        "unacquired_lines": 66,
+        "sung_abstention_rate": 0.8547174470862505,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.0037744000001112,
+          "p95": 0.035908200006815605,
+          "max": 0.045825100009096786
+        },
+        "real_time_factor": 0.06513286687932915
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "ad2cfb44e60d79091fa3dd1faa661294c6004c2153053a0b1df634ef791aaeaf"
+    }
+  ]
+}
