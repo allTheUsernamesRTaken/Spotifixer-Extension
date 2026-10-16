@@ -64,7 +64,9 @@ def verify_trained_heads(training,cohort,output):
 
 def replay(name,kind,args,raw):
     output = args.output/kind/name
+    head_load_started=perf_counter()
     model,checkpoint,training_result = load_head(kind,args.training)
+    head_load_seconds=perf_counter()-head_load_started
     previous = json.loads((HERE/f'results/transition-map-causal-v2/original/{name}/run.json').read_text())
     lyrics = Path(previous['lyrics']); audio = lyrics.with_name('audio.wav')
     if output.exists():
@@ -88,6 +90,8 @@ def replay(name,kind,args,raw):
               'plan_commit':'9370a57','decoder_plan_commit':'acce2f9','deadline_epoch':args.deadline,
               'reference_role':'none read; separately evaluate only after all10predictions frozen',
               'stride':.24,'known_duration_input':False,'playback_delay':0}
+    metadata.update(head_load_seconds=head_load_seconds,startup_scope='model/head worker startup; Python/import cold start excluded',
+                    acoustic_buffering='actual latest ready feature age recorded per packet, separately from compute/backlog')
     atomic_json(output/'run.json',metadata)
     state,previous_available,sequence=None,0.,0
     started=perf_counter()
@@ -117,7 +121,9 @@ def replay(name,kind,args,raw):
                     'inference_start':start,'inference_seconds':service,'service_seconds':service,
                     'queue_seconds':start-endpoint,'available_at':previous_available,'acoustic_seconds':acoustic_seconds,
                     'head_tracking_seconds':tracking_seconds,'resample_seconds':resample_seconds,
-                    'first_new_frame':header['first_frame'],'new_frames':header['frames'],**prediction})
+                    'first_new_frame':header['first_frame'],'new_frames':header['frames'],
+                    'latest_feature_time':(worker.frames-1)*.03 if worker.frames else None,
+                    'latest_feature_age':endpoint-(worker.frames-1)*.03 if worker.frames else None,**prediction})
                 sequence+=1
             _,flush=worker.push(np.empty(0,dtype=np.float32),finish=True)
             # Do not apply endpoint/EOF padding as a first-listen prediction.
