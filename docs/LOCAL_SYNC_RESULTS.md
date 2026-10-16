@@ -1,11 +1,26 @@
 # Local lyric sync — October 15 work period
 
-**Broad Goal unfinished.** Spotifixer 1.2.6 now has a working local timestamp
+**Broad Goal unfinished.** Spotifixer 1.2.7 now has a working local timestamp
 learning/cache feature. First listens remain plain; reliable first-listen sync
 has not met the gate. The owner extended this period again to **02:00 UTC October
 16 / 22:00 Toronto October 15**, superseding the original and prior extensions.
 
 ## Extended-period changes
+
+v1.2.7 saves bounded timestamp copies in extension local storage: at most50
+track/lyric versions and2MiB, exact text/track matching and <=100ms duration jitter.
+Those versions replay without the helper or its key. The fresh actual-model
+capture/close-view/reopen/auto-next/cache test passed47.1s, including killing the
+actual serving helper process, removing its key in the test profile and reloading
+to highlighted timestamps. Default browser suite77passes/2opt-ins skipped;
+helper27passes/1compiled-builder opt-in skipped. Native Edgev126 was verified;
+v127 still needs an extension reload for a new live check.
+
+Closed cached panels now release rendering timers; reused output containers
+remove old scroll handlers. These focused tests failed before the fixes.
+scripts/start-local-sync.ps1 starts the prepared runtime or cache-only serving;
+both launcher paths were health-checked then stopped. No helper/model job is
+left running at the budget checkpoint. Deadline remains02UTC October16.
 
 v1.2.6 keeps the separate Spotifixer view available alongside native lyrics and
 skips unnecessary recording for provider-timed songs. The default browser suite
@@ -20,8 +35,11 @@ quality metrics match, so there is no measured speed advantage. The benefit is
 smaller serving assets and fewer installation/runtime dependencies. Model
 redistribution remains unapproved; all original assets/results are preserved.
 Cache-only serving needs just standard Python. A25request local measurement
-found0.167s startup,15.5ms median lookup and4.18MiB peak Windows process working
-set while another CPU job ran. Cache bytes were unchanged; recording was refused.
+found0.156s startup,15.0ms median lookup and24.05MiB peak Windows helper working
+set with verified serving PID. The earlier4.18MiB figure measured the venv
+launcher and is invalid for helper memory; the original receipt is preserved.
+CPU below counter resolution is not zero work. Cache bytes were unchanged;
+recording was refused.
 
 v1.2.5 labels provider timestamps, locally saved estimates and learning for the
 next listen separately. Its fresh capture/alignment/reload test passed40.3s;

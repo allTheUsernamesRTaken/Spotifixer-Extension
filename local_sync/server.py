@@ -9,6 +9,7 @@ from functools import partial
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import hmac
 import json
+import os
 from pathlib import Path
 import re
 import secrets
@@ -58,7 +59,7 @@ def make_server(manager,token,port=43128):
             if not self.check(self.path != "/health"): return
             if self.path == "/health":
                 self.reply(200,{"ok":True,"protocol":1,"mode":"completed-recording cache",
-                                "learning_enabled":manager.capture_enabled})
+                                "learning_enabled":manager.capture_enabled,"process_id":os.getpid()})
                 return
             match = re.fullmatch(r"/sessions/([A-Za-z0-9_-]+)/status",self.path)
             if not match:

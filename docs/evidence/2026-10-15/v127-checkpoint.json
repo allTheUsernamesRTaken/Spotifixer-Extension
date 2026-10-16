@@ -1,0 +1,58 @@
+{
+  "created_utc": "2026-10-16T04:02:40.336522+00:00",
+  "deadline_utc": "2026-10-16T02:00:00Z",
+  "checkpoint_after_deadline": true,
+  "feature_complete": false,
+  "extension_version": "1.2.7",
+  "default_browser_tests": {
+    "passed": 77,
+    "skipped_opt_in": 2,
+    "seconds": 78
+  },
+  "helper_unit_tests": {
+    "passed": 27,
+    "skipped_opt_in": 1
+  },
+  "actual_model_roundtrip": {
+    "passed": true,
+    "reusedCache": false,
+    "automaticCacheWithoutCapture": true,
+    "modelProfile": "NUS structural support checks",
+    "standaloneRuntime": true,
+    "sitePackagesDisabled": true,
+    "closeViewDuringCapture": true,
+    "extensionCacheWithoutHelperOrKey": true,
+    "aligner": "auto",
+    "mode": "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
+    "generatedCache": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\local_sync\\.state\\qa-1792110639337\\cache\\5d604c2ffc49e519f0027c3ac3936efc2022cf8bc344bb1d0c8c28f36dafeaa6.json",
+    "at": "2026-10-16T00:31:25.494Z"
+  },
+  "actual_model_roundtrip_seconds": 47.1,
+  "roundtrip_receipt_sha256": "8f6868a95851c7b1e07a1d60739c1c2bbb609e88e154b8162ce450caa7532a96",
+  "persistent_extension_cache": {
+    "max_entries": 50,
+    "max_bytes": 2097152,
+    "identity": "exact track key and supplied lyric text; duration within100ms",
+    "contains": "timestamp segments text duration profile only",
+    "audio_or_keys": false,
+    "restart_test": "fresh worker instance with same simulated storage; actual Chromium page reload after serving process stopped and helper key removed"
+  },
+  "lifecycle": "timer observer and input-listener cleanup verified; close view preserves capture transcript",
+  "live_edge": {
+    "version": "1.2.6",
+    "verified": [
+      "automatic saved Fireflies estimates",
+      "native Good Time lyrics and explicit Spotifixer coexist"
+    ],
+    "v127_verified": false
+  },
+  "resources": "docs/evidence/2026-10-15/cache-cost-correction.json supersedes invalid venv launcher memory measurement",
+  "owned_jobs_at_checkpoint": [],
+  "public_rollout": false,
+  "first_listen_status": "quality gate unmet; remains plain",
+  "experimental_rejections": [
+    "forward-v7.json",
+    "delayed-v8.json",
+    "timeprior-v9.json"
+  ]
+}

@@ -14,7 +14,65 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Active extended work period (00:01 UTC October 16)
+## Budget checkpoint (04:02 UTC October 16)
+
+The owner's **02:00 UTC / 22:00 Toronto October15** deadline has passed. A runtime
+interruption jumped the observed clock from00:3x to04:01; no new model experiment
+was started afterward. This is an unfinished checkpoint, not Goal completion.
+Native Goal remains active because the tool has no budget-checkpoint setter;
+do not mark it complete/paused/blocked to represent elapsed work budget.
+
+CURRENT SOURCE: **v1.2.7**, packaged as
+`artifacts/spotifixer-1.2.7-20261016-040240.zip` (30,782bytes plus hash manifest).
+Default browser suite **77passed /2opt-ins skipped**. Helper **27passed /1compiled
+builder opt-in skipped** (builder separately passed earlier). Fresh standalone
+actual-model QA **47.1s**, `local_sync/.state/qa-1792110639337/`: capture, close/reopen
+view while recording, pause rejection/restart, auto-next completion, align/cache,
+highlight, stop/restart, helper failure, then reload using extension timestamps
+after actual helper termination and key removal from the isolated test profile.
+
+v127 retains up to50 learned versions within2MiB in extension local storage,
+validates exact track/text and <=100ms duration jitter, and replays without helper
+or key. Audio, helper keys and session IDs are excluded. Worker restart, corrupt
+entries, byte/count bounds and concurrent writes are covered. Missing lyrics
+still require a provider; this stores timestamps with their supplied text for
+matching, not a complete offline lyric provider. Existing helper caches preserved.
+Closed views now release timers/observers and abort previous scroll handlers;
+explicit capture retains the transcript needed to finish. Both defects reproduced
+before the fix. scripts/start-local-sync.ps1 health-checked in native/cache-only
+modes. Both stopped. **No owned helper, learner or test job remains running.**
+
+Live Edge remains **v1.2.6**; real Fireflies cache replay and native Good Time
+coexistence passed. v127 needs extension reload and refresh before its live check.
+Browser left paused on Good Time with Spotifixer available. To import an older
+helper-only cache into the new browser cache, run the helper once while opening
+the matching lyrics. New learning still requires the helper and explicit capture.
+
+Resource correction: old4.18MiB was the Windows venv redirector, not serving
+Python. Corrected servingPIDverified benchmark:24.05MiB peak process working set,
+.156s startup,15.0ms median lookup, unchanged cache/refused new recording. CPU
+delta below counter resolution is not zero work. Receipt
+`docs/evidence/2026-10-15/cache-cost-correction.json` supersedes those old fields;
+originals remain frozen. C: has33,961,140,224bytes free (~31.63GiB), versus44.1GiB
+at launch. Downloads~2.01GiB; total net growth~12.5GiB includes downloads, below
+the15GiB output cap. No purchases, uploads, pushes, rollout or new automation.
+The prior same-chat heartbeat remains paused; no continuation is scheduled.
+
+Research rejections: normalized forward mass, explicit15/30s delayed partial
+alignment and a soft known-duration prior all failed frozen causal quality gates.
+Predictions were saved before references; no fitting from annotations. Fixed
+duration prior improved one song44.04%coverage but worsened another58.61%; pure
+duration-only baseline8-18%. All sources/results/receipts preserved. No failed
+candidate is served. Optional annotation-free cached acoustic outliers remain
+experimental; default structural checks and original Fireflies cache retained.
+
+Recovery: start with this checkpoint, `local_sync/README.md`, and
+`docs/evidence/2026-10-15/v127-checkpoint.json`. Next authorized period should first
+verifyv127 in real Edge, then choose further first-listen work from the preserved
+failures. Do not silently extend or reset the expired absolute deadline. Broad
+first-listen objective remains unfinished; completed-recording cached syncing works.
+
+## Earlier active checkpoint (00:29 UTC October 16)
 
 Owner renewed work until **22:00 Toronto October 15 / 02:00 UTC October 16**.
 One agent; one heavy job at a time. Caps stay cumulative. Native Goal exists;
@@ -27,9 +85,9 @@ CURRENT: v1.2.6 ready;69browser tests pass/2opt-ins skipped.
 27helper tests pass/1compiled-builder opt-in skipped (previously passed).
 Default-model full capture/reload QA40.3s: local_sync/.state/qa-1792106289434/.
 Optional annotation-free outlier profile full QA40.0s: qa-1792106957747/.
-Production helper exec95349, deadline1792116000, loopback43128; Python -S,
-explicit cpu-runtime-v2/archive/FFmpeg; default original structural profile,
-no GPU job. Old helper stopped before the isolated QA; no competing learner.
+Production helper exec95349 stopped for QA; current exec18794 actual-model
+capture/close-view/reopen/auto-next/reload test. No GPU job. Restart the production
+helper after owned QA exits; same key/cache and deadline1792116000.
 Owner reloaded v1.2.5. NEW live cache-only replay PASSED in real Edge: AZLyrics
 51lines, visible Estimated sync label, paused2:44/line41, seek1:54/line25,
 no capture invocation. Screenshot artifacts/spotify-v125-cache-status-20261015.png.
@@ -79,9 +137,11 @@ added dynamically loaded MKL VML libraries after a safe loader failure.
 Direct CSD same recorded input completed5.04s and CTM/L.fst hashes match original;
 feature/acoustic score hashes differ; completed matched regression above validates
 the selected explicit backend. Python -S confirms no third-party Python import.
-Cache-only25requests: startup.167s, median15.5ms, peakWindowshelper4.18MiB;
-cache unchanged, recording refused, concurrent CPU job, CPU below counter
-resolution. v1.2.6 adds an explicit independent view alongside native lyrics and
+CORRECTION: original4.18MiB memory figure measured the Windows venv launcher,
+not the serving process. Original benchmark-v1 preserved, memory/CPU invalid.
+Corrected cache-only benchmark-v2 verifies HTTPservingPID==ownedPID;25requests,
+startup.156s, median15.0ms, peakWindowshelper24.05MiB. CPU below counter resolution,
+cache unchanged, new recording refused. v1.2.6 adds an independent view beside native lyrics and
 skips provider-timed songs. Package artifacts/spotifixer-1.2.6-20261015-235926.zip.
 Compact receipt docs/evidence/2026-10-15/standalone-and-v126.json.
 Owner reloadedv126; live Edge cache-only replay again passed. Good Time has an
@@ -101,8 +161,16 @@ This is causal packet replay with delayed heard-clock quality, not live bufferin
 Actual model IPC/compute/queue and acoustic prefix lag are reported separately;
 source word alignments use original Kaldi metadata, no annotation boundaries.
 Receipt docs/evidence/2026-10-15/delayed-v8.json; four causal replay checks pass.
-Next: inspect a soft known-duration progress prior (Spotify already supplies
-duration) and continue usability/recovery work before02UTC. Broad Goal unfinished.
+Known-duration soft prior frozenf7b65c8 failed all5quality gates: jam01 improved
+31.76% ->44.04% but fresh08 worsened73.08% ->58.61%. Plain word-proportional clock
+baseline only8-18%coverage. No weights fitted; no serving integration. Receipt
+docs/evidence/2026-10-15/timeprior-v9.json. v1.2.7 fixes detached lyric timers and
+duplicate scroll handlers (both reproduced red then green), retaining metadata
+for explicit capture while the view closes. Focused37checks pass; full QA active.
+Added simple scripts/start-local-sync.ps1; cache-only launcher health verified
+on separate43129 then terminated, listener closure checked. Native startup next.
+Next: finish lifecycle QA, commit/package, verify helper launcher, then continue
+before02UTC. Broad Goal remains unfinished.
 
 - Implemented exact indexed NUS pronunciation lookup in local_sync/fst_index.py;
   one-time 134,547,312-state index took 8.65 s, 1,076,378,624 bytes. Model/source

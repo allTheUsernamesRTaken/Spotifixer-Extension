@@ -276,6 +276,7 @@
 
   function unmount() {
     if (!mounted) return;
+    globalThis.SpotifixerSync?.detach?.(mounted.output);
     mounted.placeholder.hidden = mounted.wasHidden;
     mounted.output.remove();
     mounted.syncStatus.remove();

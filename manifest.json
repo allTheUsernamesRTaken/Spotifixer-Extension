@@ -2,9 +2,13 @@
   "manifest_version": 3,
   "minimum_chrome_version": "116",
   "name": "Fix Missing Spotify Lyrics - Spotifixer",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "Lightweight extension that seamlessly fixes missing Spotify lyrics by fetching them from external sources.",
-  "permissions": ["tabCapture", "offscreen", "storage"],
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "storage"
+  ],
   "host_permissions": [
     "https://open.spotify.com/*",
     "https://www.lyrics.com/*",
@@ -17,8 +21,14 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://open.spotify.com/*"],
-      "js": ["playback-clock.js", "sync-client.js", "content.js"],
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "playback-clock.js",
+        "sync-client.js",
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -26,8 +36,7 @@
     "default_title": "Fix Missing Spotify Lyrics - Spotifixer",
     "default_popup": "popup.html"
   },
-   "icons": {
+  "icons": {
     "128": "icon128.png"
   }
-
 }

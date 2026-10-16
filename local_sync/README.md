@@ -1,6 +1,6 @@
 # Local timestamp learning (development preview)
 
-Spotifixer 1.2.6 can record the selected Spotify tab locally and generate lyric
+Spotifixer 1.2.7 can record the selected Spotify tab locally and generate lyric
 timestamps for later listens. **The first listen still displays plain lyrics.**
 This does not obtain future Spotify audio. No audio is uploaded and no paid API
 is used. Current timestamps are estimates, with occasional alignment errors.
@@ -10,6 +10,8 @@ is used. Current timestamps are estimates, with occasional alignment errors.
 From the repository root in PowerShell:
 
 ```powershell
+./scripts/start-local-sync.ps1
+# Equivalent explicit command:
 & experiments/lyrics-alignment/.venv/Scripts/python.exe -S -m local_sync.server --runtime local_sync/.state/cpu-runtime-v2 --archive local_sync/.state/lexicon-archive-v1 --ffmpeg experiments/lyrics-alignment/.tools/ffmpeg/ffmpeg.exe
 Get-Content local_sync/.state/helper-key.txt
 ```
@@ -91,8 +93,14 @@ its Lyrics control. The separate button also works when Spotify already has a
 native panel; native lyrics remain the default until you choose Spotifixer.
 Once the helper key has been saved in the extension,
 matching local timestamps load automatically when lyrics and duration are ready.
+The extension retains up to 50 learned track/lyric versions within a 2 MiB local
+timestamp cache. These versions replay without a running helper or helper key;
+the helper is needed to learn new timings or import an older helper-only cache.
+Storage keeps timestamp/text/profile data, never audio, keys or session IDs.
+Exact track and supplied lyric text must match; duration tolerates at most100ms
+of jitter. A miss or corrupt entry falls back to the helper or plain lyrics.
 This lookup creates no capture session and never records audio. The popup says
-that recording is off. The helper must be running for this local lookup.
+that recording is off. Persistence remains local to this browser profile.
 
 To learn a new song, open the extension popup, paste the helper key if needed,
 and choose **Start local sync**. Provider-timed lyrics disable recording because
@@ -164,6 +172,15 @@ need a restart if metadata/lyrics arrive after the start of the track.
 
 ## Evidence and checks
 
+- v1.2.7: 77 browser checks pass, two opt-ins excluded. A separately enabled fresh
+  model roundtrip passed47.1s, including closing/reopening lyrics during capture,
+  then stopping the helper, removing its key from the isolated test profile and
+  reloading into highlighted saved estimates. This proves the extension's local
+  timestamp path in controlled Chromium; real Edge is still loaded with1.2.6.
+- Detached lyric views release their timer and metadata observer; repeated
+  attachment removes previous scroll handlers. Both regressions failed before
+  the fix. Closing the panel retains the bounded transcript snapshot required
+  for an explicitly started recording to finish.
 - v1.2.6: 69 browser tests pass; two network/model opt-ins are excluded from the
   default run. The standalone actual-model capture/auto-next/cache/reload test
   separately passed in 40.3 s with Python site packages disabled. Local alignment
@@ -179,10 +196,12 @@ need a restart if metadata/lyrics arrive after the start of the track.
   mainly by one earlier difficult song. This is an experimental abstention rule,
   not calibrated confidence; the structural profile remains the default. No
   reference annotation is used to fit weights or choose per-song predictions.
-- A bounded 25-request cache-only benchmark measured 0.17 s startup, 15.5 ms
-  median lookup and 4.18 MiB peak Windows helper working set. Another CPU job was
-  running. CPU use was below counter resolution, not zero. Cache bytes remained
-  unchanged and new recording was refused. These are local process measurements.
+- A corrected bounded 25-request cache-only benchmark measured 0.156 s startup,
+  15.0 ms median lookup and 24.05 MiB peak Windows helper working set. Its HTTP
+  serving PID matches the measured owned subprocess. An earlier 4.18 MiB result
+  measured the venv launcher and is invalid for helper memory. CPU use was below
+  counter resolution, not zero. Cache bytes remained unchanged and new recording
+  was refused. These are local process measurements, not system-wide memory.
 - Eight previously inspected regression songs: 93.36% correct-line coverage,
   99.23% accuracy while predicting; 15/358 lines never stably acquired.
 - Eight additional artist groups selected before new inference: 88.54% coverage,

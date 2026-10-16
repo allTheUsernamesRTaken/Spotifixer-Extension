@@ -28,7 +28,7 @@
     state = nextState;
     describe();
     clearInterval(timer); timer = null;
-    if (effectiveState()?.status === "cached" && !document.hidden) timer = setInterval(paint, 100);
+    if (effectiveState()?.status === "cached" && !document.hidden && current?.output.isConnected && !current.detached) timer = setInterval(paint, 100);
     paint();
   }
 
@@ -53,8 +53,22 @@
     selected = null;
   }
 
+  function detach(output) {
+    if (!current || current.output !== output) return;
+    clearInterval(timer); timer = null;
+    current.cacheObserver?.disconnect();
+    current.interactions?.abort();
+    current.statusNode = null;
+    current.detached = true;
+    clear();
+    // Keep the bounded track/lyric snapshot for an explicitly started capture.
+    // Closing a view releases rendering resources without silently recording
+    // a different transcript or interrupting an otherwise valid playthrough.
+  }
+
   function paint() {
-    if (document.hidden || !current?.output.isConnected) { clear(); return; }
+    if (!current?.output.isConnected || current.detached) { detach(current?.output); return; }
+    if (document.hidden) { clear(); return; }
     const clock = snapshot();
     const prediction = effectiveState();
     let index = null;
@@ -86,11 +100,11 @@
   }
 
   globalThis.SpotifixerSync = {
+    detach,
     attach(track, output, statusNode = null) {
       const lines = track.lyrics.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-      if (current?.track.key === track.key && current.output === output) return;
-      current?.cacheObserver?.disconnect();
-      clear();
+      if (current?.track.key === track.key && current.output === output && !current.detached) return;
+      detach(current?.output);
       const nodes = lines.map((line, index) => {
         const span = document.createElement("span");
         span.textContent = line;
@@ -102,10 +116,10 @@
       output.setAttribute("role", "region");
       output.setAttribute("aria-label", "Lyrics");
       current = { track: { key: track.key, title: track.title, artist: track.artist }, output, lines, nodes, statusNode,
-        remoteTimings: track.timings || null };
+        remoteTimings: track.timings || null, interactions: new AbortController(), detached: false };
       updateState(state);
       for (const name of ["wheel", "touchstart", "pointerdown"]) {
-        output.addEventListener(name, () => { manualUntil = Date.now() + 15000; }, { passive: true });
+        output.addEventListener(name, () => { manualUntil = Date.now() + 15000; }, { passive: true, signal: current.interactions.signal });
       }
       const revision = stateRevision;
       void chrome.runtime.sendMessage({ type: "syncGetState" }).then(response => {
@@ -144,8 +158,8 @@
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (sender.id !== chrome.runtime.id) return;
     if (message?.type === "syncSnapshot") {
-      reply(message.availabilityOnly ? { track: current?.output.isConnected ? current.track : null,
-        providerTimings: Boolean(current?.output.isConnected && current.remoteTimings) } : snapshot());
+      reply(message.availabilityOnly ? { track: current?.output.isConnected && !current.detached ? current.track : null,
+        providerTimings: Boolean(current?.output.isConnected && !current.detached && current.remoteTimings) } : snapshot());
       return;
     }
     if (message?.type === "syncState") {
@@ -154,5 +168,5 @@
     }
   });
   document.addEventListener("visibilitychange", () => updateState(state));
-  window.addEventListener("pagehide", () => { clearInterval(timer); current?.cacheObserver?.disconnect(); clear(); });
+  window.addEventListener("pagehide", () => detach(current?.output));
 })();

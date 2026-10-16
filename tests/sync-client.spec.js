@@ -197,3 +197,60 @@ test('popup availability checks report provider sync without polling the playbac
   expect(received.clockReads).toBe(0);
   expect(received.track.key).toBe('["/track/first","First","Artist"]');
 });
+
+test('detaching a closed lyric view releases timers while retaining capture metadata', async ({ page }) => {
+  await setup(page);
+  const snapshot = await page.evaluate(() => {
+    const realSet = window.setInterval, realClear = window.clearInterval;
+    window.liveTimers = new Set();
+    window.setInterval = (...args) => { const id = realSet(...args); liveTimers.add(id); return id; };
+    window.clearInterval = id => { liveTimers.delete(id); realClear(id); };
+    listeners[0]({ type: 'syncState', state: fixture.state }, { id: 'test' }, () => {});
+    const output = document.querySelector('#lyrics');
+    SpotifixerSync.detach(output); output.remove();
+    listeners[0]({ type: 'syncState', state: fixture.state }, { id: 'test' }, () => {});
+    document.dispatchEvent(new Event('visibilitychange'));
+    let snapshot;
+    listeners[0]({ type: 'syncSnapshot' }, { id: 'test' }, value => { snapshot = value; });
+    const original = playbackSnapshot;
+    window.clockReads = 0;
+    window.playbackSnapshot = () => { clockReads++; return original(); };
+    return snapshot;
+  });
+  expect(snapshot.lines).toEqual(['first', 'second']);
+  expect(snapshot.track.key).toBe('["/track/first","First","Artist"]');
+  await page.waitForTimeout(350);
+  expect(await page.evaluate(() => ({ timers: liveTimers.size, reads: clockReads }))).toEqual({ timers: 0, reads: 0 });
+});
+
+test('reusing a lyric container does not accumulate manual scroll handlers', async ({ page }) => {
+  await setup(page);
+  const reads = await page.evaluate(() => {
+    listeners[0]({ type: 'syncState', state: null }, { id: 'test' }, () => {});
+    chrome.runtime.sendMessage = async () => ({ state: null });
+    const output = document.querySelector('#lyrics');
+    for (let i = 0; i < 6; i++) SpotifixerSync.attach({ ...fixture.track, key: JSON.stringify(['/track/'+i, 'Track'+i, 'Artist']) }, output);
+    const original = Date.now;
+    let reads = 0;
+    Date.now = () => { reads++; return original(); };
+    output.dispatchEvent(new WheelEvent('wheel'));
+    Date.now = original;
+    return reads;
+  });
+  expect(reads).toBe(1);
+});
+
+test('unexpected removal of a cached lyric view also stops its renderer', async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => {
+    const realSet = window.setInterval, realClear = window.clearInterval;
+    window.liveTimers = new Set();
+    window.setInterval = (...args) => { const id = realSet(...args); liveTimers.add(id); return id; };
+    window.clearInterval = id => { liveTimers.delete(id); realClear(id); };
+    listeners[0]({ type: 'syncState', state: fixture.state }, { id: 'test' }, () => {});
+    document.querySelector('#lyrics').remove();
+  });
+  await expect.poll(() => page.evaluate(() => liveTimers.size)).toBe(0);
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(await page.evaluate(() => liveTimers.size)).toBe(0);
+});

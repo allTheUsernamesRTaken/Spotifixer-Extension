@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawn } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 const { test, expect, chromium } = require("@playwright/test");
 const root = path.resolve(__dirname, "..");
 const python = path.join(root, "experiments/lyrics-alignment/.venv/Scripts/python.exe");
@@ -11,6 +11,7 @@ test("real captured singing reaches local alignment and later-listen highlightin
   test.setTimeout(600000);
   const receiptStamp = Date.now();
   const autoNext = process.env.SPOTIFIXER_QA_AUTONEXT === "1";
+  const closeViewDuringCapture = process.env.SPOTIFIXER_QA_CLOSE_VIEW === "1";
   const state = process.env.SPOTIFIXER_QA_STATE || path.join(root, "local_sync/.state", `qa-${Date.now()}`);
   const reusedCache = fs.existsSync(path.join(state, "cache")) && fs.readdirSync(path.join(state, "cache")).length > 0;
   fs.mkdirSync(state, { recursive: true });
@@ -20,7 +21,9 @@ test("real captured singing reaches local alignment and later-listen highlightin
   if (!Number.isFinite(deadline) || deadline <= Date.now() / 1000) throw new Error("Actual-model test deadline has expired");
   const acousticOutliers = process.env.SPOTIFIXER_QA_ACOUSTIC_OUTLIERS === "1";
   const runtime = process.env.SPOTIFIXER_QA_RUNTIME;
-  const helper = spawn(python, [...(process.env.SPOTIFIXER_QA_STDLIB === '1' ? ['-S'] : []),
+  const helperPython = process.env.SPOTIFIXER_QA_STDLIB === '1' ? spawnSync(python,
+    ['-S','-c','import sys; print(sys._base_executable)'], { encoding: 'utf8', windowsHide: true }).stdout.trim() : python;
+  const helper = spawn(helperPython, [...(process.env.SPOTIFIXER_QA_STDLIB === '1' ? ['-S'] : []),
     "-m", "local_sync.server", "--state", state, "--deadline", String(deadline),
     "--aligner", process.env.SPOTIFIXER_QA_ALIGNER || "auto", ...(acousticOutliers ? ["--acoustic-outliers"] : []),
     ...(runtime ? ['--runtime', runtime] : [])],
@@ -152,6 +155,15 @@ test("real captured singing reaches local alignment and later-listen highlightin
       await player.locator("audio").evaluate(audio => { audio.currentTime = 0; });
       await player.locator("#toggle").click();
     }
+    if (!reusedCache && closeViewDuringCapture) {
+      await player.waitForTimeout(1500);
+      await player.getByTestId('lyrics-button').evaluate(button => button.setAttribute('data-active', 'false'));
+      await expect(player.locator('[data-spotifixer="lyrics"]')).toHaveCount(0);
+      const recordedBefore = await popup.evaluate(() => chrome.runtime.sendMessage({ type: 'syncGetState' }).then(x => x.state?.recorded_seconds || 0));
+      await expect.poll(() => popup.evaluate(() => chrome.runtime.sendMessage({ type: 'syncGetState' }).then(x => x.state?.recorded_seconds || 0))).toBeGreaterThan(recordedBefore);
+      await player.getByTestId('lyrics-button').evaluate(button => button.setAttribute('data-active', 'true'));
+      await expect(player.locator('[data-spotifixer="lyrics"]')).toContainText('Head shoulders');
+    }
     if (!reusedCache) await expect.poll(async () => {
       const paths = fs.existsSync(path.join(state, "jobs")) ? fs.readdirSync(path.join(state, "jobs")) : [];
       return paths.some(name => fs.existsSync(path.join(state, "jobs", name, "capture.json")));
@@ -216,13 +228,27 @@ test("real captured singing reaches local alignment and later-listen highlightin
     await expect(popup.locator('#start-sync')).toBeEnabled();
     await popupCDP.send('Runtime.evaluate', { expression: "document.querySelector('#start-sync').click()", userGesture: true });
     await expect.poll(() => worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === 'active' || tab.status === 'pending'))).toBe(true);
+    const helperExited = new Promise(resolve => helper.once('exit', resolve));
     helper.kill();
+    await helperExited;
     await player.locator('[data-testid="context-item-info-title"] a').evaluate(link => link.setAttribute("href", "/track/another-version"));
     await expect(player.locator('[aria-current="true"]')).toHaveCount(0);
     await expect.poll(() => worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === "active" || tab.status === "pending")), { timeout: 10000 }).toBe(false);
+    // The helper is now actually gone, and its key is removed from this test
+    // profile. A page refresh still highlights using bounded extension storage.
+    await worker.evaluate(async () => { await chrome.storage.local.remove('syncHelperKey'); });
+    await player.reload();
+    await expect(player.locator('[data-spotifixer="lyrics"]')).toContainText('Head shoulders');
+    await player.locator('audio').evaluate((audio, position) => { audio.currentTime = position; }, (second.start + second.end) / 2);
+    await expect(player.locator('[aria-current="true"]')).toHaveAttribute('data-lyric-index', '1');
+    await expect(popup.locator('#sync-status')).toContainText('Recording is off');
+    await expect(popup.locator('#start-sync')).toBeDisabled();
+    expect(await worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === 'active' || tab.status === 'pending'))).toBe(false);
     const receipt = JSON.stringify({ passed: true, reusedCache, automaticCacheWithoutCapture: true,
       modelProfile: cache.model_profile,
       standaloneRuntime: Boolean(runtime), sitePackagesDisabled: process.env.SPOTIFIXER_QA_STDLIB === '1',
+      closeViewDuringCapture,
+      extensionCacheWithoutHelperOrKey: true,
       aligner: process.env.SPOTIFIXER_QA_ALIGNER || "auto",
       mode: "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
       generatedCache: cacheFile, at: new Date().toISOString() }, null, 2);

@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-10-16T00:27:33.860364+00:00",
+  "supersedes_resource_measurement": "docs/evidence/2026-10-15/standalone-and-v126.json cache_only_cost",
+  "invalid_prior_fields": [
+    "peak_helper_working_set_bytes",
+    "helper_cpu_seconds_for_requests"
+  ],
+  "reason": "Windows virtualenv python.exe was a redirector; its PID was an idle launcher rather than the actual HTTP serving Python process.",
+  "preserved_original_sha256": "7ae21211d7aaf82e17bc80b230b96e753d201739eda187607e8d47b6e5c4c781",
+  "corrected": {
+    "mode": "local cache-only helper; no recording or model inference; bounded sequential requests",
+    "created_at": "2026-10-16T00:25:51.074678+00:00",
+    "requests": 25,
+    "lines": 51,
+    "startup_seconds": 0.1563529999984894,
+    "lookup_seconds": {
+      "median": 0.0150125000072876,
+      "p95": 0.016080600005807355,
+      "max": 0.024423900002148002
+    },
+    "peak_helper_working_set_bytes": 25219072,
+    "helper_cpu_seconds_for_requests": 0.0,
+    "duration_requested": 228.394,
+    "cache_sha256": "5161e37993d9fe3aca2c2c743d8f5c662312936587d1378a4db556b39b1d8db8",
+    "cache_unchanged": true,
+    "new_recording_refused": true,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "site_packages_disabled": true,
+    "serving_pid": 32992,
+    "owned_subprocess_pid": 32992,
+    "serving_pid_verified": true,
+    "interpreter": "C:\\Users\\danie\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "source_sha256": {
+      "benchmark_cache.py": "689e68b7ca9c8aed2093bbf995fa480ce1ca17e30faa3be7e3777573a9ef1504",
+      "core.py": "60aa0f1bf040a00dba069dc5ecae5056cd488050a2e0a06430b2c437a2331495",
+      "server.py": "b5485b874efb27632ed39de8750db0a225e4fa2969bbdf23c41cd993057e5dc4"
+    }
+  },
+  "limits": "Process memory only. CPU delta below counter resolution is not zero work. Existing cache unchanged. No model inference during corrected benchmark."
+}
