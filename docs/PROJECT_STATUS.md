@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (04:45 UTC October16)
+## Resumed work (04:48 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -108,7 +108,14 @@ All five predictions frozen then scored: coverage8.03/1.45/13.38/47.23/0%,
 precision39.45/25.35/65.61/75.63/0%. REJECTED for serving. Identical graph hashes
 and exact pretrained parameters confirmed. P95IPC+compute27-33ms. Receipt
 `docs/evidence/2026-10-16/xent-head-v1.json`. No model/helper job remains.
-Next: test original NUS decoding after received-prefix vocal separation,
+CURRENTJOB exec69241: `python experiments/online-nus/compare_vocals.py
+--deadline 1792288800`. Plan4ff8d79, implementation72fcaf8. Original NUS after
+received-prefix vocal separation, paired raw1s cadence, memory5s. Existing
+htdemucsGPU checkpoint only; seven-second past window; only newly received final
+packet samples emitted; no future stem or playback delay. Three causal buffer
+contract tests pass. Output`experiments/online-nus/results/causal-vocals-v1/`;
+all10predictions freeze before scoring. One combined CPU/GPU model job, no helper.
+Next: wait for completion and evaluate original NUS after received-prefix separation,
 with measured separation/inference cost and unchanged quality gates; earlier
 separation failures involved a different CTC backend/cadence.
 v127 previously had77passing browser tests and an actual
