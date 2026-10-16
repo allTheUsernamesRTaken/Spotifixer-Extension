@@ -58,7 +58,21 @@ Next: investigate learning a transition/duration prior from existing model-gener
 training alignments without using reference annotations. Frozen plan5983100,
 `experiments/online-nus/transition-map-plan-v1.json`: default Kaldi MAPtau5 on
 six silver training artists, two silver-validation artists; unchanged NN; paired
-five-song causal regression outside adaptation. No training started yet.
+five-song causal regression outside adaptation. Implementedec7cca0. Training
+completed5.52s,42,172teacherframes,3,236updatedtransitions. Independent closed-form
+MAP verification passed, outgoing error<=5.97e-8, original acoustic payload retained
+byte-for-byte. Silver-validation transitionLL/frame improved-.6931 to-.34994/
+-.35023 on two fixed artists; this is not alignment accuracy. Initialv1write/read
+was not byte-stable and correctly stopped at its guard; failed outputs retained.
+V2 copies the original acoustic/prior bytes exactly and validates the written model.
+Trainingreceipt `experiments/online-nus/results/transition-map-v2/run.json`.
+CURRENTJOB exec44703: `python experiments/online-nus/run_transition_comparison.py
+--deadline 1792288800`. Ten paired original/adapted causal replays, exact archived
+lexicons, samev10forward config, no references. Output
+`experiments/online-nus/results/transition-map-causal-v1/`; freezes all10predictions
+before evaluation. Inspect this owned job before starting another heavy job.
+Next: wait for completion, verify frozen hashes, score with unchanged
+streaming-alignment/evaluate.py and only then choose whether to serve or reject.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.
