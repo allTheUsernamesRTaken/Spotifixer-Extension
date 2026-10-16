@@ -66,8 +66,10 @@ def train(kind,args,records,mean,scale,manifest,plan):
     output.mkdir(parents=True,exist_ok=True)
     if (output/'result.json').exists():
         saved = json.loads((output/'result.json').read_text())
-        if saved['status'] == 'complete':
-            if saved['selected_sha256'] != sha256(output/'best.pt'):
+        if saved['status'] in ('complete','time_cap_complete'):
+            if (saved['selected_sha256'] != sha256(output/'best.pt')
+                    or saved['feature_manifest_sha256'] != sha256(args.cohort/'features/manifest.json')
+                    or saved['trainer_source_sha256'] != sha256(__file__)):
                 raise ValueError('Frozen completed model changed')
             print(json.dumps({'kind':kind,'reused_complete':True}),flush=True)
             return
@@ -142,6 +144,7 @@ def train(kind,args,records,mean,scale,manifest,plan):
     torch.cuda.reset_peak_memory_stats()
     started = perf_counter()
     status = 'complete'
+    completed_step = start_step
     for step in range(start_step+1,3001):
         if time() >= args.deadline or elapsed+perf_counter()-started >= 1800:
             status = 'deadline_stopped' if time() >= args.deadline else 'time_cap_complete'
@@ -152,6 +155,7 @@ def train(kind,args,records,mean,scale,manifest,plan):
         norm = float(torch.nn.utils.clip_grad_norm_(head.parameters(),5.))
         if not np.isfinite(norm): raise ValueError('Nonfinite gradient norm')
         optimizer.step()
+        completed_step = step
         if step%200 == 0 or step==3000:
             scores = validate()
             seconds = elapsed+perf_counter()-started
@@ -161,15 +165,15 @@ def train(kind,args,records,mean,scale,manifest,plan):
             save(latest,step,seconds)
             atomic_json(output/'progress.json',{'kind':kind,'status':'running','history':history})
             print(json.dumps({'kind':kind,**history[-1]}),flush=True)
-    if status == 'deadline_stopped':
-        # Current completed optimizer step is step-1 when the guard fires.
-        save(latest,max(start_step,step-1),elapsed+perf_counter()-started)
+    if status != 'complete':
+        save(latest,completed_step,elapsed+perf_counter()-started)
     result = {'status':status,'kind':kind,'plan_commit':'9370a57','selection_sha256':sha256(args.cohort/'selection.json'),
               'feature_manifest_sha256':sha256(args.cohort/'features/manifest.json'),'parameters':sum(p.numel() for p in head.parameters()),
               'training_supervision':'MulJam model-generated line text/times and cachedCMU; human references never read',
               'train_artists':64,'validation_artists':10,'train_crops':1504,'validation_crops':318,
               'history':history,'best_weak_validation_loss':best,'selected_sha256':sha256(output/'best.pt'),
               'elapsed_training_seconds':elapsed+perf_counter()-started,'peak_gpu_allocated_bytes':torch.cuda.max_memory_allocated(),
+              'completed_steps':completed_step,'trainer_source_sha256':sha256(__file__),'head_source_sha256':sha256(HERE/'muljam_head.py'),
               'deadline_epoch':args.deadline,'torch':torch.__version__,'gpu':torch.cuda.get_device_name(0),
               'quality_claim':'weak validation only; no causal timing accuracy established'}
     atomic_json(output/'result.json',result)

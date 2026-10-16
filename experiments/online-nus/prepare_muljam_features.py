@@ -44,6 +44,12 @@ def run(args):
         'schema':1,'status':'running','selection_sha256':sha256(plan_path),'plan_commit':'9370a57',
         'supervision':'training-only weak MulJam line sequences; no human references',
         'feature_model_sha256':sha256(raw),'source_sha256':sha256(__file__),'batches':{},'songs':{},'deadline_epoch':args.deadline}
+    current_config = sha256(HERE/'mfcc-deterministic.conf')
+    if manifest.get('mfcc_config_sha256',current_config) != current_config or manifest['source_sha256'] != sha256(__file__):
+        raise ValueError('Do not mix feature preprocessing revisions in one cohort')
+    manifest['mfcc_config_sha256'] = current_config
+    manifest['mfcc_intermediate_compressed'] = False
+    shutil.copyfile(HERE/'mfcc-deterministic.conf',features/'mfcc-deterministic.conf')
     if manifest['selection_sha256'] != sha256(plan_path):
         raise ValueError('Selection changed')
     total_started = perf_counter()

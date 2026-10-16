@@ -16,6 +16,21 @@ needed or created. Frozen overnight evidence preserved.
 
 ## Active continuation (05:44 UTC October16)
 
+05:52UTC: all74selected exact track identities located in88complete TARindexes;
+22,307memberheaders,34,310,656headerbytes. SelectedOpus bodies now downloading,
+32+complete tracks; exact decodedduration/checksums before inclusion. Same owned
+exec4460. No outcome-based replacements or fullarchive downloads.
+Training/offline versus actualonline feature check caught max.5731 mismatch on
+620readyCSDframes. UncompressedMFCC alone stillmax.5749; settingdither0 on both
+RESEARCH paths solved it:max3.159e-6,median1.788e-7,P956.557e-7. Originalvendor
+config and shipping completed-recording runtime untouched. Frozenpretraining
+amendment`muljam-feature-amendment-v1.json`; no reference labels/quality outcomes.
+Future-replacement contract repeated with deterministicconfig:220earlierframes
+byte-identical, futurechanged, P95roundtrip25.58/25.31ms. Failedv1/v2/v3andpassedv4
+parity outputs retained. Compactreceipt`docs/evidence/2026-10-16/muljam-preprocessing-v1.json`.
+Trainer/replay nowchecks preprocessing identity; fixed decoder/evaluation code
+implemented. Training still not started; wait for complete verified cohort.
+
 Owner explicitly resumed; native Goal verified ACTIVE05:35:45UTC. Deadline still
 SaturdayOct17at22:00Toronto. No new service/spending/account action. Usage tool
 now8%with fresh reset1792146865; no credits used and no continuation scheduled.

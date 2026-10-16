@@ -27,7 +27,7 @@ def main():
     raw = output/'features.raw'
     subprocess.run(['wsl','-d','Ubuntu-24.04','--','timeout','180','singularity','exec','--bind','/mnt/c:/mnt/c',linux(vendor/'kaldi.simg'),
                     linux(HERE/'.build/export-bottleneck-v1'),linux(model),linux(raw)],check=True)
-    for name in ('export_bottleneck.cc','stream_bottleneck.cc','launch_bottleneck.sh','bottleneck.py','verify_bottleneck.py'):
+    for name in ('export_bottleneck.cc','stream_bottleneck.cc','launch_bottleneck.sh','bottleneck.py','verify_bottleneck.py','mfcc-deterministic.conf'):
         shutil.copyfile(HERE/name,output/name)
     audio = ROOT/'experiments/lyrics-alignment/input/jamendo/jam01/audio.wav'
     # This saved development song is only a protocol fixture. No labels read.

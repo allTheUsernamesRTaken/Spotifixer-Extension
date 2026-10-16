@@ -10,5 +10,5 @@ cd "$vendor"
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 exec singularity exec --bind /mnt/c:/mnt/c kaldi.simg \
   "$project/experiments/online-nus/.build/stream-bottleneck-v2" \
-  --feature-type=mfcc --mfcc-config="$vendor/conf/mfcc_hires.conf" \
+  --feature-type=mfcc --mfcc-config="$project/experiments/online-nus/mfcc-deterministic.conf" \
   --frame-subsampling-factor=3 --frames-per-chunk=60 --acoustic-scale=1.0 "$raw"

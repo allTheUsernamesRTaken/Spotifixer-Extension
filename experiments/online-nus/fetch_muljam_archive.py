@@ -237,13 +237,18 @@ def main():
         destination.mkdir(parents=True,exist_ok=True)
         audio, wav = destination/'audio.opus', destination/'audio.wav'
         previous = receipts['songs'].get(row['id'])
-        if previous and audio.exists() and sha256(audio) == previous['opus_sha256'] and wav.exists() and sha256(wav) == previous.get('wav_sha256'):
+        trusted_audio = previous and audio.exists() and sha256(audio) == previous['opus_sha256']
+        if trusted_audio and wav.exists() and sha256(wav) == previous.get('wav_sha256'):
             continue
-        if audio.exists() or wav.exists():
+        if (audio.exists() and not trusted_audio) or wav.exists():
             raise FileExistsError('Preserve incomplete/unreceipted track before retry')
-        data = archives[key].get(member['offset'],member['bytes'],audio=True)
-        audio.write_bytes(data)
-        receipt = {'archive_url':archives[key].url,'archive_etag':archives[key].state['etag'],**member,'opus_sha256':sha256(audio)}
+        if not trusted_audio:
+            data = archives[key].get(member['offset'],member['bytes'],audio=True)
+            temporary = audio.with_suffix('.opus.partial')
+            if temporary.exists(): raise FileExistsError('Uncommitted selected audio payload exists')
+            temporary.write_bytes(data)
+            temporary.replace(audio)
+        receipt = previous if trusted_audio else {'archive_url':archives[key].url,'archive_etag':archives[key].state['etag'],**member,'opus_sha256':sha256(audio)}
         receipts['songs'][row['id']] = receipt
         atomic_json(receipts_path,receipts)
         subprocess.run([ffmpeg(),'-hide_banner','-loglevel','error','-i',str(audio),'-ar','16000','-ac','1',str(wav)],check=True,timeout=90)

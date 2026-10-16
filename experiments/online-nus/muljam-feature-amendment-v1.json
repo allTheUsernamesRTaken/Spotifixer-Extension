@@ -1,0 +1,7 @@
+{
+  "parent_plan_commit": "9370a57",
+  "motivation": "Before training, actual16kmono saved tabcapture exposed offline/online feature mismatch max.5731, median.00752 on620readyframes. Removing MFCCcompression alone reduced median.00451 but max.5749 persisted. Kaldi default dither noise consumes different random streams in offline/online programs. Make deterministic preprocessing explicit on both paths and repeat the unchanged1e-3 absolute feature-parity contract before training.",
+  "change": "Research-only original40dimNUS MFCCparameters with dither=0 explicitly, uncompressed float MFCC intermediate. Same original pretrained neural trunk/BNtestmode, same64train10validation artists/crops/phonemes/head/training/quality gates. Original vendor MFCCconfiguration and shipping completed-recording model are untouched.",
+  "evidence": "Preserve feature-parity-v1 and feature-parity-v2 failures plus v3-uncompressed ablation. No human annotations or causal quality outcomes used. This is a preprocessing implementation correction, not a threshold/score change.",
+  "resources": "Uncompressed MFCC increases bounded intermediate size. Existing2GiB iteration output cap remains; verify actual cohort bytes after each8song batch and stop/checkpoint on cap. Global resource caps and deadline unchanged. No new downloads for this correction."
+}
