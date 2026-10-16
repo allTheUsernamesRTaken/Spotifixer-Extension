@@ -1,0 +1,8 @@
+{
+  "parent_plan_commit": "9370a57",
+  "cause": "Both direct official audio URLs return503. The fixed74-track cohort remains unchanged. A pinned public repack contains all74 matching track and artist IDs and durations. Its chunk_nr column is stale and must not be used to infer archive membership.",
+  "mirror": "https://huggingface.co/datasets/rkstgr/mtg-jamendo/tree/8265518f6b5127d386a85ab5c380d867ff9ae70b",
+  "transport": "Bounded HTTP206 exact Content-Range requests for uncompressed TAR headers, skip nonselected member bodies, fetch only explicitly found selected numeric .opus members. Never download entire archives or extract archive paths. Record member offsets, archiveETag and payloadSHA256. Check decoded duration within2s of pinned original and16kmono16bit preparation. Artist and original per-song CC licenses retained. Compression differs from original MP3 and is recorded.",
+  "limits": "At most4 independent I/O workers, one agent, no model job during acquisition. Header payload128MiB, selected audio512MiB (increased from256 due different encoding),40elapsed minute command cap within global deadline. Count retries/failed transferred bytes. Global5GiB downloads and15GiB outputs unchanged. New metadata5041108bytes plus a few KiB bounded probes already fetched.",
+  "selection": "Unchanged source selection SHA256 a174ee2b2958dc8a802e2a6854269b37ff87fb717e40c3876b7b1410427dae20. No quality outcomes observed. No reference files or test labels used. Model/training/evaluation plan unchanged. Any incomplete transport is a data-access failure, not model-quality evidence."
+}
