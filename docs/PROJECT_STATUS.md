@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~07:30UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~07:47UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -22,23 +22,31 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-**exec73143 RUNNING**, one matched pretrained CPU control replay, no helper:
+**exec86702 RUNNING**, one CPU shared-acoustic weak-validation replay, no helper:
 
 ```powershell
-.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/replay_xent_phone.py --output experiments/online-nus/results/xent-phone-causal-v2 --frames 24 --deadline 1792288800
+.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/replay_phone_duration.py --output experiments/online-nus/results/phone-duration-validation-v1 --deadline 1792288800
 ```
 
-Teacher exec80038 and trainer exec99342 COMPLETE, cadence exec20971 PASSED.
-Control exec37164 completed jam01 but failed relative-path bookkeeping afterward;
-normalized CLI paths, preserved/reused exact complete jam01 in exec73143.
-Do not rerun completed teacher/training. Once control completes run
-`replay_muljam_ctc.py --training experiments/online-nus/results/muljam-dense-phone-v1 --output experiments/online-nus/results/muljam-dense-causal-v1 --frames 24 --deadline 1792288800`,
-then`evaluate_muljam_ctc.py --input experiments/online-nus/results/muljam-dense-causal-v1 --receipt docs/evidence/2026-10-16/muljam-dense-phone-v1.json --plan-commit d472179`.
-Also evaluate control using`evaluate_xent_phone.py --input experiments/online-nus/results/xent-phone-causal-v2 --receipt docs/evidence/2026-10-16/xent-phone-v2.json`.
-All commands use existing venvPython. Run sequentially and freeze/hash ALL15new
-predictions (10dense+5control) before any refs. Trainer's3000step/weakframeCEselection recipe frozen ind472179; same heads,
-artists, original frozenfeatures and direct decoder. Do not reuse failed lineCTC
-weights or alter confidence/quality gates.
+Teacher80038/trainer99342/cadence20971/control73143/dense69610 COMPLETE;
+all15predictions frozen together before refs. Both dense heads and matched
+pretrained control REJECTED overall; linear fresh03 alone passed.
+New frozen plan1cb31ef `duration-phone-plan-v1.json`, normalized phone HMM and
+mean-posterior prior correction. Fit COMPLETE4.77s, train64only, no new NN weights;
+`results/phone-duration-v1/parameters.json`, SHA256
+`2b9a452303a0fed8408e72bc631983263c64efd9382e9282a7f6ed36d0356ce9`.
+Independent exhaustive HMM path check error1.39e-16 and future-prefix test passed;
+actual received12s smoke1304 passed6candidates, no quality/reference scoring.
+Current replay compares linear/temporal x rawCTC/rawHMM/prior-correctedHMM on
+exact10heldout weak-validation artists, source frozen per attempt.
+After exec86702 completes, run `select_phone_duration.py` (default paths):
+verifies all60predictions first, scores MODEL-generated CTM intervals only,
+selects lowest equal-artist mean sung-line NLL with1e-12floor; no human fitting.
+Then `replay_phone_duration.py --selection experiments/online-nus/results/phone-duration-validation-v1/selection.json --output experiments/online-nus/results/phone-duration-causal-v1 --deadline 1792288800`.
+Freeze all5selected regression predictions before human reference scoring;
+write/use a dedicated evaluator for this output layout, same original quality gates.
+Record results and choose the next action; don't promote silver loss alone.
+All commands use existing venvPython. No simultaneous model/helper job.
 
 Windows model lock `experiments/cached-alignment/results/legacy.lock`; inherited
 Linux lock `legacy-linux.lock` prevents overlapping orphan model children.
@@ -63,7 +71,14 @@ CE1.307/1.119, silver speech agreement36.17/35.87%, not timing accuracy.
 Cadence amendmentdd60cb7 PASSED on actual saved16kmono tabcapture:24vs60chunk
 maxfeatureerror3.34e-6, maxphoneerror5.72e-6, exact received-prefix invariance;
 actual feature ageP95.75s->.27s, workerP95~11-13ms at24frames. No delay/shift.
-`evidence/2026-10-16/acoustic-cadence-v1.json`. Causal accuracy not yet evaluated.
+`evidence/2026-10-16/acoustic-cadence-v1.json`.
+All15causal predictions frozen before human scoring: linear coverage
+49.08/62.28/86.88/70.91/73.06%, precision68.46/71.80/96.78/83.86/80.88%;
+temporal46.64/35.60/68.51/73.10/52.38%. REJECTED overall; linear fresh03 passes.
+Matched24frame pretrained control48.02/56.11/78.65/75.33/64.70%coverage,
+also REJECTED. P95compute+queue~14-36ms; readinessP95.27s separately.
+Receipts `evidence/2026-10-16/dense-cadence-frozen-v1.json`,
+`muljam-dense-phone-v1.json`, `xent-phone-v2.json`. Neural weights remain research-only.
 All CTM word sequences and feature/teacher frame grids passed. Labels exporter
 independently matched55,531prior MODEL-generated frames exactly,40classes;
 `evidence/2026-10-16/dense-label-contract-v1.json` (no human annotations).
@@ -111,11 +126,10 @@ endpoint; no hard commit/duration prior/playback delay. Mass isn't calibrated.
 
 Each head seed0, AdamWlr.001, batch16,3000steps/30min maximum,
 uniform training artist/128framewindows with pastcontext; lowest mean dense
-silver-validation frameCE selects checkpoint including initial. Teacher must
-finished before fitting. Use the dense trial commands in the owned-job section.
-No human reference input. Check CPU/GPU and trained causal parity before replay.
-All10predictions on jam01/jam02/fresh03/fresh08/new01 must complete/hash/freeze
-before evaluator reads references. Same per-song gates: coverage>=85%,
+silver-validation frameCE selected checkpoint including initial. Teacher finished
+before fitting; source/curves remain frozen. CPU/GPU and causal head parity passed.
+All10predictions on jam01/jam02/fresh03/fresh08/new01 completed/hashed/frozen
+before evaluator read references. Same per-song gates: coverage>=85%,
 precision>=95%, P95actualservice+queue<2s; missed lines retained. No serving
 promotion merely for weak-loss improvement. Continue from evidence afterward.
 
@@ -159,7 +173,8 @@ Creation-time inventory found11,389,286,594bytes of current new project files
 current-files check, not a measurement of deleted temps/overwritten old files.
 `experiments/online-nus/results/resource-inventory-20261016.json`; latestC:free
 26,748,882,944bytes. Verify fresh allowance before any scheduling; lastcheck67%used,
-primary reset1792146865, no continuation scheduled. Replay provenance now reads
+primary reset1792146865 (October16 06:34:25Toronto), no continuation scheduled.
+Latest81%used/49%weekly; refresh before scheduling. Replay provenance now reads
 the actual training plan and includes the cadence amendment in24frame snapshots.
 `.gitattributes` now preserves Bash LF; Git CRLF previously broke WSL startup.
 
