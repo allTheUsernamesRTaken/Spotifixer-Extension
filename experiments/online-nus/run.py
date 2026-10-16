@@ -1,6 +1,8 @@
 """Packet-only NUS online replay. Annotation loading is confined to evaluation.
 
-The model process never receives a WAV path, total duration, or timestamps. All
+The model process never receives a WAV path or annotation timestamps. Optional
+--known-duration explicitly supplies WAV-header duration as a proxy for metadata
+already available in the player; ordinary runs do not receive it. All
 lyrics are known, as they would be in the extension. Record measured blocking
 round-trip service including IPC and compute; replay delivery includes backlog.
 """
@@ -58,6 +60,8 @@ def run(args):
           'commit_lag_words':args.commit_lag_words,'commit_stability_seconds':args.commit_stability,
           'forward_mass':args.forward_mass,
           'partial_word_times':args.partial_word_times,
+          'known_duration_metadata':audio_info(args.audio)['duration_seconds'] if args.known_duration else None,
+          'known_duration_source':'WAV header proxy for known player metadata' if args.known_duration else None,
           'source_sha256':{p.name:sha256(p) for p in source.iterdir()},'word_ids':word_ids,'words':words,
           'line_for_word':line_for_word}
     atomic_json(args.output/'run.json',meta)
@@ -83,7 +87,7 @@ def run(args):
         meta['graph_sha256']=sha256(args.output/'graph.ark')
     command=['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',
              str(min(1800,max(1,int(args.deadline-datetime.now(timezone.utc).timestamp())))),
-             'bash',linux(HERE/'launch.sh'),linux(ROOT),linux(args.output),str(args.frames),str(args.beam),str(args.endpoint_scores).lower(),args.binary,str(args.consonant_max),str(args.vowel_max),str(args.score_memory),str(args.max_active),str(args.commit_lag_words),str(args.commit_stability),str(args.forward_mass).lower(),str(args.partial_word_times).lower()]
+             'bash',linux(HERE/'launch.sh'),linux(ROOT),linux(args.output),str(args.frames),str(args.beam),str(args.endpoint_scores).lower(),args.binary,str(args.consonant_max),str(args.vowel_max),str(args.score_memory),str(args.max_active),str(args.commit_lag_words),str(args.commit_stability),str(args.forward_mass).lower(),str(args.partial_word_times).lower(),str(meta['known_duration_metadata']) if args.known_duration else '0']
     with (args.output/'decoder.log').open('w') as log:
         tick=perf_counter()
         proc=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
@@ -172,6 +176,7 @@ if __name__=='__main__':
     p.add_argument('--endpoint-scores',action='store_true')
     p.add_argument('--forward-mass',action='store_true')
     p.add_argument('--partial-word-times',action='store_true')
+    p.add_argument('--known-duration',action='store_true',help='Supply WAV header duration as a declared player-metadata proxy')
     p.add_argument('--max-seconds',type=float)
     p.add_argument('--small-lexicon',action='store_true')
     p.add_argument('--reuse-graph',type=Path)
@@ -182,4 +187,6 @@ if __name__=='__main__':
         p.error('Forward mass requires endpoint scores, no discount and no commitment')
     if args.partial_word_times and (args.forward_mass or args.score_memory):
         p.error('Partial word times require the cumulative decoder')
+    if args.known_duration and (not args.score_memory or args.commit_lag_words or args.forward_mass):
+        p.error('Duration prior requires recency without commitment or forward mass')
     with process_lock(HERE.parent/'cached-alignment/results/legacy.lock'):run(args)

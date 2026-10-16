@@ -15,7 +15,8 @@ class RecencyDecoder {
   const fst::VectorFst<fst::StdArc> &graph_;
   const std::vector<kaldi::int32> &counts_;
   const kaldi::TransitionModel *transition_;
-  double decay_,beam_;
+  double decay_,beam_,duration_;
+  kaldi::int32 total_words_;
   kaldi::int32 max_active_,frames_=0;
   kaldi::int32 committed_=0;
   std::vector<Token> current_,next_;
@@ -45,12 +46,16 @@ class RecencyDecoder {
   }
  public:
   RecencyDecoder(const fst::VectorFst<fst::StdArc> &graph,const std::vector<kaldi::int32> &counts,
-                 const kaldi::TransitionModel *transition,double memory_seconds,double beam,kaldi::int32 max_active)
+                 const kaldi::TransitionModel *transition,double memory_seconds,double beam,kaldi::int32 max_active,
+                 double known_duration=0.)
       :graph_(graph),counts_(counts),transition_(transition),
-       decay_(memory_seconds>0 ? std::exp(-.03/memory_seconds) : 1.),beam_(beam),max_active_(max_active),
+       decay_(memory_seconds>0 ? std::exp(-.03/memory_seconds) : 1.),beam_(beam),duration_(known_duration),
+       total_words_(counts.empty() ? 0 : *std::max_element(counts.begin(),counts.end())),max_active_(max_active),
        current_(graph.NumStates(),{std::numeric_limits<double>::infinity(),-1}),
        next_(graph.NumStates(),{std::numeric_limits<double>::infinity(),-1}),queued_(graph.NumStates(),false) {
     if (beam<=0 || max_active<1 || counts.size()!=graph.NumStates()) KALDI_ERR << "Invalid filter configuration";
+    if (!std::isfinite(known_duration) || known_duration<0 || (known_duration>0 && total_words_<1))
+      KALDI_ERR << "Invalid known duration prior";
     for (kaldi::int32 s=0;s<graph.NumStates();++s)
       for (fst::ArcIterator<fst::VectorFst<fst::StdArc>> arcs(graph,s);!arcs.Done();arcs.Next())
         if (!arcs.Value().ilabel && arcs.Value().weight.Value()<0) KALDI_ERR << "Negative epsilon cost unsupported";
@@ -67,7 +72,13 @@ class RecencyDecoder {
       for (fst::ArcIterator<fst::VectorFst<fst::StdArc>> arcs(graph_,s);!arcs.Done();arcs.Next()) {
         const auto &arc=arcs.Value();
         if (!arc.ilabel) continue;
-        double candidate=prior+arc.weight.Value()-likelihood(arc.ilabel);
+        double penalty=0.;
+        if(duration_>0) {
+          double expected=std::min(1.,(frames_+1)*.03/duration_);
+          double deviation=(counts_[arc.nextstate]/double(total_words_)-expected)/.25;
+          penalty=.5*deviation*deviation;
+        }
+        double candidate=prior+arc.weight.Value()-likelihood(arc.ilabel)+penalty;
         if (candidate<next_[arc.nextstate].cost) {
           if (!std::isfinite(next_[arc.nextstate].cost)) next_touched_.push_back(arc.nextstate);
           next_[arc.nextstate]={candidate,transition_ ? transition_->TransitionIdToPhone(arc.ilabel) : arc.ilabel};

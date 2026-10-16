@@ -135,6 +135,19 @@ int main(int argc, char **argv) {
       normal.CommitPrefix(2);
       normal.Step([&](int32 id){return frames.back()[id-1];});
       if(normal.BestCount()<2 || normal.CommittedPrefix()!=2) KALDI_ERR << "Commitment floor regressed";
+      fst::VectorFst<fst::StdArc> clock_toy;
+      clock_toy.AddState();clock_toy.AddState();clock_toy.SetStart(0);
+      clock_toy.SetFinal(1,fst::TropicalWeight::One());
+      clock_toy.AddArc(0,fst::StdArc(3,0,0.,0));
+      clock_toy.AddArc(0,fst::StdArc(1,11,0.,1));
+      clock_toy.AddArc(1,fst::StdArc(1,0,0.,1));
+      auto clock_counts=PrefixCounts(clock_toy);
+      RecencyDecoder clock(clock_toy,clock_counts,nullptr,5.,100.,10,.03);
+      RecencyDecoder clock_offset(clock_toy,clock_counts,nullptr,5.,100.,10,.03);
+      clock.Step([](int32){return 0.;});clock_offset.Step([](int32){return 100.;});
+      if(clock.BestCount()!=1 || clock_offset.BestCount()!=1) KALDI_ERR << "Soft duration penalty failed";
+      auto ca=clock.PrefixCosts(),cb=clock_offset.PrefixCosts();
+      for(auto p:ca) if(std::abs(p.second-cb.at(p.first))>1e-8) KALDI_ERR << "Clock prior depends on logit offset";
       std::cout << "{\"passed\":true,\"checks\":[\"epsilon paths\",\"received prefix positions\",\"logit offset invariance\"]}" << std::endl;
       return 0;
     }
@@ -209,7 +222,7 @@ int main(int argc, char **argv) {
     LatticeFasterDecoderConfig decoder_opts;
     bool endpoint_scores=false,forward_mass=false,partial_word_times=false;
     double consonant_max=0.,vowel_max=0.;
-    double score_memory=0.;
+    double score_memory=0.,known_duration=0.;
     int32 commit_lag_words=0;
     double commit_stability=1.5;
     std::string phone_symbols,word_boundary_file;
@@ -224,6 +237,7 @@ int main(int argc, char **argv) {
     po.Register("vowel-max", &vowel_max, "Experimental max seconds per vowel HMM; 0 disables");
     po.Register("phone-symbol-table", &phone_symbols, "Phone labels for optional duration prior");
     po.Register("score-memory", &score_memory, "Experimental score memory seconds; 0 uses the cumulative Kaldi decoder");
+    po.Register("known-duration", &known_duration, "Optional player metadata seconds for a fixed soft progress prior; 0 disables");
     po.Register("commit-lag-words", &commit_lag_words, "Experimental causal progress floor; 0 disables");
     po.Register("commit-stability", &commit_stability, "Received decoded seconds required before committing past lyric progress");
     po.Read(argc, argv);
@@ -233,6 +247,8 @@ int main(int argc, char **argv) {
     if(forward_mass && (score_memory>0 || commit_lag_words)) KALDI_ERR << "Forward mass has no discount or commitment";
     if(partial_word_times && (forward_mass || score_memory>0 || word_boundary_file.empty()))
       KALDI_ERR << "Partial word times require the cumulative decoder and word-boundary metadata";
+    if(!std::isfinite(known_duration) || known_duration<0 || (known_duration>0 && (score_memory<=0 || commit_lag_words)))
+      KALDI_ERR << "Known-duration prior requires recency and no hard commitment";
     TransitionModel transition;
     nnet3::AmNnetSimple model;
     bool binary;
@@ -272,7 +288,7 @@ int main(int argc, char **argv) {
     PrefixDecoder decoder(active_graph,decoder_opts);
     decoder.InitDecoding();
     std::unique_ptr<RecencyDecoder> recency;
-    if (score_memory>0) recency.reset(new RecencyDecoder(active_graph,prefix_counts,&transition,score_memory,decoder_opts.beam,decoder_opts.max_active));
+    if (score_memory>0) recency.reset(new RecencyDecoder(active_graph,prefix_counts,&transition,score_memory,decoder_opts.beam,decoder_opts.max_active,known_duration));
     std::unique_ptr<ForwardDecoder> forward;
     if(forward_mass) forward.reset(new ForwardDecoder(active_graph,prefix_counts,&transition,decoder_opts.beam,decoder_opts.max_active));
     std::cout << std::setprecision(12)

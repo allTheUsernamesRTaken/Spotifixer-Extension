@@ -1,0 +1,208 @@
+{
+  "created_utc": "2026-10-16T00:20:38.192458+00:00",
+  "plan_commit": "f7b65c8",
+  "mode": "causal packet replay with known-duration metadata proxy; reference annotations evaluation only after all ten predictions frozen",
+  "songs": [
+    {
+      "id": "jam01-fulllex-timeprior-v9",
+      "metrics": {
+        "correct_line_coverage": 0.44041913721085707,
+        "accuracy_when_predicting": 0.44041913721085707,
+        "unacquired_lines": 21,
+        "line_count": 42,
+        "real_time_factor": 0.046601951333017644,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.0032828999974299222,
+          "p95": 0.025756899995030835,
+          "max": 0.050016799999866635
+        }
+      },
+      "predictions": {
+        "events.jsonl": "9cb8f707728e26fba2659befdd402b32100d287e848cca2c0ed0662e3f886c10",
+        "run.json": "de4c7308ef85937ba832766471bac52a5b3217f7b9cf048be8805086e1cbef75"
+      }
+    },
+    {
+      "id": "jam01-duration-only-v9",
+      "metrics": {
+        "correct_line_coverage": 0.18064530808448284,
+        "accuracy_when_predicting": 0.18064530808448284,
+        "unacquired_lines": 34,
+        "line_count": 42,
+        "real_time_factor": 1.2054893608386224e-06,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 3.00002284348011e-07,
+          "p95": 3.00002284348011e-07,
+          "max": 4.0000013541430235e-06
+        }
+      },
+      "predictions": {
+        "events.jsonl": "729995a97450ad668a453535eebed5d4e2089a3b682e7b01b1daa1f7153a49da",
+        "run.json": "c894aed700b446a27f69660920c3949b157138e0b364679f48c29ca1392a3530"
+      }
+    },
+    {
+      "id": "jam02-fulllex-timeprior-v9",
+      "metrics": {
+        "correct_line_coverage": 0.6426344594808162,
+        "accuracy_when_predicting": 0.6426344594808162,
+        "unacquired_lines": 26,
+        "line_count": 72,
+        "real_time_factor": 0.04671031506296433,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.0033555999980308115,
+          "p95": 0.025471799992374144,
+          "max": 0.037031400002888404
+        }
+      },
+      "predictions": {
+        "events.jsonl": "f3efa5353203db91d111144389963e5d6831fd8fc7493a6660cb27e987bc8a20",
+        "run.json": "51fb0c31846d86dcedd53e703d968c3f028737a173a5eee84550982fb836ed33"
+      }
+    },
+    {
+      "id": "jam02-duration-only-v9",
+      "metrics": {
+        "correct_line_coverage": 0.08687682557108287,
+        "accuracy_when_predicting": 0.08687682557108287,
+        "unacquired_lines": 65,
+        "line_count": 72,
+        "real_time_factor": 1.2869682072469932e-06,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 3.00002284348011e-07,
+          "p95": 4.00003045797348e-07,
+          "max": 1.5999976312741637e-06
+        }
+      },
+      "predictions": {
+        "events.jsonl": "3b4876cc10318c19dcb274e0a4496fa1094b28d26a38f9cf5cbe08536278191e",
+        "run.json": "70e9b812bc815e563d3db0786a29d032feeee079f9be14d849a90387f38d9626"
+      }
+    },
+    {
+      "id": "eval01-fulllex-timeprior-v9",
+      "metrics": {
+        "correct_line_coverage": 0.8002722998689006,
+        "accuracy_when_predicting": 0.8002722998689006,
+        "unacquired_lines": 2,
+        "line_count": 37,
+        "real_time_factor": 0.04861836096651223,
+        "end_to_end_seconds": {
+          "count": 925,
+          "p50": 0.0034100000048056245,
+          "p95": 0.025540900009218603,
+          "max": 0.03688399998645764
+        }
+      },
+      "predictions": {
+        "events.jsonl": "31cf9ab5838cccbc5235fd40c88f06a0a32908d7049a7d705b1b61ea0d97ee2c",
+        "run.json": "140d9e0196c3454ee697537672de3b0912d860bb33d7bfb25149ee0f0fc51411"
+      }
+    },
+    {
+      "id": "eval01-duration-only-v9",
+      "metrics": {
+        "correct_line_coverage": 0.08043073150354135,
+        "accuracy_when_predicting": 0.08043073150354135,
+        "unacquired_lines": 34,
+        "line_count": 37,
+        "real_time_factor": 1.149661339716017e-06,
+        "end_to_end_seconds": {
+          "count": 925,
+          "p50": 3.00002284348011e-07,
+          "p95": 3.00002284348011e-07,
+          "max": 1.3999961083754897e-06
+        }
+      },
+      "predictions": {
+        "events.jsonl": "92c48392b67f6d812000cb723ee7a0e2e9ef01a21f1aa71fcdbc2c2b987ff725",
+        "run.json": "d486b84319574e3a3c62fde2b37627297794dcf79e99816530d24645c8ebb4ed"
+      }
+    },
+    {
+      "id": "eval05-fulllex-timeprior-v9",
+      "metrics": {
+        "correct_line_coverage": 0.6684789194396331,
+        "accuracy_when_predicting": 0.6684789194396331,
+        "unacquired_lines": 40,
+        "line_count": 82,
+        "real_time_factor": 0.04787561929250581,
+        "end_to_end_seconds": {
+          "count": 804,
+          "p50": 0.003452000004472211,
+          "p95": 0.025323099980596453,
+          "max": 0.03907569998409599
+        }
+      },
+      "predictions": {
+        "events.jsonl": "ae4c78942e6b0e9813a387e153107fa7a70a835a5acb6a268abd934f111ca194",
+        "run.json": "fdd60ed0bfc8e13f29fd85cca5894db19835c0bc470ff3a18812a4fe79796d0e"
+      }
+    },
+    {
+      "id": "eval05-duration-only-v9",
+      "metrics": {
+        "correct_line_coverage": 0.08481343444464749,
+        "accuracy_when_predicting": 0.08481343444464749,
+        "unacquired_lines": 76,
+        "line_count": 82,
+        "real_time_factor": 1.289937467675625e-06,
+        "end_to_end_seconds": {
+          "count": 804,
+          "p50": 3.00002284348011e-07,
+          "p95": 4.00003045797348e-07,
+          "max": 1.2999953469261527e-06
+        }
+      },
+      "predictions": {
+        "events.jsonl": "eb9e8655c551c446a32be944d2fe2437c985753f845f4df60dc61d1a6eb20965",
+        "run.json": "d55b8ab2b620e055605a560770dc6d88c1101080dc7d5f94779ffe3652dce6d6"
+      }
+    },
+    {
+      "id": "fresh08-fulllex-timeprior-v9",
+      "metrics": {
+        "correct_line_coverage": 0.586147081285591,
+        "accuracy_when_predicting": 0.586147081285591,
+        "unacquired_lines": 15,
+        "line_count": 46,
+        "real_time_factor": 0.04914374911092802,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.003464499990514014,
+          "p95": 0.026488499992410652,
+          "max": 0.036498400004347786
+        }
+      },
+      "predictions": {
+        "events.jsonl": "6edcea6c6c73a260fb966926f9960a12a1ddaef3e5ff0728fc54afd0e899b7ac",
+        "run.json": "ec12a28a996cd97643ccda7bbef7c590f1517b7095d5e290521cfd36bb6dbeab"
+      }
+    },
+    {
+      "id": "fresh08-duration-only-v9",
+      "metrics": {
+        "correct_line_coverage": 0.13655360535058836,
+        "accuracy_when_predicting": 0.13655360535058836,
+        "unacquired_lines": 38,
+        "line_count": 46,
+        "real_time_factor": 1.1849949038893216e-06,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 3.00002284348011e-07,
+          "p95": 3.00002284348011e-07,
+          "max": 1.3999961083754897e-06
+        }
+      },
+      "predictions": {
+        "events.jsonl": "4d514e81cc928dd055c3083086e37c9ae2fd03fd7b99dd9f6a947b99387d337d",
+        "run.json": "926ff98b04c812bfb11ff0c6cbdacd2d70365de77e9393a86c076fa761ca4bd2"
+      }
+    }
+  ],
+  "decision": "rejected for serving; prior improves jam01 from31.76% to44.04% but reduces fresh08 from73.08% to58.61%; all fail original gate; no retuning"
+}
