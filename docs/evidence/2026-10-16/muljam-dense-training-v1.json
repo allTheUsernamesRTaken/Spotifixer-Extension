@@ -1,0 +1,81 @@
+{
+  "created_utc": "2026-10-16T07:29:22.821155+00:00",
+  "plan_commit": "d472179",
+  "objective": "dense frameCE on original-model-generated labels; human annotations evaluation only and not read by trainer",
+  "training_artists": 64,
+  "validation_artists": 10,
+  "teacher_manifest_sha256": "34da93bf5f00af6cb1fe2e5592515813cf0a3a7b4f90f41776128fa41f05d5fb",
+  "feature_manifest_sha256": "81bca5c24b9c21b1b530b3f5e406a117bee87b6ac849279b38aabe972f4f6298",
+  "trainer_source_sha256": "68ca6d32b33832a0ab315749a0f1718a47d91e80cd7198c81e54e6c824d8b127",
+  "head_source_sha256": "0e39739cf0e177173b9715dcf6b735643eba7d1721deeed2afffe50b5092831d",
+  "selection": "lowest mean weak-validation frameCE including initial; silver agreement is not true accuracy",
+  "models": [
+    {
+      "kind": "linear",
+      "result_path": "experiments\\online-nus\\results\\muljam-dense-phone-v1\\linear\\result.json",
+      "result_sha256": "3fb6feca4f3bf5909ca986fb0e9e249ac185de728e0bc053bfd4ae644ef3753f",
+      "selected_sha256": "0968e90d7a1baae1fdc2e4c61b785aa3d3aed69b48abf73f316c427baa6dccb9",
+      "selected_step": 3000,
+      "selected_validation": {
+        "ce": 1.3072194043359633,
+        "teacher_agreement": 0.6866830418307269,
+        "speech_teacher_agreement": 0.3617062593048094,
+        "background_teacher_agreement": 0.8870288712863386,
+        "false_voice_rate": 0.11297112871366148,
+        "missed_voice_rate": 0.2396271603340022,
+        "supervised_frames": 81017,
+        "ignored_spn_frames": 6
+      },
+      "initial_validation": {
+        "ce": 3.7609563915775754,
+        "teacher_agreement": 0.03594307367589518,
+        "speech_teacher_agreement": 0.03767234125186096,
+        "background_teacher_agreement": 0.034876992757237775,
+        "false_voice_rate": 0.9651230072427622,
+        "missed_voice_rate": 0.022849375364101237,
+        "supervised_frames": 81017,
+        "ignored_spn_frames": 6
+      },
+      "steps": 3000,
+      "elapsed_training_seconds": 10.75379490001069,
+      "parameters": 10280,
+      "peak_gpu_allocated_bytes": 21953024
+    },
+    {
+      "kind": "temporal",
+      "result_path": "experiments\\online-nus\\results\\muljam-dense-phone-v1\\temporal\\result.json",
+      "result_sha256": "0425181fa4656433d89d96a19412e8df76b8d166ad2dbd6831b5787a918b2772",
+      "selected_sha256": "fdb6ebdba864f90415f11c65a7ba94ac6160da438aa3f21a0b753c5ccf8e8465",
+      "selected_step": 1000,
+      "selected_validation": {
+        "ce": 1.1190795436278171,
+        "teacher_agreement": 0.701544120369799,
+        "speech_teacher_agreement": 0.3587287203055214,
+        "background_teacher_agreement": 0.9128873281589817,
+        "false_voice_rate": 0.08711267184101838,
+        "missed_voice_rate": 0.27170043368502816,
+        "supervised_frames": 81017,
+        "ignored_spn_frames": 6
+      },
+      "initial_validation": {
+        "ce": 3.703829873674516,
+        "teacher_agreement": 0.010392880506560351,
+        "speech_teacher_agreement": 0.017541588452327013,
+        "background_teacher_agreement": 0.005985753905704424,
+        "false_voice_rate": 0.9940142460942956,
+        "missed_voice_rate": 0.006505275422357434,
+        "supervised_frames": 81017,
+        "ignored_spn_frames": 6
+      },
+      "steps": 3000,
+      "elapsed_training_seconds": 17.328132800001185,
+      "parameters": 90408,
+      "peak_gpu_allocated_bytes": 42706944
+    }
+  ],
+  "contract_path": "experiments\\online-nus\\results\\muljam-dense-phone-v1\\head-contracts.json",
+  "contract_sha256": "86a8b5fb56ae54fa7a402e7c9631df01c3f59f8290caaec897b82603fb8f6665",
+  "data_audit_path": "experiments\\online-nus\\results\\muljam-dense-phone-v1\\data-integrity.json",
+  "data_audit_sha256": "48374c67fe69c5fea9936a340ac722e455856c5e9e0d56ecf02b29fe566a6821",
+  "deadline_epoch": 1792288800
+}

@@ -153,6 +153,7 @@ def main():
     parser.add_argument('--deadline',type=float,required=True)
     parser.add_argument('--frames',type=int,choices=(24,60),default=60)
     args=parser.parse_args()
+    args.training=args.training.resolve(); args.cohort=args.cohort.resolve(); args.output=args.output.resolve()
     torch.set_num_threads(4)
     args.output.mkdir(parents=True,exist_ok=True)
     atomic_json(args.output/'forward-contract.json',verify_forward())

@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--deadline',type=float,required=True)
     parser.add_argument('--frames',type=int,choices=(24,60),default=60)
     args=parser.parse_args()
+    args.model=args.model.resolve(); args.output=args.output.resolve()
     verification=json.loads((args.model/'receipt.json').read_text())
     if not verification['passed'] or verification['raw_sha256']!=sha256(args.model/'xent.raw') or verification['map_sha256']!=sha256(args.model/'pdf-map.txt'):
         raise ValueError('Verified unchanged model/map required')

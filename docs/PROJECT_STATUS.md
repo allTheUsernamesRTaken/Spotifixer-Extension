@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~07:27UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~07:30UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -22,25 +22,17 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-**exec80038 RUNNING**, one CPU offline teacher batch job, no helper or GPU job:
+**exec73143 RUNNING**, one matched pretrained CPU control replay, no helper:
 
 ```powershell
-.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/prepare_dense_phone_teacher.py --deadline 1792288800
+.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/replay_xent_phone.py --output experiments/online-nus/results/xent-phone-causal-v2 --frames 24 --deadline 1792288800
 ```
 
-Output`experiments/online-nus/results/muljam-dense-teacher-v1/manifest.json`;
-56/74songs complete in seven batches,562,889,809bytes, cap1.25GiB;
-preserve partials/check live handle before
-restart. Compiled label exporter db100a2 uses model transitions only, SPNignored.
-Dense trainer implemented, Python syntax passed, **not yet run**. New cadence
-amendmentdd60cb7 freezes24frameblocks before any dense fit/quality scores:
-old actual feature ageP50.51s/P95.75s despite fast compute. After teacher completes,
-FIRST run`verify_acoustic_cadence.py --deadline 1792288800` and inspect actual
-24vs60value parity/future invariance/readiness. **Not yet tested**; no second model
-job while teacher owns lock. If passed, run`train_dense_phone.py --deadline 1792288800`;
-then matched unchanged pretrained control
-`replay_xent_phone.py --output experiments/online-nus/results/xent-phone-causal-v2 --frames 24 --deadline 1792288800`,
-then`replay_muljam_ctc.py --training experiments/online-nus/results/muljam-dense-phone-v1 --output experiments/online-nus/results/muljam-dense-causal-v1 --frames 24 --deadline 1792288800`,
+Teacher exec80038 and trainer exec99342 COMPLETE, cadence exec20971 PASSED.
+Control exec37164 completed jam01 but failed relative-path bookkeeping afterward;
+normalized CLI paths, preserved/reused exact complete jam01 in exec73143.
+Do not rerun completed teacher/training. Once control completes run
+`replay_muljam_ctc.py --training experiments/online-nus/results/muljam-dense-phone-v1 --output experiments/online-nus/results/muljam-dense-causal-v1 --frames 24 --deadline 1792288800`,
 then`evaluate_muljam_ctc.py --input experiments/online-nus/results/muljam-dense-causal-v1 --receipt docs/evidence/2026-10-16/muljam-dense-phone-v1.json --plan-commit d472179`.
 Also evaluate control using`evaluate_xent_phone.py --input experiments/online-nus/results/xent-phone-causal-v2 --receipt docs/evidence/2026-10-16/xent-phone-v2.json`.
 All commands use existing venvPython. Run sequentially and freeze/hash ALL15new
@@ -62,8 +54,16 @@ matched linear(10,280parameters) and causal temporal(90,408) frameCE heads
 over the untouched pretrained NUS256dim bottleneck,40classes. Original fullsong
 NUS model generates phone supervision; SPNignored, SILbackground, no human labels.
 Same64training/10weak-validation artists. One song/artist, no replacement.
-First seven teacher batches complete:~154-1612s/batch;562,889,809bytes so far.
-Batch06 needed long retry-beam decoding but completed successfully; batch07 active.
+All74teacher songs COMPLETE,592,903frames/59ignoredSPNframes,745,782,864bytes;
+3449.66s summed batch walltime. Exact inputs/labels/run hashes independently
+rechecked, `evidence/2026-10-16/muljam-dense-teacher-v1.json`.
+Dense heads COMPLETE:10.75s/17.33s GPU, selected steps3000/1000 by weakCE;
+CE1.307/1.119, silver speech agreement36.17/35.87%, not timing accuracy.
+`evidence/2026-10-16/muljam-dense-training-v1.json`. No human references read.
+Cadence amendmentdd60cb7 PASSED on actual saved16kmono tabcapture:24vs60chunk
+maxfeatureerror3.34e-6, maxphoneerror5.72e-6, exact received-prefix invariance;
+actual feature ageP95.75s->.27s, workerP95~11-13ms at24frames. No delay/shift.
+`evidence/2026-10-16/acoustic-cadence-v1.json`. Causal accuracy not yet evaluated.
 All CTM word sequences and feature/teacher frame grids passed. Labels exporter
 independently matched55,531prior MODEL-generated frames exactly,40classes;
 `evidence/2026-10-16/dense-label-contract-v1.json` (no human annotations).
@@ -112,7 +112,7 @@ endpoint; no hard commit/duration prior/playback delay. Mass isn't calibrated.
 Each head seed0, AdamWlr.001, batch16,3000steps/30min maximum,
 uniform training artist/128framewindows with pastcontext; lowest mean dense
 silver-validation frameCE selects checkpoint including initial. Teacher must
-finish before fitting. Use the dense trial commands in the owned-job section.
+finished before fitting. Use the dense trial commands in the owned-job section.
 No human reference input. Check CPU/GPU and trained causal parity before replay.
 All10predictions on jam01/jam02/fresh03/fresh08/new01 must complete/hash/freeze
 before evaluator reads references. Same per-song gates: coverage>=85%,

@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "mode": "actual received16kmono saved tabcapture fixture, no human references",
+  "checks": [
+    {
+      "kind": "bottleneck",
+      "model_sha256": "bc628aa357b48a212700bc6f8b14a23aa3578679e149a75bcf8b2493c5345180",
+      "common_frames_compared": 380,
+      "max_absolute_output_error": 3.337860107421875e-06,
+      "runs": [
+        {
+          "frames_per_chunk": 60,
+          "future_changed": false,
+          "frames_emitted": 380,
+          "prefix_sha256": "0129aa69cb7a523feb788f1ecdc702209ff322bcc13d97c7f9d03986bb9480c2",
+          "all_sha256": "bd05d97a0a56bbd9a9e3c7e8c28e2dc66a5d4ec075d94b4167c340d1fb3e1318",
+          "feature_age_p50": 0.51,
+          "feature_age_p95": 0.75,
+          "p95_roundtrip_seconds": 0.0207806249949499,
+          "total_service_seconds": 0.40972510003484786
+        },
+        {
+          "frames_per_chunk": 24,
+          "future_changed": false,
+          "frames_emitted": 392,
+          "prefix_sha256": "2e292a6108e6c24fa4fcc367ce5dc7ce03d830bbf8cd4c360f99bdad5de5b8fc",
+          "all_sha256": "aa025e9aba225ed624cf273303cb7805dd2fc2cfd94af7410cda2b173cc30426",
+          "feature_age_p50": 0.27,
+          "feature_age_p95": 0.27000000000000135,
+          "p95_roundtrip_seconds": 0.011045185006514658,
+          "total_service_seconds": 0.5598277999961283
+        },
+        {
+          "frames_per_chunk": 24,
+          "future_changed": true,
+          "frames_emitted": 392,
+          "prefix_sha256": "2e292a6108e6c24fa4fcc367ce5dc7ce03d830bbf8cd4c360f99bdad5de5b8fc",
+          "all_sha256": "8de1c4974e7273394da7457dd8b0ebbe99c14d89f1342d421765210b5251034b",
+          "feature_age_p50": 0.27,
+          "feature_age_p95": 0.27000000000000135,
+          "p95_roundtrip_seconds": 0.01083644500322407,
+          "total_service_seconds": 0.5238872999470914
+        }
+      ],
+      "passed": true
+    },
+    {
+      "kind": "xent_phone",
+      "model_sha256": "a792896ac56ae4d4d7ec8f0b527e80a363448fc1415ac5814b4191964f733acd",
+      "common_frames_compared": 380,
+      "max_absolute_output_error": 5.7220458984375e-06,
+      "runs": [
+        {
+          "frames_per_chunk": 60,
+          "future_changed": false,
+          "frames_emitted": 380,
+          "prefix_sha256": "adda1afa803ce3e55ae6b858ef31375dd6271f90bb1fa1b0f8fe140b6df890e2",
+          "all_sha256": "ef5c05145c0cb72ef54f5be9cdb17eaf39ad115613801158283ba2ec37633500",
+          "feature_age_p50": 0.51,
+          "feature_age_p95": 0.75,
+          "p95_roundtrip_seconds": 0.021633400003338465,
+          "total_service_seconds": 0.43867600001976825
+        },
+        {
+          "frames_per_chunk": 24,
+          "future_changed": false,
+          "frames_emitted": 392,
+          "prefix_sha256": "d2a0d446048961580ae6c66b4d37bc43b852557a3186fc98cfd03271a03f8aef",
+          "all_sha256": "a69c815eb604488330553b2d96bef402a2ed4647aec313904557e9447cdee2f8",
+          "feature_age_p50": 0.27,
+          "feature_age_p95": 0.27000000000000135,
+          "p95_roundtrip_seconds": 0.012592429998039733,
+          "total_service_seconds": 0.5845611999975517
+        },
+        {
+          "frames_per_chunk": 24,
+          "future_changed": true,
+          "frames_emitted": 392,
+          "prefix_sha256": "d2a0d446048961580ae6c66b4d37bc43b852557a3186fc98cfd03271a03f8aef",
+          "all_sha256": "40b055e817f64959e8a483140c84d0b029ee29e059ac52ae3e09ca0e436c0a08",
+          "feature_age_p50": 0.27,
+          "feature_age_p95": 0.27000000000000135,
+          "p95_roundtrip_seconds": 0.012585199999739415,
+          "total_service_seconds": 0.5819712000666186
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "bottleneck.py": "1cd3e1e0367ac738303bcd30f6c36de06365541dc3cb5dfa229a7cb9dca82806",
+    "dense-cadence-amendment-v1.json": "b76680ef46eaeab599881eaca30fa30eb54f91234501f278f40bfa6324d7ce64",
+    "launch_bottleneck.sh": "e5838d3db9471b389cbc87466bcd91cafde27c3b9e4ac35b5cdd173314cfdf7e",
+    "launch_xent_phone.sh": "8b93cec07d500464dba0d85feaa6320587b408626fd4ef3c3b16f4cafd7bfc70",
+    "mfcc-deterministic.conf": "bda82f21922c23168da2fa57ede4fcc67c91930f358648b24831d1be4c5af254",
+    "verify_acoustic_cadence.py": "bcfd55ab478b1188230d257f41215fc4e329e8c3af240bc6cfcc499e80b04fce"
+  },
+  "deadline_epoch": 1792288800.0
+}
