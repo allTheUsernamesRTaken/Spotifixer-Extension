@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "method": "owner_chat_report_after_listening",
+  "reviewer": "Daniel (project owner)",
+  "manifest_sha256": "5a93f0cf60e020048aea9d91c14888530781e0d1eef1219aa8d17fc2dd4ff1a9",
+  "review_fixture_sha256": "ad8627fbe45a5bffe1a3b506e37e578592b51d10dc4efd8bfd2c3cc6c9697511",
+  "scope": "all_12_prepared_checks",
+  "checks_reviewed": 12,
+  "no_issues_reported": true,
+  "owner_statement": "ok i reviewed it all of it seems good 0 issues ive found (are these teh FIRST 12 in the dataset or randomized), anyways continue",
+  "whole_song_accuracy_certified": false,
+  "exact_sung_boundaries_certified": false,
+  "per_field_ui_verdicts_inferred": false,
+  "songs": [
+    {
+      "id": "musdb01",
+      "wav_sha256": "87314de1e4a029602c64f2d562779b1c406e3f38ad2adf88aa84c4cfc90e57ae",
+      "sections_sha256": "1d4303714edc6771f31ac9ee2d851bc4b1f2d39b944ddb57e30fd886da431f00",
+      "checks": [
+        {
+          "section_index": 10,
+          "start": 67,
+          "end": 73,
+          "text_sha256": "a549f9b7b425baccde01fe3da03ae18095f776d2a676dea0bb4087a5fc3e7f97"
+        },
+        {
+          "section_index": 20,
+          "start": 140,
+          "end": 146,
+          "text_sha256": "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112"
+        }
+      ]
+    },
+    {
+      "id": "musdb02",
+      "wav_sha256": "6906680b09f965158c3f920069799fe26f9782001034ff34ca313365580a11dd",
+      "sections_sha256": "c2bde917847b6e3bb5d1c075a002e17f72f1ef3827cef4ede4a89c88583ea3e3",
+      "checks": [
+        {
+          "section_index": 1,
+          "start": 4,
+          "end": 8,
+          "text_sha256": "b02fa3c7443a23ffc3eb4233dcad64d748b6d52cb113a024127b64dc509f6ac0"
+        },
+        {
+          "section_index": 3,
+          "start": 12,
+          "end": 18,
+          "text_sha256": "dfc8e306186befe4735c0fcf6311565d49d7e80adb713cbbf5a9f5308d96f0d5"
+        }
+      ]
+    },
+    {
+      "id": "musdb03",
+      "wav_sha256": "e3bc1fcf6e82a8bb8e0e6cb8693eaad1247fd9625e477d15515aaa66fb5aeb5c",
+      "sections_sha256": "d07406f5ffcd4041e2d8c130e20d53b7681d738ec5d5939d44682bd9d1c906a6",
+      "checks": [
+        {
+          "section_index": 10,
+          "start": 74,
+          "end": 83,
+          "text_sha256": "e30ba43a5b74e8e18bdd79a0df01fc284d787d6ea8a94382035784edcd9e9452"
+        },
+        {
+          "section_index": 35,
+          "start": 271,
+          "end": 276,
+          "text_sha256": "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112"
+        }
+      ]
+    },
+    {
+      "id": "musdb04",
+      "wav_sha256": "aac516a57da63820ee56e9c3c1c574ff4bdf4bd73cf2341e6286fc65508ca493",
+      "sections_sha256": "8b71fdfad0a19cac0cce9a28528d5640edffb0c74ba3bbe2c9bacf764b84c572",
+      "checks": [
+        {
+          "section_index": 6,
+          "start": 51,
+          "end": 60,
+          "text_sha256": "b9f4fa97fcf09d9c80812e633d01055901c01daa3df79aae15595f2031f83dc9"
+        },
+        {
+          "section_index": 1,
+          "start": 10,
+          "end": 16,
+          "text_sha256": "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112"
+        }
+      ]
+    },
+    {
+      "id": "musdb05",
+      "wav_sha256": "143fd9b346f9b22d62d60f2abf1877ea789427b9cfff0f740b9f524b435d6b07",
+      "sections_sha256": "a51719f99d93b5ade2f35ea7ff9c6b766543e716565cc6a14d1e7b9aa87a139f",
+      "checks": [
+        {
+          "section_index": 7,
+          "start": 49,
+          "end": 53,
+          "text_sha256": "67a02ff02f806f6574a98232c0d920cef189d17d019e3a85cb407d664d36f50d"
+        },
+        {
+          "section_index": 0,
+          "start": 0,
+          "end": 6,
+          "text_sha256": "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112"
+        }
+      ]
+    },
+    {
+      "id": "musdb06",
+      "wav_sha256": "29af47358326a3d55da011d23902fb05781df40f7cf011d7486252fa52da1728",
+      "sections_sha256": "dd02b9388c394c6ed2bc38d186d00e9d979ba572c955e7697359ffce2f7cbf76",
+      "checks": [
+        {
+          "section_index": 15,
+          "start": 115,
+          "end": 121,
+          "text_sha256": "f275b03f267607fb25da4552278c199b70aa8bbf1135af66bd14b70ccb8a40cc"
+        },
+        {
+          "section_index": 10,
+          "start": 82,
+          "end": 86,
+          "text_sha256": "3973e022e93220f9212c18d0d0c543ae7c309e46640da93a4a0314de999f5112"
+        }
+      ]
+    }
+  ]
+}

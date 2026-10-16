@@ -68,12 +68,87 @@ independent generalization result. Supplied-chart gap labels may omit vocals;
 they are not human-certified silence. Conservative boundary masks retain that
 uncertainty. Original MulJam outputs and source snapshots remain unchanged.
 
-Every 240 ms the model recomputes an at-most-eight-second **received** window.
+The preserved windowed baseline (`model.py`) recomputes an at-most-eight-second
+**received** window every240ms.
 Group normalization sees that window, so this is bounded-window streaming, not
 sample-causal computation. Emissions are released once their full 25 ms receptive
 field plus 240 ms context has arrived. The replay charges actual preprocessing,
 inference, tracking, startup and accumulated queue time before display. No final
 recording normalization, vocal stem or target timing may be supplied to it.
+
+## Incremental scratch candidate and laptop runtime
+
+`incremental_model.py` adds a separate5,530,910-parameter CNN/three-GRU model.
+It retains unconsumed inputs at each of seven valid convolutions and the GRU's
+hidden state. Fixed captured PCM scaling replaces moving-window mean/std;
+LayerNorm normalizes the channels of each individual frame, excluding time.
+The old first-layer GroupNorm includes time, so copying cached states into the
+old trained model would change its function. The new normalization, persistent
+history and dropout0 require fresh training; this is not an equivalent speedup
+of existing weights. Original source/checkpoints/results remain preserved.
+
+The CNN still has25ms receptive fields and20ms stride. `IncrementalStream`
+accepts1–3840-sample packets, maintains the global frame phase and bounded CNN,
+hidden and pending-output buffers. Its0–480ms context setting only delays release
+of causal emissions; it does not add future acoustic context. On seek/track
+change, reset acoustic state and tracker together; the tracker restarts with
+global text search on seeks. Random-model reset parity verifies clearing, not
+successful lyric-position recovery. CTC/singing outputs and the existing tracker
+otherwise have the same interface as the windowed path.
+
+`train.py --architecture incremental --initialization scratch` primes each crop
+with up to8seconds of preceding audio without gradients, then differentiates
+the crop. Context is stride-aligned and bridging frames are excluded from the
+crop loss while updating state. Forward outputs and gradients agree across
+arbitrary chunk boundaries, and train/eval use the same deterministic recurrent
+function. **Training currently truncates history; inference retains GRU state
+until reset.** Test long-history drift and change the sequence/TBPTT schedule if
+this mismatch matters. No long-history quality equivalence is claimed.
+
+`benchmark_runtime.py` measured random-weight models serially on the owner's
+RTX4070 Laptop8GB / i7-14700HX, FP32, four CPU threads, TF32 off. On30.72seconds
+of an exposed recording at240ms cadence/context, steady acoustic P95 was:
+
+| Implementation | CPU | GPU |
+| --- | --- | --- |
+| Preserved rolling-window model |524ms|58ms|
+| Incremental model |35ms|11ms|
+
+Windowed CPU accumulated20.58seconds of warm queue; other cases accumulated0.
+These exclude tracker/capture/transport and cold startup, which is separately
+recorded. The short probe is not a thermal/endurance or accuracy test.
+Incremental training with batch4/7.20s crops plus8s no-grad priming measured
+0.221s/step and1.20GiB allocated /1.71GiB reserved GPU memory. It is slower to
+train than the unprimed windowed case; do not claim uniform speed improvements.
+The actual trainer uses microbatch accumulation, so the batched probe is a
+capacity estimate, not an epoch-time forecast.
+
+The laptop is sufficient for this small pilot. Larger capacity, long sequences
+or multi-run scaling may justify cloud after measured full-corpus throughput;
+the first paid run still needs an approved concrete plan and maximum cost.
+Before another substantial fit, assemble/audit better data. One-step fit plus
+30s/8.88s received replays validate the new checkpoint/driver contract only.
+Runtime/source hashes and verification are in
+`docs/evidence/2026-10-16/incremental-runtime-v1.json`.
+
+The incremental comparison now supports `--initialization pretrained` using only
+the seven cached speech CNN kernels. Per-frame normalization and new GRU/heads
+remain identical to scratch. Source tests verify only those kernels differ;
+the asset SHA is recorded and never automatically downloaded. This isolates a
+narrow initialization question, not a full pretrained Transformer comparison.
+Both conditions passed one-step fits on author-transcribed MUSDB sections.
+
+`musdb_corpus.py` supplies unambiguous manual sections up to12s without guessed
+word splits. It excludes marked ambiguity/competing text and overlapping gap
+supervision. Original studio-vocal RMS optionally supplies weak positive/negative
+activity targets inside annotated sections; quiet vocal-section frames remain
+unknown. This deterministic energy proxy can miss quiet singing or include
+breaths/bleed. `--no-voice-proxy` ablates it; original vocals and recording-wide
+target statistics never enter inference. Artist-separated train/dev and unopened
+official test payloads are frozen before source labels. The owner reports all12
+prepared checks seemed good without issues; source audit sample hashes bind to
+the full74train/16dev corpus. The first substantial scratch fit has started,
+under`LOCAL_RUN_PLAN.md`. No useful model or first-listen quality claim yet.
 
 The lyric tracker will maintain open-ended CTC path mass over the supplied text,
 with explicit line-gap states. Singing evidence gates display; blanks alone do

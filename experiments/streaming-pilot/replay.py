@@ -22,7 +22,7 @@ def replay(args):
         raise TimeoutError('Work-period deadline')
     args.output.mkdir(parents=True,exist_ok=False)
     source=args.output/'source';source.mkdir()
-    names=['replay.py','model.py','tracker.py','corpus.py']
+    names=['replay.py','model.py','tracker.py','corpus.py','incremental_model.py']
     for name in names: shutil.copyfile(HERE/name,source/name)
     with wave.open(str(args.audio)) as handle:
         if (handle.getframerate(),handle.getnchannels(),handle.getsampwidth())!=(16000,1,2):
@@ -33,8 +33,14 @@ def replay(args):
     torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     started=perf_counter()
     state=torch.load(args.checkpoint,map_location='cpu',weights_only=False)  # Own local fit only.
-    model=Acoustic('scratch').cuda().eval();model.load_state_dict(state['model'])
-    stream=ReceivedStream(model,'cuda',right_context=args.right_context)
+    architecture=state['contract'].get('architecture','windowed')
+    if architecture=='incremental':
+        from incremental_model import IncrementalAcoustic,IncrementalStream
+        model=IncrementalAcoustic().cuda().eval();stream=IncrementalStream(model,'cuda',right_context=args.right_context)
+    elif architecture=='windowed':
+        model=Acoustic('scratch').cuda().eval();stream=ReceivedStream(model,'cuda',right_context=args.right_context)
+    else:raise ValueError('Unknown checkpoint architecture')
+    model.load_state_dict(state['model'])
     tracker=Tracker(lyrics)
     torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats()
     ready=perf_counter()-started
@@ -44,6 +50,9 @@ def replay(args):
          'lyrics':str(args.lyrics.resolve()),'lyrics_sha256':sha256(args.lyrics),
          'audio_info':{'duration_seconds':duration},'source_sha256':{name:sha256(source/name) for name in names},
          'right_context_seconds':args.right_context,'readiness_seconds':ready,'final_partial_packet_policy':'unprocessed; remains in scoring denominator',
+         'architecture':architecture,
+         'acoustic_history':('cached GRU state since reset; bounded CNN tails' if architecture=='incremental'
+                             else 'recomputed received window, at most8seconds'),
          'limitations':'no network/browser/capture overhead; no quality evidence without independently reviewed references'}
     atomic_json(args.output/'run.json',run)
     previous=ready;events=0;received=0
@@ -67,7 +76,8 @@ def replay(args):
             service=preprocess+acoustic+tracking
             inference_start=max(endpoint,previous)
             available=inference_start+service
-            event={'sequence':events,'prefix_end':endpoint,'window_start':max(0,(received-WINDOW)//STRIDE*STRIDE)/16000,
+            history_start=0. if architecture=='incremental' else max(0,(received-WINDOW)//STRIDE*STRIDE)/16000
+            event={'sequence':events,'prefix_end':endpoint,'window_start':history_start,
                    'window_end':endpoint,'inference_start':inference_start,'inference_seconds':acoustic,
                    'preprocess_seconds':preprocess,'tracking_seconds':tracking,'service_seconds':service,
                    'queue_seconds':inference_start-endpoint,'available_at':available,**prediction,

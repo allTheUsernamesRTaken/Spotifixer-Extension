@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "feature_complete": false,
+  "corpus_validation_role": "Frozen pre-owner-review source validation; later positive owner report is separately hash-bound below",
+  "source_record": "https://zenodo.org/records/3989267",
+  "audio_record": "https://zenodo.org/records/1117372",
+  "acquisition": {
+    "schema": 1,
+    "contract": {
+      "url": "https://zenodo.org/records/1117372/files/musdb18.zip?download=1",
+      "expected_bytes": 4684228845,
+      "expected_md5": "af06762477334799bfc5abf237648207",
+      "source_sha256": "c15f6f252aadd686a8896cbd28d0d780e9ee92039e64d0f8c3dfc870f6d5caec",
+      "annotation_md5": "dc89e2175edb94eca26dd504a2eef1c7",
+      "terms": "MUSDB18 educational use only; underlying per-track rights; annotation CC BY-NC-SA4.0, research only",
+      "terms_urls": [
+        "https://zenodo.org/records/1117372",
+        "https://zenodo.org/records/3989267"
+      ],
+      "storage_plan": "4.684GB archive plus up to2GB decoded train/dev mixture and original vocal PCM; retain >=6GiB free",
+      "test_policy": "Official test audio remains zipped; no test lyric/word-reference download"
+    },
+    "status": "complete",
+    "started_epoch": 1792192778.8001542,
+    "pid": 3460,
+    "received_bytes": 4684228845,
+    "updated_epoch": 1792193933.3508937,
+    "archive_sha256": "2765dd51fed264bbe2dac5c382f7120b7cf1932698fc67d100aa0f3811479152",
+    "finished_epoch": 1792193973.9414356
+  },
+  "acquisition_sha256": "80399892fb8a60abf0f5197b415add2d84756308115786e6b8d1b039d1fac357",
+  "audit_manifest_sha256": "5a93f0cf60e020048aea9d91c14888530781e0d1eef1219aa8d17fc2dd4ff1a9",
+  "corpus_validation": {
+    "schema": 1,
+    "manifest_sha256": "3eac357f6681b57adc53a3dddad1356654033454f6ba057e5d16a4382f7a9b7e",
+    "source_sha256": "8cf10fb33b30b9496ff7bc0a47e8f8d024654fe470771a21aba10692272ace00",
+    "summary": {
+      "train": {
+        "songs": 74,
+        "artists": 50,
+        "whole_recording_hours": 4.642817326388888,
+        "text_sections": 1254,
+        "gap_sections": 635,
+        "ctc_text_hours": 2.479653038194445,
+        "activity_frames": {
+          "activity_positive": 324210,
+          "activity_negative": 211840,
+          "activity_unknown": 142949
+        }
+      },
+      "valid": {
+        "songs": 16,
+        "artists": 10,
+        "whole_recording_hours": 1.0449238194444446,
+        "text_sections": 330,
+        "gap_sections": 134,
+        "ctc_text_hours": 0.6613888888888889,
+        "activity_frames": {
+          "activity_positive": 83432,
+          "activity_negative": 46122,
+          "activity_unknown": 39182
+        }
+      }
+    },
+    "rejects": {
+      "ambiguous_polyphonic_or_empty": 354,
+      "overlapping_gap": 4
+    },
+    "listening_sample_hashes_preserved": true,
+    "test_payloads_read": false,
+    "owner_review_pending": true,
+    "output_bytes": 4608479144
+  },
+  "corpus_validation_sha256": "95b2a922b990e34a87648d17cd99f029037c7a86e9d70353b6f1b3b89f9c118f",
+  "owner_report_sha256": "7f54a4cfd70f58e130aa842b3eba3d5083e217a06f8b2bf7446f828a37c96f7f",
+  "review_ui_initial_qa": {
+    "songs": 6,
+    "first": {
+      "time": 66,
+      "duration": 255.326625,
+      "src": "http://127.0.0.1:8796/musdb01/audio.wav"
+    },
+    "errors": [],
+    "exportFixture": "qa-export-not-listening.json",
+    "humanJudgments": false
+  },
+  "review_ui_boundary_qa": {
+    "exact_stop": 8.01612,
+    "context_phase_time": 8.029116,
+    "context_stop": 9.015578,
+    "errors": [],
+    "review_manifest_changed": false,
+    "humanJudgments": false
+  },
+  "tests": {
+    "combined_suite_passed": 34,
+    "combined_seconds": 12.064,
+    "source_suite_rechecked_after_audit_binding": 5,
+    "last_source_suite_seconds": 0.227
+  },
+  "limitations": [
+    "Owner reports no issues on12samplechecks; not entire corpus or exact sung-boundary certification",
+    "Official test payloads and reference lyrics/timings remain unopened",
+    "Original studio-vocal energy is a deterministic weak activity proxy, not human singing boundaries",
+    "Full corpus has74train/16dev songs; not a200song fit; published96English train count reduced by identity/alias exclusion",
+    "Scratch/pretrained one-step fits verify integration only; frozen pretrained fit prose incorrectly says scratch but contract correctly records pretrained"
+  ]
+}

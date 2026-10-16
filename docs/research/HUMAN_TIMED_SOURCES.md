@@ -56,6 +56,43 @@ preparation receipts unchanged and these three songs exposed for regression.
 
 ## Data size and scaling: planning estimates, not project results
 
+Current supplement (23:38Z): official UltraStar songs/songs-stream pinned to
+`c9246c799050acec96a03183df4b85493d283d51` / `551567850d7e68bdd41dc4e098449c117c90944e`.
+Eight packages; four exact English chart/audio pairs prepared, two rejected for
+different referenced media names, Jonathan Coulton's two songs reserved before
+opening chart bodies/licenses/audio. Licenses preserved per package, not inferred
+from repository publicity. Tiny useful supplement, not a large corpus.
+
+[MUSDB18 lyrics extension](https://zenodo.org/records/3989267) explicitly states
+author transcription, possible word errors and3–12s section boundaries chosen
+around pauses. They are not necessarily lyric lines or exact singing endpoints.
+Use unambiguous a/b text for CTC, reject*ambiguity/c competing phonemes, and retain
+explicit d no-singing sections. No acoustic teacher generates those transcripts.
+The [official audio record](https://zenodo.org/records/1117372) currently serves
+the4,684,228,845-byte archive publicly (HEAD200 and exact byte-range206 verified).
+This differs from the older SigSep page's access-request note; no restriction
+was bypassed. Educational/research-only terms and source-specific rights remain.
+Full download completed and matched the published MD5. The45-song word-corrected test
+extension is still reserved and not downloaded.
+
+Six exact original mixtures/studio vocal tracks are prepared for listening via
+CRC-checked public ZIP members:4train/2dev artists,161.4MB received. Candidate
+inventory after removing normalized official-test artists:74train songs/50artists,
+16dev songs/10artists. Official test payloads/lyrics remain unopened. Fixed
+artist-name hashing defines development before reading training labels. Metadata
+normalization handles feat/parenthesized aliases; unknown artist aliases remain
+a limitation. Local source checks found no parse errors across90candidate files.
+Original-vocal energy is an optional **weak activity proxy**, not model-generated
+lyrics or human framewise singing truth. Mixtures alone enter acoustic inference.
+
+Full preparation completed for90candidate songs (74train/16dev); source mixtures,
+original vocals and annotations occupy4.608GB beyond the4.684GB archive. Training
+has4.643h music/2.480h transcribed vocal sections. The owner reports all12sample
+checks seemed good with0issues. Exact source hashes bind that positive sample
+report to the expanded corpus; no whole-song or exact-boundary certification is
+inferred. First substantial scratch fit is now running locally. The owner plans
+to request DALI access; no grant/files are available here yet.
+
 At 3–4 min/song, 200 songs means 10–13 h of whole music; 1000 means 50–67 h;
 3000–5000 means 150–333 h. Usable sung time is less, and duplicates, alternate
 encodes and repeated performances do not provide the diversity of new songs.

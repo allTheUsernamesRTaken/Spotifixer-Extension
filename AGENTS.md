@@ -13,7 +13,13 @@ the primary model path**, to gain experience beyond prior YOLO fine-tuning. Ever
 learned acoustic parameter on that path starts randomly; do not silently use a
 pretrained encoder/features and call it scratch training. Existing architectures,
 fixed signal processing and standard training libraries are appropriate.
-Retain pretrained comparisons when informative; neither initialization must win.
+Keep a fine-tuned pretrained comparison baseline on comparable data and measured
+streaming conditions; neither initialization must win. Separate architecture,
+normalization/state changes and initialization effects in conclusions.
+Current scratch candidate uses cached CNN/GRU state and per-frame normalization;
+preserve the original recomputed-window baseline and frozen runtime evidence.
+CNN-only pretrained initialization is a narrow comparison, not a substitute for
+evaluating the value of a full pretrained encoder. Neither is presumed better.
 The prior poor wav2vec2/MMS/singing-CTC, Whisper, NUS and SOFA results are relevant
 baselines, not evidence that pretraining is untested or that scratch must succeed.
 

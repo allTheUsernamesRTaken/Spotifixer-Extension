@@ -1,9 +1,9 @@
 # Spotifixer current work period
 
-Updated 2026-10-16T21:54Z. **Feature incomplete; scratch training is now primary.**
-Starting commit`2d7b623`; previous chat remains paused. This chat's Goal was
-created separately and reports PAUSED after interruption. Owner said continue;
-no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
+Updated 2026-10-16T23:43Z. **Feature incomplete; scratch pilot running locally.**
+Starting commit`2d7b623`; previous chat remains paused. This chat's separate Goal
+is **ACTIVE**, verified by`get_goal` after the owner's objective update. No token
+budget is set. Preserve the recorded work-period deadline below.
 
 - Deadline unchanged: **October17,2026,22:00 America/Toronto =
   2026-10-18T02:00:00Z (1792288800)**. Checkpoint unfinished work then.
@@ -50,7 +50,8 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   DALI v2 paper verified:7756songs/5913English,488.1h music/247.2h vocals across
   languages. Human karaoke plus automatic recording/global timing adjustment;
   local boundary/text errors remain. Official files require access approval
-  (free noncommercial research/CC BY-NC-SA); no request sent or DALI data acquired.
+  (free noncommercial research/CC BY-NC-SA). Owner says they will request access;
+  draft:`docs/research/DALI_ACCESS_REQUEST.md`. No DALI data acquired.
   Published counts are not current retrievable audio counts. Its105v1ground-truth
   songs verify global parameters, not every word. MUSDB18
   has45English songs with explicitly manually corrected word timestamps. HSD is
@@ -58,6 +59,41 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
 - LRCLIB12-song availability probe stopped on the **first HTTP503**. This is an
   access gap, not zero lyric coverage. No retry storm. Production extension
   already fetches matched LRCLIB timestamps; no shipped files changed.
+- Public paired-audio supplement:`results/cc-paired-v2`, official UltraStar
+  songs/songs-stream commits pinned. Four English packages prepared:3train artists
+  and1dev artist; two Silver Note entries rejected because streaming charts point
+  to a different media filename. Both Jonathan Coulton songs reserved before
+  opening their chart/license/audio payloads. Note text/times match co-packaged
+  charts; no listening accuracy claimed. Raw licenses/hashes preserved; no model
+  creates/adjusts timings. Acquisition44.7MB plus preserved23.2MB v1 attempt.
+- **MUSDB18 source acquisition COMPLETE** while DALI access is pending. Official
+  lyrics release explicitly documents author transcription and3–12s sections:
+  96English training songs, not exact word boundaries. Downloaded74,010-byte
+  training annotation archive matches official MD5. Current official audio record
+  is public; HEAD200/4,684,228,845bytes verified (old SigSep access-note is stale).
+  Official MD5 verified; archiveSHA256
+  `2765dd51fed264bbe2dac5c382f7120b7cf1932698fc67d100aa0f3811479152`.
+  Plan4.684GB archive +up to2GB train/dev decoded mixtures/original vocals; keep
+  >=6GiB headroom. Official test audio stays zipped; no test lyric/word references
+  downloaded. Educational/research terms recorded. Free space32.8GB before job.
+- Exact MUSDB audit sample COMPLETE:`results/musdb-audit-v2`,6recordings/4train
+  artists+2dev artists;161,385,006 ranged-download bytes, per-member ZIP CRCs,
+  mixtures/original studio vocals/sections hashed. Original v1 syntax rejection
+  preserved; parser now honors leading*ambiguity flags. Broader identity-only
+  split:74train songs/50artists,16dev/10artists; normalized official-test artist
+  aliases excluded before training labels.50test audio payloads remain unopened.
+  Source author annotations give158usable diagnostic sections; exact sung word
+  starts/ends are unknown, never fabricated from their coarse3–11second sections.
+- Full MUSDB preparation COMPLETE:`results/musdb-corpus-v1`,4.608GB retained
+  co-packaged source media+mixture/vocal PCM+sections.74train/50artists,16dev/
+  10artists, source sample hashes preserved exactly. Train4.643h music/2.480h
+  transcribed vocal sections,1,254text+635gap crops. Dev1.045h music/330text+134gap
+  crops.354ambiguous/polyphonic/empty sections and4overlapping gaps rejected.
+  Owner now reports all12checks seem good with0issues. Separate actual chat
+  receipt:`docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json`; no per-field
+  export judgments or exact sung boundaries inferred. Sampling used fixed hash
+  selection of6artists then a words section+middle gap/later words, not first12
+  corpus entries or uniform random segment sampling. DALI access still pending.
 
 ## Implemented and verified
 
@@ -114,10 +150,62 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   useful model, main pilot, initialization comparison or scaling result.
   Weights/source/history/replay remain ignored at`results/human-scratch-{diagnostic,replay}-v1`.
   Compact receipt:`docs/evidence/2026-10-16/human-scratch-diagnostic-v1.json`.
+- **Incremental scratch candidate implemented**,5,530,910parameters. Per-frame
+  LayerNorm/fixed PCM scaling, cached valid-convolution tails and GRU state,
+  dropout0; accepts1–3840sample packets. Changes normalization/history, so needs
+  new training; never load old weights and claim equivalent optimization.
+  Original`model.py` hash and existing weights/results unchanged. Trainer primes
+  each crop with up to8s preceding audio, no gradients; inference carries GRU
+  state until reset. Long-history generalization remains unverified.
+- Runtime probe COMPLETE:`results/laptop-runtime-v1`,30.72s exposed recording,
+  FP32/4CPUthreads/240ms cadence and release delay. Acoustic P95 windowed:
+  CPU524ms/GPU58ms; incremental:CPU35ms/GPU11ms. CPU windowed max warm queue20.58s;
+  others0. Excludes tracker/capture/transport; startup separate. Batch4 training
+  with7.20s crops+8s priming:0.221s/step,1.20GiB allocated/1.71GiB reserved GPU.
+  Short runtime/capacity probe, no quality/epoch-time/endurance claim. Laptop
+  sufficient for current pilot; **no cloud needed yet**.
+- **28 focused tests passed**, including arbitrary-chunk forward/gradient parity,
+  future exclusion, train/eval function, clocks/bounded buffers, primed loss grid
+  and joint acoustic/tracker seek reset; original windowed contracts still pass.
+  One-step real incremental fit and30s/8.88s received replays COMPLETE. These
+  validate optimizer/checkpoint/replay contracts, not highlighting accuracy.
+  Replay v2 corrects history metadata for persistent GRU; v1 preserved.
+  Compact receipt:`docs/evidence/2026-10-16/incremental-runtime-v1.json`.
+- `MusdbCorpus` supports complete manual sections up to12s, ambiguity exclusion,
+  overlapping-gap rejection, source/review hashes and no invented framewise
+  activity from whole vocal sections. Optional original-vocal RMS proxy labels
+  loud vocal interiors and quiet author-marked gaps; it is weak energy evidence,
+  not human sung boundaries or inference input. `--no-voice-proxy` isolates it.
+  `--song-limit` supplies deterministic nested subsets for data-scaling fits.
+- Incremental pretrained control transfers only cached speech CNN kernels; same
+  LayerNorm/GRU/heads/priming/loss. Tests verify only kernels change. Full pretrained
+  context encoder remains a separate, larger architecture baseline. Scratch and
+  CNN-pretrained one-step MUSDB fits COMPLETE, same0.50GBpeak GPU. Contract tests,
+  not useful models; pretrained run's frozen prose mistakenly says"scratch"
+  while its actual contract sayspretrained. Trainer prose corrected prospectively.
+- Final combined suite **34 tests PASSED** in12.064s; compileall/diff checks pass.
+  New listening UI validated playback/seeking, original-vocal switch, source-hashed
+  export, unreviewed defaults and persistence. Synthetic QA export is not human
+  evidence. Owner notes extra words after third check: playback originally added
+  1scontext; next section exists. UI now makes context optional, stops at section
+  end by default and marks before/inside/after. Existing judgments remain keyed
+  to unchanged source manifest. No label error inferred from that comment.
 
 ## Owned jobs and next action
 
-- No training, teacher or replay running; GPU process list empty after completion.
+- **Owned heavy GPU job running:**exec63653/PID4288, first substantial scratch
+  fit,`results/musdb-scratch-pilot-v1`.10,000updates/microbatch4/eval500, cumulative
+  cap3600s; source/data/optimizer/RNG snapshots/checkpoints. Command:
+  `train.py --source musdb --architecture incremental --cohort
+  experiments/streaming-pilot/results/musdb-corpus-v1 --review
+  docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json --output
+  experiments/streaming-pilot/results/musdb-scratch-pilot-v1 --mode pilot
+  --initialization scratch --steps10000 --eval-every500 --microbatch4
+  --max-seconds3600 --deadline1792288800` (separate option/value tokens).
+  [Concrete local run plan](../experiments/streaming-pilot/LOCAL_RUN_PLAN.md).
+  Inspect actual progress/convergence before another run; do not launch duplicate
+  GPU jobs. No useful quality result yet. CPU/network acquisition exec59903 and
+  full preparation exec66681 COMPLETE/exit0.25.5GBfree after preparation.
   Scratch exec2911/resume and replay exec1196 exited0. Two loopback audit servers remain:
   exec29359/PID10508 (venv wrapper21556),`serve_audit.py --directory
   experiments/streaming-pilot/results/audit-v1 --port8794`.
@@ -127,8 +215,18 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   experiments/streaming-pilot/results/human-review-v2 --port8795`.
   Export`spotifixer-human-karaoke-review.json`; unreviewed checks stay unreviewed.
   Keep the three inspected recordings as regression data, never untouched test.
-- Next: broaden genres/source pairing before rebuilding roughly200
-  training songs. Three mostly metal songs do not establish corpus reliability.
+- MUSDB UI:`http://127.0.0.1:8796/`,exec6349,`serve_audit.py --directory
+  experiments/streaming-pilot/results/musdb-audit-v2 --port8796`.12short checks;
+  owner reports all checks good; export not required again. Source section
+  boundaries are coarse, not highlighted sung-line gold. Continue local full-
+  corpus source audit is now resolved at sample level; substantial scratch fit
+  has started. DALI owner access request pending; no DALI files available.
+- Next: inspect the running scratch fit's dev text CER/gap behavior at500/1000
+  updates and actual throughput; diagnose collapse/divergence before extending.
+  After useful convergence, run the same-data CNN-pretrained control and nested
+  25/50/74song scaling; retain actual exposure/compute. DALI can expand toward
+  roughly200songs after access and audit. Do not treat the three metal-chart
+  examples or12new source checks as whole-corpus certification.
   [Architecture rationale](../experiments/streaming-pilot/DESIGN.md): exact5.5M/
   three-GRU choice is a baseline, not an optimum. After the data pilot is ready,
   compare a small scratch streaming Conformer under common inputs/loss/tracker/
@@ -136,8 +234,8 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   [Source/data-scale notes](research/HUMAN_TIMED_SOURCES.md) distinguish planning
   estimates from evidence:1000songs (~50–67h whole music at3–4min/song) is a
   credible pretrained-adaptation target, not a verified sufficient sample size.
-  Current prototype initializes only the CNN, unlike the paper's full pretrained
-  context encoder. Compare nested50/100/200 before500/1000; preserve artist-held
+  Pretrained control initializes only the CNN, unlike the paper's full pretrained
+  context encoder. Extend nested data scales after access; preserve artist-held
   development/test boundaries and measure actual first-listen quality/latency.
   Current owner choice: scratch CNN/GRU/CTC first, pretrained comparisons retained.
   Exact cached pretrained control is wav2vec2-base-960h, already failed in the
