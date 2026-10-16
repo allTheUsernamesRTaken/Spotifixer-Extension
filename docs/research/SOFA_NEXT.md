@@ -1,5 +1,9 @@
 # SOFA recovery and next implementation
 
+Historical08:15UTC recovery note. Owner resumed08:20UTC; source and streaming
+contracts now pass, validation is running. **Current PROJECT_STATUS.md supersedes
+the job/status/next-action statements below.** Original failed receipts remain.
+
 October16 ~08:15UTC allowance checkpoint. Existing deadline October18 02:00UTC.
 One verified same-chat heartbeat at October16 10:36UTC/06:36Toronto. No owned jobs.
 
