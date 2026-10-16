@@ -1,0 +1,26 @@
+{
+  "mode": "causal received-packet replay with measured service and backlog",
+  "recorded_utc": "2026-10-16T00:04:00Z",
+  "annotation_role": "evaluation only after all five prediction files are frozen",
+  "motivation": "Viterbi recency revives old paths and a hard progress floor makes early mistakes irreversible; test normalized forward mass without commitment",
+  "songs": ["jam01", "jam02", "eval01", "eval05", "fresh08"],
+  "inputs": ["received PCM only", "complete plain lyrics", "unchanged released acoustic model and pronunciation graph"],
+  "candidate": {
+    "binary": "stream-v7",
+    "frames": 60,
+    "stride_seconds": 0.24,
+    "beam": 100,
+    "max_active": 3000,
+    "score_memory_seconds": 0,
+    "commit_lag_words": 0,
+    "graph_prior": "normalize exp(-arc cost) over all outgoing arcs and final weight at each state",
+    "algorithm": "log-sum forward filter; epsilon-DAG probability splits once; condition on an emitting frontier; normalize each frame; no hard progress floor",
+    "line_rule": "sum normalized prefix mass by lyric line; predict only when largest line mass >=0.9 and current voiced mass >=0.5",
+    "confidence_limits": "mass is conditional on a fixed transcript and scaled acoustic model, not calibrated correctness probability",
+    "pruning": "report discarded frontier mass at each received packet; never treat pruned paths as exact unpruned probability"
+  },
+  "correctness_checks": ["brute-force path enumeration on a branching epsilon toy", "common logit offset invariance", "duplicate pronunciation path split conservation", "epsilon cycle rejection", "pruning mass accounting"],
+  "comparison": "preserved memory5 no-commit baseline; all songs now inspected regression data",
+  "integration_gate": "coverage >=0.85, precision >=0.95, P95 delivery delay <2 seconds with actual compute/backlog; all misses remain in denominator; no threshold tuning on evaluation annotations",
+  "stop_rule": "reject for serving if gate fails; retain predictions and diagnostics; deadline remains 2026-10-16T02:00:00Z"
+}
