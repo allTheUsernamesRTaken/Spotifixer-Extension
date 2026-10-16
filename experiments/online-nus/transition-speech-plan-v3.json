@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-10-16T04:39:00Z",
+  "motivation": "The learned full transition model reduces mean voiced frontier mass from .89-.96 to .14-.41. Singing silence/background states become overly attractive despite better teacher likelihood. Test the specific contribution of adapting those states.",
+  "change": "Same MAP tau5 on the same six teacher training artists, but accumulate counts only for transition phone IDs>25, retaining the released SIL/SPN-family transitions exactly. No threshold or acoustic-network change.",
+  "controls": "Reuse original transition-scale1/self-loop-scale1 paired predictions from v2 only after checking graph/source/config hashes; new adapted predictions use the same full configuration. Validate each outgoing distribution, closed-form MAP and original acoustic payload bytes.",
+  "training": ["eval01", "eval02", "eval03", "eval04", "eval05", "eval06"],
+  "silver_validation": ["eval07", "eval08"],
+  "causal_regression": ["jam01", "jam02", "fresh03", "fresh08", "new01"],
+  "reference_role": "Evaluation only, after all new predictions saved and hashed. Previous regression results motivate an ablation but never fit weights or thresholds.",
+  "gate": "Unchanged: every causal song coverage>=85%, precision>=95%, P95 IPC/compute/gating<2s and nonworsening silver transition likelihood on both artists.",
+  "limits": "All scored songs inspected regression; weak supervision may reinforce teacher errors; this is not neural adaptation or heldout generalization.",
+  "resource_cap": "Existing assets only, <=512MiB cumulative transition experiment outputs; one model job at a time.",
+  "deadline_utc": "2026-10-18T02:00:00Z"
+}
