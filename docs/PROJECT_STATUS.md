@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~08:15UTC, allowance checkpoint99%used. **Feature incomplete:** completed-recording
+Updated October16,2026 ~08:26UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -16,24 +16,37 @@ cached syncing works; reliable first-listen syncing is not established.
 - Choose/execute next experiments autonomously, including after negative results.
   Human timing references are **evaluation only**, never fitting/selection data.
   All20previously inspected English songs are development/regression data.
-- One same-chat local heartbeat `spotifixer-reset-checkpoint` ACTIVE, verified
-  scheduler next_run_at1792146960000 = **October16 06:36Toronto/10:36UTC**, after
-  fresh displayed allowance reset1792146865 (06:34:25Toronto). Same thread ID,
-  within deadline, last_run_atnull. Prompt pauses itself after one invocation;
-  no other writer/schedule or credits. Verification was read-only SQLite after
-  native automation_update; do not edit scheduler/Goal databases.
+- Owner switched accounts and explicitly resumed08:20UTC, reporting05:04reset.
+  Native Goal ACTIVE. Old one-off `spotifixer-reset-checkpoint` PAUSED via native
+  update; read-only scheduler verification confirmed next_run_atNULL. No current
+  continuation scheduled. New account usage tool isn't exposed in current tools;
+  don't reuse the old account's reset or claim the new time is tool-verified.
 
 ## Owned job now
 
-**No owned job running.** All model/download handles exited. Current source
-contract35488 FAILED CPU/GPU max-logit tolerance1e-3; original/source wrapper
-matched CPU EXACTLY, both state loads strict, unsafe-pickle globals EMPTY.
-Failed attempt preserved`results/sofa-contract-v1/source.py` and`failure.json`;
-actual GPU numeric error wasn't persisted. Next: add an output CLI/newv2directory
-and write all measurements BEFORE assertion; disable TF32 explicitly for a new
-fullprecision attempt, keep1e-3tolerance. Do not overwrite v1 or call this accuracy.
-Then implement/verify received-only adapter and freeze a quality trial; see
-`docs/research/SOFA_NEXT.md`. No helper or user reload needed.
+**exec90468 RUNNING**, one local GPU received-only SOFA validation job, no helper:
+`experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/online-nus/replay_sofa.py --output experiments/online-nus/results/sofa-validation-v1 --deadline 1792288800`.
+Plan frozen8b38ea7 `sofa-causal-plan-v1.json`: two right-context candidates0/.24s,
+same unchanged CTCbranch/phone filter; exact10independent MulJam validation artists.
+Actual16kreceivedPCM, <=6sacoustic/7sretainedhistory, global nativeframegrid,
+full service including resampling/compute/tracking, independent queues, no future.
+After all20predictions freeze, run`score_sofa.py --input experiments/online-nus/results/sofa-validation-v1`.
+This selects minimum mean MODEL-CTM lineNLL only, never human timing fitting.
+Then`replay_sofa.py --selection experiments/online-nus/results/sofa-validation-v1/selection.json --output experiments/online-nus/results/sofa-causal-v1 --deadline 1792288800`.
+Freeze all5regression predictions before`score_sofa.py --human-regression --input experiments/online-nus/results/sofa-causal-v1`.
+Source snapshots forbid changed-source resume; preserve partials before newattempt.
+No user reload or model acquisition needed. Continue from evidence afterward.
+
+Source contract58121 PASSED after explicit TF32disabled (same1e-3tolerance):
+maxCPU/GPUlogiterror1.049e-5, original/minimalCPU EXACT, both state loadsstrict,
+unsafe globals EMPTY,101504298parameters. Original failure35488 remains frozen.
+`evidence/2026-10-16/sofa-source-contract-v2.json`.
+Stream contract10902 PASSED: replacing futurePCM after6s leaves earlier emissions
+byte-identical; later outputs differ; direct same-window parityexact; <=7sPCM.
+WarmGPUP95~20-22ms,500MBallocated, direct acousticage~.0055s versus.2455s.
+`evidence/2026-10-16/sofa-stream-contract-v3.json`. Contract85410 failed only because
+test reduced an empty first delayed-output array; preserved v1, fixed v2/v3.
+These are protocol/source contracts, not accuracy or actualSpotify verification.
 
 Teacher80038/trainer99342/cadence20971/control73143/dense69610 COMPLETE;
 all15predictions frozen together before refs. Both dense heads and matched
@@ -71,8 +84,8 @@ Pinned HF03b84b6fddbd265d4f413db5441460df1cf775b5 and code9549c6a86d16019c817eef
 Source/config inventory657,708bytes; checkpoint101,504,298inference parameters,
 native44100Hz128mel/hop512/scale4, 40phones+2auxchannels. Safe metadata inspect
 passed; no unsafe pickle fallback, no broad dependency install. Existing env
-torch2.8.0+cu128, librosa/einops/lightning available. Source contract failure
-above is the next action. Acquisition plan80ab133; no quality replay yet.
+torch2.8.0+cu128, librosa/einops/lightning available. Source/stream contracts now
+passed as above, acquisition plan80ab133; validation running, quality unknown.
 All commands use existing venvPython. No simultaneous model/helper job.
 
 Windows model lock `experiments/cached-alignment/results/legacy.lock`; native
@@ -202,9 +215,10 @@ Creation-time inventory found11,389,286,594bytes of current new project files
 current-files check, not a measurement of deleted temps/overwritten old files.
 `experiments/online-nus/results/resource-inventory-20261016.json`; latestC:free
 26,748,882,944bytes. Verify fresh allowance before any scheduling; lastcheck67%used,
-primary reset1792146865 (October16 06:34:25Toronto); one verified continuation
-above. Latest99%used/52%weekly. Do not buy/use credits. Native Goal remainsACTIVE;
-this allowance stop is unfinished, not completion. Replay provenance now reads
+Fresh inventory`results/resource-inventory-20261016-0823.json` found13,364,499,064
+current new bytes INCLUDINGdownloads,12.45GiB; same deleted/overwritten limits.
+C:free24,715,968,512bytes. Old account99%/52% no longer applies after switch.
+Do not buy/use credits. Native Goal remainsACTIVE. Replay provenance now reads
 the actual training plan and includes the cadence amendment in24frame snapshots.
 `.gitattributes` now preserves Bash LF; Git CRLF previously broke WSL startup.
 

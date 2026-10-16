@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "mode": "actual saved16ktabcapture received12seconds, no reference/lyric input",
+  "fixture_sha256": "ac015bac1e67a8a28ed0d87b605ea6c9ffc51aea3b7b1ee998fa59d55840b121",
+  "checks": [
+    {
+      "lookahead_seconds": 0.0,
+      "passed": true,
+      "runs": [
+        {
+          "future_changed": false,
+          "frames": 4134,
+          "prefix_frames": 2067,
+          "prefix_sha256": "a1f86cfc36359f7ac078efc22ab00918e2b7e572ef57c88a97dded778569455e",
+          "all_sha256": "4e04d2cb4c9ce545be7f8e7cbbd8b16fd736132f38ec67a547b0f75048338d7a",
+          "load_seconds": 3.904397999998764,
+          "first_service_seconds": 0.4618188000022201,
+          "warm_service_p50": 0.01972560001013335,
+          "warm_service_p95": 0.021730519997072404,
+          "max_service_seconds": 0.4618188000022201,
+          "total_service_seconds": 1.4108262000227114,
+          "latest_feature_age_p95": 0.005541950113378612,
+          "retained_pcm_samples": 112000,
+          "independent_same_window_max_error": 0.0,
+          "peak_gpu_allocated_bytes": 500170752
+        },
+        {
+          "future_changed": true,
+          "frames": 4134,
+          "prefix_frames": 2067,
+          "prefix_sha256": "a1f86cfc36359f7ac078efc22ab00918e2b7e572ef57c88a97dded778569455e",
+          "all_sha256": "725656df76b637b521ce579a24b9f888659559b620f9afa1ce2083eceb9b0d8d",
+          "load_seconds": 1.5414577000046847,
+          "first_service_seconds": 0.01331880000361707,
+          "warm_service_p50": 0.019410799999604933,
+          "warm_service_p95": 0.021186159999342636,
+          "max_service_seconds": 0.021392199996626005,
+          "total_service_seconds": 0.9415469000377925,
+          "latest_feature_age_p95": 0.005541950113378612,
+          "retained_pcm_samples": 112000,
+          "independent_same_window_max_error": null,
+          "peak_gpu_allocated_bytes": 499843072
+        }
+      ]
+    },
+    {
+      "lookahead_seconds": 0.24,
+      "passed": true,
+      "runs": [
+        {
+          "future_changed": false,
+          "frames": 4051,
+          "prefix_frames": 1984,
+          "prefix_sha256": "535bfae62375d2c8d77f39a57947a1d092745f41953d1273e99b2c95d50950d7",
+          "all_sha256": "7bcea79ac7a206ffe47fe41f2c5ea46ec00fa3c1d7b0be55a7680bf43db7315f",
+          "load_seconds": 1.584264200006146,
+          "first_service_seconds": 0.017291299998760223,
+          "warm_service_p50": 0.018582699995022267,
+          "warm_service_p95": 0.020454020003671757,
+          "max_service_seconds": 0.021805500000482425,
+          "total_service_seconds": 0.9132033999921987,
+          "latest_feature_age_p95": 0.24555102040816337,
+          "retained_pcm_samples": 112000,
+          "independent_same_window_max_error": 0.0,
+          "peak_gpu_allocated_bytes": 499843072
+        },
+        {
+          "future_changed": true,
+          "frames": 4051,
+          "prefix_frames": 1984,
+          "prefix_sha256": "535bfae62375d2c8d77f39a57947a1d092745f41953d1273e99b2c95d50950d7",
+          "all_sha256": "d4188658693c1b229f882de38987fdb210d936e30c2f50972cdd0cd11e964985",
+          "load_seconds": 1.546770100001595,
+          "first_service_seconds": 0.015660899996873923,
+          "warm_service_p50": 0.01869879999139812,
+          "warm_service_p95": 0.020546839997405184,
+          "max_service_seconds": 0.023024800000712276,
+          "total_service_seconds": 0.9197209999692859,
+          "latest_feature_age_p95": 0.24555102040816337,
+          "retained_pcm_samples": 112000,
+          "independent_same_window_max_error": null,
+          "peak_gpu_allocated_bytes": 499843072
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "sofa_stream.py": "1b2bd226568d8e50ef0d48ce0b5f54a2c6158c02d1aeae866b02b60fbeb1963b",
+    "verify_sofa_stream.py": "a39cd51e05d73a534ce74ed02827629d08d6c6a7eeec0b814d8f419d5e732d34"
+  },
+  "limits": "Window-end acoustics and rolling normalization may reduce quality; protocol tests are not line accuracy or live Spotify evidence"
+}

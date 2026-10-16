@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "precision": {
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "float32_matmul_precision": "highest"
+  },
+  "branch_cpu_gpu_max_logit_errors": [
+    2.9802322387695312e-06,
+    1.1920928955078125e-06,
+    1.049041748046875e-05
+  ],
+  "mode": "Actual saved16k tabcapture six-second prefix, received-only upsampling; source/inference contract only, not accuracy or live streaming",
+  "checkpoint_sha256": "f75a1722b06087d6152f538b8b2cab5205cb089d053cdcbc46d3e73d393fb6f8",
+  "code_revision": "9549c6a86d16019c817eefe4bb8183405da524cc",
+  "inventory_receipt_sha256": "07d79408eca95a428459648902a23a3fffcc663f8b914ff90d19518df69891a3",
+  "unsafe_pickle_globals": [],
+  "strict_original_state_load": true,
+  "strict_inference_state_load": true,
+  "inference_parameters": 101504298,
+  "original_wrapper_max_logit_error": 0.0,
+  "cpu_gpu_max_logit_error": 1.049041748046875e-05,
+  "original_cpu_seconds": 0.08677730000636075,
+  "inference_cpu_seconds": 0.086889300000621,
+  "gpu_first_forward_seconds": 0.28860299999359995,
+  "peak_gpu_allocated_bytes": 489483264,
+  "output_shapes": [
+    [
+      1,
+      2068,
+      40
+    ],
+    [
+      1,
+      2068
+    ],
+    [
+      1,
+      2068,
+      40
+    ]
+  ],
+  "model_config": {
+    "hidden_dims": 128,
+    "down_sampling_factor": 3,
+    "down_sampling_times": 7,
+    "channels_scaleup_factor": 1.5
+  },
+  "mel_config": {
+    "clamp": 1e-05,
+    "fmax": 16000,
+    "fmin": 40,
+    "hop_length": 512,
+    "n_fft": 2048,
+    "n_mels": 128,
+    "sample_rate": 44100,
+    "scale_factor": 4,
+    "win_length": 1024
+  },
+  "fixture_sha256": "ac015bac1e67a8a28ed0d87b605ea6c9ffc51aea3b7b1ee998fa59d55840b121",
+  "source_sha256": "87bd5c93b35a4038412bf38cf3c9df1eda506f3db0b812a2220a7dc2f722bb78",
+  "elapsed_seconds": 8.99053389999608,
+  "limits": "GroupNorm and symmetric context use the entire supplied window. Actual stream adapter/future invariance/availability/scoring remain required."
+}
