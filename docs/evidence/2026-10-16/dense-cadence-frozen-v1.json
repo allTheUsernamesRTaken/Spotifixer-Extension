@@ -1,0 +1,118 @@
+{
+  "created_utc": "2026-10-16T07:34:14.153864+00:00",
+  "scope": "all15 actual received-PCM24frame predictions frozen and verified BEFORE either timing evaluator runs",
+  "dense_plan_commit": "d472179",
+  "cadence_amendment_commit": "dd60cb7",
+  "manifests": [
+    {
+      "path": "experiments\\online-nus\\results\\xent-phone-causal-v2\\frozen.json",
+      "sha256": "d2efd7873cba0ccf544a7bdc2c4d1db7a10b8718f8e2b7afddd94d2aa79076de"
+    },
+    {
+      "path": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\frozen.json",
+      "sha256": "015d04e4a27824bae2c4dbafd01fa504b2232f5ed81292e56b8d29f976ec0180"
+    }
+  ],
+  "predictions": [
+    {
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v2\\jam01",
+      "run_sha256": "102f40ab718bf0179ff5f253ebc8a1194a30e81288bad5b8270983d9ec61c988",
+      "prediction_sha256": "d84d1113aaa57b0e2d9ece0e13ab83f881856199e8bf91de977754cc465245b5"
+    },
+    {
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v2\\jam02",
+      "run_sha256": "57fabfe792abdc3a7697cc01e6e0360a7482be90903dad4e7909633460614f5e",
+      "prediction_sha256": "890fcbd3a3072a682e221b047590eb894a68f31589107794964bd245890f7126"
+    },
+    {
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v2\\fresh03",
+      "run_sha256": "fc45971c6c7dc27bdb1e6a453130492d9da32201500bbb60683eb421fdc320cd",
+      "prediction_sha256": "e9dc6a52981a871495bdf0e208b6325e3047e79d4211d94c35538d5d965d4f7f"
+    },
+    {
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v2\\fresh08",
+      "run_sha256": "b8ff7ba50aacaf15dd2750607ea10acd5117eac0078f053d0e91be66f9446a8d",
+      "prediction_sha256": "fa15222bb9f4f766129cdef7386419da054730dbb3054a0b73b5f31431a3e7ed"
+    },
+    {
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v2\\new01",
+      "run_sha256": "67aa14f2d3d64f3338c0c901aec05cfc5358dd9aab09093a879eff78f7d7fd48",
+      "prediction_sha256": "09e22291e75c29f636ea7db2726d5b80a71d2fb756f22b9eaf1d9ada58ee3bb3"
+    },
+    {
+      "kind": "linear",
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\jam01",
+      "run_sha256": "7d7b0b0a643aa8a8715cc57dd90ec994558f5467a8014c9f8160c69ad98b54c6",
+      "prediction_sha256": "b4ad80f8b13cdce917988876fa9ee3614e689e0424234351a39eff8815200aa0"
+    },
+    {
+      "kind": "linear",
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\jam02",
+      "run_sha256": "7b8ebbea597c20c01a93a2971c70a2719f56167fc47d4c65e0fd14f3807ce9eb",
+      "prediction_sha256": "26b86c4d11c269f99969334b7271c79d3c77b26cf72e8213f0c7c3e0774341a0"
+    },
+    {
+      "kind": "linear",
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\fresh03",
+      "run_sha256": "f85dbf8b0d2d867c8b8d052fd434d70933de2bc79f2c0b315c1d9f59848ba9b5",
+      "prediction_sha256": "d15734ecbe01c3b7bee8ce4778c14a036f3a9e1343a030505a273ea8bf9e5dc4"
+    },
+    {
+      "kind": "linear",
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\fresh08",
+      "run_sha256": "1de5092d1362e0dfffefdbe586381b7dbe4e0c67652d98e051628ec9adb0c3bc",
+      "prediction_sha256": "e0e2bca83597b64650155485e43a4eb4cc41228f785f21b7b7ca45116c7808d7"
+    },
+    {
+      "kind": "linear",
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\new01",
+      "run_sha256": "ea7fc496d46f3c42e242729e180f3ef2f9cc01f7cc6a807a830c89ffcbb4717e",
+      "prediction_sha256": "517840a26ec23c12c1f3db57b4480884393394f89a88f48a1f32cd974e10a4c8"
+    },
+    {
+      "kind": "temporal",
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\jam01",
+      "run_sha256": "62e64774af82a44e529ba1f5f05ad89ba65beb1c59941b50b4a8f9a7d12eb055",
+      "prediction_sha256": "9df50206d3a6cd068359fe810962b6f18df7ba6a7961b80dcfecb325f17d9d59"
+    },
+    {
+      "kind": "temporal",
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\jam02",
+      "run_sha256": "5ef3e2ba616c93689b6ee998ef5d1eaf2bde6499d17fe708d82d758fbed54b47",
+      "prediction_sha256": "01203956d137eac9295eff921869031d871c0412f7ed5d660a6fafd2c9e77dc5"
+    },
+    {
+      "kind": "temporal",
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\fresh03",
+      "run_sha256": "4359ce058ca602f75bfcc396b4da5b8ba64e0380020aad058971345a1081d6fa",
+      "prediction_sha256": "a482d94817062b83e9420db6b32bb837960396dfa79b5e8449150e43a0ba0552"
+    },
+    {
+      "kind": "temporal",
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\fresh08",
+      "run_sha256": "9693575d308366af1859b7f7e9e7f49061cf8c1e95720971a18e98b681548ada",
+      "prediction_sha256": "dc9dc7e89508607096085466fc8f06b71935f07b5e9cfb1479df7222f051230f"
+    },
+    {
+      "kind": "temporal",
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\new01",
+      "run_sha256": "2314a2d1f2ad1305c2dc439f14957cab760857b3ab0c730b0a8a7fb3fb645cab",
+      "prediction_sha256": "fbc74d52d2dfa1a5d2d8ee7d70b9de2e46ad123bcbd9e5fd0a8d3f2e84e5fe8b"
+    }
+  ]
+}

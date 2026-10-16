@@ -1,0 +1,316 @@
+{
+  "created_utc": "2026-10-16T07:34:14.993526+00:00",
+  "training_plan_commit": "d472179",
+  "decoder_plan_commit": "acce2f9",
+  "mode": "causal received-PCM CPU replay; frozen original NUS trunk and weakly trained linear/temporal dense_phone_ce heads",
+  "reference_role": "evaluation only after all10predictions completed/frozen/hashed; never used for fitting/checkpoint selection",
+  "data": "64train10validation MulJam weakly labeled artists, excludes all prior benchmark/test artist groups; pretraining overlap unknown",
+  "limits": "All5regression songs already inspected. Weak labels may be wrong. Conditional path mass is not calibrated correctness.",
+  "frozen_predictions_sha256": "015d04e4a27824bae2c4dbafd01fa504b2232f5ed81292e56b8d29f976ec0180",
+  "songs": [
+    {
+      "kind": "linear",
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\jam01",
+      "run_sha256": "7d7b0b0a643aa8a8715cc57dd90ec994558f5467a8014c9f8160c69ad98b54c6",
+      "prediction_sha256": "b4ad80f8b13cdce917988876fa9ee3614e689e0424234351a39eff8815200aa0",
+      "metrics": {
+        "correct_line_coverage": 0.4907983700348174,
+        "accuracy_when_predicting": 0.6845712491447984,
+        "unacquired_lines": 17,
+        "real_time_factor": 0.05835917411687162,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.013925999999628402,
+          "p95": 0.014784300001338124,
+          "max": 0.032921399993938394
+        },
+        "sung_abstention_rate": 0.2830572849094261,
+        "nonsung_prediction_rate": 0.29113065647871794
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "a521b0bd366a3ae76ce4d3addfe49250fed2225b0a76d26811322d3509ba83b8",
+      "startup_roundtrip_seconds": 3.1387819000083255,
+      "head_load_seconds": 0.0012035999970976263,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.4269160997732513
+      }
+    },
+    {
+      "kind": "linear",
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\jam02",
+      "run_sha256": "7b8ebbea597c20c01a93a2971c70a2719f56167fc47d4c65e0fd14f3807ce9eb",
+      "prediction_sha256": "26b86c4d11c269f99969334b7271c79d3c77b26cf72e8213f0c7c3e0774341a0",
+      "metrics": {
+        "correct_line_coverage": 0.6227606453734142,
+        "accuracy_when_predicting": 0.7180451086154875,
+        "unacquired_lines": 27,
+        "real_time_factor": 0.06025169612239886,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.014301599992904812,
+          "p95": 0.015498200009460561,
+          "max": 0.029839499984518625
+        },
+        "sung_abstention_rate": 0.132699829159477,
+        "nonsung_prediction_rate": 0.4498314044893074
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "9f573eb7fde417a91e2ce5a5a44910be07f9118dc656777de8d46e80c49679c3",
+      "startup_roundtrip_seconds": 0.8210938999982318,
+      "head_load_seconds": 0.0014651000092271715,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.345238095238102
+      }
+    },
+    {
+      "kind": "linear",
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\fresh03",
+      "run_sha256": "f85dbf8b0d2d867c8b8d052fd434d70933de2bc79f2c0b315c1d9f59848ba9b5",
+      "prediction_sha256": "d15734ecbe01c3b7bee8ce4778c14a036f3a9e1343a030505a273ea8bf9e5dc4",
+      "metrics": {
+        "correct_line_coverage": 0.8687746343174637,
+        "accuracy_when_predicting": 0.9678152857963976,
+        "unacquired_lines": 5,
+        "real_time_factor": 0.05792302096498998,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.013753399995039217,
+          "p95": 0.014934899998479523,
+          "max": 0.03092709998600185
+        },
+        "sung_abstention_rate": 0.10233425007069924,
+        "nonsung_prediction_rate": 0.35945383350558585
+      },
+      "passes_gate": true,
+      "evaluation_sha256": "3683ed1c343e885c3947b5172b6ca20eb4c98d1fff63a6e6a62503b4631f0b9d",
+      "startup_roundtrip_seconds": 0.7871754999941913,
+      "head_load_seconds": 0.0013733000087086111,
+      "latest_feature_age_seconds": {
+        "p50": 0.2700000000000031,
+        "p95": 0.27000000000001023,
+        "max": 0.27000000000001023
+      }
+    },
+    {
+      "kind": "linear",
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\fresh08",
+      "run_sha256": "1de5092d1362e0dfffefdbe586381b7dbe4e0c67652d98e051628ec9adb0c3bc",
+      "prediction_sha256": "e0e2bca83597b64650155485e43a4eb4cc41228f785f21b7b7ca45116c7808d7",
+      "metrics": {
+        "correct_line_coverage": 0.709124501850701,
+        "accuracy_when_predicting": 0.838637315429767,
+        "unacquired_lines": 8,
+        "real_time_factor": 0.05853886381762451,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.01379340000130469,
+          "p95": 0.015805900024133734,
+          "max": 0.030790900011197664
+        },
+        "sung_abstention_rate": 0.1544324479679229,
+        "nonsung_prediction_rate": 0.3278698438089729
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "6d27e4698f4e446cc2d87b5f4c27ec68eaedc67496aaaa29c70fb385c869e00a",
+      "startup_roundtrip_seconds": 0.8386789999931352,
+      "head_load_seconds": 0.0013917000032961369,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.3743083900226907
+      }
+    },
+    {
+      "kind": "linear",
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\linear\\new01",
+      "run_sha256": "ea7fc496d46f3c42e242729e180f3ef2f9cc01f7cc6a807a830c89ffcbb4717e",
+      "prediction_sha256": "517840a26ec23c12c1f3db57b4480884393394f89a88f48a1f32cd974e10a4c8",
+      "metrics": {
+        "correct_line_coverage": 0.7305531994531608,
+        "accuracy_when_predicting": 0.8087532229117589,
+        "unacquired_lines": 22,
+        "real_time_factor": 0.05976790219292946,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.01428269999451004,
+          "p95": 0.01510499999858439,
+          "max": 0.028366500002448447
+        },
+        "sung_abstention_rate": 0.0966920702671875,
+        "nonsung_prediction_rate": 0.6471777879899051
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "97cd2acabedc41650a1747920f9998c58328ed0784ad3b924a490d1c54aa3f8a",
+      "startup_roundtrip_seconds": 0.7917258999950718,
+      "head_load_seconds": 0.0013349999935599044,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.3162585034013716
+      }
+    },
+    {
+      "kind": "temporal",
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\jam01",
+      "run_sha256": "62e64774af82a44e529ba1f5f05ad89ba65beb1c59941b50b4a8f9a7d12eb055",
+      "prediction_sha256": "9df50206d3a6cd068359fe810962b6f18df7ba6a7961b80dcfecb325f17d9d59",
+      "metrics": {
+        "correct_line_coverage": 0.46638975055620074,
+        "accuracy_when_predicting": 0.6396086199639676,
+        "unacquired_lines": 19,
+        "real_time_factor": 0.06154042044973651,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.014668400006485172,
+          "p95": 0.015618600009474903,
+          "max": 0.03182440000819042
+        },
+        "sung_abstention_rate": 0.27082009841819377,
+        "nonsung_prediction_rate": 0.17610314548731765
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "baaf0fadf0065278e2f3e5135c2bd676b2f74adab59bb07651983e79e8c8e31a",
+      "startup_roundtrip_seconds": 0.8085900000005495,
+      "head_load_seconds": 0.0048743999941507354,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.4269160997732513
+      }
+    },
+    {
+      "kind": "temporal",
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\jam02",
+      "run_sha256": "5ef3e2ba616c93689b6ee998ef5d1eaf2bde6499d17fe708d82d758fbed54b47",
+      "prediction_sha256": "01203956d137eac9295eff921869031d871c0412f7ed5d660a6fafd2c9e77dc5",
+      "metrics": {
+        "correct_line_coverage": 0.35603865474060176,
+        "accuracy_when_predicting": 0.4598445285325086,
+        "unacquired_lines": 46,
+        "real_time_factor": 0.06359572006320616,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.01517680000688415,
+          "p95": 0.01621629999135621,
+          "max": 0.03084310000122059
+        },
+        "sung_abstention_rate": 0.2257412393775352,
+        "nonsung_prediction_rate": 0.31387503644789616
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "580091a51ca302e11a1b3b67b97fdcc9d2246dc9a77a5be55ca1a0acee5d4406",
+      "startup_roundtrip_seconds": 0.8238616000016918,
+      "head_load_seconds": 0.004402999999001622,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.345238095238102
+      }
+    },
+    {
+      "kind": "temporal",
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\fresh03",
+      "run_sha256": "4359ce058ca602f75bfcc396b4da5b8ba64e0380020aad058971345a1081d6fa",
+      "prediction_sha256": "a482d94817062b83e9420db6b32bb837960396dfa79b5e8449150e43a0ba0552",
+      "metrics": {
+        "correct_line_coverage": 0.6851103073960177,
+        "accuracy_when_predicting": 0.841723298953596,
+        "unacquired_lines": 8,
+        "real_time_factor": 0.06281008902467244,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.014790900007938035,
+          "p95": 0.01674430001003202,
+          "max": 0.03015900000173133
+        },
+        "sung_abstention_rate": 0.18606232208645596,
+        "nonsung_prediction_rate": 0.1551478429474034
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "cf7d753cfeff16eb87a45b0eab38171a8915e18f49dac87d15ed5e47faf1ac9d",
+      "startup_roundtrip_seconds": 0.8373483000032138,
+      "head_load_seconds": 0.004729599997517653,
+      "latest_feature_age_seconds": {
+        "p50": 0.2700000000000031,
+        "p95": 0.27000000000001023,
+        "max": 0.27000000000001023
+      }
+    },
+    {
+      "kind": "temporal",
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\fresh08",
+      "run_sha256": "9693575d308366af1859b7f7e9e7f49061cf8c1e95720971a18e98b681548ada",
+      "prediction_sha256": "dc9dc7e89508607096085466fc8f06b71935f07b5e9cfb1479df7222f051230f",
+      "metrics": {
+        "correct_line_coverage": 0.7309595428253767,
+        "accuracy_when_predicting": 0.7876840960593673,
+        "unacquired_lines": 5,
+        "real_time_factor": 0.061696135667650205,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.014551349995599594,
+          "p95": 0.016417199993156828,
+          "max": 0.030959799987613223
+        },
+        "sung_abstention_rate": 0.0720143437169452,
+        "nonsung_prediction_rate": 0.09808610828272633
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "64493db25e8baba425620d5c3a3a81f7bc2281c5d7d3e23531abf005ba806a82",
+      "startup_roundtrip_seconds": 0.7926964999933261,
+      "head_load_seconds": 0.004347599999164231,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.3743083900226907
+      }
+    },
+    {
+      "kind": "temporal",
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\muljam-dense-causal-v1\\temporal\\new01",
+      "run_sha256": "2314a2d1f2ad1305c2dc439f14957cab760857b3ab0c730b0a8a7fb3fb645cab",
+      "prediction_sha256": "fbc74d52d2dfa1a5d2d8ee7d70b9de2e46ad123bcbd9e5fd0a8d3f2e84e5fe8b",
+      "metrics": {
+        "correct_line_coverage": 0.5238489785558059,
+        "accuracy_when_predicting": 0.6413235143046658,
+        "unacquired_lines": 36,
+        "real_time_factor": 0.07647866671420978,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.016079700013506226,
+          "p95": 0.035900600007153116,
+          "max": 0.11566129999118857
+        },
+        "sung_abstention_rate": 0.18317515751192742,
+        "nonsung_prediction_rate": 0.3594832311820251
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "b80b30da7e88ed5f8746d60c26f7daf2c248f58020c7ac25beff136af7c3272b",
+      "startup_roundtrip_seconds": 0.8219684999930905,
+      "head_load_seconds": 0.004238599998643622,
+      "latest_feature_age_seconds": {
+        "p50": 0.27000000000001023,
+        "p95": 0.27000000000001023,
+        "max": 0.3162585034013716
+      }
+    }
+  ],
+  "decision_by_head": {
+    "linear": "rejected for serving; fixed causal regression gate failed",
+    "temporal": "rejected for serving; fixed causal regression gate failed"
+  }
+}
