@@ -42,7 +42,7 @@ def make_silver_lines(identity,lyrics,teacher,manifest):
 def line_nll(events,reference,duration):
     # Same actual available intervals as the quality evaluator. Entire sung
     # denominator remains, including time before the first available event.
-    total=sum(line['end']-line['start'] for line in reference)
+    total=sum(min(duration,line['end'])-line['start'] for line in reference)
     loss=0.; covered=0.
     for i,event in enumerate(events):
         start=event['available_at']; end=min(duration,events[i+1]['available_at'] if i+1<len(events) else duration)
@@ -113,8 +113,8 @@ def main():
             'experiment_sha256':sha256(args.input/'experiment.json'),'teacher_manifest_sha256':sha256(manifest_path),
             'source_sha256':sha256(__file__),'model_interval_provenance':provenance,'ranking':ranking}
     atomic_json(selected_path,result)
-    shutil_source=args.input/'selection-source.py'
-    shutil_source.write_bytes(Path(__file__).read_bytes())
+    source_path=args.input/'selection-source.py'
+    source_path.write_bytes(Path(__file__).read_bytes())
     print(json.dumps({'selected':selected,'ranking':[{k:v for k,v in row.items() if k!='songs'} for row in ranking]}),flush=True)
 
 
