@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "expected_bytes": 1218211678,
+  "expected_sha256": "f75a1722b06087d6152f538b8b2cab5205cb089d053cdcbc46d3e73d393fb6f8",
+  "revision": "03b84b6fddbd265d4f413db5441460df1cf775b5",
+  "transferred_bytes": 1218211678,
+  "attempts": [
+    {
+      "started_epoch": 1792138103.5389457,
+      "offset": 0,
+      "saved_bytes": 1218211678,
+      "status": "complete transfer"
+    }
+  ],
+  "source_sha256": "c0a7c7e71289b1766e80c5c840e73188fa19889c9a8df6bd47bfacc663a43eed",
+  "checkpoint_sha256": "f75a1722b06087d6152f538b8b2cab5205cb089d053cdcbc46d3e73d393fb6f8",
+  "checkpoint_bytes": 1218211678,
+  "deadline_epoch": 1792288800.0
+}

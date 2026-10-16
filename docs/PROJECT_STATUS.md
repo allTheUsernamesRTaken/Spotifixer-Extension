@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~08:04UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~08:15UTC, allowance checkpoint99%used. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -25,9 +25,15 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-**No owned job running.** Teacher/training/validation/selected/HMM/oracle jobs
-all completed, no helper. Current action: inspect available English singing
-acoustic checkpoints/source before a bounded new local model trial.
+**No owned job running.** All model/download handles exited. Current source
+contract35488 FAILED CPU/GPU max-logit tolerance1e-3; original/source wrapper
+matched CPU EXACTLY, both state loads strict, unsafe-pickle globals EMPTY.
+Failed attempt preserved`results/sofa-contract-v1/source.py` and`failure.json`;
+actual GPU numeric error wasn't persisted. Next: add an output CLI/newv2directory
+and write all measurements BEFORE assertion; disable TF32 explicitly for a new
+fullprecision attempt, keep1e-3tolerance. Do not overwrite v1 or call this accuracy.
+Then implement/verify received-only adapter and freeze a quality trial; see
+`docs/research/SOFA_NEXT.md`. No helper or user reload needed.
 
 Teacher80038/trainer99342/cadence20971/control73143/dense69610 COMPLETE;
 all15predictions frozen together before refs. Both dense heads and matched
@@ -59,8 +65,14 @@ CC-BY-NC-SA research weights, but linked GitHub source returned404 twice. Don't
 assume compatibility or execute unknown code. `Silasimo/SOFA-combined` English
 checkpoint has accessible upstream `qiuqiao/SOFA`; inspect/pin code/config,
 inventory/assets/license and streaming context before bounded local acquisition.
-No new weights downloaded yet. Use public primary sources and keep this moving
-through actual implementation/verification; no human refs for fitting.
+SOFA assets now COMPLETE,exec42768, exact1,218,211,678bytes transferred and SHA
+`f75a1722b06087d6152f538b8b2cab5205cb089d053cdcbc46d3e73d393fb6f8`.
+Pinned HF03b84b6fddbd265d4f413db5441460df1cf775b5 and code9549c6a86d16019c817eefe4bb8183405da524cc.
+Source/config inventory657,708bytes; checkpoint101,504,298inference parameters,
+native44100Hz128mel/hop512/scale4, 40phones+2auxchannels. Safe metadata inspect
+passed; no unsafe pickle fallback, no broad dependency install. Existing env
+torch2.8.0+cu128, librosa/einops/lightning available. Source contract failure
+above is the next action. Acquisition plan80ab133; no quality replay yet.
 All commands use existing venvPython. No simultaneous model/helper job.
 
 Windows model lock `experiments/cached-alignment/results/legacy.lock`; native
@@ -181,7 +193,7 @@ promotion merely for weak-loss improvement. Continue from evidence afterward.
 ## Resources and previous evidence
 
 Global caps remain **5GiBnew downloads/15GiBnew outputs**, cumulative. New downloads
-~2.22GiB; no new audio/weights outside the fixed cohort. Current cohort output
+~3.36GiB after the new1.135GiBSOFAcheckpoint; no new audio. Current cohort output
 cap2GiB; feature script checks after each8song batch. Preserve allfailed outputs,
 recordings, models and receipts; keep large assets ignored. Check free space
 before new heavy work; do not treat host free-space delta as project output use.
@@ -191,7 +203,8 @@ current-files check, not a measurement of deleted temps/overwritten old files.
 `experiments/online-nus/results/resource-inventory-20261016.json`; latestC:free
 26,748,882,944bytes. Verify fresh allowance before any scheduling; lastcheck67%used,
 primary reset1792146865 (October16 06:34:25Toronto); one verified continuation
-above. Latest89%used/50%weekly. Replay provenance now reads
+above. Latest99%used/52%weekly. Do not buy/use credits. Native Goal remainsACTIVE;
+this allowance stop is unfinished, not completion. Replay provenance now reads
 the actual training plan and includes the cadence amendment in24frame snapshots.
 `.gitattributes` now preserves Bash LF; Git CRLF previously broke WSL startup.
 
