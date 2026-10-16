@@ -9,8 +9,8 @@ errors or recording matches, but its outputs must not silently become truth.
 | Source | Verified facts | Fit for this project |
 | --- | --- | --- |
 | [Archived UltraStar collection](https://github.com/razzertronic/usdx-songs) | Downloaded pinned `e278c5851844b88734eaab0dcb34a3218a77e5f1`, latest commit April 16, 2021. 748 chart files;465 explicitly `English`,281 raw English artist strings.21 additional charts say `Englisch`, not included in465. Note text, start beats, durations, BPM and GAP are supplied. | Largest concrete candidate pool found. Community karaoke provenance, independent of Whisper/GPT/MulJam. **Not proof that every chart is manually authored or accurately timed.**405/465 English files lack a creator tag; none has an explicit YouTube ID. Exact recording pairing is unresolved. |
-| [derco0n UltraStar collection](https://github.com/derco0n/UltrastarSongs) | Downloaded pinned `528f05b60cc8d6bc84b818adf7b6890db713ef68` text archive.29 info files,12 with YouTube URLs, including unfinished staging examples. [Contribution guide](https://github.com/derco0n/UltrastarSongs/blob/master/contributing.md) describes manual tapping/layout and note correction. | Three finished English charts downloaded with their exact supplied YouTube recordings: Bloodbound–Moria (Live), Brothers of Metal–Yggdrasil, Powerwolf–Demons are a girls best friend. All credited LDD. Original notes/BPM/GAP preserved; no acoustic model generated or adjusted labels. Manual spot-check pending; this small metal-heavy sample does not establish broader corpus reliability. |
-| [DALI](https://github.com/gabolsgabs/DALI) | [Original paper](https://arxiv.org/abs/1906.10606):5358 tracks originate in human karaoke lyric/note annotations. Audio selection, offset and tempo adjustment use automatic singing-voice matching. Repo's105-song v1 ground truth manually checks offset/fr parameters. | Human-origin lyrics, not hallucinated ASR text. Still **hybrid timing**, not every word hand corrected. Distinguish raw annotations, automatic correction and human global verification; actual audio availability/access not yet verified. |
+| [derco0n UltraStar collection](https://github.com/derco0n/UltrastarSongs) | Downloaded pinned `528f05b60cc8d6bc84b818adf7b6890db713ef68` text archive.29 info files,12 with YouTube URLs, including unfinished staging examples. [Contribution guide](https://github.com/derco0n/UltrastarSongs/blob/master/contributing.md) describes manual tapping/layout and note correction. | Three finished English charts downloaded with their exact supplied YouTube recordings: Bloodbound–Moria (Live), Brothers of Metal–Yggdrasil, Powerwolf–Demons are a girls best friend. All credited LDD. Original notes/BPM/GAP preserved; no acoustic model generated or adjusted labels. Owner reports all three seem good after listening. Song-level positive spot checks, not whole-song certification; this small metal-heavy sample does not establish broader corpus reliability. |
+| [DALI](https://github.com/gabolsgabs/DALI) | [v2 paper](https://reference-global.com/article/10.5334/tismir.30?tab=article), tables 2–3: 7756 songs, 5913 English, 2866 artists, 488.1 h music / 247.2 h vocals across all languages. v1 has 5358 songs / 4018 English. Human karaoke text/note times; models select recordings and adjust global offset/tempo. Repo's 105-song v1 ground truth checks offset/fr, not each word. | Preferred larger **training candidate subject to access, filtering and audit**. Paper §6.2 explicitly retains wrong note starts/ends, misspellings and omitted vocalises. Official [v2 files](https://zenodo.org/records/3576083) require access approval and specify free noncommercial research / CC BY-NC-SA 4.0. No access request sent and no DALI audio/labels acquired. Matched video availability has to be measured; published counts are not current downloadable counts. |
 | [MUSDB18 word-level extension](https://zenodo.org/records/15547046) |45 English songs. A professional producer manually adjusted every word timestamp and corrected text, using a model alignment as an initial draft; approximately80 hours of annotation work. | Strongest explicit per-word human-verification statement found. Small but valuable independently corrected reference. Keep artists held out if used for evaluation; no labels/audio acquired yet. |
 | [MUSDB18 lyrics extension](https://zenodo.org/records/3989267) |141 English songs:96 train/45 test. Segment text and start/end annotations include single/multiple singers and no-singing labels. | Useful complementary supplied-text/segment supervision, not equivalent to the45-song manually corrected word-level release. Exact annotation method/recording acquisition still to inspect. |
 | [YouTube captions](https://developers.google.com/youtube/v3/docs/captions) | YouTube distinguishes ASR tracks and whether timing was automatically synchronized. Uploaded timecodes are used when `isAutoSynced=false`. | Curate uploader-timed, original-language tracks; exclude ASR, auto-sync and translations. An uploaded non-ASR track can itself originate from external AI, so metadata alone is not proof of manual authorship. [Official caption download API](https://developers.google.com/youtube/v3/docs/captions/download) requires edit permission; do not assume arbitrary public captions are downloadable through it. |
@@ -49,6 +49,10 @@ highlight offset, original chart/source links, persistent progress and export
 `spotifixer-human-karaoke-review.json`. Nine excerpt seeks/highlight boundaries,
 export source identity and persistence passed browser QA; these are not human
 accuracy judgments. No full-song accuracy certification follows from spot checks.
+Owner subsequently reported: "i checked all 3 they seem good". Preserved as a
+separate song-level report in `docs/evidence/2026-10-16/human-chart-owner-spotcheck-v1.json`;
+no fabricated per-clip verdicts or exact boundary corrections. Keep original
+preparation receipts unchanged and these three songs exposed for regression.
 
 ## Data size and scaling: planning estimates, not project results
 
@@ -80,3 +84,31 @@ actual latency and compute. Keep test artists untouched; previously listened-to
 recordings are regression data. Separate label corrections, acoustic changes and
 tracker changes so a data curve has a defensible interpretation. Rebuild the
 roughly 200-song pilot on better supervision before the main fits.
+
+## Recommendation after DALI verification
+
+Use audited DALI English pairs plus independently sourced community charts for
+the roughly 200-song pilot, if access is granted. Reserve artist-disjoint human-
+corrected references such as MUSDB18's word extension for independent evaluation;
+check artist/recording overlap across datasets before any split. DALI's proposed
+NCC-quality split is not itself proof of an artist-disjoint highlighting test.
+
+Prioritize a full pretrained speech representation adapted to received-audio
+windows with a custom streaming head/tracker. Retain matched scratch training as
+an ablation, allow either to win, and verify future-audio exclusion and actual
+latency for every encoder. The current CNN-only initialization prototype does
+not establish whether full pretraining helps. In the ISMIR 2022 paper, DSingtest
+word error was 12.99% with speech pretraining/fine-tuning versus 39.13% without
+either, after convergence (table 3). These offline transcription results support
+the investigation; they are not Spotifixer performance or a scratch impossibility.
+
+Resume-value judgment: prioritize a working feature with defensible data,
+controlled initialization/data-size ablations, measured quality/latency/compute,
+seek/repeat/silence recovery and extension integration. Scratch training is
+valuable when its comparison teaches something or wins a useful tradeoff; it is
+not an outcome requirement. Do not present planned experiments as completed.
+
+Access evidence: direct v2 page fetch returned HTTP429 once; indexed official
+record confirms restricted files/access form. GitHub versions README still says
+v2 "Soon" despite the published v2 paper; don't treat that stale line as absence
+of v2. No account action, access submission or attempt to bypass restrictions.

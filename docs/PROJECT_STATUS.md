@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated 2026-10-16T21:14Z. **Feature incomplete; human-chart review pilot ready.**
+Updated 2026-10-16T21:22Z. **Feature incomplete; three human-chart samples pass owner spot check.**
 Starting commit`2d7b623`; previous chat remains paused. This chat's Goal was
 created separately and reports PAUSED after interruption. Owner said continue;
 no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
@@ -38,9 +38,16 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   English charts now have audio from those exact linked videos: Bloodbound–Moria
   (Live), Brothers of Metal–Yggdrasil and Powerwolf–Demons are a girls best friend.
   Source media14,100,194bytes +16kPCM27,875,326bytes; about19.6GiB remains free.
-  Frozen charts/audio/hashes at`results/human-review-v2/`; listening still pending.
-  DALI is human-karaoke origin with automatic audio/global timing adjustment;
-  its105v1ground-truth songs verify global parameters, not every word. MUSDB18
+  Frozen charts/audio/hashes at`results/human-review-v2/`. Owner now reports
+  "i checked all 3 they seem good"; preserved separate verbal spot-check receipt
+  `docs/evidence/2026-10-16/human-chart-owner-spotcheck-v1.json`. No per-clip/exact
+  boundary judgments inferred; original preparation receipts remain unchanged.
+  DALI v2 paper verified:7756songs/5913English,488.1h music/247.2h vocals across
+  languages. Human karaoke plus automatic recording/global timing adjustment;
+  local boundary/text errors remain. Official files require access approval
+  (free noncommercial research/CC BY-NC-SA); no request sent or DALI data acquired.
+  Published counts are not current retrievable audio counts. Its105v1ground-truth
+  songs verify global parameters, not every word. MUSDB18
   has45English songs with explicitly manually corrected word timestamps. HSD is
   Chinese/Japanese, not English. YouTube auto captions/auto sync are excluded.
 - LRCLIB12-song availability probe stopped on the **first HTTP503**. This is an
@@ -97,8 +104,7 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   experiments/streaming-pilot/results/human-review-v2 --port8795`.
   Export`spotifixer-human-karaoke-review.json`; unreviewed checks stay unreviewed.
   Keep the three inspected recordings as regression data, never untouched test.
-- Next: ingest actual listening judgments and diagnose recording/global offset/
-  singing ends/gaps; broaden genres/source pairing before rebuilding roughly200
+- Next: broaden genres/source pairing before rebuilding roughly200
   training songs. Three mostly metal songs do not establish corpus reliability.
   [Source/data-scale notes](research/HUMAN_TIMED_SOURCES.md) distinguish planning
   estimates from evidence:1000songs (~50–67h whole music at3–4min/song) is a
@@ -106,6 +112,10 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   Current prototype initializes only the CNN, unlike the paper's full pretrained
   context encoder. Compare nested50/100/200 before500/1000; preserve artist-held
   development/test boundaries and measure actual first-listen quality/latency.
+  Recommendation: full pretrained speech representation + custom streaming
+  head/tracker as primary approach, matched scratch ablation retained. DALI is a
+  preferred larger training candidate after access/filtering/audit, independently
+  corrected held-out references for evaluation. Neither initialization must win.
   Reuse model/trainer/evaluator after repairing data, then matched initialization/
   scaling trials and actual availability scoring against strongest NUS forward.
 - Strongest old regression baseline remains original NUS weighted forward v10:

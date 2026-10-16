@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "reported_date": "2026-10-16",
+  "method": "owner_chat_report_after_listening",
+  "review_manifest_sha256": "dc62606309f25b3d9628a979c2209dd81972361036b4c57d00bc77231f6dc45b",
+  "owner_statement": "i checked all 3 they seem good",
+  "song_ids": ["human01", "human02", "human03"],
+  "song_level_spotcheck_result": "provisionally_positive",
+  "structured_export_ingested": false,
+  "exact_boundary_corrections_supplied": false,
+  "whole_song_accuracy_certified": false,
+  "individual_clip_verdicts_inferred": false,
+  "evaluation_role": "exposed_regression_data",
+  "limitation": "The owner reports that the three samples seem good. This does not certify every word, note endpoint, gap or other chart in the repository. Preserve the original zero-review preparation receipt as historical evidence."
+}
