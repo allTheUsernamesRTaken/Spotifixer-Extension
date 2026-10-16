@@ -4,6 +4,7 @@ project="$1"
 raw="$2"
 map="$3"
 probe="${4:-}"
+if test "$probe" = -; then probe=""; fi
 frames="${5:-60}"
 if test -z "${6:-}"; then
   exec flock --exclusive "$project/experiments/cached-alignment/results/legacy-linux.lock" bash "$0" "$project" "$raw" "$map" "$probe" "$frames" locked

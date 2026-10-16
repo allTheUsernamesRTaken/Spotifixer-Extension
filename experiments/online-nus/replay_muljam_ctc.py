@@ -71,7 +71,8 @@ def replay(name,kind,args,raw):
     lyrics = Path(previous['lyrics']); audio = lyrics.with_name('audio.wav')
     if output.exists():
         metadata = json.loads((output/'run.json').read_text())
-        if metadata.get('status')=='complete' and metadata['head_sha256']==sha256(args.training/kind/'best.pt') and metadata['events_sha256']==sha256(output/'events.jsonl'):
+        if (metadata.get('status')=='complete' and metadata['head_sha256']==sha256(args.training/kind/'best.pt')
+                and metadata['events_sha256']==sha256(output/'events.jsonl') and metadata.get('frames_per_chunk',60)==args.frames):
             return metadata
         raise FileExistsError('Preserve partial replay before retrying in a new output')
     output.mkdir(parents=True)

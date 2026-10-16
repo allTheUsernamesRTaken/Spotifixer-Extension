@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~06:33UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~06:54UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -29,14 +29,22 @@ cached syncing works; reliable first-listen syncing is not established.
 ```
 
 Output`experiments/online-nus/results/muljam-dense-teacher-v1/manifest.json`;
-16/74songs complete in two batches, cap1.25GiB, preserve partials/check live handle before
+40/74songs complete in five batches,406,481,036bytes, cap1.25GiB;
+preserve partials/check live handle before
 restart. Compiled label exporter db100a2 uses model transitions only, SPNignored.
-Dense trainer implemented, Python syntax passed, **not yet run**. After teacher
-complete, run`train_dense_phone.py --deadline 1792288800`, then existing
-`replay_muljam_ctc.py --training experiments/online-nus/results/muljam-dense-phone-v1 --output experiments/online-nus/results/muljam-dense-causal-v1 --deadline 1792288800`,
+Dense trainer implemented, Python syntax passed, **not yet run**. New cadence
+amendmentdd60cb7 freezes24frameblocks before any dense fit/quality scores:
+old actual feature ageP50.51s/P95.75s despite fast compute. After teacher completes,
+FIRST run`verify_acoustic_cadence.py --deadline 1792288800` and inspect actual
+24vs60value parity/future invariance/readiness. **Not yet tested**; no second model
+job while teacher owns lock. If passed, run`train_dense_phone.py --deadline 1792288800`;
+then matched unchanged pretrained control
+`replay_xent_phone.py --output experiments/online-nus/results/xent-phone-causal-v2 --frames 24 --deadline 1792288800`,
+then`replay_muljam_ctc.py --training experiments/online-nus/results/muljam-dense-phone-v1 --output experiments/online-nus/results/muljam-dense-causal-v1 --frames 24 --deadline 1792288800`,
 then`evaluate_muljam_ctc.py --input experiments/online-nus/results/muljam-dense-causal-v1 --receipt docs/evidence/2026-10-16/muljam-dense-phone-v1.json --plan-commit d472179`.
-All commands use the existing venvPython; run sequentially and freeze all10before
-refs. Trainer's3000step/weakframeCEselection recipe frozen ind472179; same heads,
+Also evaluate control using`evaluate_xent_phone.py --input experiments/online-nus/results/xent-phone-causal-v2 --receipt docs/evidence/2026-10-16/xent-phone-v2.json`.
+All commands use existing venvPython. Run sequentially and freeze/hash ALL15new
+predictions (10dense+5control) before any refs. Trainer's3000step/weakframeCEselection recipe frozen ind472179; same heads,
 artists, original frozenfeatures and direct decoder. Do not reuse failed lineCTC
 weights or alter confidence/quality gates.
 
@@ -54,7 +62,7 @@ matched linear(10,280parameters) and causal temporal(90,408) frameCE heads
 over the untouched pretrained NUS256dim bottleneck,40classes. Original fullsong
 NUS model generates phone supervision; SPNignored, SILbackground, no human labels.
 Same64training/10weak-validation artists. One song/artist, no replacement.
-First teacher batches8/16song complete:351.81/236.95s;162,089,631bytes so far.
+First five teacher batches complete:~178-352s/batch;406,481,036bytes so far.
 All CTM word sequences and feature/teacher frame grids passed. Labels exporter
 independently matched55,531prior MODEL-generated frames exactly,40classes;
 `evidence/2026-10-16/dense-label-contract-v1.json` (no human annotations).

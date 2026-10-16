@@ -23,7 +23,7 @@ class Bottleneck:
         self.command = ['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',str(min(1800,int(deadline-time()))),
                         'bash',linux(HERE/('launch_xent_phone.sh' if pdf_map else 'launch_bottleneck.sh')),linux(ROOT),linux(raw)]
         self.dimensions=40 if pdf_map else 256
-        if pdf_map: self.command.extend([linux(pdf_map),linux(probe) if probe else '',str(frames)])
+        if pdf_map: self.command.extend([linux(pdf_map),linux(probe) if probe else '-',str(frames)])
         else: self.command.append(str(frames))
         self.log = log.open('w',encoding='utf-8')
         started = perf_counter()

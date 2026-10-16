@@ -33,7 +33,8 @@ def main():
         output=args.output/name
         if output.exists():
             metadata=json.loads((output/'run.json').read_text())
-            if metadata['status']!='complete' or metadata['events_sha256']!=sha256(output/'events.jsonl') or metadata['model_sha256']!=verification['raw_sha256']:
+            if (metadata['status']!='complete' or metadata['events_sha256']!=sha256(output/'events.jsonl')
+                    or metadata['model_sha256']!=verification['raw_sha256'] or metadata.get('frames_per_chunk',60)!=args.frames):
                 raise FileExistsError('Preserve partial/changed output before another attempt')
         else:
             previous=json.loads((HERE/f'results/transition-map-causal-v2/original/{name}/run.json').read_text())
