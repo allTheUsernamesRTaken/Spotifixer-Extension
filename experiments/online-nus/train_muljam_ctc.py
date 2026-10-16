@@ -12,6 +12,7 @@ import torch
 
 from prepare_muljam import HERE, atomic_json, sha256
 from muljam_head import Head,verify_contract
+from audit_muljam import audit
 sys.path.insert(0,str(HERE.parent/'streaming-alignment'))
 from recovery import process_lock
 
@@ -187,6 +188,7 @@ def main():
     args = parser.parse_args()
     torch.set_num_threads(4)
     args.output.mkdir(parents=True,exist_ok=True)
+    atomic_json(args.output/'data-integrity.json',audit(args.cohort,HERE/'results/muljam-inventory-v1'))
     contracts = [verify_contract(kind,'cuda') for kind in ('linear','temporal')]
     atomic_json(args.output/'causal-head-contract.json',contracts)
     records,mean,scale,manifest,plan = examples(args.cohort)
