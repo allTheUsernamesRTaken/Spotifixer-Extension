@@ -83,7 +83,9 @@ def replay(name,kind,args,raw):
     tracker=Filter(tokens,line_ids,len(lines))
     atomic_json(output/'pronunciations.json',pronunciations)
     mean=np.asarray(checkpoint['mean'],dtype=np.float32); scale=np.asarray(checkpoint['scale'],dtype=np.float32)
-    metadata={'status':'running','mode':'causal received-PCM original NUS bottleneck plus independent weak CTC head',
+    objective=checkpoint.get('objective','line_ctc')
+    metadata={'status':'running','mode':'causal received-PCM original NUS bottleneck plus independent weak '+objective+' head',
+              'training_objective':objective,
               'kind':kind,'lyrics':str(lyrics.resolve()),'lyrics_sha256':sha256(lyrics),'audio_sha256':sha256(audio),'audio_info':audio_info(audio),
               'head_sha256':sha256(args.training/kind/'best.pt'),'feature_model_sha256':sha256(raw),
               'source_sha256':{path.name:sha256(path) for path in source.iterdir()},'training_result_sha256':sha256(args.training/kind/'result.json'),

@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~06:14UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~06:33UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -22,7 +22,25 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-No owned model/helper job running. exec23187 COMPLETED terminal0; all10predictions
+**exec80038 RUNNING**, one CPU offline teacher batch job, no helper or GPU job:
+
+```powershell
+.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/prepare_dense_phone_teacher.py --deadline 1792288800
+```
+
+Output`experiments/online-nus/results/muljam-dense-teacher-v1/manifest.json`;
+first8song batch running, cap1.25GiB, preserve partials/check live handle before
+restart. Compiled label exporter db100a2 uses model transitions only, SPNignored.
+Dense trainer implemented, Python syntax passed, **not yet run**. After teacher
+complete, run`train_dense_phone.py --deadline 1792288800`, then existing
+`replay_muljam_ctc.py --training experiments/online-nus/results/muljam-dense-phone-v1 --output experiments/online-nus/results/muljam-dense-causal-v1 --deadline 1792288800`,
+then`evaluate_muljam_ctc.py --input experiments/online-nus/results/muljam-dense-causal-v1 --receipt docs/evidence/2026-10-16/muljam-dense-phone-v1.json --plan-commit d472179`.
+All commands use the existing venvPython; run sequentially and freeze all10before
+refs. Trainer's3000step/weakframeCEselection recipe frozen ind472179; same heads,
+artists, original frozenfeatures and direct decoder. Do not reuse failed lineCTC
+weights or alter confidence/quality gates.
+
+Prior exec23187 COMPLETED terminal0; all10predictions
 were frozen/hashed before independent evaluation. Both CTC heads REJECTED:
 linearcoverage1.77/1.06/12.38/28.74/5.22%, temporal0/1.36/1.75/2.08/.99%.
 P95service32-38ms; wrong predictions, not compute backlog. No serving changes.

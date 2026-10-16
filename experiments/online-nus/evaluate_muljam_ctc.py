@@ -13,6 +13,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input',type=Path,default=HERE/'results/muljam-causal-v1')
     parser.add_argument('--receipt',type=Path,default=ROOT/'docs/evidence/2026-10-16/muljam-ctc-v1.json')
+    parser.add_argument('--plan-commit',default='9370a57')
     args=parser.parse_args()
     frozen_path=args.input/'frozen.json'
     frozen=json.loads(frozen_path.read_text())
@@ -46,8 +47,8 @@ def main():
                       'startup_roundtrip_seconds':metadata['startup_roundtrip_seconds'],'head_load_seconds':metadata['head_load_seconds'],
                       'latest_feature_age_seconds':buffering})
         print(json.dumps({'kind':row['kind'],'id':row['id'],'metrics':metrics,'passes_gate':passed}),flush=True)
-    receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'training_plan_commit':'9370a57','decoder_plan_commit':'acce2f9',
-             'mode':'causal received-PCM CPU replay; frozen original NUS trunk and weakly trained linear/temporal CTC heads',
+    receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'training_plan_commit':args.plan_commit,'decoder_plan_commit':'acce2f9',
+             'mode':'causal received-PCM CPU replay; frozen original NUS trunk and weakly trained linear/temporal '+metadata.get('training_objective','line_ctc')+' heads',
              'reference_role':'evaluation only after all10predictions completed/frozen/hashed; never used for fitting/checkpoint selection',
              'data':'64train10validation MulJam weakly labeled artists, excludes all prior benchmark/test artist groups; pretraining overlap unknown',
              'limits':'All5regression songs already inspected. Weak labels may be wrong. Conditional path mass is not calibrated correctness.',
