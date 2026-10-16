@@ -1,0 +1,8 @@
+{
+  "parent": "sofa-causal-plan-v1.json at8b38ea7, constant-mel amendment9cd97bd",
+  "trigger": "Selected regression19178 failed at4.32s ofjam01: research44.1k->16kresampling produced one sample-1.017278, violating normalized PCM bounds. Preserve partial sofa-causal-v1. No human timing reference opened. This is a replay input bug; actual sync-pcm-worklet.js clips to[-1,1] then converts toPCM16.",
+  "correction": "For sourceWAVs not already16kPCM16, mirror actual worklet clipping and sign-dependent32768/32767scaling plusJavaScriptMath.round after received-only research resampling, before the singing worker. Use float64 arithmetic for JSNumber parity. Already16kPCM16validation/captureWAVs remain exact and unchanged. Include conversion compute in service time and record total clipped samples/quantization metadata.",
+  "verification": "Run the actual checked-in sync-pcm-worklet.js in an isolated NodeVM over deterministic float32samples including clipping and halfquantum ties; require bit-identical int16 output to Python conversion. Do not simulate Edge user profile or bypasscapturepermissions. Researchpacket resampling remains different from browsercontinuous resampling; retain that evidence limit.",
+  "evaluation": "Keep completed20independent validation predictions and selectedcontext0. Retry all5regression in fresh sofa-causal-v2 with corrected rendererproxy, freeze/hash before human reference scoring. Preserve oldfailed17events. No threshold/model/qualitygate change or outcome-based data replacement.",
+  "resources": "No download/weights/cloud/API/upload/push/rollout. Extraoutputs<=32MiB, globalcaps/deadline unchanged."
+}

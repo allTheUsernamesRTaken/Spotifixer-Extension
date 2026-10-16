@@ -11,6 +11,7 @@ from prepare_muljam import HERE,ROOT,atomic_json,sha256
 from sofa_stream import SofaStream
 from phone_tracker import Filter,pronounce
 from duration_phone import line_log_probabilities
+from capture_pcm import render_pcm16
 sys.path.insert(0,str(HERE.parent/'online-ctc'))
 from acoustic import received_packets
 from engine import audio_info
@@ -40,9 +41,9 @@ def main():
             if row['split']=='valid': jobs.append((row['id'],cohort/'audio'/row['id']/'audio.wav',cohort/'audio'/row['id']/'lyrics.txt'))
         if len(jobs)!=10: raise ValueError('Exact10validation artists required')
     args.output.mkdir(parents=True,exist_ok=True); source=args.output/'source'; source.mkdir(exist_ok=True)
-    originals=[HERE/name for name in ('replay_sofa.py','sofa_stream.py','phone_tracker.py','duration_phone.py','sofa-causal-plan-v1.json')]
+    originals=[HERE/name for name in ('replay_sofa.py','sofa_stream.py','phone_tracker.py','duration_phone.py','sofa-causal-plan-v1.json','capture_pcm.py','sofa-capture-amendment-v1.json')]
     originals.append(HERE.parent/'online-ctc/acoustic.py')
-    if args.reuse_completed: originals.append(HERE/'sofa-silence-amendment-v1.json')
+    originals.append(HERE/'sofa-silence-amendment-v1.json')
     for original in originals:
         target=source/original.name
         if target.exists() and sha256(target)!=sha256(original): raise ValueError('Frozen replay source changed')
@@ -97,10 +98,14 @@ def main():
                     'lyrics':str(lyrics.resolve()),'lyrics_sha256':sha256(lyrics),'audio_sha256':sha256(audio),'audio_info':audio_info(audio),
                     'model_sha256':worker.model_sha256,'code_revision':worker.code_revision,'experiment_sha256':sha256(exp_path),
                     'startup_roundtrip_seconds':worker.load_seconds,'startup_scope':'verified model readiness, excludes imports; reported separately',
+                    'pcm_conversion':'already16kPCM16 unchanged' if audio_info(audio)['sample_rate']==16000 else 'received research resampling then exact extensionworklet clip/PCM16 conversion',
+                    'resampling_limit':'Research packet resampling is not the browser continuous resampler',
                     'known_duration_input':False,'playback_delay':0,'reference_annotations_read':False,'deadline_epoch':args.deadline}
                 atomic_json(directory/'run.json',metadata[variant])
             try:
                 for endpoint,pcm,resample in received_packets(audio,.24):
+                    if metadata[next(iter(contexts))]['audio_info']['sample_rate']!=16000:
+                        tick=perf_counter(); pcm=render_pcm16(pcm); resample+=perf_counter()-tick
                     _,header=worker.push(pcm)
                     if abs(endpoint-header['prefix_end'])>1/16000+1e-8: raise ValueError('Received packet clock differs')
                     tick=perf_counter(); snapshot=worker.last_window
