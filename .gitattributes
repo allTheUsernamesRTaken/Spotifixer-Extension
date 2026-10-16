@@ -1,0 +1,2 @@
+# WSL executes these source files directly; Windows CRLF breaks bash options.
+*.sh text eol=lf

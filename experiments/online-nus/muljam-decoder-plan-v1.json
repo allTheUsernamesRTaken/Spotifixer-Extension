@@ -1,0 +1,10 @@
+{
+  "parent_plan_commit": "9370a57",
+  "frozen_before_training_or_regression_scores": true,
+  "graph": "Standard open-ended CTC graph over cached CMU first pronunciations (or cached g2p_en for inference OOVs). Blank0;39phonemes. Stay/advance/skip transitions, repeated equal phones require intervening blank. Sum all legal graph paths in log semiring. Free terminal state. No lyric omissions, forced terminal match, hard commitments or duration prior.",
+  "line_mapping": "Each phone and its following blank belong to that supplied lyric line; initial blank belongs to no line. Normalize total surviving graph mass and sum by line. This is conditional path mass, never calibrated correctness.",
+  "gate": "Emit only if best line>=0 and conditional line mass>=.9 and a frame with nonblank acoustic probability>=.5 occurred within1.2s of current received endpoint. Use current player/received endpoint, not acoustic-frame time, for evidence age. Constants frozen independently of any new training or quality outcomes; no confidence calibration in this iteration.",
+  "stream": "Actual packet-only NUS256dimfeaturebinary then head.step.240ms packets, frames_per_chunk60, originalMFCC/BNtestmode. Model only receives PCM received so far. One output per packet and no retrospective prediction changes. Measure packet resampling, workerIPC+compute, CPUhead, decoder and FIFO backlog. End flush saved separately and excluded from first-listen scoring.",
+  "quality": "All ten trained-head predictions frozen/hashes before reading evaluation references. Existing five inspected regression songs only. Same85%coverage/95%precision/P95service+queue<2s gate, misses retained. No human-reference fitting or threshold search.",
+  "verification": "Exhaustive small-graph CTC path enumeration including repeated phones; left-context head and real PCM future-replacement invariance; preprocessing/feature dimensions and monotonic clocks; CPU/GPU parity if trained onGPU and served onCPU. All rejected intermediate outputs preserved."
+}

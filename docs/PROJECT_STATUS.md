@@ -14,6 +14,40 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
+## Active continuation (05:44 UTC October16)
+
+Owner explicitly resumed; native Goal verified ACTIVE05:35:45UTC. Deadline still
+SaturdayOct17at22:00Toronto. No new service/spending/account action. Usage tool
+now8%with fresh reset1792146865; no credits used and no continuation scheduled.
+Source checkpoint22e5188 preserved. One agent, no helper/GPU job running.
+Owned acquisition exec4460 RUNNING: fixed74artistcohort from pinned HF ranges,
+resumes existing headerindexes. At05:44UTC20,722,688headerbytes/audio0. Earlier
+exec19224 stopped to repair hidden worker-failure reporting, not because an
+observation timed out. Reproduced actual17.9MB UNSELECTED member hit overlysmall
+skip bound and end-of-TAR1024byte tail failed1536byte request. Both fixed without
+fetching those audio bodies; now error/cancel reporting immediate and bounded.
+All failed/retriedindex state retained; no candidate or training outcomes yet.
+
+Original feature exporter compiled. Received-only bottleneck v1 failed on valid
+zero-ready-frame matrix (Kaldi requires0x0); failed source/log retained. Corrected
+v2 compiled and real CPU prefix-invariance passed7.05s,12sdevelopmentaudio:
+replacefutureafter7.2s; all220earlieremittedframes EXACT unchanged, laterfeatures
+different. P95workerroundtrip23.43/23.09ms. Output
+`experiments/online-nus/results/bottleneck-contract-v2/receipt.json`.
+No lyrics/reference timestamps read. This is a protocol/causality test, not timing
+quality. Model worker exited. New .gitattributes keeps*.sh LF; Git CRLF had broken
+WSL Bash startup, reproduced/fixed; all12trackedBashsources normalized contentwise.
+
+Matched CTC heads/trainer implemented, not yet trained. Independent synthetic
+head checks passed: future replacement maxerror0, packet/full logiterror<=1.43e-6;
+linear10280parameters/temporal90408. Frozen decoder plan before any new outcomes:
+`muljam-decoder-plan-v1.json`, open-endedCTClog-sums, linepathmass.9 and recent
+nonblankevidence.5/1.2s, no durationprior/hardcommit/futureaudio. Exhaustive small
+graph path check (including repeated phones) maxerror1.11e-16. Python syntaxcheck
+passed. Next: finish acquisition, verify identities/durations/checksums, extract
+training-only bottleneck features, execute fixed3000step/30min perhead training,
+verify CPU parity then freeze all10causal predictions before references.
+
 ## Owner usage break (05:35 UTC October16)
 
 Owner stopped for usage and asked whether cloud is necessary before continuing.

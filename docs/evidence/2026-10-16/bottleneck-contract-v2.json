@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "mode": "actual packet-only CPU model; development PCM fixture; no labels",
+  "source_model_sha256": "2f5008c47d37d15e4b3222058598454698d59ff31d6f98ca39c7d3d9495a6fbb",
+  "feature_model_sha256": "bc628aa357b48a212700bc6f8b14a23aa3578679e149a75bcf8b2493c5345180",
+  "future_replacement_after_seconds": 7.2,
+  "prefix_exactly_unchanged": true,
+  "later_features_changed": true,
+  "prefix_frames": 220,
+  "p95_roundtrip_seconds": [
+    0.023428269994474248,
+    0.02309416999851237
+  ],
+  "receipt_path": "experiments/online-nus/results/bottleneck-contract-v2/receipt.json",
+  "receipt_sha256": "5b51f0c2407a346f2222ae21f47d7eb7bc241cbca33f08d6b635ab929a0a200e",
+  "quality_claim": "protocol only; not lyric accuracy",
+  "source_sha256": {
+    "stream_bottleneck.cc": "03b7f69896a73f10b5f681325f003ad691dc89770893b5e31bdbadc3314ebf6c",
+    "export_bottleneck.cc": "4f5e448ea4b6c9fad43ff83cdf4ce737ea0b145c0ec45b73753e94617d1c3147",
+    "launch_bottleneck.sh": "8328272cb265fbf9d2f0c647df8c9e8caa0429cdf057b3e655ad7a23d7a2f65b",
+    "bottleneck.py": "9cf86babf7e120983280dafb3681b091ba26499df7dee8e39fcb0f445b5aead8"
+  }
+}

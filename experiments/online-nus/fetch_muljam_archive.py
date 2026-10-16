@@ -42,6 +42,7 @@ class Budget:
     def __init__(self, path, deadline):
         self.path, self.deadline = path, deadline
         self.lock = threading.Lock()
+        self.cancelled = threading.Event()
         self.state = json.loads(path.read_text()) if path.exists() else {'schema':1, 'header_bytes':0, 'audio_bytes':0, 'requests':0}
 
     def received(self, count, audio=False):
@@ -55,6 +56,8 @@ class Budget:
         self.check()
 
     def check(self):
+        if self.cancelled.is_set():
+            raise InterruptedError('Another acquisition worker failed; checkpoint retained')
         if time() >= self.deadline:
             raise TimeoutError('Bounded acquisition/work deadline')
         if shutil.disk_usage(self.path.parent).free < 3*1024**3:
@@ -82,6 +85,8 @@ class Archive:
                     expected = re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)', response.headers.get('Content-Range',''))
                     if response.status_code != 206 or not expected or tuple(map(int, expected.groups()[:2])) != (offset, offset+size-1):
                         raise ValueError('Server did not honor exact bounded byte range')
+                    if self.state.get('etag') and self.state['etag'] != response.headers.get('ETag'):
+                        raise ValueError('Pinned archive ETag changed')
                     content = bytearray()
                     for chunk in response.iter_content(128*1024):
                         self.budget.received(len(chunk), audio)
@@ -111,20 +116,23 @@ class Archive:
         # One range normally contains PAX header+one metadata block+the next
         # file header, all1536bytes. This avoids a separate round trip per PAX
         # record without fetching any complete unselected audio body.
-        block = self.get(offset,1536)
+        available = self.state.get('archive_bytes',offset+1536)-offset
+        if available < 512:
+            raise ValueError('Missing TAR terminator')
+        block = self.get(offset,min(1536,available))
         header = block[:512]
         if header == bytes(512):
             self.state['complete'] = True
             atomic_json(self.path, self.state)
             return None
         info = tarfile.TarInfo.frombuf(header, 'utf-8', 'surrogateescape')
-        if not 0 <= info.size <= 16*1024**2:
+        if not 0 <= info.size <= 256*1024**2:
             raise ValueError('Unexpected member size')
         advance = 512+((info.size+511)//512)*512
         if info.type in (tarfile.XHDTYPE,tarfile.XGLTYPE) and advance+512 <= len(block):
             offset += advance
             info = tarfile.TarInfo.frombuf(block[advance:advance+512], 'utf-8', 'surrogateescape')
-            if not 0 <= info.size <= 16*1024**2:
+            if not 0 <= info.size <= 256*1024**2:
                 raise ValueError('Unexpected post-PAX member size')
         self.state['offset'] = offset+512+((info.size+511)//512)*512
         if info.isreg():
@@ -146,9 +154,16 @@ class Archive:
         return self.state['members'][0] if self.state['members'] else None
 
     def scan(self):
-        while not self.state['complete']:
-            self.next()
-        return self.state
+        try:
+            while not self.state['complete']:
+                self.next()
+            return self.state
+        except Exception as error:
+            if not isinstance(error,InterruptedError):
+                print(json.dumps({'archive_failure':self.path.name,'offset':self.state['offset'],
+                                  'error':f'{type(error).__name__}: {error}'}),flush=True)
+            self.budget.cancelled.set()
+            raise
 
 
 def main():
