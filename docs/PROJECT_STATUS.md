@@ -22,7 +22,16 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-**exec23187 RUNNING**, one causal CPU replay job (GPU parity check first), no helper:
+No owned model/helper job running. exec23187 COMPLETED terminal0; all10predictions
+were frozen/hashed before independent evaluation. Both CTC heads REJECTED:
+linearcoverage1.77/1.06/12.38/28.74/5.22%, temporal0/1.36/1.75/2.08/.99%.
+P95service32-38ms; wrong predictions, not compute backlog. No serving changes.
+Receipt`evidence/2026-10-16/muljam-ctc-v1.json`; trained weights retained.
+Next frozen plan`experiments/online-nus/xent-phone-plan-v1.json`: existing pretrained
+xent state posteriors collapsed exactly to40basephones, direct frozen phone
+filter instead of the previously failed HMMgraph. No fit/download/gatechange.
+
+Last completed replay command (do not repeat completed runs):
 
 ```powershell
 .\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/replay_muljam_ctc.py --deadline 1792288800

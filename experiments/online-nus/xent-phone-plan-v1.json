@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-10-16T06:18:00Z",
+  "motivation": "Independent64artist CTC heads fail causal timing despite lower weak loss. Earlier pretrained xent head failed inside the original context-dependent HMM graph. Test a different representation/decoder hypothesis: exactly sum the existing pretrained5448PDFposteriors into40base-phone/background posteriors and consume them directly in the frozen open-ended phoneme graph, avoiding duplicated per-PDF HMM paths and sparse newly trained CTC emissions.",
+  "weights": "Existing original NUS pretrained output-xent auxiliary logsoftmax only. No fitting, new weights, audio downloads or human labels. Export only that unchanged branch; verify exact pretrained parameter vector after serialization. Retain original model and all failed models.",
+  "mapping": "Derive PDF-to-base-phone map from the original TransitionModel and original phones.txt; collapse stress/genre/word-position, released phoneIDs<=25 toBACKGROUND. Require everyPDFto map unambiguously, all40groups represented. Compute group logsumexp across5448normalized state posteriors, never divide by group size or fit priors. No human/silver alignment labels required for mapping.",
+  "input": "Actual received16kmonoPCM only, deterministic research MFCCconfiguration validated in2422b50, original pretrained trunk and60framechunks. No future waveform, whole-song duration, playback delay or retrospective changes.",
+  "decoder": "Exactly frozen muljam-decoder-plan-v1 topology/gates: supplied CMU/g2p_en phone sequence, open terminal, log-sum legal state paths, conditional line mass.9, nonblankprobability.5 evidence within1.2s of current received endpoint. Dense posteriors are not CTC-trained; this is an explicit topology ablation, not a claim of CTC transcription probability or calibrated correctness. No gate tuning.",
+  "verification": "Independently verify unchanged pretrained parameters, unambiguous map, all40groups, normalization and NumPygroup-logsumexp versus actual CPU raw/aggregated probe frames. Repeat actual received-prefix future-replacement invariance. Preserve failed outputs. One heavyCPUjob only.",
+  "regression": ["jam01", "jam02", "fresh03", "fresh08", "new01"],
+  "evaluation": "Freeze/hash all5newpredictions before references. Existing inspected development/regression songs only; pretraining overlap unknown. Same per-song>=85%coverage,>=95%precision,P95service+queue<2s, all misses and nonsung predictions reported. No serving promotion from an uncalibrated mass or a passing unit test.",
+  "resources": "No downloads, <=256MiBnewoutputs, one agent/one heavyjob, global5GiBdownloads/15GiBoutputs cumulative, no paidservice/push/upload/rollout.",
+  "deadline_utc": "2026-10-18T02:00:00Z"
+}
