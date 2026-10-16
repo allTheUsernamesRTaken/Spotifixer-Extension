@@ -1,0 +1,155 @@
+{
+  "created_utc": "2026-10-16T00:09:04.523193+00:00",
+  "mode": "causal PCM packet replay; preloaded graph/model; measured compute IPC gating and backlog",
+  "plan_commit": "d546da1",
+  "decision": "rejected for serving; all five fail frozen quality gate",
+  "reference_role": "evaluation only after all five prediction files completed and hashed",
+  "songs": [
+    {
+      "id": "jam01",
+      "metrics": {
+        "correct_line_coverage": 0.278540570251564,
+        "accuracy_when_predicting": 0.5451143044809297,
+        "unacquired_lines": 28,
+        "real_time_factor": 0.06344195188365465,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.003789599984884262,
+          "p95": 0.03451550001045689,
+          "max": 0.041516900004353374
+        }
+      },
+      "readiness_seconds": 2.798506400009501,
+      "max_pruned_mass": 2.63455923744e-13,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "3b6a26398a7df852d3b3d3c5ac84076f64c4107ae004b20841e7e2f758c4a3b3",
+        "launch.sh": "8055e75178ae95b46899f7e7257ea1b86c4f080d6237bad04b0c94e7caa964f2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "218ca89608a4a42d425cc4b72a95144041694a25f6dc6d791500dc0e5cfbe6c2",
+        "run.py": "1ac6877afdc5a7d517fb36318cd45cbef96b4c14ab4860ed02d91bf37d12d8fe",
+        "stream.cc": "ae8bd05e7f306da9d07a1a333000b0311081b922e1ebf525136900549badd4fa"
+      },
+      "prediction_sha256": "cbacee12647d65d974900f8510081ee656a1af3452a9a54086cc0077b6addbdf",
+      "evaluation_sha256": "a3bee12e0f5aae8b055584a77bd0a1bd482dac26a2232aeb1717e9999fe4b245"
+    },
+    {
+      "id": "jam02",
+      "metrics": {
+        "correct_line_coverage": 0.4335928423624865,
+        "accuracy_when_predicting": 0.58284630247129,
+        "unacquired_lines": 40,
+        "real_time_factor": 0.060517667522920586,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.003787099980399944,
+          "p95": 0.03316270001232624,
+          "max": 0.040887000010116026
+        }
+      },
+      "readiness_seconds": 0.8505526999942958,
+      "max_pruned_mass": 2.01227923213e-12,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "3b6a26398a7df852d3b3d3c5ac84076f64c4107ae004b20841e7e2f758c4a3b3",
+        "launch.sh": "8055e75178ae95b46899f7e7257ea1b86c4f080d6237bad04b0c94e7caa964f2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "218ca89608a4a42d425cc4b72a95144041694a25f6dc6d791500dc0e5cfbe6c2",
+        "run.py": "1ac6877afdc5a7d517fb36318cd45cbef96b4c14ab4860ed02d91bf37d12d8fe",
+        "stream.cc": "ae8bd05e7f306da9d07a1a333000b0311081b922e1ebf525136900549badd4fa"
+      },
+      "prediction_sha256": "6f56d7251a891d99fec8a1cf49a7a110463b9e63acefeccab2a6cf0500fc31ad",
+      "evaluation_sha256": "2ec1d4ac4e3ae92ef3723feea51c6a94c5a5730f60c4a1e8d14a2d070911abc3"
+    },
+    {
+      "id": "eval01",
+      "metrics": {
+        "correct_line_coverage": 0.5846826000934224,
+        "accuracy_when_predicting": 0.77489446190704,
+        "unacquired_lines": 9,
+        "real_time_factor": 0.05953043064077726,
+        "end_to_end_seconds": {
+          "count": 925,
+          "p50": 0.0037797999975737184,
+          "p95": 0.03443840000545606,
+          "max": 0.047494199985521846
+        }
+      },
+      "readiness_seconds": 0.9752190999861341,
+      "max_pruned_mass": 5.99520433298e-15,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "3b6a26398a7df852d3b3d3c5ac84076f64c4107ae004b20841e7e2f758c4a3b3",
+        "launch.sh": "8055e75178ae95b46899f7e7257ea1b86c4f080d6237bad04b0c94e7caa964f2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "218ca89608a4a42d425cc4b72a95144041694a25f6dc6d791500dc0e5cfbe6c2",
+        "run.py": "1ac6877afdc5a7d517fb36318cd45cbef96b4c14ab4860ed02d91bf37d12d8fe",
+        "stream.cc": "ae8bd05e7f306da9d07a1a333000b0311081b922e1ebf525136900549badd4fa"
+      },
+      "prediction_sha256": "d677a90c210b4bb69211ef391c4375661917eb5737cee84f71094703589460f8",
+      "evaluation_sha256": "01c468dac351b5c130999e3a976416d83a59d827a1f6e7213538b8a8bc6b8b3f"
+    },
+    {
+      "id": "eval05",
+      "metrics": {
+        "correct_line_coverage": 0.5664082740178318,
+        "accuracy_when_predicting": 0.6538392213651681,
+        "unacquired_lines": 56,
+        "real_time_factor": 0.05424730497756195,
+        "end_to_end_seconds": {
+          "count": 804,
+          "p50": 0.003612300002714619,
+          "p95": 0.03000459999020677,
+          "max": 0.038755900008254685
+        }
+      },
+      "readiness_seconds": 1.0183867000014288,
+      "max_pruned_mass": 0,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "3b6a26398a7df852d3b3d3c5ac84076f64c4107ae004b20841e7e2f758c4a3b3",
+        "launch.sh": "8055e75178ae95b46899f7e7257ea1b86c4f080d6237bad04b0c94e7caa964f2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "218ca89608a4a42d425cc4b72a95144041694a25f6dc6d791500dc0e5cfbe6c2",
+        "run.py": "1ac6877afdc5a7d517fb36318cd45cbef96b4c14ab4860ed02d91bf37d12d8fe",
+        "stream.cc": "ae8bd05e7f306da9d07a1a333000b0311081b922e1ebf525136900549badd4fa"
+      },
+      "prediction_sha256": "3459275ce09894d030e6798d9aa7d04b78b419d3f83cfd0ce8bb43d563aa6162",
+      "evaluation_sha256": "3dedfd6defaa31d4dc36abdce685db9f67d85a5d7134a33f3bfa51ac433615b4"
+    },
+    {
+      "id": "fresh08",
+      "metrics": {
+        "correct_line_coverage": 0.5785674600007311,
+        "accuracy_when_predicting": 0.7930017152751999,
+        "unacquired_lines": 13,
+        "real_time_factor": 0.05830265725121311,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.003647899990028236,
+          "p95": 0.033356699990690686,
+          "max": 0.04447599999548402
+        }
+      },
+      "readiness_seconds": 1.0068615999916801,
+      "max_pruned_mass": 4.66293670343e-15,
+      "source_sha256": {
+        "build.sh": "2a6b6dfbaf7ee87f5f96e5f60b6ce43b72ae0e2f9d595229b806206df8506753",
+        "compile_graph.sh": "a502cd5a4e2f4271386cb911e2fb5e580e829fea55f03f17c2dbcf9dbfbbcc75",
+        "forward.h": "3b6a26398a7df852d3b3d3c5ac84076f64c4107ae004b20841e7e2f758c4a3b3",
+        "launch.sh": "8055e75178ae95b46899f7e7257ea1b86c4f080d6237bad04b0c94e7caa964f2",
+        "lexicon.py": "5ebb2ea09405d626ee449eb26934e476f529641bf3b6afba5ba33ac969b3d354",
+        "recency.h": "218ca89608a4a42d425cc4b72a95144041694a25f6dc6d791500dc0e5cfbe6c2",
+        "run.py": "1ac6877afdc5a7d517fb36318cd45cbef96b4c14ab4860ed02d91bf37d12d8fe",
+        "stream.cc": "ae8bd05e7f306da9d07a1a333000b0311081b922e1ebf525136900549badd4fa"
+      },
+      "prediction_sha256": "71f50e6fdc8e153e09628ebbe46b217f2400ddd8df2fe76caeb896c2029b3dc1",
+      "evaluation_sha256": "b6debe37461b8dd051bee570c39e847436c65f075f7f57c16f7a196e697277d5"
+    }
+  ],
+  "limitations": "All songs inspected regression data. Line mass is conditional model evidence, not calibrated correctness. Local graph normalization changes priors; no claim that this is an unchanged model posterior."
+}

@@ -84,8 +84,17 @@ cache unchanged, recording refused, concurrent CPU job, CPU below counter
 resolution. v1.2.6 adds an explicit independent view alongside native lyrics and
 skips provider-timed songs. Package artifacts/spotifixer-1.2.6-20261015-235926.zip.
 Compact receipt docs/evidence/2026-10-15/standalone-and-v126.json.
-Next: owner reload for livev126 check; continue remaining causal research and
-failure-path usability checks within02UTC deadline. Broad Goal remains unfinished.
+Owner reloadedv126; live Edge cache-only replay again passed. Good Time has an
+enabled native Lyrics control: native60-line panel and explicit Spotifixer view
+coexist; closing/reopening Spotifixer preserves native panel. Recording stayedoff.
+Screenshot artifacts/spotify-v126-native-entry-20261016.png.
+Forward mass candidate frozen d546da1 passed independent brute-force path tests,
+but all5causal comparisons failed quality: coverage27.85/43.36/58.47/56.64/57.86%,
+precision54.51/58.28/77.49/65.38/79.30%. P95IPC+compute+gate30-35ms with no backlog;
+latency is not the limiting factor. All predictions frozen before refs; no fit.
+Rejected for serving; docs/evidence/2026-10-15/forward-v7.json. Sources retained.
+Next: investigate received-prefix retrospective alignment with explicit playback
+delay, and continue usability/recovery checks within02UTC. Broad Goal unfinished.
 
 - Implemented exact indexed NUS pronunciation lookup in local_sync/fst_index.py;
   one-time 134,547,312-state index took 8.65 s, 1,076,378,624 bytes. Model/source

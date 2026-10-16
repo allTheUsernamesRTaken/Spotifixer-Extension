@@ -35,7 +35,7 @@ def linux(path):
 def run(args):
     args.output.mkdir(parents=True,exist_ok=False)
     source=args.output/'source';source.mkdir()
-    for name in ['stream.cc','recency.h','run.py','launch.sh','compile_graph.sh','build.sh','lexicon.py']:
+    for name in ['stream.cc','recency.h','forward.h','run.py','launch.sh','compile_graph.sh','build.sh','lexicon.py']:
         shutil.copyfile(HERE/name,source/name)
     lines=[s.strip() for s in args.lyrics.read_text(encoding='utf-8-sig').splitlines() if s.strip()]
     dictionary={word:int(index) for word,index in (s.rsplit(None,1) for s in VOCABULARY.read_text().splitlines())}
@@ -56,6 +56,7 @@ def run(args):
           'duration_prior':{'consonant_seconds':args.consonant_max,'vowel_seconds':args.vowel_max},
           'score_memory_seconds':args.score_memory,'max_active':args.max_active,
           'commit_lag_words':args.commit_lag_words,'commit_stability_seconds':args.commit_stability,
+          'forward_mass':args.forward_mass,
           'source_sha256':{p.name:sha256(p) for p in source.iterdir()},'word_ids':word_ids,'words':words,
           'line_for_word':line_for_word}
     atomic_json(args.output/'run.json',meta)
@@ -81,7 +82,7 @@ def run(args):
         meta['graph_sha256']=sha256(args.output/'graph.ark')
     command=['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',
              str(min(1800,max(1,int(args.deadline-datetime.now(timezone.utc).timestamp())))),
-             'bash',linux(HERE/'launch.sh'),linux(ROOT),linux(args.output),str(args.frames),str(args.beam),str(args.endpoint_scores).lower(),args.binary,str(args.consonant_max),str(args.vowel_max),str(args.score_memory),str(args.max_active),str(args.commit_lag_words),str(args.commit_stability)]
+             'bash',linux(HERE/'launch.sh'),linux(ROOT),linux(args.output),str(args.frames),str(args.beam),str(args.endpoint_scores).lower(),args.binary,str(args.consonant_max),str(args.vowel_max),str(args.score_memory),str(args.max_active),str(args.commit_lag_words),str(args.commit_stability),str(args.forward_mass).lower()]
     with (args.output/'decoder.log').open('w') as log:
         tick=perf_counter()
         proc=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
@@ -109,6 +110,22 @@ def run(args):
                        'resample_seconds':resample_seconds}
                 # Keep measured IPC service as the scoring service, not internal compute alone.
                 event['decoder_seconds']=observed['service_seconds'];event['service_seconds']=service
+                if args.forward_mass:
+                    gate_tick=perf_counter()
+                    import math
+                    masses={}
+                    for count,cost in observed.get('endpoint_costs',[]):
+                        line=line_for_word[count-1] if count else None
+                        masses[line]=masses.get(line,0.)+math.exp(-cost)
+                    total_mass=sum(masses.values())
+                    best=max(masses,key=masses.get) if masses else None
+                    mass=masses.get(best,0.)/total_mass if total_mass else 0.
+                    event.update(line_index=best if mass>=.9 and observed['voice_mass']>=.5 else None,
+                                 best_line=best,line_mass=mass,reason='forward_mass' if mass>=.9 and observed['voice_mass']>=.5 else 'uncertain_forward_mass')
+                    gating=perf_counter()-gate_tick
+                    service+=gating;previous+=gating
+                    event.update(inference_seconds=service,service_seconds=service,
+                                 available_at=previous,tracking_seconds=gating)
                 append_event(args.output/'events.jsonl',event)
                 events+=1
                 if events%100==0:
@@ -149,10 +166,13 @@ if __name__=='__main__':
     p.add_argument('--commit-lag-words',type=int,default=0)
     p.add_argument('--commit-stability',type=float,default=1.5)
     p.add_argument('--endpoint-scores',action='store_true')
+    p.add_argument('--forward-mass',action='store_true')
     p.add_argument('--max-seconds',type=float)
     p.add_argument('--small-lexicon',action='store_true')
     p.add_argument('--reuse-graph',type=Path)
     p.add_argument('--lexicon-archive',type=Path,help='Exact original song pronunciations from the prepared archive')
     p.add_argument('--vowel-repeats',type=int,default=4)
     args=p.parse_args()
+    if args.forward_mass and (not args.endpoint_scores or args.score_memory or args.commit_lag_words):
+        p.error('Forward mass requires endpoint scores, no discount and no commitment')
     with process_lock(HERE.parent/'cached-alignment/results/legacy.lock'):run(args)
