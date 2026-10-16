@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~07:47UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~08:04UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -16,17 +16,18 @@ cached syncing works; reliable first-listen syncing is not established.
 - Choose/execute next experiments autonomously, including after negative results.
   Human timing references are **evaluation only**, never fitting/selection data.
   All20previously inspected English songs are development/regression data.
-- No continuation currently scheduled. Existing automation
-  `spotifixer-reset-checkpoint` is paused. Verify fresh displayed allowance/reset
-  before arranging any one same-chat continuation; don't reuse old reset times.
+- One same-chat local heartbeat `spotifixer-reset-checkpoint` ACTIVE, verified
+  scheduler next_run_at1792146960000 = **October16 06:36Toronto/10:36UTC**, after
+  fresh displayed allowance reset1792146865 (06:34:25Toronto). Same thread ID,
+  within deadline, last_run_atnull. Prompt pauses itself after one invocation;
+  no other writer/schedule or credits. Verification was read-only SQLite after
+  native automation_update; do not edit scheduler/Goal databases.
 
 ## Owned job now
 
-**exec86702 RUNNING**, one CPU shared-acoustic weak-validation replay, no helper:
-
-```powershell
-.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/replay_phone_duration.py --output experiments/online-nus/results/phone-duration-validation-v1 --deadline 1792288800
-```
+**No owned job running.** Teacher/training/validation/selected/HMM/oracle jobs
+all completed, no helper. Current action: inspect available English singing
+acoustic checkpoints/source before a bounded new local model trial.
 
 Teacher80038/trainer99342/cadence20971/control73143/dense69610 COMPLETE;
 all15predictions frozen together before refs. Both dense heads and matched
@@ -37,19 +38,35 @@ mean-posterior prior correction. Fit COMPLETE4.77s, train64only, no new NN weigh
 `2b9a452303a0fed8408e72bc631983263c64efd9382e9282a7f6ed36d0356ce9`.
 Independent exhaustive HMM path check error1.39e-16 and future-prefix test passed;
 actual received12s smoke1304 passed6candidates, no quality/reference scoring.
-Current replay compares linear/temporal x rawCTC/rawHMM/prior-correctedHMM on
-exact10heldout weak-validation artists, source frozen per attempt.
-After exec86702 completes, run `select_phone_duration.py` (default paths):
-verifies all60predictions first, scores MODEL-generated CTM intervals only,
-selects lowest equal-artist mean sung-line NLL with1e-12floor; no human fitting.
-Then `replay_phone_duration.py --selection experiments/online-nus/results/phone-duration-validation-v1/selection.json --output experiments/online-nus/results/phone-duration-causal-v1 --deadline 1792288800`.
-Freeze all5selected regression predictions before human reference scoring;
-write/use a dedicated evaluator for this output layout, same original quality gates.
-Record results and choose the next action; don't promote silver loss alone.
+Validation86702 COMPLETE: all60frozen before MODEL-CTM scoring; selected unchanged
+linear/rawCTC by NLL7.105 versus temporal/HMMprior8.272 and linear/HMMprior9.004.
+`results/phone-duration-validation-v1/selection.json` SHA
+`c8de2a3a57edc26d6835f6ca9111333b9a14f0292e32bf64554248b8fb7e7d91`.
+Selected replay42801 COMPLETE/all5frozen before human scores; exact line choices
+AND path masses reproduced every prior linear event. Still REJECTED overall.
+`evidence/2026-10-16/duration-selection-v1.json`, `phone-duration-v1.json`.
+Original HMM cadence control fdad386/exec64807 COMPLETE/all5frozen before refs:
+coverage53.75/71.88/88.87/76.44/73.25%, precision80.55/93.19/98.99/90.44/91.31%.
+Only fresh03 passes. P95actualservice17-18ms; acoustic readiness separately
+~.27s. `evidence/2026-10-16/original-forward-cadence-v1.json`; REJECTED overall.
+Oracle cb33b95/exec80240 COMPLETE: raw choices EXACT on all10heldout artists.
+MODEL-VAD oracle blank reduces silver coverage49.31->44.80%, nonsung47.12->16.04%;
+display gate coverage39.84%, nonsung6.09%. Offline/future teacher labels and
+reused clocks, **not first-listen/latency evidence**. `phone-vad-oracle-v1.json`.
+Decision: silence suppression alone does not fix drift; no new VAD training now.
+New-model research: HF `pymaster/SingAlign` has54.1MBEnglish head plus380MBHubert,
+CC-BY-NC-SA research weights, but linked GitHub source returned404 twice. Don't
+assume compatibility or execute unknown code. `Silasimo/SOFA-combined` English
+checkpoint has accessible upstream `qiuqiao/SOFA`; inspect/pin code/config,
+inventory/assets/license and streaming context before bounded local acquisition.
+No new weights downloaded yet. Use public primary sources and keep this moving
+through actual implementation/verification; no human refs for fitting.
 All commands use existing venvPython. No simultaneous model/helper job.
 
-Windows model lock `experiments/cached-alignment/results/legacy.lock`; inherited
-Linux lock `legacy-linux.lock` prevents overlapping orphan model children.
+Windows model lock `experiments/cached-alignment/results/legacy.lock`; native
+helper/new bottleneck launchers also inherit Linux `legacy-linux.lock`.
+The older original-HMM research launcher doesn't inherit it; check any live
+WSL process before restarting an interrupted run. All current jobs exited0.
 
 Python3.11 environment: `experiments/lyrics-alignment/.venv/Scripts/python.exe`.
 Its Windows launcher spawns base Python; inspect the actual serving PID when
@@ -173,8 +190,8 @@ Creation-time inventory found11,389,286,594bytes of current new project files
 current-files check, not a measurement of deleted temps/overwritten old files.
 `experiments/online-nus/results/resource-inventory-20261016.json`; latestC:free
 26,748,882,944bytes. Verify fresh allowance before any scheduling; lastcheck67%used,
-primary reset1792146865 (October16 06:34:25Toronto), no continuation scheduled.
-Latest81%used/49%weekly; refresh before scheduling. Replay provenance now reads
+primary reset1792146865 (October16 06:34:25Toronto); one verified continuation
+above. Latest89%used/50%weekly. Replay provenance now reads
 the actual training plan and includes the cadence amendment in24frame snapshots.
 `.gitattributes` now preserves Bash LF; Git CRLF previously broke WSL startup.
 

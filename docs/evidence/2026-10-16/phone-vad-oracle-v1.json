@@ -1,0 +1,438 @@
+{
+  "created_utc": "2026-10-16T08:01:16.948787+00:00",
+  "mode": "Offline MODEL-VAD oracle on10validation artists; unavailable at first listen",
+  "reference_role": "model-generated labels/CTM only; no human annotations or fitting",
+  "raw_control_parity": {
+    "mj1339386": {
+      "events": 1093,
+      "raw_line_mismatches": 0
+    },
+    "mj77931": {
+      "events": 1276,
+      "raw_line_mismatches": 0
+    },
+    "mj1281248": {
+      "events": 816,
+      "raw_line_mismatches": 0
+    },
+    "mj1031839": {
+      "events": 1126,
+      "raw_line_mismatches": 0
+    },
+    "mj382152": {
+      "events": 1177,
+      "raw_line_mismatches": 0
+    },
+    "mj1179374": {
+      "events": 1161,
+      "raw_line_mismatches": 0
+    },
+    "mj31431": {
+      "events": 827,
+      "raw_line_mismatches": 0
+    },
+    "mj1157596": {
+      "events": 794,
+      "raw_line_mismatches": 0
+    },
+    "mj398190": {
+      "events": 1016,
+      "raw_line_mismatches": 0
+    },
+    "mj287501": {
+      "events": 848,
+      "raw_line_mismatches": 0
+    }
+  },
+  "clock_limit": "Counterfactual prediction choices reuse baseline measured clocks; no new inference latency or deployment claim",
+  "summary": {
+    "raw": {
+      "silver_coverage": 0.49307740024013197,
+      "silver_precision": 0.6108707622632883,
+      "silver_nonsung_predictions": 0.4712343321057742,
+      "silver_missed_lines": 18.5
+    },
+    "oracle_blank": {
+      "silver_coverage": 0.44803482348982726,
+      "silver_precision": 0.6073783813382388,
+      "silver_nonsung_predictions": 0.16043827496251084,
+      "silver_missed_lines": 20.0
+    },
+    "oracle_display_gate": {
+      "silver_coverage": 0.39842375928294527,
+      "silver_precision": 0.631317920392655,
+      "silver_nonsung_predictions": 0.060893249463701137,
+      "silver_missed_lines": 22.7
+    }
+  },
+  "songs": [
+    {
+      "id": "mj1339386",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj1339386",
+      "run_sha256": "0ed255f252a4cfdf26bd40ebe5c41f646dd322e9aab35c965b8ba542b56df021",
+      "prediction_sha256": "c4e8a00ba44b97ff46e2af5997613206d4116aa56cac6bcfc35f85ea320f32bb",
+      "silver_coverage": 0.39074942740582663,
+      "silver_precision": 0.5678156222295595,
+      "silver_nonsung_predictions": 0.2923424350702539,
+      "silver_missed_lines": 23,
+      "model_intervals_sha256": "8112c1ea643572c5993c8eb27811fb5ed3137621daa0c477612c532da061d7f8"
+    },
+    {
+      "id": "mj1339386",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj1339386",
+      "run_sha256": "8b314de331bf0efb5ce94804130f5481dccaf071c3064351f87dee4f1b1fc958",
+      "prediction_sha256": "8be1f4833e97f7449bcbcc3569415ee156fbad42da3f89d37ef4688b97dc7668",
+      "silver_coverage": 0.38955949504110216,
+      "silver_precision": 0.5883011114303633,
+      "silver_nonsung_predictions": 0.2143685683022455,
+      "silver_missed_lines": 23,
+      "model_intervals_sha256": "8112c1ea643572c5993c8eb27811fb5ed3137621daa0c477612c532da061d7f8"
+    },
+    {
+      "id": "mj1339386",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj1339386",
+      "run_sha256": "2b1e2f7832dba11a90532ed738c24348f8bc24360f3f85a4632daae060ce6563",
+      "prediction_sha256": "1abdd8a40c6de7130e684465c4a38d5266b3015a0766c12beb365ed7262a3ab0",
+      "silver_coverage": 0.36363111367094575,
+      "silver_precision": 0.5833706458819,
+      "silver_nonsung_predictions": 0.07336619246021754,
+      "silver_missed_lines": 25,
+      "model_intervals_sha256": "8112c1ea643572c5993c8eb27811fb5ed3137621daa0c477612c532da061d7f8"
+    },
+    {
+      "id": "mj77931",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj77931",
+      "run_sha256": "7eb1e4cc7025ed300ac6150eabea8ddc10bc2c9dba666357bfed0c70dd8f3a7d",
+      "prediction_sha256": "a8e6f05e8a310263ed0f37a52b583c14f1e358ad76f9fc2264b77c1a2eaf47de",
+      "silver_coverage": 0.07085384430963328,
+      "silver_precision": 0.21467441856802322,
+      "silver_nonsung_predictions": 0.3336814354747429,
+      "silver_missed_lines": 13,
+      "model_intervals_sha256": "a5c21bcf66779f87a1b132ef16575453e70e143181e82467c9bd23bf01d0479c"
+    },
+    {
+      "id": "mj77931",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj77931",
+      "run_sha256": "73864a77bc17077fc81878bac84c86763152292e2166f3f17c24bd4e02a7f456",
+      "prediction_sha256": "67944ed84555e7c7a31c87b87e0cf1841bb3484d1cfedc64d47b53f16e9d8948",
+      "silver_coverage": 0.013610417545112623,
+      "silver_precision": 0.06651273087451536,
+      "silver_nonsung_predictions": 0.11470986152984115,
+      "silver_missed_lines": 14,
+      "model_intervals_sha256": "a5c21bcf66779f87a1b132ef16575453e70e143181e82467c9bd23bf01d0479c"
+    },
+    {
+      "id": "mj77931",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj77931",
+      "run_sha256": "b24dcdbb2d1f8d3a817808b9188ae3bed2fd9e01eb318ccb5419b87e7c2eda97",
+      "prediction_sha256": "c3059ad7a5fb7c10f833dfb8655fc849ae58a3cde26e28c24aed86f7ff8f8547",
+      "silver_coverage": 0.009750824341694999,
+      "silver_precision": 0.09572486764422376,
+      "silver_nonsung_predictions": 0.027493191081772353,
+      "silver_missed_lines": 15,
+      "model_intervals_sha256": "a5c21bcf66779f87a1b132ef16575453e70e143181e82467c9bd23bf01d0479c"
+    },
+    {
+      "id": "mj1281248",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj1281248",
+      "run_sha256": "e58cf647ae84249cba789273d1169b420c8442b8ddabe9e8f4bd31a037f9dbef",
+      "prediction_sha256": "8495f576e905c05226936eba9b9b307384255c9dfcec4db725353d7d1db27e10",
+      "silver_coverage": 0.6677261118420234,
+      "silver_precision": 0.8122929505764984,
+      "silver_nonsung_predictions": 0.6522745310233811,
+      "silver_missed_lines": 10,
+      "model_intervals_sha256": "35fa27412dd71c56fa0d5391f4e21c1dcd519bae1b0fe156eaaa10e6fc9b160c"
+    },
+    {
+      "id": "mj1281248",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj1281248",
+      "run_sha256": "bfbb3fac61917a30f2297bd42584dff4e09d754cf827624563f65125262ae613",
+      "prediction_sha256": "0a6c7d16c7a5538b73222b72f1a9fdf3cdfb6196545fc9759008e522022a2246",
+      "silver_coverage": 0.48400382031042744,
+      "silver_precision": 0.780654559756665,
+      "silver_nonsung_predictions": 0.22767906104890795,
+      "silver_missed_lines": 16,
+      "model_intervals_sha256": "35fa27412dd71c56fa0d5391f4e21c1dcd519bae1b0fe156eaaa10e6fc9b160c"
+    },
+    {
+      "id": "mj1281248",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj1281248",
+      "run_sha256": "d48a3d529a66c91f4b36550bca3a328f70b704a038c59bad7483921edb4d5bab",
+      "prediction_sha256": "f7b4a918d26d0f342a36c48d1b506d541d67f634e08cad16588724931a6f8485",
+      "silver_coverage": 0.43078680893026694,
+      "silver_precision": 0.7977525981156417,
+      "silver_nonsung_predictions": 0.09320964467525028,
+      "silver_missed_lines": 23,
+      "model_intervals_sha256": "35fa27412dd71c56fa0d5391f4e21c1dcd519bae1b0fe156eaaa10e6fc9b160c"
+    },
+    {
+      "id": "mj1031839",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj1031839",
+      "run_sha256": "e333905c690ba6b13289e6a81b0d56951c1cf973e3bd40446e2a37eea7cc9c69",
+      "prediction_sha256": "549f4aeb97be0b3fd69c9de0f8cb4eeece5a28a547f77baa456b252ee0830f88",
+      "silver_coverage": 0.26071066592532377,
+      "silver_precision": 0.4009655282447779,
+      "silver_nonsung_predictions": 0.5202444845522987,
+      "silver_missed_lines": 37,
+      "model_intervals_sha256": "7e1307301db7111b365ad954fd3e9f3ae45192014b56babafcc7c7fae4c2c2f5"
+    },
+    {
+      "id": "mj1031839",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj1031839",
+      "run_sha256": "71dd19024c314442fc3d065de71dff0e8053f34dc59211e3224406f82d2649ee",
+      "prediction_sha256": "52fc2daeeda65d581721f9602040c927250e187c586f1f10f266caa2ac2a337d",
+      "silver_coverage": 0.05650060985941635,
+      "silver_precision": 0.11000740173786615,
+      "silver_nonsung_predictions": 0.17295231747819223,
+      "silver_missed_lines": 51,
+      "model_intervals_sha256": "7e1307301db7111b365ad954fd3e9f3ae45192014b56babafcc7c7fae4c2c2f5"
+    },
+    {
+      "id": "mj1031839",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj1031839",
+      "run_sha256": "e7800d1cc492ff2c22e3ac21d42cf44f15ef43d9936f8856e4f34123cc34f4de",
+      "prediction_sha256": "74a855429ae2f8d672dc7234109f9950632aa57f641ea16721fef3ebb20f44c4",
+      "silver_coverage": 0.1388478070450331,
+      "silver_precision": 0.4971021237941537,
+      "silver_nonsung_predictions": 0.07388415119346073,
+      "silver_missed_lines": 49,
+      "model_intervals_sha256": "7e1307301db7111b365ad954fd3e9f3ae45192014b56babafcc7c7fae4c2c2f5"
+    },
+    {
+      "id": "mj382152",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj382152",
+      "run_sha256": "d5698f6222a159f3ec0c549be7534d3b910258be6f450c073400f1f61d1d24ac",
+      "prediction_sha256": "dfbc83145886ad1cc9a6d0c049e560623e8bb0def8e7d0cbbcff10f98f504eb4",
+      "silver_coverage": 0.004108223457788328,
+      "silver_precision": 0.01903036343685612,
+      "silver_nonsung_predictions": 0.21724332470011004,
+      "silver_missed_lines": 63,
+      "model_intervals_sha256": "3a9d1fbf03bf643aa486dc33e56d0b76a93a1c41aa893a2850eb3a8ed1dd338e"
+    },
+    {
+      "id": "mj382152",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj382152",
+      "run_sha256": "8f3ccce28520c714824661bbf094927b2705c524041e8b0d85e561e38ceb57ab",
+      "prediction_sha256": "5401f39ebc7c0faf63db6cef2e6c0dd76b48fc2b3b745eda0ce786bc2e0a9a3f",
+      "silver_coverage": 0.004108223457788328,
+      "silver_precision": 0.014197672579351115,
+      "silver_nonsung_predictions": 0.23034790258996565,
+      "silver_missed_lines": 63,
+      "model_intervals_sha256": "3a9d1fbf03bf643aa486dc33e56d0b76a93a1c41aa893a2850eb3a8ed1dd338e"
+    },
+    {
+      "id": "mj382152",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj382152",
+      "run_sha256": "508b133459a871aeccef8ffeef785f4a661867f2fa15ff22106ac414dfaf441b",
+      "prediction_sha256": "2062eec58c61d53707609cb59dc09801d5eda29d3146fa9cb17cc4b60d2680a9",
+      "silver_coverage": 0.0,
+      "silver_precision": 0.0,
+      "silver_nonsung_predictions": 0.028756170966855676,
+      "silver_missed_lines": 63,
+      "model_intervals_sha256": "3a9d1fbf03bf643aa486dc33e56d0b76a93a1c41aa893a2850eb3a8ed1dd338e"
+    },
+    {
+      "id": "mj1179374",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj1179374",
+      "run_sha256": "ba7cc748066b10777352f292066b68e14f32f589e0b771d63d7a0e8a35c0d99c",
+      "prediction_sha256": "fc844d9bf13586eca9a4777de1eeb5f39eafcf1caa16d2e6af38491011d43b8e",
+      "silver_coverage": 0.8394827531686044,
+      "silver_precision": 0.9716302603486946,
+      "silver_nonsung_predictions": 0.35784888659837283,
+      "silver_missed_lines": 0,
+      "model_intervals_sha256": "c400cff7d89ec5c20e5691afdcb769eb449e7fbc009885566328f22204175d46"
+    },
+    {
+      "id": "mj1179374",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj1179374",
+      "run_sha256": "f9c2438a4cd1b973d4032ac642ee793fcd71252b63ce4dc49b6923507734f492",
+      "prediction_sha256": "73a05cfbbfd44c1f29a13be2ce07f6d9df1b3992c60113e774d2a9611c9166ee",
+      "silver_coverage": 0.8073738264458958,
+      "silver_precision": 0.9740275124408763,
+      "silver_nonsung_predictions": 0.14894383711340728,
+      "silver_missed_lines": 0,
+      "model_intervals_sha256": "c400cff7d89ec5c20e5691afdcb769eb449e7fbc009885566328f22204175d46"
+    },
+    {
+      "id": "mj1179374",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj1179374",
+      "run_sha256": "195128e12d6f4602e714f5e6c85bc151804e6e1f0260ab818a46ddef496b5189",
+      "prediction_sha256": "62862fdcc9f7073c210bd7c8b9ffdaece093806853680828bcf628f2952e57d2",
+      "silver_coverage": 0.6735965035809268,
+      "silver_precision": 0.9754761678750977,
+      "silver_nonsung_predictions": 0.05445822474231082,
+      "silver_missed_lines": 0,
+      "model_intervals_sha256": "c400cff7d89ec5c20e5691afdcb769eb449e7fbc009885566328f22204175d46"
+    },
+    {
+      "id": "mj31431",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj31431",
+      "run_sha256": "dee66c1425aae004aa14d5699815fdd2b0f1d7a77498875335beff5ffe072727",
+      "prediction_sha256": "2f18897319a7d49a9619707e550501605a3d1466324f011d61b2c9764f0e2810",
+      "silver_coverage": 0.4073229028614892,
+      "silver_precision": 0.5766725739835523,
+      "silver_nonsung_predictions": 0.44754158620785917,
+      "silver_missed_lines": 7,
+      "model_intervals_sha256": "4fc8add334ddbba719c127fc1fc434ab141df0155812598bc969d9386c204e29"
+    },
+    {
+      "id": "mj31431",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj31431",
+      "run_sha256": "7e53d29ed9b2141b2d32dd8effecee2b5f65480f10b385802dc320afcd84af43",
+      "prediction_sha256": "fdc5a72f349f01185e4ed1c63e7d2f65b6e5cf9f273f29f8044d2d046d9ddc5e",
+      "silver_coverage": 0.4832624198015228,
+      "silver_precision": 0.9098741604355077,
+      "silver_nonsung_predictions": 0.13406297164725536,
+      "silver_missed_lines": 3,
+      "model_intervals_sha256": "4fc8add334ddbba719c127fc1fc434ab141df0155812598bc969d9386c204e29"
+    },
+    {
+      "id": "mj31431",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj31431",
+      "run_sha256": "40aee490e5558c3f64b3b13d6d4f093d1a7e4ddef2cd50966e896b591006e498",
+      "prediction_sha256": "3e0c06f960a5be0ffb5bcf3dec292aa9b1dedd607f663b08701bc400e53740eb",
+      "silver_coverage": 0.33701747501936347,
+      "silver_precision": 0.6869953161560154,
+      "silver_nonsung_predictions": 0.08094298237523365,
+      "silver_missed_lines": 8,
+      "model_intervals_sha256": "4fc8add334ddbba719c127fc1fc434ab141df0155812598bc969d9386c204e29"
+    },
+    {
+      "id": "mj1157596",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj1157596",
+      "run_sha256": "593c8ac5de91021c95ffc972ecc67caeaa7b6693cd4b0880aa1ed8aa535abddb",
+      "prediction_sha256": "9eafe2b7e6e129bad4d776968e6afc62d6083ca14e43b59bdc4918664e171719",
+      "silver_coverage": 0.7231661014126781,
+      "silver_precision": 0.7766538301334829,
+      "silver_nonsung_predictions": 0.8006354586880735,
+      "silver_missed_lines": 24,
+      "model_intervals_sha256": "c834ed3b25f8be027e42ccc2219182bb8769dfd432e490a84ed3150c847fea8d"
+    },
+    {
+      "id": "mj1157596",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj1157596",
+      "run_sha256": "88a8f5f9ccfa09de3f7be60843a88a389811c344fbd42100661184848a85a456",
+      "prediction_sha256": "2f30ac95aac86b61625b7183f56e6476e62dd0fd0a3e4e7e6ef00156a072dba9",
+      "silver_coverage": 0.7107439282744346,
+      "silver_precision": 0.7653420818429271,
+      "silver_nonsung_predictions": 0.06819802898700114,
+      "silver_missed_lines": 24,
+      "model_intervals_sha256": "c834ed3b25f8be027e42ccc2219182bb8769dfd432e490a84ed3150c847fea8d"
+    },
+    {
+      "id": "mj1157596",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj1157596",
+      "run_sha256": "fbb0cbe005ef2e8d5a15e529df72940455e075d1f4057c0d3aa05bd6838a04c9",
+      "prediction_sha256": "b9bfd27ff10e2eae83196780784637991c163017377fa52a5c3801fe63a93bba",
+      "silver_coverage": 0.6652843545898118,
+      "silver_precision": 0.8004412434208033,
+      "silver_nonsung_predictions": 0.041606817901085814,
+      "silver_missed_lines": 31,
+      "model_intervals_sha256": "c834ed3b25f8be027e42ccc2219182bb8769dfd432e490a84ed3150c847fea8d"
+    },
+    {
+      "id": "mj398190",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj398190",
+      "run_sha256": "c643c299e5312c7f5768bd1d3c2a89e8bfa7cf203ee36e3afbcd743385931cee",
+      "prediction_sha256": "13f8168792aeda470a32174f60b65e9188e6e6cb4314e4555ca2c0c7d2a8f89a",
+      "silver_coverage": 0.8590271790944005,
+      "silver_precision": 0.9176852772462756,
+      "silver_nonsung_predictions": 0.525029471460761,
+      "silver_missed_lines": 0,
+      "model_intervals_sha256": "5d62e4cd145dc12cdb38d1603a8d7395b1b40146ba997eea69ba5f4f54743fce"
+    },
+    {
+      "id": "mj398190",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj398190",
+      "run_sha256": "0077eb0e892617337ba082e419e276a0a621605591145afb131c437df2c71bf2",
+      "prediction_sha256": "0e553f9c39dc8632ca375de87f07976ab3ab252091a96c61f69533007a89437d",
+      "silver_coverage": 0.8335452431163947,
+      "silver_precision": 0.9836502194700608,
+      "silver_nonsung_predictions": 0.09748508403299373,
+      "silver_missed_lines": 0,
+      "model_intervals_sha256": "5d62e4cd145dc12cdb38d1603a8d7395b1b40146ba997eea69ba5f4f54743fce"
+    },
+    {
+      "id": "mj398190",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj398190",
+      "run_sha256": "53994594808196f5e22719d9bf10213eab37c3c1d304d8a6c4c65a91b9aac6f2",
+      "prediction_sha256": "c9f98e5b587fb4e8c8765d942805e3e15a7893ddb0baac6a562ec3795316d10c",
+      "silver_coverage": 0.7737786690955454,
+      "silver_precision": 0.9820229288867401,
+      "silver_nonsung_predictions": 0.04731443839804209,
+      "silver_missed_lines": 0,
+      "model_intervals_sha256": "5d62e4cd145dc12cdb38d1603a8d7395b1b40146ba997eea69ba5f4f54743fce"
+    },
+    {
+      "id": "mj287501",
+      "variant": "raw",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\raw\\mj287501",
+      "run_sha256": "48f1b95b03a34676941779ed593fa4c6dc697f2006445bc7d00d5b9e44481d3a",
+      "prediction_sha256": "304edbe0df9dd36c2be633b664d9f9db65ffe258697b4668a2fba3794f7efbc6",
+      "silver_coverage": 0.7076267929235522,
+      "silver_precision": 0.8512867978651619,
+      "silver_nonsung_predictions": 0.5655017072818896,
+      "silver_missed_lines": 8,
+      "model_intervals_sha256": "c7c931ce34615a5879cff6c7e60ab7141845e5f56d2a3117f97f4ab79117e41b"
+    },
+    {
+      "id": "mj287501",
+      "variant": "oracle_blank",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_blank\\mj287501",
+      "run_sha256": "9946fff03a0dd4202463409f4b3198ba2d8e1e1fad164431076581289cc70f95",
+      "prediction_sha256": "12df51a64c34455170d8238f339770c034e3da5500ec41c1e7e244be77abd597",
+      "silver_coverage": 0.6976402510461785,
+      "silver_precision": 0.8812163628142565,
+      "silver_nonsung_predictions": 0.19563511689529836,
+      "silver_missed_lines": 6,
+      "model_intervals_sha256": "c7c931ce34615a5879cff6c7e60ab7141845e5f56d2a3117f97f4ab79117e41b"
+    },
+    {
+      "id": "mj287501",
+      "variant": "oracle_display_gate",
+      "output": "experiments\\online-nus\\results\\phone-vad-oracle-v1\\oracle_display_gate\\mj287501",
+      "run_sha256": "05cc663ca4304e02f55e64f04266a9bff34e0825b2c9ba6d7d1eff1a2086f7df",
+      "prediction_sha256": "239097eba70364a26c472d778c0a0e23768db61384eac867b7b4b50a72f65008",
+      "silver_coverage": 0.5915440365558648,
+      "silver_precision": 0.8942933121519744,
+      "silver_nonsung_predictions": 0.08790068084278242,
+      "silver_missed_lines": 13,
+      "model_intervals_sha256": "c7c931ce34615a5879cff6c7e60ab7141845e5f56d2a3117f97f4ab79117e41b"
+    }
+  ],
+  "frozen_sha256": "86d9c6762010368e1b097379e5f18ecd4cd0fc926fe81f8919be6ac6f852797b",
+  "source_sha256": {
+    "diagnose_phone_vad.py": "1fdaf2925d174428a9fd614236fa7a84425a43e5daa735148c160a41ace7275f",
+    "muljam_head.py": "0e39739cf0e177173b9715dcf6b735643eba7d1721deeed2afffe50b5092831d",
+    "phone-vad-oracle-plan-v1.json": "ce59cd89f1bd72934fbfe879fbb39ab95ef28c0ed0e5f605aedc90f7545cee2d",
+    "phone_tracker.py": "00a863df08d066d3ea004098e464a769b45347478e47c7c078919be02f13dd65",
+    "train_dense_phone.py": "68ca6d32b33832a0ab315749a0f1718a47d91e80cd7198c81e54e6c824d8b127"
+  }
+}

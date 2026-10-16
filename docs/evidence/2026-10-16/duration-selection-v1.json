@@ -1,0 +1,240 @@
+{
+  "created_utc": "2026-10-16T08:00:41.209072+00:00",
+  "plan_commit": "1cb31ef",
+  "parameters_path": "experiments\\online-nus\\results\\phone-duration-v1\\parameters.json",
+  "parameters_sha256": "2b9a452303a0fed8408e72bc631983263c64efd9382e9282a7f6ed36d0356ce9",
+  "fit_seconds": 4.765197000000626,
+  "fit_role": "64training artists only; model-generated frames, never human annotations",
+  "parameters": {
+    "phone_stay": [
+      0.9870055103215725,
+      0.8559544658493871,
+      0.8319295558958653,
+      0.8000724900326205,
+      0.8921550271484741,
+      0.9032761310452418,
+      0.8947331754214853,
+      0.5983981693363845,
+      0.792341678939617,
+      0.5101277656590838,
+      0.44044160371876817,
+      0.8484612993472179,
+      0.8553840140707446,
+      0.9010629599345871,
+      0.712,
+      0.6638537271448663,
+      0.5020781379883624,
+      0.8243081653570209,
+      0.8703613676875709,
+      0.7107623318385651,
+      0.6765391014975042,
+      0.6542705353494075,
+      0.6528945472015374,
+      0.6446805753531165,
+      0.6973440395305744,
+      0.8949454905847374,
+      0.8910505836575876,
+      0.6705269253039954,
+      0.5679978413383702,
+      0.8090225563909774,
+      0.8139810426540285,
+      0.6107410491257286,
+      0.6846275752773375,
+      0.7555147058823529,
+      0.8562463514302393,
+      0.5880483153210426,
+      0.6784841075794621,
+      0.6982203710715638,
+      0.7550123592419665,
+      0.7272727272727273
+    ],
+    "leading_background_stay": 0.9979628955983995,
+    "initial_background_probability": 0.8484848484848485,
+    "gap_probability": 0.08711405166981727
+  },
+  "posterior_priors": {
+    "linear": [
+      0.5086847044486519,
+      0.012972215130208922,
+      0.013219355908155143,
+      0.03246481302071079,
+      0.01323191178197763,
+      0.012105435040199083,
+      0.0346372568249809,
+      0.006675021126099885,
+      0.004541207814912159,
+      0.008922865691175931,
+      0.00663454873319754,
+      0.016779794999174303,
+      0.014738688165943134,
+      0.022751787103925045,
+      0.008150829202122529,
+      0.0064232304838220435,
+      0.005497546600175718,
+      0.02921457172032412,
+      0.0291908836404731,
+      0.004089278824765955,
+      0.009025081415156682,
+      0.012183230669876397,
+      0.011075190079165792,
+      0.01846099262483187,
+      0.005781256603866126,
+      0.023553738026471458,
+      0.0035023677440632578,
+      0.00643025828973844,
+      0.010153052662532412,
+      0.02089656886168029,
+      0.004794636122853883,
+      0.018569579049955435,
+      0.004110879244074753,
+      0.005837968341055848,
+      0.016244333352365675,
+      0.005752260760751755,
+      0.010193957144888261,
+      0.00802779476620481,
+      0.011395506286166113,
+      0.0030854016933049544
+    ],
+    "temporal": [
+      0.6160316094207182,
+      0.006565599180634351,
+      0.01216796316772914,
+      0.030334414428947472,
+      0.013098452893788392,
+      0.009169058916013483,
+      0.028967010646770527,
+      0.004609555026800856,
+      0.0016020522279197645,
+      0.006969633645991539,
+      0.003998895582549462,
+      0.014349994136963092,
+      0.007055193291223495,
+      0.020366067281869644,
+      0.006532187751787215,
+      0.0035650257455712687,
+      0.00267920680503319,
+      0.02988498151400455,
+      0.025397789896381463,
+      0.000918762026386192,
+      0.0073551610768746835,
+      0.01004079932395755,
+      0.009164273640050485,
+      0.014428523280046748,
+      0.0029913252765014294,
+      0.016220401945085824,
+      0.0006525611363461932,
+      0.0029622146363015357,
+      0.010930764987899251,
+      0.017563482241215286,
+      0.0021361914785324168,
+      0.01721560051533916,
+      0.0013669318133515795,
+      0.0019015217505495773,
+      0.016040341020506527,
+      0.002485024669178532,
+      0.007427822089697792,
+      0.005100152584287359,
+      0.00974113666077836,
+      1.2316286416531312e-05
+    ]
+  },
+  "contract": {
+    "passed": true,
+    "maximum_state_mass_error": 1.3877787807814457e-16,
+    "variants": [
+      {
+        "prior_corrected": false,
+        "paths_enumerated": 33
+      },
+      {
+        "prior_corrected": true,
+        "paths_enumerated": 33
+      }
+    ],
+    "checks": [
+      "normalized rows",
+      "repeated phone direct advance",
+      "optional background",
+      "absorbing terminal",
+      "nonuniform priors",
+      "future-prefix invariance and later sensitivity"
+    ]
+  },
+  "selection_path": "experiments\\online-nus\\results\\phone-duration-validation-v1\\selection.json",
+  "selection_sha256": "c8de2a3a57edc26d6835f6ca9111333b9a14f0292e32bf64554248b8fb7e7d91",
+  "selection_rule": "Minimum equal-artist mean sung-line NLL on all10MODEL-generated validation CTMs, probability floor1e-12; lexical tie break",
+  "selected": {
+    "kind": "linear",
+    "variant": "ctc_raw"
+  },
+  "ranking": [
+    {
+      "kind": "linear",
+      "variant": "ctc_raw",
+      "mean_per_song_sung_line_nll": 7.10534442409778,
+      "mean_silver_coverage": 0.49307740024013197
+    },
+    {
+      "kind": "temporal",
+      "variant": "hmm_prior",
+      "mean_per_song_sung_line_nll": 8.27209418450699,
+      "mean_silver_coverage": 0.49122418286084385
+    },
+    {
+      "kind": "linear",
+      "variant": "hmm_prior",
+      "mean_per_song_sung_line_nll": 9.004238095274726,
+      "mean_silver_coverage": 0.5215687919368897
+    },
+    {
+      "kind": "temporal",
+      "variant": "ctc_raw",
+      "mean_per_song_sung_line_nll": 11.362007399837598,
+      "mean_silver_coverage": 0.4070581251303418
+    },
+    {
+      "kind": "linear",
+      "variant": "hmm_raw",
+      "mean_per_song_sung_line_nll": 11.99492134973026,
+      "mean_silver_coverage": 0.4418439650462231
+    },
+    {
+      "kind": "temporal",
+      "variant": "hmm_raw",
+      "mean_per_song_sung_line_nll": 16.02345980841301,
+      "mean_silver_coverage": 0.2934816302831502
+    }
+  ],
+  "quality_limit": "Silver validation only, not true lyric accuracy; no human text/times/annotations read or used",
+  "validation_predictions_frozen_sha256": "39c006b09851b43b1db76a61fd3c4c5c807204f83bebacd7096f7ebf9540d97c",
+  "smoke_frozen_sha256": "97178470c79e5d3de83327da7937e93cbd0123e28a0e4be7133a88c84dd55529",
+  "selected_reproduction": {
+    "jam01": {
+      "events": 1011,
+      "line_choices_identical": true,
+      "maximum_path_mass_error": 0.0
+    },
+    "jam02": {
+      "events": 903,
+      "line_choices_identical": true,
+      "maximum_path_mass_error": 0.0
+    },
+    "fresh03": {
+      "events": 791,
+      "line_choices_identical": true,
+      "maximum_path_mass_error": 0.0
+    },
+    "fresh08": {
+      "events": 964,
+      "line_choices_identical": true,
+      "maximum_path_mass_error": 0.0
+    },
+    "new01": {
+      "events": 1001,
+      "line_choices_identical": true,
+      "maximum_path_mass_error": 0.0
+    }
+  },
+  "reproduction_sha256": "5e699cb13677d290b166e4cfd1dbe57e9608e40a2a090a0fd34089e0e8ad814e",
+  "decision": "Neither new duration decoder won predeclared independent silver selection; retain original linear rawCTC. Selected control reproduces exact line choices/path masses but still fails human regression overall. No serving promotion."
+}
