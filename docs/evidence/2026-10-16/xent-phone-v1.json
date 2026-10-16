@@ -1,0 +1,122 @@
+{
+  "plan_commit": "edc23a6",
+  "mode": "actual received-PCM pretrained xent->basephone aggregation; direct fixed prefix filter",
+  "reference_role": "evaluation only after all five predictions frozen/hashed; no fitting or gate changes",
+  "verification_path": "experiments\\online-nus\\results\\xent-phone-v1\\receipt.json",
+  "verification_sha256": "7fbb3e890c10308954a9eabd8a340641c6e3470a9f91741b512ea4fe0ad4796e",
+  "frozen_sha256": "7a53db9ad6ccc819bad11bab86d155c989ab4c12c75878a0ac434602a9ee00d6",
+  "songs": [
+    {
+      "id": "jam01",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v1\\jam01",
+      "run_sha256": "11315d06ec47d2e2ae7705a357d1a20dd6f5a6c16aa7fabdf3130ecfcd401fe8",
+      "prediction_sha256": "b5b9cf89c2ff207f870c5b43865f120a2221f94f43215a55a98d60ccb320c00f",
+      "metrics": {
+        "correct_line_coverage": 0.4531274111614585,
+        "accuracy_when_predicting": 0.611168500978039,
+        "unacquired_lines": 19,
+        "real_time_factor": 0.05681488667156488,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.003465000001597218,
+          "p95": 0.03109059999405872,
+          "max": 0.050815999988117255
+        },
+        "sung_abstention_rate": 0.2585884082109449,
+        "nonsung_prediction_rate": 0.1492384813374401
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "e04645970fd4415af3d00d2b64bf861efb64be03885ead4a6eaf9139bc62cba1"
+    },
+    {
+      "id": "jam02",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v1\\jam02",
+      "run_sha256": "faa9edcfd42334cde75ad9111b361e1366094e752099a5b80a4d8b01e3d97bfd",
+      "prediction_sha256": "2175e64676dd6d1a6087a2ba2ca5bf6d68c8e26e5ac1583d52db514e7c41fb7e",
+      "metrics": {
+        "correct_line_coverage": 0.4587206231481549,
+        "accuracy_when_predicting": 0.6253825946836248,
+        "unacquired_lines": 37,
+        "real_time_factor": 0.06249296400754214,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.003635699991718866,
+          "p95": 0.0345171999942977,
+          "max": 0.05497250000189524
+        },
+        "sung_abstention_rate": 0.2664960185209226,
+        "nonsung_prediction_rate": 0.27423181299823823
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "38586fc88ecbea937391a539630c355ff070db06a08b19b2f2bd09dbd104935f"
+    },
+    {
+      "id": "fresh03",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v1\\fresh03",
+      "run_sha256": "9637b3dcdf9c68c0a67d96d1b3d6c4d1755c82389df9a76ac31305d168e15a48",
+      "prediction_sha256": "7fc743c06c05ebe592e67be2406c880ce87d2c17ac36426e799463e8feda6c7d",
+      "metrics": {
+        "correct_line_coverage": 0.7178924322317398,
+        "accuracy_when_predicting": 0.8895991535841878,
+        "unacquired_lines": 7,
+        "real_time_factor": 0.05978702170285119,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.003559999997378327,
+          "p95": 0.033125600006314926,
+          "max": 0.04815610000514425
+        },
+        "sung_abstention_rate": 0.1930158326484946,
+        "nonsung_prediction_rate": 0.18777526370989503
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "b9a6daa457ed4020978cdf6226e31aa1ef244792d18130e67c2d8da6037ed636"
+    },
+    {
+      "id": "fresh08",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v1\\fresh08",
+      "run_sha256": "2a807832196b51e2a8c3fd5f3c015fea037f2b5866b3d693456e14b053ca0fca",
+      "prediction_sha256": "d8c422986bc181c8bba1b92c7bb84621918de4a9ccf2a2acb6431714dcc98d21",
+      "metrics": {
+        "correct_line_coverage": 0.6499532383640723,
+        "accuracy_when_predicting": 0.7217948799480219,
+        "unacquired_lines": 10,
+        "real_time_factor": 0.07054226916455719,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.005040949989052024,
+          "p95": 0.04917149999528192,
+          "max": 0.06656559999100864
+        },
+        "sung_abstention_rate": 0.0995319357060597,
+        "nonsung_prediction_rate": 0.15407433798606948
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "08b56c0291e9bfef369062f30f896cea19763845866f610c6f0ad486ad648825"
+    },
+    {
+      "id": "new01",
+      "output": "experiments\\online-nus\\results\\xent-phone-causal-v1\\new01",
+      "run_sha256": "acaa9da8ffddbc9c2da509060b9c7b118ce53be8ccf24213f3a85f70f89a80f9",
+      "prediction_sha256": "6d0994247efda2b4b727b800371a51460c2548e43cfbd625f3130d258a2afc5e",
+      "metrics": {
+        "correct_line_coverage": 0.5611884440785863,
+        "accuracy_when_predicting": 0.6454114213377955,
+        "unacquired_lines": 38,
+        "real_time_factor": 0.0708339292851964,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.004334000012022443,
+          "p95": 0.042074499986483715,
+          "max": 0.059603500019875355
+        },
+        "sung_abstention_rate": 0.13049502143087846,
+        "nonsung_prediction_rate": 0.408685960742954
+      },
+      "passes_gate": false,
+      "evaluation_sha256": "0c98d138f4630414a9ae13374dc5f3bfde5c45c3e27a4dffaaf589880670c10c"
+    }
+  ],
+  "pretraining_overlap": "unknown",
+  "decision": "rejected for serving; fixed causal quality gate failed"
+}

@@ -4,6 +4,7 @@
 #include <chrono>
 #include <iomanip>
 #include <iostream>
+#include <fstream>
 #include "online2/online-nnet2-feature-pipeline.h"
 #include "nnet3/decodable-online-looped.h"
 #include "nnet3/nnet-utils.h"
@@ -17,13 +18,31 @@ int main(int argc,char **argv) {
     ParseOptions options("Received-only original NUS bottleneck. Usage: stream-bottleneck [options] features.raw\n");
     OnlineNnet2FeaturePipelineConfig feature_options;
     NnetSimpleLoopedComputationOptions compute_options;
+    std::string map_path,probe_path;
+    options.Register("pdf-class-map",&map_path,"Optional exact5448PDF->40phone map");
+    options.Register("pdf-probe",&probe_path,"Optional first100raw/aggregatedframe probe output");
     feature_options.Register(&options);
     compute_options.Register(&options);
     options.Read(argc,argv);
     if(options.NumArgs()!=1) { options.PrintUsage(); return 1; }
     Nnet model;
     ReadKaldiObject(options.GetArg(1),&model);
-    if(model.OutputDim("output")!=256) KALDI_ERR << "Unexpected frozen feature dimension";
+    const int32 raw_dimensions=model.OutputDim("output"),dimensions=map_path.empty() ? 256 : 40;
+    if(raw_dimensions!=(map_path.empty() ? 256 : 5448)) KALDI_ERR << "Unexpected frozen output dimension";
+    std::vector<int32> mapping;
+    if(!map_path.empty()) {
+      std::ifstream input(map_path); int32 value;
+      while(input >> value) { if(value<0 || value>=40) KALDI_ERR << "InvalidPDFmap"; mapping.push_back(value); }
+      if(mapping.size()!=raw_dimensions) KALDI_ERR << "TruncatedPDFmap";
+    }
+    std::ofstream probe;
+    if(!probe_path.empty()) {
+      if(map_path.empty()) KALDI_ERR << "Probe requires phone aggregation";
+      probe.open(probe_path,std::ios::binary);
+      if(!probe.good()) KALDI_ERR << "Unable to open probe";
+      probe.write(reinterpret_cast<const char*>(&raw_dimensions),sizeof(raw_dimensions));
+      probe.write(reinterpret_cast<const char*>(&dimensions),sizeof(dimensions));
+    }
     SetBatchnormTestMode(true,&model);
     SetDropoutTestMode(true,&model);
     CollapseModel(CollapseModelConfig(),&model);
@@ -31,7 +50,7 @@ int main(int argc,char **argv) {
     OnlineNnet2FeaturePipelineInfo feature_info(feature_options);
     OnlineNnet2FeaturePipeline features(feature_info);
     DecodableNnetLoopedOnline decodable(computation,features.InputFeature(),features.IvectorFeature());
-    std::cout << std::setprecision(12) << "{\"ready\":true,\"dimensions\":256,\"load_seconds\":"
+    std::cout << std::setprecision(12) << "{\"ready\":true,\"dimensions\":" << dimensions << ",\"load_seconds\":"
               << std::chrono::duration<double>(Clock::now()-started).count() << "}" << std::endl;
     int64 samples=0;
     int32 delivered=0;
@@ -50,15 +69,33 @@ int main(int argc,char **argv) {
       if(ready<delivered || ready-delivered>100) KALDI_ERR << "Invalid feature readiness";
       // Kaldi requires an empty matrix to have both dimensions zero. The first
       // received packets legitimately have no ready acoustic frames yet.
-      Matrix<BaseFloat> values(ready-delivered,ready>delivered ? 256 : 0);
-      for(int32 frame=delivered;frame<ready;++frame)
-        for(int32 dimension=0;dimension<256;++dimension)
-          values(frame-delivered,dimension)=decodable.LogLikelihood(frame,dimension+1);
+      Matrix<BaseFloat> values(ready-delivered,ready>delivered ? dimensions : 0);
+      for(int32 frame=delivered;frame<ready;++frame) {
+        std::vector<BaseFloat> raw(raw_dimensions);
+        for(int32 dimension=0;dimension<raw_dimensions;++dimension) raw[dimension]=decodable.LogLikelihood(frame,dimension+1);
+        if(mapping.empty()) {
+          for(int32 dimension=0;dimension<dimensions;++dimension) values(frame-delivered,dimension)=raw[dimension];
+        } else {
+          std::vector<double> sum(40,0.);
+          for(int32 dimension=0;dimension<raw_dimensions;++dimension) sum[mapping[dimension]]+=std::exp(static_cast<double>(raw[dimension]));
+          double total=0.; for(double value:sum) total+=value;
+          if(std::abs(total-1.)>1e-3) KALDI_ERR << "Xent outputs are not normalized";
+          for(int32 dimension=0;dimension<dimensions;++dimension) {
+            if(!(sum[dimension]>0)) KALDI_ERR << "Zero phone probability";
+            values(frame-delivered,dimension)=std::log(sum[dimension]);
+          }
+          if(probe.is_open() && frame<100) {
+            probe.write(reinterpret_cast<const char*>(&frame),sizeof(frame));
+            probe.write(reinterpret_cast<const char*>(raw.data()),raw.size()*sizeof(BaseFloat));
+            probe.write(reinterpret_cast<const char*>(values.RowData(frame-delivered)),dimensions*sizeof(BaseFloat));
+          }
+        }
+      }
       auto seconds=std::chrono::duration<double>(Clock::now()-tick).count();
       std::cout << "{\"first_frame\":" << delivered << ",\"frames\":" << values.NumRows()
                 << ",\"prefix_end\":" << samples/16000. << ",\"service_seconds\":" << seconds << "}" << std::endl;
       for(int32 row=0;row<values.NumRows();++row)
-        std::cout.write(reinterpret_cast<const char*>(values.RowData(row)),256*sizeof(BaseFloat));
+        std::cout.write(reinterpret_cast<const char*>(values.RowData(row)),dimensions*sizeof(BaseFloat));
       std::cout.flush();
       delivered=ready;
       if(!count) break;

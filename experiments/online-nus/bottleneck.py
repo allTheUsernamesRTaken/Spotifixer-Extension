@@ -17,16 +17,18 @@ def exact(handle,size):
 
 
 class Bottleneck:
-    def __init__(self,raw,log,deadline):
+    def __init__(self,raw,log,deadline,pdf_map=None,probe=None):
         if deadline-time()<5: raise TimeoutError('Insufficient time for feature worker')
         self.command = ['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',str(min(1800,int(deadline-time()))),
-                        'bash',linux(HERE/'launch_bottleneck.sh'),linux(ROOT),linux(raw)]
+                        'bash',linux(HERE/('launch_xent_phone.sh' if pdf_map else 'launch_bottleneck.sh')),linux(ROOT),linux(raw)]
+        self.dimensions=40 if pdf_map else 256
+        if pdf_map: self.command.extend([linux(pdf_map),linux(probe) if probe else ''])
         self.log = log.open('w',encoding='utf-8')
         started = perf_counter()
         self.proc = subprocess.Popen(self.command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.log)
         try:
             self.ready = json.loads(self.proc.stdout.readline())
-            if self.ready.get('dimensions')!=256 or not self.ready.get('ready'): raise ValueError('Unexpected feature worker')
+            if self.ready.get('dimensions')!=self.dimensions or not self.ready.get('ready'): raise ValueError('Unexpected feature worker')
         except Exception:
             self.close(); raise
         self.load_seconds = perf_counter()-started
@@ -44,7 +46,7 @@ class Bottleneck:
         frames = header['frames']
         if header['first_frame']!=self.frames or type(frames)!=int or not 0<=frames<=100 or abs(header['prefix_end']-self.samples/16000)>1e-9:
             raise ValueError('Invalid received feature clock/payload bounds')
-        values = np.frombuffer(exact(self.proc.stdout,frames*256*4),dtype='<f4').copy().reshape(frames,256)
+        values = np.frombuffer(exact(self.proc.stdout,frames*self.dimensions*4),dtype='<f4').copy().reshape(frames,self.dimensions)
         if not np.isfinite(values).all(): raise ValueError('Nonfinite model features')
         self.frames += frames
         self.finished = finish

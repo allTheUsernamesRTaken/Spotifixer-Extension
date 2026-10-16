@@ -30,6 +30,14 @@ Receipt`evidence/2026-10-16/muljam-ctc-v1.json`; trained weights retained.
 Next frozen plan`experiments/online-nus/xent-phone-plan-v1.json`: existing pretrained
 xent state posteriors collapsed exactly to40basephones, direct frozen phone
 filter instead of the previously failed HMMgraph. No fit/download/gatechange.
+That direct xent-phone ablation also COMPLETED (exec71027terminal0), all5frozen
+before refs:coverage45.31/45.87/71.79/65.00/56.12%, precision61.12/62.54/88.96/
+72.18/64.54%. REJECTED. Exact pretrained21,239,240parameters preserved, all5448PDFs
+unambiguously mapped;100actualframe NumPyaggregation error4.76e-7, prefix220frames
+exactfutureinvariance. Receipt`evidence/2026-10-16/xent-phone-v1.json`.
+Next frozen plan`muljam-dense-phone-plan-v1.json`: same64/10artistcohort, existing
+fullsongNUS teacher generates dense phone labels (SPNignored); matched frameCE
+heads, same frozen causal decoder/gates. No new data or human-reference fitting.
 
 Last completed replay command (do not repeat completed runs):
 
