@@ -172,6 +172,14 @@ need a restart if metadata/lyrics arrive after the start of the track.
 
 ## Evidence and checks
 
+- `npx playwright test tests/extension-lifecycle.spec.js` automatically loads the
+  real unpacked extension in an isolated Chromium profile, reloads the extension,
+  closes/restarts Chromium with that profile, and verifies saved highlighting
+  without helper/key/capture. Provider and helper inputs are synthetic fixtures;
+  this complements the separately enabled actual-model capture roundtrip. The
+  test uses Chromium's explicit extension-debugging interface only for its owned
+  browser. It does not attach debugging to your normal Edge profile or automate
+  a manual Edge installation reload. Real Spotify verification remains separate.
 - v1.2.7: 77 browser checks pass, two opt-ins excluded. A separately enabled fresh
   model roundtrip passed47.1s, including closing/reopening lyrics during capture,
   then stopping the helper, removing its key from the isolated test profile and

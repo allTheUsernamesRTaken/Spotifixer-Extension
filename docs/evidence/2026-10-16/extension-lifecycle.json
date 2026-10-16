@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "version": "1.2.7",
+  "mode": "isolated Chromium with actual unpacked extension and persistent profile; synthetic provider/helper fixtures",
+  "actualExtensionReload": true,
+  "actualBrowserRestart": true,
+  "noHelperRequestsAfterReload": true,
+  "noKeyAfterReload": true,
+  "noCaptureOrOffscreen": true,
+  "elapsedSeconds": 4.666,
+  "at": "2026-10-16T04:15:02.928Z",
+  "source_receipt_sha256": "e63e9495de9231aa5f105708705d3d54c219e7a3ebb5e262ede751ad012bda19",
+  "work_deadline_utc": "2026-10-18T02:00:00Z",
+  "reload_method": "Chromium DevTools Extensions.loadUnpacked on isolated test profile; identical extension id before/after",
+  "limits": "Synthetic lyrics/helper payloads; no authenticated Spotify claim. Native runtime.reload closed the headless browser in earlier attempts; those profiles preserved."
+}
