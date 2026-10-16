@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "reference_role": "Previously exposed regression only; predictions frozen and checked before reference read",
+  "mode": "original NUS weighted-forward v10; causal received replay; no new model execution",
+  "scoring_source_sha256": "8ce1da5d5a0182fb3a7d6cfc7a2e9bae6b4b593e1e0efc13631b9569a717a80a",
+  "baseline_outputs_modified": false,
+  "songs": [
+    {
+      "id": "jam01",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\jam01-fulllex-weighted-forward-v10",
+      "run_sha256": "ea8b9b2cdf4527359d52c59fe9842478481a72ac202efbabe4a4ddc00a836545",
+      "events_sha256": "5aa88cedf8398c8a7bc7d1abb359662c331c336820b030d36cd012a7cb8a9673",
+      "metrics": {
+        "correct_line_coverage": 0.5309843861866586,
+        "display_precision": 0.5550793052873045,
+        "displayed_seconds": 146.53790499977595,
+        "predicted_nonsung_seconds": 44.26471502226954,
+        "nonsung_prediction_rate": 0.49530035684880847,
+        "unacquired_lines": 13,
+        "sung_abstention_rate": 0.33236585714467265,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.0037690000026486814,
+          "p95": 0.03361210000002757,
+          "max": 0.042439799988642335
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.06138798735945135
+      },
+      "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624"
+    },
+    {
+      "id": "jam02",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\jam02-fulllex-weighted-forward-v10",
+      "run_sha256": "d599ca4e6a4a610fb93d76016b26982c4eb2388d0da4b5a74c751d7714160ce7",
+      "events_sha256": "c7c6431606e76d10835dc9e6ed1212b8ff2bec31603325d2c25dcde4d5718a4b",
+      "metrics": {
+        "correct_line_coverage": 0.6908251966825049,
+        "display_precision": 0.6598595423644075,
+        "displayed_seconds": 149.9764747000009,
+        "predicted_nonsung_seconds": 37.002802086115096,
+        "nonsung_prediction_rate": 0.49820351961045806,
+        "unacquired_lines": 18,
+        "sung_abstention_rate": 0.20912853267990444,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.0038232999941101298,
+          "p95": 0.03438620000088122,
+          "max": 0.04232900000351947
+        },
+        "queue_seconds": {
+          "count": 903,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.060959043134010286
+      },
+      "reference_sha256": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555"
+    },
+    {
+      "id": "eval01",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\eval01-fulllex-weighted-forward-v10",
+      "run_sha256": "7d12682f0d0eb84038a35a938e19a379c461c1ab9506d465d7426f563013b209",
+      "events_sha256": "3105bf673e466922daed214e017448469dab6f59b194a152b9431c2056679bf9",
+      "metrics": {
+        "correct_line_coverage": 0.8092501950827157,
+        "display_precision": 0.6803559695979736,
+        "displayed_seconds": 148.32370940001454,
+        "predicted_nonsung_seconds": 44.37685741332368,
+        "nonsung_prediction_rate": 0.4561804572685856,
+        "unacquired_lines": 0,
+        "sung_abstention_rate": 0.16641982699366928,
+        "end_to_end_seconds": {
+          "count": 925,
+          "p50": 0.0038016999897081405,
+          "p95": 0.03349649999290705,
+          "max": 0.03944809999666177
+        },
+        "queue_seconds": {
+          "count": 925,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.05931677747249986
+      },
+      "reference_sha256": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908"
+    },
+    {
+      "id": "eval05",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\eval05-fulllex-weighted-forward-v10",
+      "run_sha256": "2fb7d043f0bf3aa66b31ad098efeadab515f7f76812e25363eb45875247ff139",
+      "events_sha256": "dee3e291044d22f44e89edca46fbe333623d280a815bb7ad7bc5c8b893097519",
+      "metrics": {
+        "correct_line_coverage": 0.6805922608514731,
+        "display_precision": 0.5926499377573807,
+        "displayed_seconds": 150.21034230000276,
+        "predicted_nonsung_seconds": 35.39538756324433,
+        "nonsung_prediction_rate": 0.5709025789408985,
+        "unacquired_lines": 45,
+        "sung_abstention_rate": 0.12221655384615791,
+        "end_to_end_seconds": {
+          "count": 804,
+          "p50": 0.0036360500016598962,
+          "p95": 0.031005199998617172,
+          "max": 0.0493362999841338
+        },
+        "queue_seconds": {
+          "count": 804,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.053870907675566536
+      },
+      "reference_sha256": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7"
+    },
+    {
+      "id": "fresh08",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\fresh08-fulllex-weighted-forward-v10",
+      "run_sha256": "1d3e6fc4e810776dc4666ff20188b6c17518a5f1052f5707a444d7ed531c0e2a",
+      "events_sha256": "b352733d60b077fcfa48031d21e0b7e39135b02b04df10ac90b08259b26ea4b7",
+      "metrics": {
+        "correct_line_coverage": 0.7310318606013309,
+        "display_precision": 0.589062590693679,
+        "displayed_seconds": 169.73359828989507,
+        "predicted_nonsung_seconds": 56.41045315272404,
+        "nonsung_prediction_rate": 0.5572415541475051,
+        "unacquired_lines": 7,
+        "sung_abstention_rate": 0.13985460908006256,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.0035652499936986715,
+          "p95": 0.03378889999294188,
+          "max": 0.04695519998495001
+        },
+        "queue_seconds": {
+          "count": 964,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.05677201022485421
+      },
+      "reference_sha256": "f9c324aea325d1e806441af38435e3e551017c1c50ccbaf84ee375b451ad5dcc"
+    }
+  ]
+}

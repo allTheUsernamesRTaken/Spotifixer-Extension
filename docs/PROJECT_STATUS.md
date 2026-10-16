@@ -247,5 +247,10 @@ budget is set. Preserve the recorded work-period deadline below.
 - Strongest old regression baseline remains original NUS weighted forward v10:
   five coverages53.10/69.08/80.93/68.06/73.10%; none passes old gates. Compare at
   all-displayed-time precision with actual compute/queue, not old sung-only score.
+  Frozen predictions rescored with the unchanged existing evaluator in
+  `weighted-forward-all-display-v1.json`: display precision55.51/65.99/68.04/
+  59.26/58.91%, with35.4–56.4seconds of highlighting during reference gaps.
+  These are previously exposed regression references and historical event costs,
+  not fresh runtime or independent new-test evidence. No old outputs modified.
 
 Keep every historical receipt/state intact. No feature promotion or success claim.
