@@ -1,6 +1,7 @@
 """Bounded domain/context adaptation from independent MODEL phone labels only."""
 import argparse
 from datetime import datetime,timezone
+from importlib.metadata import version
 import json
 from pathlib import Path
 import shutil
@@ -14,6 +15,15 @@ from sofa_heads import SofaHeads,CLASSES
 from sofa_data import Corpus,received_window,verify_targets,SELECTION,TEACHER
 sys.path.insert(0,str(HERE.parent/'streaming-alignment'))
 from recovery import append_event,process_lock
+
+
+def host_memory():
+    try:
+        import psutil
+        memory=psutil.Process().memory_info()
+        return {'working_set_bytes':memory.rss,'peak_working_set_bytes':getattr(memory,'peak_wset',None)}
+    except ImportError:
+        return {'measurement':'psutil unavailable; no dependency installed for metrics'}
 
 
 def features(worker,native):
@@ -114,7 +124,8 @@ def main():
                 or prerequisite['frozen_predictions_sha256']!=sha256(HERE/'results/sofa-head-causal-v1/frozen.json')):
             raise ValueError('Exact frozen head-trial regression receipt required')
         if all(song['passes_gate'] for song in prerequisite['songs']): raise ValueError('Adaptation condition not met; evaluate working candidate first')
-    sources=('train_sofa_frame.py','sofa_data.py','sofa_heads.py','sofa_stream.py','sofa-adaptation-plan-v1.json','sofa-edge-label-amendment-v1.json')
+    sources=('train_sofa_frame.py','sofa_data.py','sofa_heads.py','sofa_stream.py','sofa-adaptation-plan-v1.json',
+        'sofa-edge-label-amendment-v1.json','display-precision-amendment-v1.json','display-precision-union-amendment-v1.json')
     source=args.output/'source'; source.mkdir()
     for name in sources: shutil.copyfile(HERE/name,source/name)
     atomic_json(args.output/'experiment.json',{'plan_commit':'a24451b','plan_sha256':sha256(HERE/'sofa-adaptation-plan-v1.json'),
@@ -122,6 +133,7 @@ def main():
         'teacher_manifest_sha256':TEACHER,'deadline_epoch':args.deadline,'human_annotations_read':False,
         'prior_evaluation_receipt_sha256':condition_sha,'prior_evaluation_role':'Failure gate only, never fitting or parameter selection',
         'torch_version':torch.__version__,'cuda_version':torch.version.cuda,'gpu':torch.cuda.get_device_name(0),
+        'library_versions':{name:version(name) for name in ('numpy','scipy','soundfile','librosa','einops')},
         'precision':'float32, no AMP/TF32','microbatching':'four independently preprocessed windows, gradient accumulation; no cross-example padding'})
     torch.set_num_threads(4); torch.manual_seed(0)
     corpus=Corpus(); worker=SofaHeads(args.deadline)
@@ -182,6 +194,7 @@ def main():
             'wall_seconds':perf_counter()-started,'drawn_training_windows':drawn,'no_gradient_windows':skipped,
             'trainable_parameters':sum(p.numel() for p in worker.model.parameters() if p.requires_grad),
             'peak_gpu_allocated_bytes':torch.cuda.max_memory_allocated(),'experiment_sha256':sha256(args.output/'experiment.json'),
+            'host_process_memory':host_memory(),
             'curves_sha256':sha256(directory/'curves.jsonl'),'reference_role':'MODEL labels only; no human fitting/selection'}
         atomic_json(directory/'receipt.json',result); candidates.append(result)
         del optimizer,worker,module,best; torch.cuda.empty_cache()
