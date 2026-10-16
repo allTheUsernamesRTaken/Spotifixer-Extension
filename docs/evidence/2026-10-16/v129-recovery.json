@@ -1,0 +1,86 @@
+{
+  "version": "1.2.9",
+  "created_utc": "2026-10-16T05:14:54.959267+00:00",
+  "browser_tests": {
+    "passed": 86,
+    "opt_in_skipped": 2
+  },
+  "helper_tests": {
+    "passed": 33,
+    "compiled_builder_opt_in_skipped": 1
+  },
+  "real_model_recovery": {
+    "passed": true,
+    "mode": "actual helper process killed during native NUS inference; saved real-tab CSD recording; resumed on restart",
+    "state": "local_sync\\.state\\recovery-qa-1792127206956946800",
+    "source_capture": "local_sync\\.state\\qa-1792124703184\\jobs\\645a5ebc4ba3c76e89c2290f",
+    "elapsed_seconds": 12.286754000000656,
+    "source_pcm_sha256": "4c7b04bf07410b342fbece4a937e895db19a23b99eb4b1fbf2550a68542bba16",
+    "ctm_sha256": "1d32f1edea1c590b6198e1c48d5a31c805107bcfb234386b58ba2e9d84dbc8f9",
+    "ctm_matches_original": true,
+    "original_attempt_inputs_preserved": true,
+    "cached_lines": 4,
+    "site_packages_disabled": true,
+    "source_sha256": "467651d913c438546a274e3713329d1f69fd177a520d2eec7f93345dc752ddc3",
+    "limits": "Controlled saved capture, not a new authenticated Spotify recording. No human reference timestamps."
+  },
+  "isolated_stdlib_runtime": {
+    "mode": "actual model alignment from isolated helper source; no research modules/vendor tree; no Singularity invocation",
+    "passed": true,
+    "created_at": "2026-10-16T05:07:49.805931+00:00",
+    "site_packages_disabled": true,
+    "source_sha256": {
+      "__init__.py": "5209b4e9d1dcf1804f8cf80a1a3f13e9a26327af53da73064795da09fad24575",
+      "core.py": "4da396ab3e3d949556890375a15ccfea8377129fb5178f0c4a359efa2481898b",
+      "server.py": "868e340a0080469725d7b1d333e83765029d138c8963cd167e7bdb6ffe0c0efb",
+      "fast_nus.py": "4cc297132c66a6a23cc618a579d6baae0e1642f50802ec58ad8a0197ae699572",
+      "fast_nus.sh": "ac7e2164879646a4cdd9e0e5e790d396e9918eae340c60ff5c43945db76b48e0",
+      "launch_fast_nus.sh": "ac296e57055ca15205fa1d3803dcedbc494304766ab42bbf4d1ce9de22225651",
+      "convert.py": "c0c8be72fdcd4470dfecf9451cf2d2873c711534d61cd0889ef6c6a10ce4d6f7",
+      "lexicon_archive.py": "afc9c4d4b5bb4a41b7045decfce80e60a102aa48ffd12436240b3241b90c18d5",
+      "fst_index.py": "67ddf808690ca7f0b03b59aab03a554f1837356c0f1687907365f31d3fa29359",
+      "prepare_runtime.py": "a97895a57b3147b4ad1624a9c78d8329669b3dcf27f90dfb118ad1444671b93b",
+      "resources.py": "a1e84dd163124a75ad7c2a77da4ef120ab5858cfe83396b40bbbaac27e487d69",
+      "acoustic_support.py": "c7fd9666ca7fa802b99601bb9d7e1c36a40dc011b5310337c27488222e3c74cc"
+    },
+    "config_sha256": "d767146e3ec7368c6d686016bc8dc9e9d567f727e96b0f870703ebb832207dd4",
+    "runtime_manifest_sha256": "8a0cec1f42d8c77ceee4711f9eb3e90d9bf99724126e687ba8f656c30f2a4780",
+    "ctm_sha256": "1d32f1edea1c590b6198e1c48d5a31c805107bcfb234386b58ba2e9d84dbc8f9",
+    "ctm_matches_expected": true,
+    "elapsed_seconds": 6.754763399992953,
+    "pipeline_seconds": 6.413015899990569,
+    "preparation_peak_working_set_bytes": 64413696,
+    "largest_linux_child_rss_kib": 132208
+  },
+  "capture_through_highlight": {
+    "passed": true,
+    "reusedCache": false,
+    "automaticCacheWithoutCapture": true,
+    "modelProfile": "NUS structural support checks",
+    "standaloneRuntime": true,
+    "sitePackagesDisabled": true,
+    "closeViewDuringCapture": true,
+    "lateLyricsCapture": null,
+    "extensionCacheWithoutHelperOrKey": true,
+    "aligner": "archived",
+    "mode": "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
+    "generatedCache": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\local_sync\\.state\\qa-1792127599386\\cache\\5d604c2ffc49e519f0027c3ac3936efc2022cf8bc344bb1d0c8c28f36dafeaa6.json",
+    "at": "2026-10-16T05:14:04.481Z"
+  },
+  "capture_qa_seconds": 45.4,
+  "failed_parallel_audio_qa_preserved": true,
+  "new_guards": [
+    "cancel after playback pause even before first PCM",
+    "release a playing capture without PCM after eight seconds"
+  ],
+  "source_sha256": {
+    "local_sync/core.py": "4da396ab3e3d949556890375a15ccfea8377129fb5178f0c4a359efa2481898b",
+    "local_sync/server.py": "868e340a0080469725d7b1d333e83765029d138c8963cd167e7bdb6ffe0c0efb",
+    "local_sync/fast_nus.py": "4cc297132c66a6a23cc618a579d6baae0e1642f50802ec58ad8a0197ae699572",
+    "local_sync/launch_fast_nus.sh": "ac296e57055ca15205fa1d3803dcedbc494304766ab42bbf4d1ce9de22225651",
+    "sync-offscreen.js": "2162f9f4e7ee0f4e8812ba31aa054d4b3c2659d607a1a7ceea7d6d61584caa18",
+    "sync-client.js": "12093f0a7999cfc33722bd599710ce572cf0b24c01eff537c76fb64f63f7f15c",
+    "popup.js": "04dc405fd31a55c426d7019616ec4f644e84bb9aaecc783bacbf8071afaa3e20"
+  },
+  "limits": "Controlled Chromium/provider fixtures and saved real-tab CSD singing. No authenticated Spotify v129 verification. First-listen plain-lyric predictions still fail quality gates and are not served."
+}

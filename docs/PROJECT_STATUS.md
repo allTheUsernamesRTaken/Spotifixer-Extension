@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (05:12 UTC October16)
+## Resumed work (05:15 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -170,8 +170,24 @@ rerun PASSED44.6s, qa-1792127399083/. It exercised pause/restart, close/reopen,
 natural next-track finish, actual model/cache/highlight/helper-off replay.
 The noPCM case revealed a real missing guard: pause after playback now cancels
 even before the firstPCM, and8s of playing without received audio releases capture
-with a retry message. Focused9tests pass. Updated full suite running (see current
-exec handle); then sequential actual-model QA remains before packagingv129.
+with a retry message. Focused9tests pass. Updated full suite86passed/2opt-ins
+skipped1.4min. Sequential actual-model QA PASSED45.4s, qa-1792127599386/:
+capture/pause/restart/close/reopen/auto-next, native model, cache/highlight,
+helper failure and helper/key-off persistent replay. Receipt
+`docs/evidence/2026-10-16/v129-recovery.json`.
+Packaged`artifacts/spotifixer-1.2.9-20261016-051454.zip`31,701bytes,12runtimefiles;
+no model/audio/key. No owned helper/model/test job remains. Real Edge still needs
+manual reload forv129; no user action needed for further isolated local work.
+NextML: inspect bounded MulJamv2 training metadata and artist/test/license
+separation before audio downloads. Pins: LyricWhiz0b66527ed2f7ade13944b43364de403f8d99e638,
+MTG-Jamendo cafd8e20c265ed84f1e61f1c875327971f43a62f, downloaderreference
+ALT-Preprocess d43b63aac4f11ba80ba30bff04beefbd86921847. Metadata is CSV
+id,file,lang,start,end,wrd; official audio-low mirror supports per-file requests.
+Only format previews read; no new audio or metadata files downloaded yet.
+Native Goal API now reports PAUSED again after the interrupted turn, despite the
+owner's later explicit continue. No API resume setter. Continue authorized work
+in this turn, and request card Resume only for native continuation. Do not change
+its objective/deadline or manipulate Goal database. Current deadline staysSaturday.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.
