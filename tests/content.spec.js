@@ -99,7 +99,7 @@ test("does not fetch while closed; attribute-only opening starts a lookup", asyn
   await setup(page, { active: false });
   await page.clock.runFor(300);
   expect(await page.evaluate(() => window.requests)).toEqual([]);
-  await page.locator("button").evaluate(node => node.setAttribute("data-active", "true"));
+  await page.getByTestId("lyrics-button").evaluate(node => node.setAttribute("data-active", "true"));
   await page.clock.runFor(400);
   await expect(page.locator(output)).toContainText("First & only");
 });
@@ -148,11 +148,11 @@ test("switching tracks during artist lookup shares the pending lookup", async ({
 test("closing during fetch restores Spotify's placeholder and reopens from cache", async ({ page }) => {
   await setup(page, { defer: [firstPath] });
   await expect.poll(() => page.evaluate(() => window.held.length)).toBe(1);
-  await page.locator("button").evaluate(node => node.setAttribute("data-active", "false"));
+  await page.getByTestId("lyrics-button").evaluate(node => node.setAttribute("data-active", "false"));
   await expect(page.locator(output)).toHaveCount(0);
   await expect(page.locator("#placeholder")).toBeVisible();
   await page.evaluate(path => window.release(path), firstPath);
-  await page.locator("button").evaluate(node => node.setAttribute("data-active", "true"));
+  await page.getByTestId("lyrics-button").evaluate(node => node.setAttribute("data-active", "true"));
   await expect(page.locator(output)).toContainText("First & only");
   expect(await page.evaluate(() => window.requests)).toHaveLength(3);
 });
@@ -177,9 +177,9 @@ test("automatic retries stop after three attempts; reopening allows another atte
   expect(await page.evaluate(() => window.requests)).toHaveLength(3);
   await page.clock.runFor(10000);
   expect(await page.evaluate(() => window.requests)).toHaveLength(3);
-  await page.locator("button").evaluate(node => node.setAttribute("data-active", "false"));
+  await page.getByTestId("lyrics-button").evaluate(node => node.setAttribute("data-active", "false"));
   await page.clock.runFor(150);
-  await page.locator("button").evaluate(node => node.setAttribute("data-active", "true"));
+  await page.getByTestId("lyrics-button").evaluate(node => node.setAttribute("data-active", "true"));
   await page.clock.runFor(400);
   await expect(page.locator(output)).toContainText("First & only");
 });
@@ -254,7 +254,7 @@ test("an unparseable artist page can recover on reopening", async ({ page }) => 
     document.querySelector("button").setAttribute("data-active", "false");
   }, firstPath);
   await expect(page.locator(output)).toHaveCount(0);
-  await page.locator("button").evaluate(node => node.setAttribute("data-active", "true"));
+  await page.getByTestId("lyrics-button").evaluate(node => node.setAttribute("data-active", "true"));
   await expect(page.locator(output)).toContainText("First & only");
 });
 
@@ -326,8 +326,25 @@ test("fallback follows album-linked tracks and survives replacement of the foote
   await expect(page.locator(output)).toHaveText("Second song lyrics");
   await expect(page.getByRole("heading", { name: "Second Song" })).toBeVisible();
   await page.getByTestId("lyrics-button").evaluate(button => { button.disabled = false; });
+  await expect(page.locator(output)).toHaveText("Second song lyrics");
+  await expect(page.getByRole("button", { name: "Show Spotifixer lyrics" })).toHaveCount(1);
+  await page.getByRole('button', { name: 'Close Spotifixer lyrics' }).click();
   await expect(page.locator(output)).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Show Spotifixer lyrics" })).toHaveCount(0);
+});
+
+test('native lyrics keep priority while a separate Spotifixer view remains available by choice', async ({ page }) => {
+  await setup(page);
+  await page.evaluate(() => {
+    const native = document.createElement('div'); native.dataset.testid = 'fullscreen-lyric';
+    native.textContent = 'Native plain line'; document.querySelector('#panel').replaceChildren(native);
+  });
+  const toggle = page.getByRole('button', { name: 'Show Spotifixer lyrics' });
+  await expect(toggle).toBeVisible();
+  expect(await page.evaluate(() => window.requests)).toEqual([]);
+  await expect(page.getByTestId('fullscreen-lyric')).toHaveText('Native plain line');
+  await toggle.click();
+  await expect(page.locator(output)).toContainText('First & only');
+  await expect(page.getByTestId('fullscreen-lyric')).toHaveText('Native plain line');
 });
 
 test("closing fallback during lookup keeps late lyrics hidden and reuses them", async ({ page }) => {

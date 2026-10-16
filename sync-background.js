@@ -67,8 +67,9 @@
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
         if (activeTab !== null) return { state: latest, active: true };
         const state = cachedTabs.get(tab?.id)?.state;
-        const snapshot = state ? await chrome.tabs.sendMessage(tab.id, { type: "syncSnapshot" }).catch(() => null) : null;
-        return { state: state && snapshot?.track?.key === state.track_key ? state : null, active: false };
+        const snapshot = tab?.id ? await chrome.tabs.sendMessage(tab.id, { type: "syncSnapshot", availabilityOnly: true }).catch(() => null) : null;
+        return { state: state && snapshot?.track?.key === state.track_key ? state : null, active: false,
+          ...(snapshot?.providerTimings ? { providerSynced: true } : {}) };
       }
       if (message.type === "syncLookupCache" && spotify(sender)) return lookupCache(message, sender);
       if (message.type === "syncStart" && sender.id === chrome.runtime.id && sender.url === popupURL) {
@@ -81,6 +82,7 @@
           if (!settings.syncHelperKey) throw new Error("Enter the key from the local helper first.");
           const snapshot = await chrome.tabs.sendMessage(tab.id, { type: "syncSnapshot" });
           if (!snapshot?.track || !snapshot.lines?.length || !snapshot.track.duration) throw new Error("Open the lyrics panel or Spotifixer button and wait for lyrics to load.");
+          if (snapshot.providerTimings) return { ok: true, providerSynced: true };
           await ensureOffscreen();
           const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tab.id });
           activeTab = tab.id;

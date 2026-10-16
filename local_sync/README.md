@@ -1,6 +1,6 @@
 # Local timestamp learning (development preview)
 
-Spotifixer 1.2.5 can record the selected Spotify tab locally and generate lyric
+Spotifixer 1.2.6 can record the selected Spotify tab locally and generate lyric
 timestamps for later listens. **The first listen still displays plain lyrics.**
 This does not obtain future Spotify audio. No audio is uploaded and no paid API
 is used. Current timestamps are estimates, with occasional alignment errors.
@@ -10,17 +10,32 @@ is used. Current timestamps are estimates, with occasional alignment errors.
 From the repository root in PowerShell:
 
 ```powershell
-& experiments/lyrics-alignment/.venv/Scripts/python.exe -m local_sync.server
+& experiments/lyrics-alignment/.venv/Scripts/python.exe -S -m local_sync.server --runtime local_sync/.state/cpu-runtime-v2 --archive local_sync/.state/lexicon-archive-v1 --ffmpeg experiments/lyrics-alignment/.tools/ffmpeg/ffmpeg.exe
 Get-Content local_sync/.state/helper-key.txt
 ```
 
-The existing local installation needs its Python environment, FFmpeg, WSL
-Ubuntu-24.04, Singularity and the released NUS AutoLyrixAlign bundle under
-`experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign`. The helper never
-downloads these automatically. The default selects the prepared lossless archive
+This verified command needs standard Python, FFmpeg, WSL Ubuntu-24.04 and the
+prepared local CPU runtime/archive. It does not import third-party Python packages
+or invoke Singularity during learning. The runtime occupies 944,737,157 bytes;
+the pronunciation archive occupies 417,256,912 bytes. These are CPU model assets,
+separate from the extension package, with no remote inference service.
+
+For reproduction, the older container path remains available by omitting
+`--runtime`. That path needs Singularity and the released NUS AutoLyrixAlign bundle
+under `experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign`. The helper
+never downloads assets automatically. The default selects the lossless archive
 when present, otherwise the indexed backend. Both retain the original
 pronunciations needed for a song; `--aligner archived` / `--aligner indexed`
 select them explicitly. Their assets are already prepared in this checkout.
+
+To extract the standalone runtime from the existing installed image in a fresh
+checkout, run `python -m local_sync.prepare_runtime --output
+local_sync/.state/cpu-runtime-v2 --deadline <absolute Unix deadline>`. Extraction
+uses the installed image once; inference uses the extracted binaries and host
+Ubuntu system libraries. The manifest records every file hash and is verified
+before serving. Complete outputs are preserved; `--resume` augments an incomplete
+owned output after validating its provenance. This is a local development setup;
+redistribution of model/binary assets has not been approved or packaged.
 
 After learning, saved timings can be served with only Python's standard library:
 
@@ -72,13 +87,18 @@ memory improvement without a model-quality change.
 Reload the unpacked extension in Chrome or Edge (Chrome 116+). The permissions
 enable explicit tab capture, its offscreen audio document, local settings and
 loopback access. Open Spotify's lyrics panel, or the **Spotifixer** button beside
-its disabled Lyrics control. Once the helper key has been saved in the extension,
+its Lyrics control. The separate button also works when Spotify already has a
+native panel; native lyrics remain the default until you choose Spotifixer.
+Once the helper key has been saved in the extension,
 matching local timestamps load automatically when lyrics and duration are ready.
 This lookup creates no capture session and never records audio. The popup says
 that recording is off. The helper must be running for this local lookup.
 
 To learn a new song, open the extension popup, paste the helper key if needed,
-and choose **Start local sync**. Restart the song from the beginning and let it
+and choose **Start local sync**. Provider-timed lyrics disable recording because
+they can already highlight. During an existing capture, those songs are skipped;
+learning can resume on a later song without provider timestamps.
+Restart the song from the beginning and let it
 finish without interruption. When local alignment finishes, replay the song to
 see its current line highlighted. The popup reports progress. **Stop** releases
 capture; saved timings remain on disk and can load on a later panel/page opening.
@@ -89,8 +109,9 @@ Cached highlighting supports pause and seek, clears in gaps and on track changes
 and keeps the original plain lyrics available. **Stop** releases capture. The
 helper key stays in extension local storage; it is never sent to the Spotify page.
 
-An authenticated read-only `/cache` lookup matches exact track, duration and lyric
-text. It does not create or cancel a learning session. Missing helpers and cache
+An authenticated read-only `/cache` lookup matches exact track and lyric text,
+allowing at most 100 ms of Spotify duration jitter. It does not create or cancel
+a learning session. Missing helpers and cache
 misses retain plain lyrics. Requests are bounded, aborted on newer track requests,
 and late responses cannot overwrite a newer track. Duration changes are observed
 without adding playback polling to plain lyrics.
@@ -143,6 +164,25 @@ need a restart if metadata/lyrics arrive after the start of the track.
 
 ## Evidence and checks
 
+- v1.2.6: 69 browser tests pass; two network/model opt-ins are excluded from the
+  default run. The standalone actual-model capture/auto-next/cache/reload test
+  separately passed in 40.3 s with Python site packages disabled. Local alignment
+  took 7.51 s for that captured clip. This uses controlled Spotify-shaped markup.
+- A matched 18-song comparison took 275.48 s with the standalone runtime and
+  275.56 s with the container. Quality metrics match; no speed gain is claimed.
+  An isolated source copy also aligned a real captured clip without the research
+  tree, original vendor directory, container invocation or Python dependencies.
+- Optional `--acoustic-outliers` withholds extreme low-score lines using a fixed
+  within-song Tukey fence and a 5% cap. It gives 90.12% correct-line coverage and
+  97.85% precision on 18 completed recordings; 33/754 lines are never acquired.
+  All three artist cohorts pass the frozen 85%/95% gate, but improvement is driven
+  mainly by one earlier difficult song. This is an experimental abstention rule,
+  not calibrated confidence; the structural profile remains the default. No
+  reference annotation is used to fit weights or choose per-song predictions.
+- A bounded 25-request cache-only benchmark measured 0.17 s startup, 15.5 ms
+  median lookup and 4.18 MiB peak Windows helper working set. Another CPU job was
+  running. CPU use was below counter resolution, not zero. Cache bytes remained
+  unchanged and new recording was refused. These are local process measurements.
 - Eight previously inspected regression songs: 93.36% correct-line coverage,
   99.23% accuracy while predicting; 15/358 lines never stably acquired.
 - Eight additional artist groups selected before new inference: 88.54% coverage,

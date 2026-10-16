@@ -63,3 +63,23 @@ test('empty boundary flush waits for the final full packet acknowledgement and f
   expect(finished).toBe(1);
   expect(boundaryDone).toBe(true);
 });
+
+test('automatic track selection skips provider timestamps without saving audio', async () => {
+  const requests = [];
+  const messages = [];
+  const scope = vm.createContext({
+    chrome: { runtime: { id: 'test', getURL: name => name,
+      onMessage: { addListener() {} }, sendMessage: async message => messages.push(message) } },
+    fetch: async url => { requests.push(url); throw new Error('Provider track reached the local recorder'); },
+  });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../sync-offscreen.js'), 'utf8') + `
+    globalThis.selectProvider = async () => {
+      const session = { epoch: 0, queue: [], sequence: 0, captureToken: 'test' };
+      active = session;
+      await selectTrack(session, { track: { key: 'provider' }, lines: ['line'], providerTimings: true });
+      return session.remote;
+    };`, scope);
+  expect(await scope.selectProvider()).toEqual({ status: 'provider', track_key: 'provider', timings: null });
+  expect(requests).toEqual([]);
+  expect(messages[0].state.status).toBe('provider');
+});

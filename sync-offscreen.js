@@ -46,6 +46,12 @@ async function selectTrack(session, snapshot) {
   session.sequence = 0;
   if (previous?.status === "recording") void api(session, `/sessions/${previous.id}/cancel`, "").catch(() => {});
   const epoch = session.epoch;
+  if (snapshot.providerTimings) {
+    session.remoteTrack = snapshot.track.key;
+    session.remote = { status: "provider", track_key: snapshot.track.key, timings: null };
+    await publish(session, session.remote);
+    return;
+  }
   const remote = await api(session, "/sessions", JSON.stringify({ track: snapshot.track, lines: snapshot.lines }));
   if (active !== session || session.stopping || session.epoch !== epoch) return;
   session.remote = remote;
@@ -115,7 +121,7 @@ async function poll(session) {
       if (active !== session || session.stopping) return;
     }
     session.snapshot = snapshot;
-    if (snapshot.track.key !== session.remoteTrack || !session.remote || (sought && session.remote.status !== "cached")) {
+    if (snapshot.track.key !== session.remoteTrack || !session.remote || (sought && !["cached", "provider"].includes(session.remote.status))) {
       await selectTrack(session, snapshot);
     } else if (snapshot.paused && session.sequence && session.remote.status === "recording"
       && snapshot.positionSeconds < snapshot.track.duration - .5) {

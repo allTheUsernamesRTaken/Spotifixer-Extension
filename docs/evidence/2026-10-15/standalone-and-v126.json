@@ -1,0 +1,150 @@
+{
+  "created_utc": "2026-10-16T00:00:00.695035+00:00",
+  "work_deadline_utc": "2026-10-16T02:00:00Z",
+  "feature_complete": false,
+  "mode": "completed-recording cache; first-listen still plain; no rollout",
+  "extension_version": "1.2.6",
+  "default_browser_tests": {
+    "passed": 69,
+    "skipped_opt_in": 2
+  },
+  "standalone_capture": {
+    "passed": true,
+    "reusedCache": false,
+    "automaticCacheWithoutCapture": true,
+    "modelProfile": "NUS acoustic outliers v1",
+    "standaloneRuntime": true,
+    "sitePackagesDisabled": true,
+    "aligner": "auto",
+    "mode": "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
+    "generatedCache": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\local_sync\\.state\\qa-1792108552885\\cache\\5d604c2ffc49e519f0027c3ac3936efc2022cf8bc344bb1d0c8c28f36dafeaa6.json",
+    "at": "2026-10-15T23:56:32.569Z"
+  },
+  "isolated_source": {
+    "mode": "actual model alignment from isolated helper source; no research modules/vendor tree; no Singularity invocation",
+    "passed": true,
+    "created_at": "2026-10-15T23:54:55.362627+00:00",
+    "site_packages_disabled": true,
+    "source_sha256": {
+      "__init__.py": "5209b4e9d1dcf1804f8cf80a1a3f13e9a26327af53da73064795da09fad24575",
+      "core.py": "60aa0f1bf040a00dba069dc5ecae5056cd488050a2e0a06430b2c437a2331495",
+      "server.py": "4ce5da8942ebc726288994123cbb183dede0c32b24458dc0d61d2e64be27c5fa",
+      "fast_nus.py": "52650a81f57e8c8da2cb77d1db98fdf91c591c0011944f66bba9923289cdf209",
+      "fast_nus.sh": "ac7e2164879646a4cdd9e0e5e790d396e9918eae340c60ff5c43945db76b48e0",
+      "launch_fast_nus.sh": "0fee77300717436f72b3e41442775fdfcf6abf9049105a23ac06ac98950f8b92",
+      "convert.py": "c0c8be72fdcd4470dfecf9451cf2d2873c711534d61cd0889ef6c6a10ce4d6f7",
+      "lexicon_archive.py": "afc9c4d4b5bb4a41b7045decfce80e60a102aa48ffd12436240b3241b90c18d5",
+      "fst_index.py": "67ddf808690ca7f0b03b59aab03a554f1837356c0f1687907365f31d3fa29359",
+      "prepare_runtime.py": "a97895a57b3147b4ad1624a9c78d8329669b3dcf27f90dfb118ad1444671b93b",
+      "resources.py": "a1e84dd163124a75ad7c2a77da4ef120ab5858cfe83396b40bbbaac27e487d69",
+      "acoustic_support.py": "c7fd9666ca7fa802b99601bb9d7e1c36a40dc011b5310337c27488222e3c74cc"
+    },
+    "config_sha256": "b80287f30537221abb86b841670de6d102f5418b1bfc491ad7cf0aefc104339f",
+    "runtime_manifest_sha256": "8a0cec1f42d8c77ceee4711f9eb3e90d9bf99724126e687ba8f656c30f2a4780",
+    "ctm_sha256": "af85c4bc4823a38b6693da7181d373a320d740b55df9331a72012607f861d9ec",
+    "ctm_matches_expected": true,
+    "elapsed_seconds": 3.3276572000031592,
+    "pipeline_seconds": 3.079220900006476,
+    "preparation_peak_working_set_bytes": 64024576,
+    "largest_linux_child_rss_kib": 132556
+  },
+  "runtime": {
+    "bytes": 944737157,
+    "manifest_sha256": "8a0cec1f42d8c77ceee4711f9eb3e90d9bf99724126e687ba8f656c30f2a4780",
+    "third_party_python_required": false,
+    "singularity_during_inference": false,
+    "host": "WSL Ubuntu-24.04"
+  },
+  "matched_eighteen": {
+    "baseline": {
+      "correct_line_coverage": 0.9135825678522463,
+      "accuracy_when_predicting": 0.9734573493249539,
+      "line_count": 754,
+      "unacquired_lines": 24
+    },
+    "optional_outliers": {
+      "correct_line_coverage": 0.9011638476364419,
+      "accuracy_when_predicting": 0.9784704247693187,
+      "line_count": 754,
+      "unacquired_lines": 33
+    },
+    "passes_frozen_gate": true,
+    "cohorts": {
+      "eval": {
+        "correct_line_coverage": 0.9267624283716925,
+        "accuracy_when_predicting": 0.9941008922052643,
+        "unacquired_lines": 18,
+        "line_count": 358
+      },
+      "fresh": {
+        "correct_line_coverage": 0.8656187364102491,
+        "accuracy_when_predicting": 0.9587304109973913,
+        "unacquired_lines": 10,
+        "line_count": 293
+      },
+      "new": {
+        "correct_line_coverage": 0.9309139900447304,
+        "accuracy_when_predicting": 0.9882491167989672,
+        "unacquired_lines": 5,
+        "line_count": 103
+      }
+    },
+    "identical_scored_metrics": true,
+    "ctm_bytes_identical": false,
+    "runs": {
+      "direct-eighteen-v1": {
+        "pipeline_seconds": 275.47688140001264,
+        "alignment_seconds": 272.64699480000127,
+        "peak_child_rss_kib": 289444,
+        "ctm_sha256": "6bb8dc066d4257dd16560b1cb1e11340c66c8e8bab72231c7880ea3255cf7786"
+      },
+      "container-eighteen-matched-v1": {
+        "pipeline_seconds": 275.5553557000094,
+        "alignment_seconds": 273.1548945000104,
+        "peak_child_rss_kib": 290904,
+        "ctm_sha256": "020e9e980d755e8b152255f229ca8e85646be48fb15f7a03f66da644d01b1190"
+      }
+    },
+    "evaluation_sha256": {
+      "direct-outliers-eighteen-v1": "d2e536be844891a7563378d6c84a1c8e21e893bc6fb3dcc13a43fd72e7b276d7",
+      "container-outliers-eighteen-matched-v1": "936d43f87879f88e05814aa6ec9061fd73a8e5fb6b1984fe3484e61b66123dc4"
+    },
+    "limits": "Ideal cached clock. All eighteen are now inspected; pretraining overlap unknown. No speed gain. Optional abstention is not calibrated probability."
+  },
+  "cache_only_cost": {
+    "mode": "local cache-only helper; no recording or model inference; bounded sequential requests",
+    "created_at": "2026-10-15T23:43:58.605052+00:00",
+    "requests": 25,
+    "lines": 51,
+    "startup_seconds": 0.16683139999804553,
+    "lookup_seconds": {
+      "median": 0.01550649999990128,
+      "p95": 0.016171199997188523,
+      "max": 0.01807619999453891
+    },
+    "peak_helper_working_set_bytes": 4378624,
+    "helper_cpu_seconds_for_requests": 0.0,
+    "duration_requested": 228.394,
+    "cache_sha256": "5161e37993d9fe3aca2c2c743d8f5c662312936587d1378a4db556b39b1d8db8",
+    "cache_unchanged": true,
+    "new_recording_refused": true,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "site_packages_disabled": true,
+    "source_sha256": {
+      "benchmark_cache.py": "0ffaf105adceab0d4af416162b296ef1004647f53b796a9a2bc8ebd6b699a068",
+      "core.py": "60aa0f1bf040a00dba069dc5ecae5056cd488050a2e0a06430b2c437a2331495",
+      "server.py": "4ce5da8942ebc726288994123cbb183dede0c32b24458dc0d61d2e64be27c5fa"
+    }
+  },
+  "cache_only_cost_limits": "Another CPU model job ran during measurement. CPU delta below counter resolution is not zero work. Windows helper working set is separate from system memory.",
+  "live_edge_v125": {
+    "source": "AZLyrics",
+    "lines": 51,
+    "status": "Estimated sync saved locally",
+    "no_capture_invocation": true,
+    "paused_seek_seconds": 114,
+    "current_line_index": 25,
+    "screenshot": "artifacts/spotify-v125-cache-status-20261015.png"
+  },
+  "rejected": "Evaluation-annotation fitted risk gate and irreversible causal progress floor are not serving."
+}

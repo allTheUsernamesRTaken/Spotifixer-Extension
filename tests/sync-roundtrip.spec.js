@@ -19,8 +19,11 @@ test("real captured singing reaches local alignment and later-listen highlightin
   const deadline = Number(process.env.SPOTIFIXER_WORK_DEADLINE || Date.now() / 1000 + 540);
   if (!Number.isFinite(deadline) || deadline <= Date.now() / 1000) throw new Error("Actual-model test deadline has expired");
   const acousticOutliers = process.env.SPOTIFIXER_QA_ACOUSTIC_OUTLIERS === "1";
-  const helper = spawn(python, ["-m", "local_sync.server", "--state", state, "--deadline", String(deadline),
-    "--aligner", process.env.SPOTIFIXER_QA_ALIGNER || "auto", ...(acousticOutliers ? ["--acoustic-outliers"] : [])],
+  const runtime = process.env.SPOTIFIXER_QA_RUNTIME;
+  const helper = spawn(python, [...(process.env.SPOTIFIXER_QA_STDLIB === '1' ? ['-S'] : []),
+    "-m", "local_sync.server", "--state", state, "--deadline", String(deadline),
+    "--aligner", process.env.SPOTIFIXER_QA_ALIGNER || "auto", ...(acousticOutliers ? ["--acoustic-outliers"] : []),
+    ...(runtime ? ['--runtime', runtime] : [])],
     { cwd: root, windowsHide: true, stdio: ["ignore", log, log] });
   const context = await chromium.launchPersistentContext("", { channel: "chromium", headless: true,
     ignoreDefaultArgs: ["--mute-audio"], args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`,
@@ -219,6 +222,7 @@ test("real captured singing reaches local alignment and later-listen highlightin
     await expect.poll(() => worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === "active" || tab.status === "pending")), { timeout: 10000 }).toBe(false);
     const receipt = JSON.stringify({ passed: true, reusedCache, automaticCacheWithoutCapture: true,
       modelProfile: cache.model_profile,
+      standaloneRuntime: Boolean(runtime), sitePackagesDisabled: process.env.SPOTIFIXER_QA_STDLIB === '1',
       aligner: process.env.SPOTIFIXER_QA_ALIGNER || "auto",
       mode: "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
       generatedCache: cacheFile, at: new Date().toISOString() }, null, 2);

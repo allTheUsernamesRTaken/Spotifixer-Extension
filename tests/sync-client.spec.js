@@ -180,3 +180,20 @@ test("provider timestamps retain priority when an older local cache is present",
   await page.locator('input').evaluate(node => node.setAttribute('value', '700'));
   await expect(page.locator('#priority-lyrics [aria-current]')).toHaveText('first');
 });
+
+test('popup availability checks report provider sync without polling the playback clock', async ({ page }) => {
+  await setup(page);
+  const received = await page.evaluate(() => {
+    const output = document.createElement('div'); document.body.append(output);
+    SpotifixerSync.attach({ ...fixture.track, timings: fixture.state.timings }, output);
+    const snapshot = window.playbackSnapshot;
+    let reads = 0;
+    window.playbackSnapshot = () => { reads++; return snapshot(); };
+    let result;
+    listeners[0]({ type: 'syncSnapshot', availabilityOnly: true }, { id: 'test' }, value => { result = value; });
+    return { ...result, clockReads: reads };
+  });
+  expect(received.providerTimings).toBe(true);
+  expect(received.clockReads).toBe(0);
+  expect(received.track.key).toBe('["/track/first","First","Artist"]');
+});

@@ -40,7 +40,8 @@
     const slider = document.querySelector('[data-testid="playback-progressbar"] input[type="range"]');
     const maximum = Number(slider?.getAttribute("max"));
     const duration = maximum > 0 ? maximum / 1000 : null;
-    return { ...clock, track: { ...current.track, duration }, lines: current.lines };
+    return { ...clock, track: { ...current.track, duration }, lines: current.lines,
+      providerTimings: Boolean(current.remoteTimings) };
   }
 
   function clear() {
@@ -142,7 +143,11 @@
 
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (sender.id !== chrome.runtime.id) return;
-    if (message?.type === "syncSnapshot") { reply(snapshot()); return; }
+    if (message?.type === "syncSnapshot") {
+      reply(message.availabilityOnly ? { track: current?.output.isConnected ? current.track : null,
+        providerTimings: Boolean(current?.output.isConnected && current.remoteTimings) } : snapshot());
+      return;
+    }
     if (message?.type === "syncState") {
       stateRevision++;
       updateState(message.state);

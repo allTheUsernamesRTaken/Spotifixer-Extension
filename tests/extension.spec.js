@@ -41,6 +41,37 @@ test("loads the manifest and exchanges real messages between content script and 
   }
 });
 
+test('provider sync is visible in the real popup and needs no helper key or audio document', async () => {
+  const extensionPath = path.join(__dirname, '..');
+  const context = await chromium.launchPersistentContext('', { channel: 'chromium', headless: true,
+    args: [`--disable-extensions-except=${extensionPath}`, `--load-extension=${extensionPath}`] });
+  try {
+    const worker = context.serviceWorkers()[0] || await context.waitForEvent('serviceworker');
+    const extensionId = new URL(worker.url()).hostname;
+    await worker.evaluate(() => {
+      globalThis.fetch = async () => new Response(JSON.stringify({ trackName: 'First Song', artistName: 'Test Artist',
+        duration: 10, syncedLyrics: '[00:00.10]first line\n[00:01.00]second line\n[00:02.00]' }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } });
+    });
+    await context.route('https://open.spotify.com/**', route => route.fulfill({ contentType: 'text/html', body: `
+      <div data-testid="context-item-info-title"><a href="/track/first">First Song</a></div>
+      <div data-testid="context-item-info-subtitles"><a>Test Artist</a></div>
+      <button data-testid="lyrics-button" data-active="true">Lyrics</button>
+      <div data-testid="playback-progressbar"><input type="range" min="0" max="10000" value="500"></div>
+      <button data-testid="control-button-playpause" aria-label="Play"></button>
+      <div style="--lyrics-color-background:black"><span>Lyrics unavailable</span></div>` }));
+    const player = await context.newPage(); await player.goto('https://open.spotify.com/');
+    await expect(player.locator('[data-spotifixer-control="sync-status"]')).toHaveText('Synced lyrics from the provider.');
+    const popup = await context.newPage(); await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+    await player.bringToFront();
+    await expect(popup.locator('#sync-status')).toContainText('Synced lyrics are already available');
+    await expect(popup.locator('#helper-key')).toHaveValue('');
+    await expect(popup.locator('#start-sync')).toBeDisabled();
+    expect(await worker.evaluate(async () => (await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] })).length)).toBe(0);
+    expect(await worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).length)).toBe(0);
+  } finally { await context.close(); }
+});
+
 test("current disabled-button layout fetches the real AZLyrics fallback", async () => {
   test.skip(process.env.SPOTIFIXER_PROVIDER_E2E !== "1", "Opt-in network check against AZLyrics");
   test.setTimeout(65000);

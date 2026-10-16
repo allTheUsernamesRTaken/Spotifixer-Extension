@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Active extended work period (23:44 UTC)
+## Active extended work period (00:01 UTC October 16)
 
 Owner renewed work until **22:00 Toronto October 15 / 02:00 UTC October 16**.
 One agent; one heavy job at a time. Caps stay cumulative. Native Goal exists;
@@ -23,12 +23,13 @@ resumed work. Continue authorized work here; tools do not expose a resume setter
 Goal text has the old deadline; this file and owner's extension supersede it.
 Do not declare completion or reset the extended deadline.
 
-CURRENT: v1.2.5 committed9984b99;64browser tests pass/2opt-ins skipped.
+CURRENT: v1.2.6 ready;69browser tests pass/2opt-ins skipped.
 27helper tests pass/1compiled-builder opt-in skipped (previously passed).
 Default-model full capture/reload QA40.3s: local_sync/.state/qa-1792106289434/.
 Optional annotation-free outlier profile full QA40.0s: qa-1792106957747/.
-Production helper exec66055/PID32880, deadline1792116000, loopback43128;
-default original structural profile, no GPU job. Old helpers stopped first.
+Production helper exec95349, deadline1792116000, loopback43128; Python -S,
+explicit cpu-runtime-v2/archive/FFmpeg; default original structural profile,
+no GPU job. Old helper stopped before the isolated QA; no competing learner.
 Owner reloaded v1.2.5. NEW live cache-only replay PASSED in real Edge: AZLyrics
 51lines, visible Estimated sync label, paused2:44/line41, seek1:54/line25,
 no capture invocation. Screenshot artifacts/spotify-v125-cache-status-20261015.png.
@@ -64,16 +65,27 @@ song; new2 is a tiny test, now inspected, pretraining overlap unknown. Optional
 --acoustic-outliers profile; default remains structural. Library matches all
 frozen decisions exactly: cached-alignment/results/acoustic-outliers-library-v2/.
 Two new songs downloaded10,148,864bytes; cumulative downloads~2.01GiB below5cap.
-CURRENT JOB: exec35718 direct-eighteen-v1 native CPU runtime regression. One
-CPU model job; no GPU work. New extracted runtime local_sync/.state/cpu-runtime-v2/
+COMPLETED: direct-eighteen-v1 native CPU and container-eighteen-matched-v1.
+Matched18-song quality metrics agree;275.48s vs275.56s, no speed gain claimed.
+Optional outlier profile90.1164%coverage/97.8470%precision,33/754missed; all
+frozen cohort gates pass. Different CTM bytes preserve scored metrics.
+Isolated-source Python -S real-model check passed3.33s without research modules,
+vendor tree or container invocation. Native full capture/auto-next/cache/reload
+QA qa-1792108552885 passed40.3s, model pipeline7.51s. No model job remains.
+New extracted runtime local_sync/.state/cpu-runtime-v2/
 944,737,157bytes plus417MB archive; uses host Ubuntu24.04 libraries, no Singularity
 during inference. Runtime-v1 prototype and failed direct-csd-v1 preserved. V2
 added dynamically loaded MKL VML libraries after a safe loader failure.
 Direct CSD same recorded input completed5.04s and CTM/L.fst hashes match original;
-feature/acoustic score hashes differ, so full regression is required before
-selecting this backend. Python -S confirms no third-party Python import.
-Next: finish direct-runtime regression and isolated helper/capture verification,
-measure cache-only runtime cost, preserve compact receipts. Deadline stays02UTC.
+feature/acoustic score hashes differ; completed matched regression above validates
+the selected explicit backend. Python -S confirms no third-party Python import.
+Cache-only25requests: startup.167s, median15.5ms, peakWindowshelper4.18MiB;
+cache unchanged, recording refused, concurrent CPU job, CPU below counter
+resolution. v1.2.6 adds an explicit independent view alongside native lyrics and
+skips provider-timed songs. Package artifacts/spotifixer-1.2.6-20261015-235926.zip.
+Compact receipt docs/evidence/2026-10-15/standalone-and-v126.json.
+Next: owner reload for livev126 check; continue remaining causal research and
+failure-path usability checks within02UTC deadline. Broad Goal remains unfinished.
 
 - Implemented exact indexed NUS pronunciation lookup in local_sync/fst_index.py;
   one-time 134,547,312-state index took 8.65 s, 1,076,378,624 bytes. Model/source

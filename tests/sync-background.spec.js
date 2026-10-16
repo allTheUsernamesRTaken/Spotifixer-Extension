@@ -3,13 +3,13 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { test, expect } = require('@playwright/test');
 
-function worker(fetch, key = 'x'.repeat(32)) {
+function worker(fetch, key = 'x'.repeat(32), snapshot = { track: { key: 'one' } }) {
   let listener;
   const scope = vm.createContext({ URL, AbortController, setTimeout, clearTimeout, fetch,
     chrome: { runtime: { id: 'test', getURL: file => `chrome-extension://test/${file}`,
       onMessage: { addListener: fn => { listener = fn; } } },
       storage: { local: { get: async () => ({ syncHelperKey: key }) } },
-      tabs: { query: async () => [{ id: 7 }], sendMessage: async () => ({ track: { key: 'one' } }),
+      tabs: { query: async () => [{ id: 7, url: 'https://open.spotify.com/' }], sendMessage: async () => snapshot,
         onRemoved: { addListener() {} } },
       offscreen: { createDocument: () => { throw new Error('Cache lookup opened capture'); } },
       tabCapture: { getMediaStreamId: () => { throw new Error('Cache lookup requested audio'); } },
@@ -63,4 +63,14 @@ test('late old-track lookup cannot replace the new track cached state', async ()
   first({ ok: true, json: async () => cached });
   await pending;
   expect(await background.send({ type: 'syncGetState' })).toEqual({ state: next, active: false });
+});
+
+test('provider timestamps are reported without a helper and cannot start audio capture', async () => {
+  let calls = 0;
+  const background = worker(async () => { calls++; throw new Error('Unexpected helper request'); },
+    'x'.repeat(32), { track, lines: ['line'], providerTimings: true });
+  const popup = { id: 'test', url: 'chrome-extension://test/popup.html' };
+  expect(await background.send({ type: 'syncGetState' }, popup)).toEqual({ state: null, active: false, providerSynced: true });
+  expect(await background.send({ type: 'syncStart' }, popup)).toEqual({ ok: true, providerSynced: true });
+  expect(calls).toBe(0);
 });

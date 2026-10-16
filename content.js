@@ -303,7 +303,9 @@
 
   function ensureEntrypoint(track) {
     const button = document.querySelector(BUTTON);
-    const needed = track && button && (button.disabled || button.getAttribute("aria-disabled") === "true");
+    // Keep the separate surface available for native plain/unsynced lyrics too.
+    // Spotify's own panel remains the default until the listener chooses it.
+    const needed = track && button;
     if (!needed) {
       entrypoint?.remove(); entrypoint = null;
       if (fallbackOpen) closeFallback();

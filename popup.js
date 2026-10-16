@@ -8,13 +8,15 @@ async function refresh() {
   try {
     const response = await chrome.runtime.sendMessage({ type: "syncGetState" });
     const state = response?.state;
-    status.textContent = state?.status === "cached" && !response?.active ? "Estimated sync from your local timestamp cache. Recording is off."
+    status.textContent = response?.providerSynced && !response?.active ? "Synced lyrics are already available. Recording is off."
+      : state?.status === "cached" && !response?.active ? "Estimated sync from your local timestamp cache. Recording is off."
       : response?.active ? state?.status === "cached" ? "Estimated sync from your local timestamp cache."
+      : state?.status === "provider" ? "Provider timestamps are ready. Learning resumes on a song without them."
       : state?.status === "aligning" ? "Generating timestamps locally. This may take a few minutes."
       : state?.reason || "Learning timestamps for a later listen. Keep this playthrough uninterrupted."
       : state?.reason || "Plain lyrics are ready. Local sync is off.";
     document.querySelector("#stop-sync").disabled = !response?.active;
-    document.querySelector("#start-sync").disabled = Boolean(response?.active) || state?.status === "cached";
+    document.querySelector("#start-sync").disabled = Boolean(response?.active) || state?.status === "cached" || Boolean(response?.providerSynced);
   } catch { status.textContent = "Reload the extension to reconnect."; }
 }
 

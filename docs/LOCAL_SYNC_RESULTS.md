@@ -1,11 +1,27 @@
 # Local lyric sync — October 15 work period
 
-**Broad Goal unfinished.** Spotifixer 1.2.5 now has a working local timestamp
+**Broad Goal unfinished.** Spotifixer 1.2.6 now has a working local timestamp
 learning/cache feature. First listens remain plain; reliable first-listen sync
 has not met the gate. The owner extended this period again to **02:00 UTC October
 16 / 22:00 Toronto October 15**, superseding the original and prior extensions.
 
 ## Extended-period changes
+
+v1.2.6 keeps the separate Spotifixer view available alongside native lyrics and
+skips unnecessary recording for provider-timed songs. The default browser suite
+passes69checks with2opt-ins skipped. The actual-model standalone CPU helper
+capture/auto-next/cache/reload test separately passed40.3s, with7.51s local
+alignment. Python -S and an isolated-source model check verify that the serving
+path needs no Python ML packages, research tree or container invocation.
+
+The extracted CPU runtime is944,737,157bytes plus417,256,912bytes of pronunciation
+archive. Matched18-song batches took275.48s direct and275.56s in the container;
+quality metrics match, so there is no measured speed advantage. The benefit is
+smaller serving assets and fewer installation/runtime dependencies. Model
+redistribution remains unapproved; all original assets/results are preserved.
+Cache-only serving needs just standard Python. A25request local measurement
+found0.167s startup,15.5ms median lookup and4.18MiB peak Windows process working
+set while another CPU job ran. Cache bytes were unchanged; recording was refused.
 
 v1.2.5 labels provider timestamps, locally saved estimates and learning for the
 next listen separately. Its fresh capture/alignment/reload test passed40.3s;
