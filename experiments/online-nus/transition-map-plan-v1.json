@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-10-16T04:28:00Z",
+  "mode": "weakly supervised transition probability adaptation; causal received-PCM regression",
+  "hypothesis": "The chain model's generic transition probabilities may favor incorrect duration paths. Estimate them from completed-recording model-generated alignments while leaving the acoustic neural network unchanged.",
+  "training": {
+    "ids": ["eval01", "eval02", "eval03", "eval04", "eval05", "eval06"],
+    "source": "experiments/cached-alignment/results/direct-eighteen-v1/ali.ark",
+    "supervision": "original NUS model-generated transition IDs with full recording and supplied plain lyrics; no human boundaries",
+    "method": "Kaldi MAP transition update with its documented default tau=5 and share_for_pdfs=false; no parameter search",
+    "constraints": "same transition-ID mapping; positive normalized outgoing probabilities; unchanged serialized acoustic neural network"
+  },
+  "silver_validation": ["eval07", "eval08"],
+  "silver_metrics": "original versus adapted transition log likelihood per frame on the fixed teacher paths; this is not human alignment accuracy",
+  "causal_regression": ["jam01", "jam02", "fresh03", "fresh08", "new01"],
+  "causal_config": {
+    "binary": "stream-v10", "forward_mass": true, "original_forward_weights": true,
+    "frames": 60, "stride": 0.24, "beam": 100, "max_active": 3000,
+    "line_mass": 0.9, "voice_mass": 0.5
+  },
+  "comparison": "recompile original and adapted graphs from the same exact archived lexicon and run both; isolate transition update from graph/source differences",
+  "reference_role": "evaluation only after both models' five predictions are completed and hashed; no fitting or selection from reference annotations",
+  "gate": "all five coverage>=85%, precision>=95%, P95 IPC/compute/gating<2s, plus nonworsening silver-validation transition likelihood on both artists",
+  "limits": "all evaluation songs are inspected regression data; teacher labels can reinforce errors; not neural fine-tuning or heldout generalization",
+  "resources": "existing assets only; one model job at a time; <=512MiB new outputs; no public redistribution of adapted assets",
+  "deadline_utc": "2026-10-18T02:00:00Z"
+}
