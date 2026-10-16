@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~08:35UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~09:00UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -24,7 +24,34 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-**exec11661 RUNNING**, one local GPU received-only SOFA validation job, no helper:
+No live model/helper job. exec11661/86298/17002/19467 all COMPLETE, exit0.
+SOFA context validation selected context0 by MODEL NLL23.177 vs23.593 at240ms;
+silver coverage3.29/3.09%. All5selected human regression gates FAILED, coverage
+3.55/4.55/19.57/.48/2.04%, precision28.25/12.59/35.15/8.83/4.36%.
+`evidence/2026-10-16/sofa-validation-v2.json`, `sofa-causal-v1.json`.
+Research44.1k->16k resampler overshoot originally failed jam01; e1094ec applies
+the exact worklet clip/PCM16 conversion to received research resampling only.
+Independent Node VM actual-worklet16000sample check bit-identical; all fixed
+16kPCM16validation inputs unchanged. Original failedpartial retained.
+`sofa-pcm-contract-v2.json`, `results/sofa-causal-v2/pcm-audit.json`.
+
+Offline30sraw-mixture framehead oracle on exact10MODEL-labeled validation artists
+COMPLETE:81,017known frames, speech agreement6.59%,background7.53%,falsevoice92.47%.
+Existing htdemucs OFFLINE vocal oracle raises speech agreement15.09%,background
+21.19%,falsevoice78.81%; exact same-window CTC parity0,1.12GBpeak GPU.
+This uses future audio and MODEL labels, NOT causal/true accuracy. No human fitting.
+Receipts `sofa-acoustic-oracle-v1.json`, `sofa-vocal-oracle-v1.json`.
+Next frozen plan `sofa-frame-plan-v1.json`: received-only6s native vocal windows,
+1s packets/.24s acoustic context; raw/vocals x CTC/frame+boundary graph. Upstream
+aligner uses frame/boundary heads, unlike initial CTC trial. Verify normalized
+graph and actual-capture prefix contracts first, then all40MODEL validation
+predictions/selection, then selected5human regression. No new download needed.
+Implementing `sofa_heads.py`, `sofa_edge.py`, replay/scoring/contracts; no live
+quality job yet. No browser reload or user action needed.
+
+## Earlier SOFA contract and attempt provenance
+
+**exec11661 COMPLETE**, prior local GPU received-only SOFA validation job:
 `experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/online-nus/replay_sofa.py --output experiments/online-nus/results/sofa-validation-v2 --reuse-completed experiments/online-nus/results/sofa-validation-v1 --deadline 1792288800`.
 Plan frozen8b38ea7 `sofa-causal-plan-v1.json`: two right-context candidates0/.24s,
 same unchanged CTCbranch/phone filter; exact10independent MulJam validation artists.
@@ -39,10 +66,10 @@ and actual one-quantum3840sample packets, previous normalstream hashes unchanged
 v2reuses exact8completed eventbytes/timings (old code would have failed ifguard
 entered); source/model/input/event hashes verified, original provenance retained.
 Only final2songs recomputed. No quality-based replacement.
-After all20predictions freeze, run`score_sofa.py --input experiments/online-nus/results/sofa-validation-v2`.
+All20predictions froze before`score_sofa.py --input experiments/online-nus/results/sofa-validation-v2`.
 This selects minimum mean MODEL-CTM lineNLL only, never human timing fitting.
-Then`replay_sofa.py --selection experiments/online-nus/results/sofa-validation-v2/selection.json --output experiments/online-nus/results/sofa-causal-v1 --deadline 1792288800`.
-Freeze all5regression predictions before`score_sofa.py --human-regression --input experiments/online-nus/results/sofa-causal-v1`.
+Selected regression completed in`results/sofa-causal-v2` after the PCM amendment;
+all5predictions froze before human evaluation. Original v1failedpartial preserved.
 Source snapshots forbid changed-source resume; preserve partials before newattempt.
 No user reload or model acquisition needed. Continue from evidence afterward.
 
@@ -94,7 +121,7 @@ Source/config inventory657,708bytes; checkpoint101,504,298inference parameters,
 native44100Hz128mel/hop512/scale4, 40phones+2auxchannels. Safe metadata inspect
 passed; no unsafe pickle fallback, no broad dependency install. Existing env
 torch2.8.0+cu128, librosa/einops/lightning available. Source/stream contracts now
-passed as above, acquisition plan80ab133; validation running, quality unknown.
+passed as above, acquisition plan80ab133; validation/regression now failed above.
 All commands use existing venvPython. No simultaneous model/helper job.
 
 Windows model lock `experiments/cached-alignment/results/legacy.lock`; native

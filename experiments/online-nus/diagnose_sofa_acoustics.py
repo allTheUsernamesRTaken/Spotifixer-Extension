@@ -28,10 +28,21 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--deadline',type=float,required=True)
     parser.add_argument('--output',type=Path,default=HERE/'results/sofa-acoustic-oracle-v1')
+    parser.add_argument('--offline-vocals',action='store_true')
     args=parser.parse_args(); args.output.mkdir(parents=True,exist_ok=False)
     source=args.output/'source'; source.mkdir()
     for name in ('diagnose_sofa_acoustics.py','sofa_stream.py','sofa-acoustic-oracle-plan-v1.json'):
         shutil.copyfile(HERE/name,source/name)
+    separation=None
+    if args.offline_vocals:
+        from demucs.pretrained import get_model
+        from demucs.apply import apply_model
+        checkpoint=HERE.parent/'lyrics-alignment/.models/torchhub/checkpoints/955717e8-8726e21a.th'
+        if not checkpoint.is_file(): raise FileNotFoundError('Existing separator required; no new downloads')
+        torch.hub.set_dir(str(checkpoint.parents[1])); torch.manual_seed(0)
+        separator=get_model('htdemucs').cuda().eval(); vocal_index=separator.sources.index('vocals')
+        separation={'model':'htdemucs','checkpoint_sha256':sha256(checkpoint),'shifts':0,'split':True,'context':'offline future allowed'}
+        shutil.copyfile(HERE/'sofa-vocal-oracle-plan-v1.json',source/'sofa-vocal-oracle-plan-v1.json')
     cohort=HERE/'results/muljam-cohort-v1'; teacher=HERE/'results/muljam-dense-teacher-v1'
     selection=json.loads((cohort/'selection.json').read_text()); manifest=json.loads((teacher/'manifest.json').read_text())
     audio_receipts=json.loads((cohort/'mirror/audio-receipts.json').read_text())
@@ -62,6 +73,13 @@ def main():
             right=min(len(native),int(np.ceil((end+3)*44100)))
             segment=native[left:right]
             with torch.inference_mode():
+                if args.offline_vocals:
+                    stereo=torch.from_numpy(segment).cuda()[None].repeat(2,1)
+                    mean,scale=stereo.mean(),stereo.std().clamp_min(1e-6)
+                    estimates=apply_model(separator,((stereo-mean)/scale)[None],device='cuda',shifts=0,split=True,progress=False,num_workers=0)[0]
+                    isolated=(estimates[vocal_index]*scale+mean).mean(0)
+                    if len(isolated)!=len(segment): raise ValueError('Offline separator changed native sample grid')
+                    segment=isolated.cpu().numpy()
                 features=worker.extractor(torch.from_numpy(segment).cuda()[None])
                 std=features.std()
                 if not torch.isfinite(std) or std<=1e-8: raise ValueError('Constant oracle window; preserve rather than omit')
@@ -90,7 +108,8 @@ def main():
         songs.append(row); atomic_json(args.output/f'{identity}.json',row)
         print(json.dumps({k:v for k,v in row.items() if k in ('id','metrics','ctc_blank_occupancy','compute_seconds')}),flush=True)
     receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'plan_commit':'e1094ec',
-        'mode':'OFFLINE oracle30scontext on10validation artists, raw framebranch; unavailable future audio explicitly used',
+        'mode':'OFFLINE oracle30scontext on10validation artists, framebranch; unavailable future audio explicitly used',
+        'separation':separation,
         'reference_role':'Original NUS MODEL-generated transition labels only; no human annotations/fitting/selection',
         'overall':scores(overall),'confusion':overall.tolist(),'songs':songs,'same_window_ctc_max_log_probability_error':parity,
         'peak_gpu_allocated_bytes':torch.cuda.max_memory_allocated(),'model_sha256':worker.model_sha256,

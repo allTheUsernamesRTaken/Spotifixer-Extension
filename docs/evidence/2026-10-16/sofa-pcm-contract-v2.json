@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "samples": 16000,
+  "clipped_samples": 2659,
+  "actual_worklet_bit_parity": true,
+  "actual_worklet_sha256": "4ad257629247effe8b7bdb861889a11d0147fddd55b36649c3c18ae384693f04",
+  "renderer_source_sha256": "21e47af91cdc46abea1de88b289cdb1d34e522732ce10b6e181b457755ef129b",
+  "verification_source_sha256": "bbb0eb32affc1e86341f410501ad43988c798126de4fd79e8de7f70e161041ba",
+  "role": "Isolated actual workletNodeVM contract; not liveSpotify capture or exact browserresampler equivalence"
+}

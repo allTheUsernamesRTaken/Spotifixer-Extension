@@ -1,0 +1,161 @@
+{
+  "created_utc": "2026-10-16T08:43:16.859061+00:00",
+  "plan_commit": "8b38ea7",
+  "plan_sha256": "0ff795b3938ce3c2d7a805218f68c71789433c8f6c2f2b1c1facb0a82cf6639a",
+  "frozen_predictions_sha256": "af8772cf1318a8f98840cb6f42c51253ba36afdd9f00a6be7a7414597586682c",
+  "experiment_sha256": "d7d38e53b2f15a4524ec5037fe427374a56c767925533b33b221c1d55af4cc7a",
+  "songs": [
+    {
+      "id": "jam01",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-causal-v2\\context0\\jam01",
+      "run_sha256": "c375665a4a3e8ae060d698449ed15d95c1527f7fc3bc81bf9a881f8f3c48989a",
+      "prediction_sha256": "9b26b141045b226d63e35b63adefe8b2829304c52bf4143188a19bc7d21c2f8c",
+      "metrics": {
+        "correct_line_coverage": 0.03547369134377735,
+        "accuracy_when_predicting": 0.2825140324382005,
+        "unacquired_lines": 41,
+        "sung_abstention_rate": 0.8744356482485974,
+        "nonsung_prediction_rate": 0.15342019033924825,
+        "real_time_factor": 0.16360418304447344,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.039874499998404644,
+          "p95": 0.04242620000150055,
+          "max": 0.4583200999768451
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 4.021600799998851,
+      "evaluation_sha256": "5627e6d18a4033100317f4536dc432b851f8c151ecf6c0ce6ee0b3d036df4fed",
+      "passes_gate": false
+    },
+    {
+      "id": "jam02",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-causal-v2\\context0\\jam02",
+      "run_sha256": "989e64ca5de7c9f612a34835f9be242693499521774aa52194d74dbf358b7dc5",
+      "prediction_sha256": "26c746d0d33105ce3788e5ed63ef161a8ca67505c724925e1ef82610ac8b0534",
+      "metrics": {
+        "correct_line_coverage": 0.045503869698250626,
+        "accuracy_when_predicting": 0.12585959530197255,
+        "unacquired_lines": 69,
+        "sung_abstention_rate": 0.6384552994225504,
+        "nonsung_prediction_rate": 0.4032091165286053,
+        "real_time_factor": 0.21660937649224507,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.05307659998652525,
+          "p95": 0.05630870001914445,
+          "max": 0.06411489998572506
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 1.6745137999969302,
+      "evaluation_sha256": "57194477aac9824fbf02a3162fc0362c7160bcf432715a7a08f8137ad982c127",
+      "passes_gate": false
+    },
+    {
+      "id": "fresh03",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-causal-v2\\context0\\fresh03",
+      "run_sha256": "f6c48bb8c503d439a6289a6b93380f79e0309de4fb14da40ab8288216b1dee79",
+      "prediction_sha256": "92450e9f3defcdee7a290205fcccf2a2275f0543baa521ff76061f14bcc57877",
+      "metrics": {
+        "correct_line_coverage": 0.19566542200761342,
+        "accuracy_when_predicting": 0.351524108982875,
+        "unacquired_lines": 22,
+        "sung_abstention_rate": 0.44337979385321324,
+        "nonsung_prediction_rate": 0.6766411941306409,
+        "real_time_factor": 0.16742292088086122,
+        "end_to_end_seconds": {
+          "count": 791,
+          "p50": 0.04055409999273252,
+          "p95": 0.042768100000103004,
+          "max": 0.10394010001618881
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 1.6649854999996023,
+      "evaluation_sha256": "248181aa2e09dfd599758a51eb7624c0a8759bfd8eb95c70cf1e5065738d0ef1",
+      "passes_gate": false
+    },
+    {
+      "id": "fresh08",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-causal-v2\\context0\\fresh08",
+      "run_sha256": "3a7fc6a4b15389143f960d0bcea79ea7972b9c0c77cc2ff03c950a12ff3a6536",
+      "prediction_sha256": "a350937b9cb047feab142d7b61df01eeca57b50a0f8463a458dff957158f5c9f",
+      "metrics": {
+        "correct_line_coverage": 0.004825177564711215,
+        "accuracy_when_predicting": 0.08832378541051265,
+        "unacquired_lines": 46,
+        "sung_abstention_rate": 0.945369443323962,
+        "nonsung_prediction_rate": 0.2753292297198135,
+        "real_time_factor": 0.22474436689513427,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.0508430500049144,
+          "p95": 0.0651060999953188,
+          "max": 0.8575147000199648
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 1.7357056999899214,
+      "evaluation_sha256": "23eacf0188984b1bdb6483f7de2e3267c70489c1f1e6939c4e1e299d278bc76d",
+      "passes_gate": false
+    },
+    {
+      "id": "new01",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-causal-v2\\context0\\new01",
+      "run_sha256": "4d0cbe45721b457e3b254144f18ed81da4a79b9bf39f58326e748cca677255d2",
+      "prediction_sha256": "dff0d96fcfc20e8d670511eb826fbba995ec5baa96c28c0e5f7354e6ff46c99e",
+      "metrics": {
+        "correct_line_coverage": 0.02039836031092474,
+        "accuracy_when_predicting": 0.04360555178579471,
+        "unacquired_lines": 71,
+        "sung_abstention_rate": 0.5322072654617832,
+        "nonsung_prediction_rate": 0.5037131335232311,
+        "real_time_factor": 0.2843735675150424,
+        "end_to_end_seconds": {
+          "count": 1001,
+          "p50": 0.06456929998239502,
+          "p95": 0.09098779999476392,
+          "max": 0.1111603000172181
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 1.8583199999993667,
+      "evaluation_sha256": "f5bfc608ab01f594f5976af16136d2ae884040b2c1a9c5113fa0fb797774837c",
+      "passes_gate": false
+    }
+  ],
+  "source_sha256": "8418d5ca6f3ce8d3a35861dc1bbff700a24aa4014b3cbd6f78f3b0713c01b4a3",
+  "mode": "Actual receivedPCM SOFA selected rightcontext replay, human evaluation only after all5frozen",
+  "reference_role": "Human evaluation only; never fitting/selection",
+  "selection_sha256": "a15a60e06db4be4b5a1fbad1871373be8618c109688edee34573d21cf6348919",
+  "selected": "context0",
+  "limits": "Previously inspected regression; pretrained overlap unknown; actual live Spotify not tested; cold startup separately reported",
+  "decision": "rejected for serving; causal quality gate failed"
+}

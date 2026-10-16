@@ -1,0 +1,605 @@
+{
+  "plan_commit": "8b38ea7",
+  "silence_amendment_commit": "9cd97bd",
+  "mode": "Actual receivedPCM SOFA independent validation, MODEL timing labels only",
+  "selected": "context0",
+  "ranking": [
+    {
+      "variant": "context0",
+      "mean_per_song_sung_line_nll": 23.177244739698526,
+      "mean_silver_coverage": 0.03289384842519796
+    },
+    {
+      "variant": "context240",
+      "mean_per_song_sung_line_nll": 23.592587830877527,
+      "mean_silver_coverage": 0.030914660844769494
+    }
+  ],
+  "selection_sha256": "a15a60e06db4be4b5a1fbad1871373be8618c109688edee34573d21cf6348919",
+  "frozen_sha256": "394d66a9bfcc48a6a4ca978e8f2b32874541225219dbae6a1ef2054407397486",
+  "reference_role": "MODEL-generated CTM only, no human annotation input",
+  "songs": [
+    {
+      "id": "mj1339386",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj1339386",
+      "run_sha256": "b66529d6aefb6dc9693e916978a9cefedbf0f1f799f941873e35ef95105a99c0",
+      "prediction_sha256": "812c1c8fe89f0363add35dfe682268c92384ef0530848123dacd6523b0fb3b9b",
+      "metrics": {
+        "correct_line_coverage": 0.017866108677126548,
+        "accuracy_when_predicting": 0.11911798982260549,
+        "unacquired_lines": 45,
+        "sung_abstention_rate": 0.8500133463993695,
+        "nonsung_prediction_rate": 0.07062688292507939,
+        "real_time_factor": 0.15613339717292443,
+        "end_to_end_seconds": {
+          "count": 1093,
+          "p50": 0.03878220000478905,
+          "p95": 0.042027300005429424,
+          "max": 0.46544060001906473
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 4.2213609000027645,
+      "evaluation_sha256": "128b16e85b4cda6dbc00144f94b3a162e58c7f1100ba8a0ca7e7af2242816181",
+      "negative_log_line_mass": 26.603271005160913
+    },
+    {
+      "id": "mj1339386",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj1339386",
+      "run_sha256": "30dbfe9ae8e6b3424f7129d8c549ce0e1376648f6137c97edbd3fe519895a2dc",
+      "prediction_sha256": "b7bbe40fb289df584ef6dc78989472de30fe401675a66567935038b3595be821",
+      "metrics": {
+        "correct_line_coverage": 0.01754866266997787,
+        "accuracy_when_predicting": 0.12541343541044914,
+        "unacquired_lines": 45,
+        "sung_abstention_rate": 0.8600735031893101,
+        "nonsung_prediction_rate": 0.08924743569307822,
+        "real_time_factor": 0.15565752194424087,
+        "end_to_end_seconds": {
+          "count": 1093,
+          "p50": 0.03869739999936428,
+          "p95": 0.041641400021035224,
+          "max": 0.45865700002468657
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24562358276645568
+      },
+      "startup_roundtrip_seconds": 4.2213609000027645,
+      "evaluation_sha256": "ac694b37e85aba3de125e18de1ed5cba8fe78f5ce8356945d6207009e298cb89",
+      "negative_log_line_mass": 26.72752433772416
+    },
+    {
+      "id": "mj77931",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj77931",
+      "run_sha256": "27039f5bfaa5a62367c4099a7495aa8ff8502d827a7a32f6df2cd965c4253a3b",
+      "prediction_sha256": "5b6fc68f258b5ae2f05c025e0570f71cce862d95f18b86cbd12013a3ea2c9dd8",
+      "metrics": {
+        "correct_line_coverage": 0.014533951382946327,
+        "accuracy_when_predicting": 0.023141055565317033,
+        "unacquired_lines": 14,
+        "sung_abstention_rate": 0.37194086320205383,
+        "nonsung_prediction_rate": 0.7405161714860488,
+        "real_time_factor": 0.14337835611380914,
+        "end_to_end_seconds": {
+          "count": 1276,
+          "p50": 0.03483264999522362,
+          "p95": 0.03755510000337381,
+          "max": 0.051696400027140044
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.00426303854874277,
+        "p95": 0.005623582766418167,
+        "max": 0.00562358276647501
+      },
+      "startup_roundtrip_seconds": 1.7444372000027215,
+      "evaluation_sha256": "6d0e09eac9a5e4b0335e6b2ee4b21403d34f8a3258fd7854bf34dbb2c6c3bac4",
+      "negative_log_line_mass": 17.282361976650005
+    },
+    {
+      "id": "mj77931",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj77931",
+      "run_sha256": "4b6ec628cb3a4cc639bbb8a68202300e37df1f9dd236edef8cb1c2a256498d05",
+      "prediction_sha256": "81adbea3a30e3d5d41a218749b81b286c884e4b199f2a93b4830526c36aa8efb",
+      "metrics": {
+        "correct_line_coverage": 0.01950434660389647,
+        "accuracy_when_predicting": 0.03245278267895287,
+        "unacquired_lines": 14,
+        "sung_abstention_rate": 0.3989930910748698,
+        "nonsung_prediction_rate": 0.693155966094579,
+        "real_time_factor": 0.14319952934199817,
+        "end_to_end_seconds": {
+          "count": 1276,
+          "p50": 0.03474170000117738,
+          "p95": 0.03762250000727363,
+          "max": 0.04622629999357741
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.2456235827664841
+      },
+      "startup_roundtrip_seconds": 1.7444372000027215,
+      "evaluation_sha256": "0f5e60f0e2f9495952106ce3ae53aaf605d2177033da978c3aebef78c4c7a122",
+      "negative_log_line_mass": 16.708796590401747
+    },
+    {
+      "id": "mj1281248",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj1281248",
+      "run_sha256": "a297b66b708778dc954259ac8624b2101b23597c1ca0388d7e8e12336a2cf8c8",
+      "prediction_sha256": "1ea7ae08c83c86de95c5185a0588eeb5a06d4bd7f5d56d7ca9b2c02521671731",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": 0.0,
+        "unacquired_lines": 37,
+        "sung_abstention_rate": 0.9328379295247909,
+        "nonsung_prediction_rate": 0.08594238423904224,
+        "real_time_factor": 0.13383984705525787,
+        "end_to_end_seconds": {
+          "count": 816,
+          "p50": 0.026060000011057127,
+          "p95": 0.04693090000364464,
+          "max": 0.06680450000567362
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004353741496572638,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 1.6067567999998573,
+      "evaluation_sha256": "36b587d36e9a3a5e3b0400d04c500cb1d78df3265e1925acddd52466a90701c3",
+      "negative_log_line_mass": 21.24685138108752
+    },
+    {
+      "id": "mj1281248",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj1281248",
+      "run_sha256": "531fd644857c9aca6ea756cdd537ac9b7c9cb40df5db5da38ba171229bd3524d",
+      "prediction_sha256": "1d7df71b0b14da2131d96372cb4aa2733f62181b697dec0e934ae1f6916d3e36",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": 0.0,
+        "unacquired_lines": 37,
+        "sung_abstention_rate": 0.8465816185163301,
+        "nonsung_prediction_rate": 0.1670048412670115,
+        "real_time_factor": 0.13375636347971998,
+        "end_to_end_seconds": {
+          "count": 816,
+          "p50": 0.026284100007615052,
+          "p95": 0.04632929997751489,
+          "max": 0.060825799984741025
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.2456235827664294,
+        "max": 0.24565178571427282
+      },
+      "startup_roundtrip_seconds": 1.6067567999998573,
+      "evaluation_sha256": "7a30d9aa7dbd23526b9fbfc323360aeea58e3b3f6214aacebae6e59b14487d26",
+      "negative_log_line_mass": 21.21667394384556
+    },
+    {
+      "id": "mj1031839",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj1031839",
+      "run_sha256": "711f77595f153efd7fa7044662d51c65f9072e6200ed016def7bdc1fc6ca5d26",
+      "prediction_sha256": "e9a32c502197358ad698fddf99832b6b00a1530c1d6527f1735b80803eae376f",
+      "metrics": {
+        "correct_line_coverage": 0.020789279593887405,
+        "accuracy_when_predicting": 0.06382137349991682,
+        "unacquired_lines": 53,
+        "sung_abstention_rate": 0.6742583486719461,
+        "nonsung_prediction_rate": 0.5857983997837116,
+        "real_time_factor": 0.13363489619540272,
+        "end_to_end_seconds": {
+          "count": 1126,
+          "p50": 0.031657349987654015,
+          "p95": 0.03606500000751112,
+          "max": 0.03817050001816824
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.00562358276647501
+      },
+      "startup_roundtrip_seconds": 1.1257406000077026,
+      "evaluation_sha256": "44e78fdc857ab2f7cbcc6a45f50e267efea8ca387d5c83fe2862ac9fef043405",
+      "negative_log_line_mass": 25.452894294083233
+    },
+    {
+      "id": "mj1031839",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj1031839",
+      "run_sha256": "d82a3a302162ca3ecb2d5c1f3a7ec30efaaaeccfb8df661736feb01cee3bea62",
+      "prediction_sha256": "b8b0b3b55129f1956b30583ffd574cec8cd1f7b06b1db10182713da65e1bf0d8",
+      "metrics": {
+        "correct_line_coverage": 0.019512930286812464,
+        "accuracy_when_predicting": 0.053794703795044266,
+        "unacquired_lines": 53,
+        "sung_abstention_rate": 0.6372704205016916,
+        "nonsung_prediction_rate": 0.5128058842126251,
+        "real_time_factor": 0.13448478137936998,
+        "end_to_end_seconds": {
+          "count": 1126,
+          "p50": 0.031909550009004306,
+          "p95": 0.036144600016996264,
+          "max": 0.03925380000146106
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.244172335600922,
+        "p95": 0.24562358276642726,
+        "max": 0.2456235827664841
+      },
+      "startup_roundtrip_seconds": 1.1257406000077026,
+      "evaluation_sha256": "0dd758c5fb7ac47604ffb37f89f8e4d00aaab8b4cac96f54d856602c19bfaa86",
+      "negative_log_line_mass": 25.512394947534755
+    },
+    {
+      "id": "mj382152",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj382152",
+      "run_sha256": "f358981b05376629c19ae07e444dbde57428d381bce292fc1097c320572fa5b9",
+      "prediction_sha256": "62088b4e86c6c24e2deb7e7326d9653471df01361cd929ddc900dbf6e423b08e",
+      "metrics": {
+        "correct_line_coverage": 0.006905982260927485,
+        "accuracy_when_predicting": 0.019926293856619256,
+        "unacquired_lines": 63,
+        "sung_abstention_rate": 0.6534236466339469,
+        "nonsung_prediction_rate": 0.24368249234884773,
+        "real_time_factor": 0.14627746217776272,
+        "end_to_end_seconds": {
+          "count": 1177,
+          "p50": 0.029520400014007464,
+          "p95": 0.06589270000404213,
+          "max": 0.0755425999959698
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.00562358276647501
+      },
+      "startup_roundtrip_seconds": 1.1971407999953954,
+      "evaluation_sha256": "bf07909546d86f01d616ad957c99d7f511734885876e37f30f969b5f0c5e3ed3",
+      "negative_log_line_mass": 21.923002945460542
+    },
+    {
+      "id": "mj382152",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj382152",
+      "run_sha256": "56c3a93db396223e17f244e2532731103462d3edc475f744eeef28fdbc71ec6e",
+      "prediction_sha256": "4ec2ccc98c39ccfb2d3ad403adcb4cbb774c2f1bcaaced89156e0c9a97c52f11",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": 0.0,
+        "unacquired_lines": 63,
+        "sung_abstention_rate": 0.550299834524431,
+        "nonsung_prediction_rate": 0.42823997390862073,
+        "real_time_factor": 0.14608096035113993,
+        "end_to_end_seconds": {
+          "count": 1177,
+          "p50": 0.029542300006141886,
+          "p95": 0.0658359999943059,
+          "max": 0.07555120000324678
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.244172335600922,
+        "p95": 0.24562358276642726,
+        "max": 0.2456235827664841
+      },
+      "startup_roundtrip_seconds": 1.1971407999953954,
+      "evaluation_sha256": "f88f206402976d47ecafc7de8a35f4b3c9ea50b1c943693e9e32393e374f682b",
+      "negative_log_line_mass": 24.299095431588135
+    },
+    {
+      "id": "mj1179374",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj1179374",
+      "run_sha256": "b3203e1fdd5604e6e5b94ca9e68f1585a7a4cfacb9e790f3c5aab121b0bcbfa9",
+      "prediction_sha256": "95d684112b90ca6ef7110872b0d56f9a2c11946c209d654b876dbf8b1ba49795",
+      "metrics": {
+        "correct_line_coverage": 0.10770754986229676,
+        "accuracy_when_predicting": 0.19326899163660888,
+        "unacquired_lines": 18,
+        "sung_abstention_rate": 0.4427065151516274,
+        "nonsung_prediction_rate": 0.6493565670100931,
+        "real_time_factor": 0.13170465457808483,
+        "end_to_end_seconds": {
+          "count": 1161,
+          "p50": 0.02675630000885576,
+          "p95": 0.04648149998683948,
+          "max": 0.052107399998931214
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004353741496572638,
+        "p95": 0.005623582766432378,
+        "max": 0.005668934240361523
+      },
+      "startup_roundtrip_seconds": 1.6801854000077583,
+      "evaluation_sha256": "63eac0e1e5e9df497f77056a96c7cb8181b6c1d280575537a1b9f37629f36443",
+      "negative_log_line_mass": 22.012261322758295
+    },
+    {
+      "id": "mj1179374",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj1179374",
+      "run_sha256": "a2d88dff470646ce35f41ea73745827c1bc49bc70e34de98906e9dd041ee99af",
+      "prediction_sha256": "320f7bec15bb42e3e7540dd71444842f68c7bc71ed214efcc37e4be96fdf36e1",
+      "metrics": {
+        "correct_line_coverage": 0.10253617190087236,
+        "accuracy_when_predicting": 0.18536264897803628,
+        "unacquired_lines": 17,
+        "sung_abstention_rate": 0.4468347724518011,
+        "nonsung_prediction_rate": 0.6972194288660515,
+        "real_time_factor": 0.1318324829453412,
+        "end_to_end_seconds": {
+          "count": 1161,
+          "p50": 0.026869599998462945,
+          "p95": 0.04652049999276642,
+          "max": 0.05072970000037458
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.244172335600922,
+        "p95": 0.24562358276642726,
+        "max": 0.2456235827664841
+      },
+      "startup_roundtrip_seconds": 1.6801854000077583,
+      "evaluation_sha256": "ce501bf26c426207887108f6f50605018e989fbd7485597ac9e96f1f3b4f101a",
+      "negative_log_line_mass": 22.12349071523294
+    },
+    {
+      "id": "mj31431",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj31431",
+      "run_sha256": "e0d4f654b24df309c7b806598af088acfd04ac7ee54041014bf72250ccbcbc5c",
+      "prediction_sha256": "491de6f38b948f0d97d291299cd00807124c371b32127195acdcc6e65d3bfc9c",
+      "metrics": {
+        "correct_line_coverage": 0.05767155886109298,
+        "accuracy_when_predicting": 0.14237771662085563,
+        "unacquired_lines": 20,
+        "sung_abstention_rate": 0.5949397122678312,
+        "nonsung_prediction_rate": 0.44633680153302757,
+        "real_time_factor": 0.150517798447617,
+        "end_to_end_seconds": {
+          "count": 827,
+          "p50": 0.03665820001333486,
+          "p95": 0.0410593999986304,
+          "max": 0.11093170000822283
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 1.7355952999932924,
+      "evaluation_sha256": "31a598dd3a4ea5973efa241c204f7fa2e0aaf1e86f46e04df81bdc3c16babbac",
+      "negative_log_line_mass": 22.85568384851541
+    },
+    {
+      "id": "mj31431",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj31431",
+      "run_sha256": "03694b223f20ea1467894c3ffd9e1c7d282fabf9d408bf3f63fc9c3080c66fe5",
+      "prediction_sha256": "ebe31274eaa3e94ea7b49f0abe21776b5d33e1ee51bc2e4d9f0c4279914b005b",
+      "metrics": {
+        "correct_line_coverage": 0.0498209751332227,
+        "accuracy_when_predicting": 0.13335035685996324,
+        "unacquired_lines": 20,
+        "sung_abstention_rate": 0.6263903876497174,
+        "nonsung_prediction_rate": 0.28265502068918,
+        "real_time_factor": 0.15052478120600096,
+        "end_to_end_seconds": {
+          "count": 827,
+          "p50": 0.03663529998448212,
+          "p95": 0.04094130001612939,
+          "max": 0.09844100000918843
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24426303854875187,
+        "p95": 0.24562358276642726,
+        "max": 0.24562358276645568
+      },
+      "startup_roundtrip_seconds": 1.7355952999932924,
+      "evaluation_sha256": "f6809f44743b3aa0255846cc9c1398e900172386c57ac94dcd5a47f718670e81",
+      "negative_log_line_mass": 24.969938762823347
+    },
+    {
+      "id": "mj1157596",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj1157596",
+      "run_sha256": "714c8264441de12c8a191e0fcf926151a967a6078c13fa83b71652a668fafc3a",
+      "prediction_sha256": "c1769a71d1ebc913f9feed67e2d6794bf6f96589292de60a58741494682f32bb",
+      "metrics": {
+        "correct_line_coverage": 0.020504263151615534,
+        "accuracy_when_predicting": 0.061689092573865935,
+        "unacquired_lines": 51,
+        "sung_abstention_rate": 0.6676193100577071,
+        "nonsung_prediction_rate": 0.21810622089909146,
+        "real_time_factor": 0.2024290567036289,
+        "end_to_end_seconds": {
+          "count": 794,
+          "p50": 0.047825099994952325,
+          "p95": 0.06848779998836108,
+          "max": 0.0823031999898376
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 1.7477898999932222,
+      "evaluation_sha256": "d4246e2fb43cb3fffd0cac2a07966612df1ebf513bf7fa749692dcc20ba7dcc2",
+      "negative_log_line_mass": 25.23837818437303
+    },
+    {
+      "id": "mj1157596",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj1157596",
+      "run_sha256": "f28d7c160ea6da2dc22622e53a640803938ac073a94357543aff0024c7d88502",
+      "prediction_sha256": "950021abfc040fc244745c79b237e7b4ba0f71b116d4f3d5546459fa7822f266",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "accuracy_when_predicting": 0.0,
+        "unacquired_lines": 52,
+        "sung_abstention_rate": 0.919191686260038,
+        "nonsung_prediction_rate": 0.20212222351766704,
+        "real_time_factor": 0.20222078812018285,
+        "end_to_end_seconds": {
+          "count": 794,
+          "p50": 0.047727800003485754,
+          "p95": 0.0684902999928454,
+          "max": 0.07610059999569785
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.244172335600922,
+        "p95": 0.24562358276642726,
+        "max": 0.24562358276645568
+      },
+      "startup_roundtrip_seconds": 1.7477898999932222,
+      "evaluation_sha256": "a0486414bba41be86135a0e90e39276e1baafe2be1562b9d298352736fb114e1",
+      "negative_log_line_mass": 24.97902149113159
+    },
+    {
+      "id": "mj398190",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj398190",
+      "run_sha256": "6037317bd14d10e1e3e0f367300f4f7698831791217cff4232cb31728b434050",
+      "prediction_sha256": "006036882c41179b27aa7fc44f88fa9fc3a7013cfd883d924507a7d50684aaab",
+      "metrics": {
+        "correct_line_coverage": 0.049046555491815684,
+        "accuracy_when_predicting": 0.07139473110360682,
+        "unacquired_lines": 15,
+        "sung_abstention_rate": 0.31302275765083915,
+        "nonsung_prediction_rate": 0.5262277207603301,
+        "real_time_factor": 0.1805231752142983,
+        "end_to_end_seconds": {
+          "count": 1016,
+          "p50": 0.04525290000310633,
+          "p95": 0.05040269999881275,
+          "max": 0.30563260000781156
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004172335600912902,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 3.365597500000149,
+      "evaluation_sha256": "bf1628f7bc4db8d6d0ed48c248d8006fb3a3810df16b8cef73046dcec99dc805",
+      "negative_log_line_mass": 23.290393175836446
+    },
+    {
+      "id": "mj398190",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj398190",
+      "run_sha256": "f81f7ecb3fbfc669151ba3d2727df843e7aaee83d1c726fcd1cdd6ea2481906d",
+      "prediction_sha256": "c67c4e70ac81a56dcef2324624e932212327b1180f433af618e25a58efe9b50a",
+      "metrics": {
+        "correct_line_coverage": 0.06631028688264215,
+        "accuracy_when_predicting": 0.0861861804922633,
+        "unacquired_lines": 15,
+        "sung_abstention_rate": 0.2306157842950861,
+        "nonsung_prediction_rate": 0.6264685264281035,
+        "real_time_factor": 0.17962830537829472,
+        "end_to_end_seconds": {
+          "count": 1016,
+          "p50": 0.04505189999326831,
+          "p95": 0.05024299997603521,
+          "max": 0.2981928999943193
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.244172335600922,
+        "p95": 0.24562358276642726,
+        "max": 0.24562358276645568
+      },
+      "startup_roundtrip_seconds": 3.365597500000149,
+      "evaluation_sha256": "619109ab3761a346584e503f0bc1db095379b203492b052173ee4101ed8afd65",
+      "negative_log_line_mass": 23.484422834937913
+    },
+    {
+      "id": "mj287501",
+      "variant": "context0",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context0\\mj287501",
+      "run_sha256": "f82e18b7a18c95e3e21dbc8562829567ef3df3d52d75ebe238543e683524a143",
+      "prediction_sha256": "bc473227993cdd2adc14a52f5a4bd0a74577c46bb19906ab274f44cb8758afde",
+      "metrics": {
+        "correct_line_coverage": 0.03391323497027086,
+        "accuracy_when_predicting": 0.07411872463412929,
+        "unacquired_lines": 38,
+        "sung_abstention_rate": 0.5424471327903165,
+        "nonsung_prediction_rate": 0.6169539827085546,
+        "real_time_factor": 0.17094618985322158,
+        "end_to_end_seconds": {
+          "count": 848,
+          "p50": 0.04130930000246735,
+          "p95": 0.06628030001593288,
+          "max": 0.07334410001931246
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.004353741496572638,
+        "p95": 0.005623582766432378,
+        "max": 0.005623582766446589
+      },
+      "startup_roundtrip_seconds": 1.7306860999960918,
+      "evaluation_sha256": "0f9fc2b55165143f2c884e3e57fc2586edda8371e1d76b7175bf25e689052c4f",
+      "negative_log_line_mass": 25.867349263059843
+    },
+    {
+      "id": "mj287501",
+      "variant": "context240",
+      "output": "experiments\\online-nus\\results\\sofa-validation-v2\\context240\\mj287501",
+      "run_sha256": "899d738b57d22d706706c48a30c8d0088716acc89922963ca394bdfe3fc121b8",
+      "prediction_sha256": "ee861f392a193d03bd667ecd82e4d39059e37a80548c08ed51ad5a137df9ec96",
+      "metrics": {
+        "correct_line_coverage": 0.03391323497027086,
+        "accuracy_when_predicting": 0.04232567129934239,
+        "unacquired_lines": 38,
+        "sung_abstention_rate": 0.1987549416422899,
+        "nonsung_prediction_rate": 0.5626568515336395,
+        "real_time_factor": 0.17054095920906415,
+        "end_to_end_seconds": {
+          "count": 848,
+          "p50": 0.04109924999647774,
+          "p95": 0.06594040000345558,
+          "max": 0.07411560000036843
+        }
+      },
+      "latest_feature_age_seconds": {
+        "p50": 0.24435374149658173,
+        "p95": 0.24562358276642726,
+        "max": 0.24562358276645568
+      },
+      "startup_roundtrip_seconds": 1.7306860999960918,
+      "evaluation_sha256": "c1da9cedc1ad569d42af37418bb889339e34bc99dbe5aa65ed378d8f2ab4b5f2",
+      "negative_log_line_mass": 25.904519253555087
+    }
+  ],
+  "reuse": "8completed song eventbytes retained with input/source/hash verification;2remaining recomputed after constantmel fallback before any scoring",
+  "decision": "Neither context has useful silver validation accuracy; follow through fixed regression then acousticdiagnostic, no serving promotion"
+}
