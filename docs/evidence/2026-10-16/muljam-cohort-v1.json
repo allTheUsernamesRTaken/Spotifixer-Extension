@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "plan_commit": "9370a57",
+  "transport_commit": "4d9b496",
+  "selection_sha256": "a174ee2b2958dc8a802e2a6854269b37ff87fb717e40c3876b7b1410427dae20",
+  "receipts_sha256": "34f0ad7461cac43c2b779dda24ee5c1feb9f059a10d2aa73265c34adafaf17df",
+  "songs": 74,
+  "artist_counts": {
+    "valid": 10,
+    "train": 64
+  },
+  "crop_counts": {
+    "valid": 318,
+    "train": 1504
+  },
+  "network": {
+    "schema": 1,
+    "header_bytes": 34310656,
+    "audio_bytes": 144168428,
+    "requests": 23775
+  },
+  "licenses": {
+    "by-nc-sa": 38,
+    "by-sa": 22,
+    "by": 13,
+    "by-nc": 1
+  },
+  "no_full_archives_downloaded": true,
+  "no_human_labels_used": true,
+  "metadata_bytes": 47014554,
+  "receipt_path": "experiments/online-nus/results/muljam-cohort-v1/mirror/audio-receipts.json",
+  "pretraining_overlap": "unknown"
+}

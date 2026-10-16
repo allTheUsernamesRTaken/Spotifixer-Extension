@@ -16,6 +16,16 @@ needed or created. Frozen overnight evidence preserved.
 
 ## Active continuation (05:44 UTC October16)
 
+05:54UTC acquisition COMPLETE exec4460terminal0:74/74selected tracks,144,168,428
+audio payloadbytes plus34,310,656headerbytes, metadata47,014,554bytes. All exact
+identities/decoded durations/checksums present, no full TARs or outcome-based
+replacements. Compactreceipt`docs/evidence/2026-10-16/muljam-cohort-v1.json`.
+Cumulative downloads now~2.22GiB (no pretrainedweights added). Next ownedjob:
+`python experiments/online-nus/prepare_muljam_features.py --deadline 1792288800`.
+One CPUmodel, eight-song resumable batches,2GiBcohortoutput cap, no GPUjob/helper.
+Full training feature grid is checked against VERIFIED decoded duration rather
+than rounded original metadata; original metadata still bounds eligibility.
+
 05:52UTC: all74selected exact track identities located in88complete TARindexes;
 22,307memberheaders,34,310,656headerbytes. SelectedOpus bodies now downloading,
 32+complete tracks; exact decodedduration/checksums before inclusion. Same owned

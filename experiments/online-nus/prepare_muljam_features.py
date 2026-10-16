@@ -86,7 +86,8 @@ def run(args):
             raise ValueError('Missing or extra feature utterance')
         for row in songs:
             matrix = matrices[row['id']]
-            if matrix.shape[1] != 256 or abs(len(matrix)*.03-row['duration']) > .1:
+            decoded_duration = receipts['songs'][row['id']]['decoded_duration']
+            if matrix.shape[1] != 256 or abs(len(matrix)*.03-decoded_duration) > .1:
                 raise ValueError('Feature clock/dimension mismatch')
             arrays, metadata, quantization = {}, [], 0.
             for number,crop in enumerate(row['crops']):
