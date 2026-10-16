@@ -1,0 +1,17 @@
+{
+  "created_utc": "2026-10-16T04:54:00Z",
+  "motivation": "The source model uses genre/stress/position-dependent phones and 5448 context-dependent outputs. Test whether a regularized base-phoneme classifier over its pretrained bottleneck yields more useful causal acoustic scores. Full transition updates and the existing xent head already failed.",
+  "supervision": "Only fixed NUS model-generated transition alignments from direct-eighteen-v1/ali.ark. No human reference files, timestamp fitting or reference-based hyperparameters.",
+  "train": ["eval01", "eval02", "eval03", "eval04", "eval05", "eval06"],
+  "silver_validation": ["eval07", "eval08"],
+  "features": "Frozen original output.linear 256-dimensional bottleneck, frame subsampling3. Export only eight teacher artists. Keep original acoustic trunk parameters fixed. Standardize features with training statistics only.",
+  "labels": "Collapse genre, stress and word-position phone suffixes to base phonemes; released phoneIDs<=25 map to one background class. Inspect transition-to-PDF map; require unambiguous PDF-to-base-phone expansion before using an ordinary Kaldi acoustic model.",
+  "training": "Single linear softmax head, seed0, AdamW lr.01 weight_decay.01, batch1024, 400 steps maximum. Evaluate CE every20steps on both fixed silver validation artists; retain lowest mean CE checkpoint, including initial. No hyperparameter search.",
+  "export": "Fold training standardization into a fixed affine component; logsoftmax over phonemes; exact constant PDF expansion preserving original transition IDs and graph. Independently compare PyTorch and exported logits/probabilities before causal evaluation.",
+  "causal_regression": ["jam01", "jam02", "fresh03", "fresh08", "new01"],
+  "decoder": "Same original transition-scale1/self-loop-scale1 graph and stream-v10 original-weight forward sum; frames60,stride.24,beam100,maxactive3000,line mass.9,voiced mass.5. Compare frozen original controls; no playback delay.",
+  "gate": "All five coverage>=85%, precision>=95%, P95 service+queue<2s, plus improved silver-validation CE on both artists. All missed lines retained. Do not retune from references.",
+  "reference_role": "Evaluation only after all causal predictions frozen and hashed. All songs are inspected regression, not heldout generalization. Teacher labels may reinforce errors.",
+  "resources": "Existing assets, one heavy job at a time, no downloads; <=512MiB additional outputs; no model redistribution.",
+  "deadline_utc": "2026-10-18T02:00:00Z"
+}
