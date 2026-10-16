@@ -1,5 +1,41 @@
 # Streaming pilot
 
+## Architecture selection rationale
+
+Scratch/fine-tuning specifies initialization; GRU/Transformer specifies the
+architecture. Transformers can be trained from scratch. The implemented 5.5M /
+three-GRU model is a practical baseline budget, **not an empirically optimal
+configuration**. No architecture comparison has run on the new human-origin data.
+
+CNN/recurrent/CTC systems are an established acoustic-model family, exemplified
+by [Deep Speech 2](https://arxiv.org/abs/1512.02595). CNNs extract local acoustic
+features, recurrence models their sequence, and [CTC](https://www.cs.toronto.edu/~graves/icml_2006.pdf)
+learns ordered text without requiring a character label for every audio frame.
+The singing head supplies separate vocal evidence; CTC blank is not silence.
+This family precedent does not validate our exact size, frontend or three layers.
+
+A small **streaming Conformer** is the next architectural challenger: the
+[Conformer paper](https://arxiv.org/abs/2005.08100) combines convolution and
+self-attention, with a 10M-parameter speech model among its experiments. Those
+offline speech results do not establish low-data singing or first-listen quality.
+[Emformer](https://arxiv.org/abs/2010.10759) demonstrates attention with bounded
+streaming context/memory. Every candidate still needs causal/context, convolution,
+normalization and actual latency checks; an attention mask alone is insufficient.
+
+Next controlled comparison after assembling the roughly 200-song corpus:
+scratch CNN/GRU versus a small scratch streaming Conformer, with common inputs,
+label vocabulary/loss, tracker, data splits, context/latency limits and comparable
+parameter/compute budgets. Log seeds, learning curves and actual training exposure.
+Keep an initialization comparison separate: the matched CNN/GRU with its cached
+pretrained CNN measures frontend initialization only; a full pretrained wav2vec2
+reference changes architecture/capacity too and must be described accordingly.
+Prioritize scratch as requested; no winner is assumed. Select by unseen-artist
+development highlighting at comparable display precision/latency, plus gaps,
+repeats, seeks, abstention and backlog. Freeze selection before untouched tests.
+Do not run an architecture sweep on the three-song engineering diagnostic.
+
+## Current implementation and data
+
 Current source decision: the MulJam diagnostics below are preserved engineering
 experiments. The owner found text/language errors; no main fit on that unverified
 pilot is authorized by a positive check of different karaoke charts. Three linked

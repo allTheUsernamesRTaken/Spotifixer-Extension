@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated 2026-10-16T21:47Z. **Feature incomplete; scratch training is now primary.**
+Updated 2026-10-16T21:54Z. **Feature incomplete; scratch training is now primary.**
 Starting commit`2d7b623`; previous chat remains paused. This chat's Goal was
 created separately and reports PAUSED after interruption. Owner said continue;
 no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
@@ -129,6 +129,10 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   Keep the three inspected recordings as regression data, never untouched test.
 - Next: broaden genres/source pairing before rebuilding roughly200
   training songs. Three mostly metal songs do not establish corpus reliability.
+  [Architecture rationale](../experiments/streaming-pilot/DESIGN.md): exact5.5M/
+  three-GRU choice is a baseline, not an optimum. After the data pilot is ready,
+  compare a small scratch streaming Conformer under common inputs/loss/tracker/
+  context and comparable compute; distinguish architecture from initialization.
   [Source/data-scale notes](research/HUMAN_TIMED_SOURCES.md) distinguish planning
   estimates from evidence:1000songs (~50–67h whole music at3–4min/song) is a
   credible pretrained-adaptation target, not a verified sufficient sample size.
