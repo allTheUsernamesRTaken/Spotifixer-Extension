@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "reusedCache": false,
+  "automaticCacheWithoutCapture": true,
+  "modelProfile": "NUS structural support checks",
+  "standaloneRuntime": true,
+  "sitePackagesDisabled": true,
+  "closeViewDuringCapture": false,
+  "lateLyricsCapture": {
+    "providerDelaySeconds": 4,
+    "firstUploadAfterPlaybackMs": 4140.195556640625,
+    "firstPacketPosition": 0.997,
+    "offset": -0.0030000000000000027,
+    "receivedSeconds": 19
+  },
+  "extensionCacheWithoutHelperOrKey": true,
+  "aligner": "archived",
+  "mode": "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",
+  "at": "2026-10-16T04:25:41.165Z",
+  "version": "1.2.8",
+  "created_utc": "2026-10-16T04:28:06.652020+00:00",
+  "browser_tests": {
+    "passed": 84,
+    "opt_in_skipped": 2
+  },
+  "version_metadata_bumped_after_full_test": true,
+  "lifecycle_current_version": {
+    "passed": true,
+    "seconds": 4.3,
+    "receipt": "local_sync/.state/reload-qa-1792124871528/receipt.json"
+  },
+  "source_sha256": {
+    "sync-client.js": "c5cecc3c6688043af4252a6e72a35304e5b32ad28aa3a19aa9990dcfcc576e9d",
+    "sync-offscreen.js": "906878141c533cf53691e4ce6f28c7c4abf58876fd1b69773cd3019f39b0d4ad",
+    "content.js": "5e0a7a849f270d4f5f92582363518825bd39f585f448fd32465ad26509496fc1",
+    "tests/sync-preroll.spec.js": "663e8e5a1e2166f3170e502f6231211e46cf14622a7a0db61fe0b0e4f19f4c1b",
+    "tests/sync-roundtrip.spec.js": "011fefc559a0071eb468a6a9fe6cff85412faddd18f5b7f62af06f0e703ce0d0"
+  },
+  "raw_receipt_sha256": "c1ec1558664a13ea0262150c7ef11a7f6cbb3f0554e1a3f05214adfa4732fbba",
+  "limits": "Controlled Spotify/provider fixture with real CSD tab audio and native NUS model. No authenticated Spotify v128 claim. First listen stays plain."
+}

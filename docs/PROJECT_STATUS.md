@@ -14,13 +14,17 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (04:21 UTC October16)
+## Resumed work (04:28 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
 Owner resumed the Goal card; API now verified ACTIVE. Continue this same chat;
 no second writer. Usage19% consumed, actual reset timestamp
-1792127078, no scheduling needed now. Existing heartbeat remains paused.
+1792127078. At04:26UTC usage reached78%; one same-chat local heartbeat is now
+verified ACTIVE in the scheduler database for **2026-10-16 05:06:00 UTC**,
+after the actual displayed reset05:04:38UTC. IDspotifixer-reset-checkpoint,
+target thread01a13ef0-201b-78d3-a7b4-0141b193e239. Pause after it fires; no new
+thread/writer, no credit used. This supersedes the older paused scheduling notes.
 
 Automated extension reload + persistent browser restart check passed5.5s:
 `local_sync/.state/reload-qa-1792124074644/receipt.json`. Actual unpacked extension
@@ -36,10 +40,26 @@ P95 IPC+compute+gating31-35ms, negligible pruning; wrong paths/abstention remain
 not compute backlog. Better than normalized-v7 but rejected for serving. Independent
 brute-force epsilon-path and invariance checks passed for both weighting modes.
 Receipt `docs/evidence/2026-10-16/weighted-forward-v10.json`; plan d16d9b0.
-No helper or model job remains. Next: address late provider arrival at new-track
-capture, and investigate learning a duration prior from existing model-generated
-training alignments without using reference annotations.
-v127 has77passing browser tests and an actual
+Newv128 fixes late provider arrival at a new track during explicit capture:
+bounded12-second/384kB received-PCM buffer, epoch isolation, provider discard,
+pause/seek/unknown-track clearing, expiry/restart fallback. Reproduced before fix.
+Five packet-level regressions plus pending-track identity test pass. Real captured
+CSD singing with a deliberately4-second lyric delay passed38.3s end-to-end:
+first upload4.140s after play, first packetposition.997s, offset-.003s,19sreceived,
+actual native model alignment6.37spipeline, cached highlight and helper-off replay.
+`local_sync/.state/qa-1792124703184/browser-receipt.json`. Synthetic provider delay,
+real tab audio/model; no claim of authenticated Spotifyv128 verification.
+Earlier full suite exposed old stub compatibility (fixed with optional method);
+fresh full suite84passed/2opt-ins skipped1.3min. Version-only manifest bump
+followed; v128 actual extension reload/browser restart passed4.3s. Package
+`artifacts/spotifixer-1.2.8-20261016-042732.zip`31,502bytes. Receipt
+`docs/evidence/2026-10-16/v128-preroll.json`. No helper or model job remains after QA.
+Next: investigate learning a transition/duration prior from existing model-generated
+training alignments without using reference annotations. Frozen plan5983100,
+`experiments/online-nus/transition-map-plan-v1.json`: default Kaldi MAPtau5 on
+six silver training artists, two silver-validation artists; unchanged NN; paired
+five-song causal regression outside adaptation. No training started yet.
+v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.
 

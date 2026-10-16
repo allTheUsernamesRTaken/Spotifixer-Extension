@@ -1,4 +1,7 @@
 const SERVICE = "http://127.0.0.1:43128";
+// Received PCM only, during explicit tab capture. Twelve one-second packets
+// occupy at most 384 kB while a new track's lyric provider is still loading.
+const PREROLL_PACKETS = 12;
 let active = null;
 let starting = false;
 
@@ -26,6 +29,7 @@ async function stop(session, reason = null) {
   session.stopping = true;
   clearInterval(session.clock); clearTimeout(session.watchdog);
   session.queue.length = 0;
+  session.preroll.length = 0;
   session.stream?.getTracks().forEach(track => track.stop());
   session.source?.disconnect(); session.node?.disconnect();
   if (session.context && session.context.state !== "closed") await session.context.close();
@@ -37,26 +41,54 @@ async function stop(session, reason = null) {
   if (active === session) active = null;
 }
 
-async function selectTrack(session, snapshot) {
-  const previous = session.remote;
+function resetAudio(session) {
   session.epoch++;
   session.node?.port.postMessage({ type: "reset", epoch: session.epoch });
   session.queue.length = 0;
+  session.preroll = [];
+  session.prerollExpired = false;
+  session.prerollDebt = 0;
+}
+
+function beginTrack(session, snapshot) {
+  const previous = session.remote;
+  resetAudio(session);
   session.remote = null;
+  session.remoteTrack = snapshot?.track?.key || null;
   session.sequence = 0;
   if (previous?.status === "recording") void api(session, `/sessions/${previous.id}/cancel`, "").catch(() => {});
+}
+
+async function selectTrack(session, snapshot, preserveAudio = false) {
+  if (!preserveAudio) beginTrack(session, snapshot);
   const epoch = session.epoch;
   if (snapshot.providerTimings) {
+    resetAudio(session);
     session.remoteTrack = snapshot.track.key;
     session.remote = { status: "provider", track_key: snapshot.track.key, timings: null };
     await publish(session, session.remote);
     return;
   }
-  const remote = await api(session, "/sessions", JSON.stringify({ track: snapshot.track, lines: snapshot.lines }));
+  const request = JSON.stringify({ track: snapshot.track, lines: snapshot.lines });
+  // Expired history may still have a cache, but must never pretend to be a
+  // complete playthrough. A seek back to the start resets this condition.
+  const expired = session.prerollExpired;
+  let remote = await api(session, expired ? "/cache" : "/sessions", request);
   if (active !== session || session.stopping || session.epoch !== epoch) return;
+  if (remote.status !== "cached" && (expired || session.prerollExpired)) {
+    if (remote.status === "recording") void api(session, `/sessions/${remote.id}/cancel`, "").catch(() => {});
+    remote = { status: "plain", track_key: snapshot.track.key, timings: null,
+      reason: "Lyrics arrived after the audio buffer expired. Restart the song to learn timestamps." };
+  }
   session.remote = remote;
   session.remoteTrack = snapshot.track.key;
+  if (remote.status === "recording") {
+    session.prerollDebt = session.preroll.length;
+    session.queue.push(...session.preroll);
+  }
+  session.preroll = [];
   await publish(session, remote);
+  if (remote.status === "recording") void drain(session);
 }
 
 async function drain(session) {
@@ -71,6 +103,7 @@ async function drain(session) {
       let remote = await api(session, `/sessions/${id}/pcm?sequence=${session.sequence}&position=${packet.position}&paused=${packet.paused ? 1 : 0}`, packet.pcm);
       if (session.epoch !== packet.epoch || active !== session || session.stopping) continue;
       session.sequence++;
+      if (packet.preroll) session.prerollDebt = Math.max(0, session.prerollDebt - 1);
       if (remote.status === "ready_to_align") remote = await api(session, `/sessions/${id}/finish`, "");
       if (session.epoch !== packet.epoch || active !== session || session.stopping) continue;
       session.remote = remote;
@@ -107,8 +140,8 @@ async function poll(session) {
     if (!snapshot?.track) {
       if (session.snapshot?.track) await flushBoundary(session, session.snapshot);
       if (active !== session || session.stopping) return;
-      if (session.remote?.status === "recording") void api(session, `/sessions/${session.remote.id}/cancel`, "").catch(() => {});
-      session.epoch++; session.remote = null; session.queue.length = 0;
+      if (session.remoteTrack || session.snapshot?.track) beginTrack(session, snapshot);
+      session.snapshot = snapshot;
       await publish(session, { status: "plain", reason: "Waiting for this track's plain lyrics.", timings: null });
       return;
     }
@@ -121,8 +154,15 @@ async function poll(session) {
       if (active !== session || session.stopping) return;
     }
     session.snapshot = snapshot;
-    if (snapshot.track.key !== session.remoteTrack || !session.remote || (sought && !["cached", "provider"].includes(session.remote.status))) {
-      await selectTrack(session, snapshot);
+    if (snapshot.track.key !== session.remoteTrack || (sought && !["cached", "provider"].includes(session.remote?.status))) {
+      beginTrack(session, snapshot);
+    }
+    if (!snapshot.lines?.length) {
+      if (previous?.paused !== snapshot.paused) resetAudio(session);
+      await publish(session, { status: "plain", track_key: snapshot.track.key,
+        reason: "Waiting for this track's plain lyrics.", timings: null });
+    } else if (!session.remote) {
+      await selectTrack(session, snapshot, true);
     } else if (snapshot.paused && session.sequence && session.remote.status === "recording"
       && snapshot.positionSeconds < snapshot.track.duration - .5) {
       session.remote = await api(session, `/sessions/${session.remote.id}/cancel`, "");
@@ -145,7 +185,7 @@ async function start(message) {
   if (starting || active) throw new Error("Local capture is already active.");
   starting = true;
   const session = { key: message.key, captureToken: message.captureToken, snapshot: message.snapshot,
-    queue: [], epoch: 0, sequence: 0, lastStatusPoll: 0 };
+    queue: [], preroll: [], epoch: 0, sequence: 0, lastStatusPoll: 0 };
   active = session;
   try {
     await selectTrack(session, message.snapshot);
@@ -176,14 +216,24 @@ async function start(message) {
         }
         return;
       }
-      if (active !== session || session.stopping || event.data.epoch !== session.epoch || session.remote?.status !== "recording") return;
+      if (active !== session || session.stopping || event.data.epoch !== session.epoch
+        || (session.remote && session.remote.status !== "recording")) return;
       if (session.finishing) return;
       const snapshot = session.snapshot;
+      if (!snapshot?.track) return;
       if (!session.sequence && snapshot.paused) return;
       if (!Number.isFinite(snapshot.positionSeconds) || Date.now() - snapshot.wallMs > 750) { void stop(session, "Playback clock unavailable."); return; }
       const position = Math.min(snapshot.track.duration, snapshot.positionSeconds + (snapshot.paused === false ? (Date.now() - snapshot.wallMs) / 1000 : 0));
-      session.queue.push({ pcm: event.data.pcm, epoch: session.epoch, position, paused: snapshot.paused !== false });
-      if (session.queue.length > 2) { void stop(session, "Local helper is too slow. Plain lyrics remain available."); return; }
+      const packet = { pcm: event.data.pcm, epoch: session.epoch, position, paused: snapshot.paused !== false };
+      if (!session.remote) {
+        if (session.prerollExpired) return;
+        if (session.preroll.length >= PREROLL_PACKETS) {
+          session.preroll.length = 0; session.prerollExpired = true;
+        } else session.preroll.push({ ...packet, preroll: true });
+        return;
+      }
+      session.queue.push(packet);
+      if (session.queue.length > 2 + session.prerollDebt) { void stop(session, "Local helper is too slow. Plain lyrics remain available."); return; }
       void drain(session);
     };
     session.stream.getAudioTracks()[0].onended = () => { void stop(session, "Tab capture ended."); };

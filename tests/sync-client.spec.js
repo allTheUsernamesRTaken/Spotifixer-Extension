@@ -254,3 +254,20 @@ test('unexpected removal of a cached lyric view also stops its renderer', async 
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   expect(await page.evaluate(() => liveTimers.size)).toBe(0);
 });
+
+test('capture snapshots expose new track identity while its lyrics are pending', async ({ page }) => {
+  await setup(page);
+  const received = await page.evaluate(() => {
+    const key = '["/track/next","Next","Artist"]';
+    document.querySelector('a').setAttribute('href', '/track/next');
+    document.querySelector('a').textContent = 'Next';
+    SpotifixerSync.observeTrack({ key, title: 'Next', artist: 'Artist' });
+    let result;
+    listeners[0]({ type: 'syncSnapshot' }, { id: 'test' }, value => { result = value; });
+    return result;
+  });
+  expect(received.track?.title).toBe('Next');
+  expect(received.lines).toEqual([]);
+  expect(received.providerTimings).toBe(false);
+  await expect(page.locator('[aria-current]')).toHaveCount(0);
+});

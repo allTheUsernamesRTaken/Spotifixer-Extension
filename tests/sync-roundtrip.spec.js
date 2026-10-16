@@ -12,6 +12,11 @@ test("real captured singing reaches local alignment and later-listen highlightin
   const receiptStamp = Date.now();
   const autoNext = process.env.SPOTIFIXER_QA_AUTONEXT === "1";
   const closeViewDuringCapture = process.env.SPOTIFIXER_QA_CLOSE_VIEW === "1";
+  const lateLyrics = process.env.SPOTIFIXER_QA_LATE_LYRICS === "1";
+  const trackTitle = lateLyrics ? 'Late shoulders' : 'Head shoulders';
+  const trackHref = lateLyrics ? '/track/csd-fixture-late' : '/track/csd-fixture';
+  let fixtureTrackTitle = 'Head shoulders', fixtureTrackHref = '/track/csd-fixture';
+  let playbackStartedMs = null;
   const state = process.env.SPOTIFIXER_QA_STATE || path.join(root, "local_sync/.state", `qa-${Date.now()}`);
   const reusedCache = fs.existsSync(path.join(state, "cache")) && fs.readdirSync(path.join(state, "cache")).length > 0;
   fs.mkdirSync(state, { recursive: true });
@@ -40,9 +45,10 @@ test("real captured singing reaches local alignment and later-listen highlightin
     const worker = context.serviceWorkers()[0] || await context.waitForEvent("serviceworker");
     debugWorker = worker;
     const extensionId = new URL(worker.url()).hostname;
-    await worker.evaluate(async ({ helperKey, lyrics }) => {
+    await worker.evaluate(async ({ helperKey, lyrics, lateLyrics }) => {
       await chrome.storage.local.set({ syncHelperKey: helperKey });
       const realFetch = globalThis.fetch.bind(globalThis);
+      let deliveredLate = false;
       globalThis.cacheLookupRequests = [];
       globalThis.fetch = async (url, options) => {
         const parsed = new URL(url);
@@ -57,12 +63,16 @@ test("real captured singing reaches local alignment and later-listen highlightin
           return response;
         }
         const pathname = parsed.pathname;
+        if (lateLyrics && !deliveredLate && pathname === '/lyric/102/CSD/Late+shoulders') {
+          deliveredLate = true;
+          await new Promise(resolve => setTimeout(resolve, 4000));
+        }
         const html = pathname === "/serp.php" ? "<a href='/artist/CSD/1'>CSD</a>"
-          : pathname === "/artist/CSD/1" ? "<a href='/lyric/101/CSD/Head+shoulders'>Head shoulders</a>"
+          : pathname === "/artist/CSD/1" ? "<a href='/lyric/101/CSD/Head+shoulders'>Head shoulders</a><a href='/lyric/102/CSD/Late+shoulders'>Late shoulders</a>"
           : `<pre id='lyric-body-text'>${lyrics}</pre>`;
         return new Response(html, { status: 200 });
       };
-    }, { helperKey, lyrics });
+    }, { helperKey, lyrics, lateLyrics });
     const audioBytes = fs.readFileSync(path.join(sample, "audio.wav"));
     await context.route("https://open.spotify.com/fixture.wav", route => {
       const range = /^bytes=(\d+)-(\d*)$/.exec(route.request().headers().range || "");
@@ -71,9 +81,9 @@ test("real captured singing reaches local alignment and later-listen highlightin
       return route.fulfill({ status: 206, contentType: "audio/wav", headers: { "Accept-Ranges": "bytes",
         "Content-Range": `bytes ${start}-${end}/${audioBytes.length}` }, body: audioBytes.subarray(start, end + 1) });
     });
-    await context.route("https://open.spotify.com/", route => route.fulfill({ contentType: "text/html", body: `<!doctype html><title>Head shoulders • CSD</title>
+    await context.route("https://open.spotify.com/", route => route.fulfill({ contentType: "text/html", body: `<!doctype html><title>${fixtureTrackTitle} • CSD</title>
       <style>body{background:#121212;color:#eee;font:18px system-ui;margin:30px}div[style*="--lyrics-color-background"]{font-size:36px}button{font:inherit;margin:6px;padding:8px}</style>
-      <div data-testid="context-item-info-title"><a href="/track/csd-fixture">Head shoulders</a></div>
+      <div data-testid="context-item-info-title"><a href="${fixtureTrackHref}">${fixtureTrackTitle}</a></div>
       <div data-testid="context-item-info-subtitles"><a>CSD</a></div>
       <button data-testid="lyrics-button" data-active="true">Lyrics</button>
       <div style="--lyrics-color-background:black"><span>Lyrics unavailable</span></div>
@@ -144,10 +154,20 @@ test("real captured singing reaches local alignment and later-listen highlightin
       return;
     }
     if (!reusedCache) {
+      if (lateLyrics) {
+        // An explicitly started capture is already active on the previous
+        // paused track. New metadata arrives before the four-second provider.
+        await player.locator('[data-testid="context-item-info-title"] a').evaluate(link => {
+          link.textContent = 'Late shoulders'; link.setAttribute('href', '/track/csd-fixture-late');
+        });
+        await expect(player.locator('[data-spotifixer] [data-lyric-index]')).toHaveCount(0);
+        fixtureTrackTitle = trackTitle; fixtureTrackHref = trackHref;
+      }
+      playbackStartedMs = Date.now();
       await player.locator("#toggle").click();
-      await expect(player.locator('[data-spotifixer-control="sync-status"]')).toContainText('Learning timestamps');
+      await expect(player.locator('[data-spotifixer-control="sync-status"]')).toContainText('Learning timestamps', { timeout: 10000 });
     }
-    if (!reusedCache) {
+    if (!reusedCache && !lateLyrics) {
       await player.waitForTimeout(2300);
       await player.locator("audio").evaluate(audio => audio.pause());
       await expect.poll(() => popup.evaluate(() => chrome.runtime.sendMessage({ type: "syncGetState" }).then(x => x.state?.status))).toBe("plain");
@@ -180,11 +200,11 @@ test("real captured singing reaches local alignment and later-listen highlightin
     if (acousticOutliers) expect(cache.model_profile).toBe('NUS acoustic outliers v1');
     if (autoNext) {
       await expect(player.getByTestId("context-item-info-title")).toHaveText("After");
-      await player.evaluate(() => {
+      await player.evaluate(({ title, href }) => {
         document.querySelector('audio').pause();
         const link=document.querySelector('[data-testid="context-item-info-title"] a');
-        link.textContent='Head shoulders';link.setAttribute('href','/track/csd-fixture');
-      });
+        link.textContent=title;link.setAttribute('href',href);
+      }, { title: trackTitle, href: trackHref });
       await expect(player.locator('[data-spotifixer]')).toContainText('Head shoulders');
       await expect.poll(()=>popup.evaluate(()=>chrome.runtime.sendMessage({type:'syncGetState'}).then(x=>x.state?.status))).toBe('cached');
     }
@@ -244,10 +264,24 @@ test("real captured singing reaches local alignment and later-listen highlightin
     await expect(popup.locator('#sync-status')).toContainText('Recording is off');
     await expect(popup.locator('#start-sync')).toBeDisabled();
     expect(await worker.evaluate(async () => (await chrome.tabCapture.getCapturedTabs()).some(tab => tab.status === 'active' || tab.status === 'pending'))).toBe(false);
+    let lateLyricsCapture = null;
+    if (lateLyrics) {
+      const jobs = fs.readdirSync(path.join(state, 'jobs')).map(name => path.join(state, 'jobs', name));
+      const completed = jobs.find(directory => fs.existsSync(path.join(directory, 'capture.json')));
+      const events = fs.readFileSync(path.join(completed, 'capture-events.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
+      const capture = JSON.parse(fs.readFileSync(path.join(completed, 'capture.json'), 'utf8'));
+      expect(events[0].wall_time * 1000 - playbackStartedMs).toBeGreaterThan(3000);
+      expect(events[0].position).toBeLessThan(2);
+      expect(capture.position_offset).toBeLessThanOrEqual(.75);
+      expect(capture.samples / 16000).toBeGreaterThan(cache.track.duration - .75);
+      lateLyricsCapture = { providerDelaySeconds: 4, firstUploadAfterPlaybackMs: events[0].wall_time * 1000 - playbackStartedMs,
+        firstPacketPosition: events[0].position, offset: capture.position_offset, receivedSeconds: capture.samples / 16000 };
+    }
     const receipt = JSON.stringify({ passed: true, reusedCache, automaticCacheWithoutCapture: true,
       modelProfile: cache.model_profile,
       standaloneRuntime: Boolean(runtime), sitePackagesDisabled: process.env.SPOTIFIXER_QA_STDLIB === '1',
       closeViewDuringCapture,
+      lateLyricsCapture,
       extensionCacheWithoutHelperOrKey: true,
       aligner: process.env.SPOTIFIXER_QA_ALIGNER || "auto",
       mode: "controlled Chromium tab capture; CSD singing; actual local NUS alignment; cached replay",

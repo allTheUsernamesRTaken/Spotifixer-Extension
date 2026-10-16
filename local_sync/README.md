@@ -1,6 +1,6 @@
 # Local timestamp learning (development preview)
 
-Spotifixer 1.2.7 can record the selected Spotify tab locally and generate lyric
+Spotifixer 1.2.8 can record the selected Spotify tab locally and generate lyric
 timestamps for later listens. **The first listen still displays plain lyrics.**
 This does not obtain future Spotify audio. No audio is uploaded and no paid API
 is used. Current timestamps are estimates, with occasional alignment errors.
@@ -106,6 +106,11 @@ To learn a new song, open the extension popup, paste the helper key if needed,
 and choose **Start local sync**. Provider-timed lyrics disable recording because
 they can already highlight. During an existing capture, those songs are skipped;
 learning can resume on a later song without provider timestamps.
+While an explicitly started capture remains active, a new track can retain up to
+12 seconds of received audio in memory while its lyric provider loads. The
+buffer uses at most384kB and is discarded for provider timestamps, a changed or
+unknown track, pause/seek, or expiry. Longer provider delays require restarting
+the song. This does not start capture automatically or change first-listen output.
 Restart the song from the beginning and let it
 finish without interruption. When local alignment finishes, replay the song to
 see its current line highlighted. The popup reports progress. **Stop** releases

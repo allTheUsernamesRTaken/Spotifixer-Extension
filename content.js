@@ -438,6 +438,7 @@
   function reconcile() {
     scheduled = null;
     const metadata = readTrack();
+    globalThis.SpotifixerSync?.observeTrack?.(metadata);
     if (metadata?.key !== currentTrack?.key) {
       clearRetry(currentTrack);
       currentTrack = metadata ? { ...metadata, status: "idle", attempts: 0 } : null;

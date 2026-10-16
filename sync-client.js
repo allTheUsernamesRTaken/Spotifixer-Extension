@@ -7,6 +7,7 @@
   let selected = null;
   let manualUntil = 0;
   let stateRevision = 0;
+  let observedTrack = null;
 
   function effectiveState() {
     return current?.remoteTimings ? { status: "cached", track_key: current.track.key, timings: current.remoteTimings } : state;
@@ -34,14 +35,16 @@
 
   function snapshot() {
     const clock = playbackSnapshot();
-    const expectedHref = current ? JSON.parse(current.track.key)[0] : null;
-    if (!current || (clock.trackHref && clock.trackHref !== expectedHref)
-      || (!clock.trackHref && clock.track !== current.track.title)) return { ...clock, track: null };
+    const track = observedTrack || current?.track;
+    const expectedHref = track ? JSON.parse(track.key)[0] : null;
+    if (!track || (clock.trackHref && clock.trackHref !== expectedHref)
+      || (!clock.trackHref && clock.track !== track.title)) return { ...clock, track: null };
     const slider = document.querySelector('[data-testid="playback-progressbar"] input[type="range"]');
     const maximum = Number(slider?.getAttribute("max"));
     const duration = maximum > 0 ? maximum / 1000 : null;
-    return { ...clock, track: { ...current.track, duration }, lines: current.lines,
-      providerTimings: Boolean(current.remoteTimings) };
+    const lyricsReady = current?.track.key === track.key;
+    return { ...clock, track: { ...track, duration }, lines: lyricsReady ? current.lines : [],
+      providerTimings: Boolean(lyricsReady && current.remoteTimings) };
   }
 
   function clear() {
@@ -101,6 +104,7 @@
 
   globalThis.SpotifixerSync = {
     detach,
+    observeTrack(track) { observedTrack = track; },
     attach(track, output, statusNode = null) {
       const lines = track.lyrics.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
       if (current?.track.key === track.key && current.output === output && !current.detached) return;
