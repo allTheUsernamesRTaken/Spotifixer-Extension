@@ -12,6 +12,7 @@ async function refresh() {
       : state?.status === "cached" && !response?.active ? "Estimated sync from your local timestamp cache. Recording is off."
       : response?.active ? state?.status === "cached" ? "Estimated sync from your local timestamp cache."
       : state?.status === "provider" ? "Provider timestamps are ready. Learning resumes on a song without them."
+      : state?.status === "queued" ? "Waiting to generate timestamps locally. You can keep listening."
       : state?.status === "aligning" ? "Generating timestamps locally. This may take a few minutes."
       : state?.reason || "Learning timestamps for a later listen. Keep this playthrough uninterrupted."
       : state?.reason || "Plain lyrics are ready. Local sync is off.";

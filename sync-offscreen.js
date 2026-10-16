@@ -167,7 +167,7 @@ async function poll(session) {
       && snapshot.positionSeconds < snapshot.track.duration - .5) {
       session.remote = await api(session, `/sessions/${session.remote.id}/cancel`, "");
       await publish(session, session.remote);
-    } else if (session.remote.status === "aligning" && Date.now() - session.lastStatusPoll > 3000) {
+    } else if (["queued", "aligning"].includes(session.remote.status) && Date.now() - session.lastStatusPoll > 3000) {
       session.lastStatusPoll = Date.now();
       const epoch = session.epoch;
       const remote = await api(session, `/sessions/${session.remote.id}/status`);

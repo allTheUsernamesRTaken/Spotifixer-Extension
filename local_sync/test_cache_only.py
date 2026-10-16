@@ -19,7 +19,7 @@ class CacheOnlyCLI(unittest.TestCase):
             root = Path(directory)
             package = root/'local_sync'
             package.mkdir()
-            for name in ['__init__.py','core.py','server.py']:
+            for name in ['__init__.py','core.py','server.py','resources.py']:
                 shutil.copyfile(Path(__file__).with_name(name), package/name)
             state = root/'state'
             state.mkdir()
@@ -51,6 +51,11 @@ class CacheOnlyCLI(unittest.TestCase):
                     self.assertEqual(json.loads(response.read())['status'],expected)
                     connection.close()
                 self.assertFalse((state/'jobs').exists())
+                second = subprocess.run([sys.executable,'-S','-m','local_sync.server',
+                    '--state',str(state),'--port','0','--cache-only'], cwd=root,
+                    stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=10)
+                self.assertNotEqual(second.returncode, 0)
+                self.assertNotIn('Spotifixer local helper', second.stdout)
             finally:
                 process.terminate()
                 try: process.communicate(timeout=5)

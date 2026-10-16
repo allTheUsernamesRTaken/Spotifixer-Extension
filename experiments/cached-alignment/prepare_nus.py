@@ -56,7 +56,7 @@ def run(config_path, output, deadline):
     command = ["wsl", "-d", "Ubuntu-24.04", "--", "timeout", "--signal=TERM", "--kill-after=15s",
                str(min(remaining, 1800)), "bash", linux_path(source / "run_nus.sh"),
                linux_path(HERE.parent / "lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign"),
-               linux_path(output)]
+               linux_path(output), linux_path(HERE/'results/legacy-linux.lock')]
     run_meta = {"status": "running", "started_at": utc_now(), "pid": __import__('os').getpid(),
                 "command": command, "inputs": receipts, "config_sha256": sha256(config_path),
                 "mode": "offline completed recording; no first-listen claim", "deadline_epoch": deadline}

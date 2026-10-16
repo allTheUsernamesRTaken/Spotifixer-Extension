@@ -2,6 +2,9 @@
 set -euo pipefail
 vendor="$1"
 destination="$2"
+if test -n "${3:-}"; then
+  exec flock --exclusive "$3" bash "$0" "$vendor" "$destination"
+fi
 cd "$vendor"
 # Preserve the prior mutable vendor CTM. Frozen benchmark copies are elsewhere.
 ctm=exp_asru_PHON/chain/cnn-tdnn_sp/ali_test/ctm

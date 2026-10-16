@@ -147,22 +147,29 @@ def main():
             parser.error("Acoustic outlier support requires the indexed or archived backend.")
         from .legacy import align
     args.state.mkdir(parents=True,exist_ok=True)
-    token_path = args.state/"helper-key.txt"
-    if not token_path.exists():
-        token_path.write_text(secrets.token_urlsafe(32))
-    token = token_path.read_text().strip()
-    if len(token) < 32:
-        raise ValueError("Invalid helper key file")
-    manager = Manager(args.state,None if args.cache_only else partial(align,deadline=args.deadline),
-                      capture_enabled=not args.cache_only)
-    server = make_server(manager,token,args.port)
-    print(f"Spotifixer local helper ({args.aligner}): http://127.0.0.1:{server.server_port}; key file: {token_path.resolve()}",flush=True)
-    try:
-        server.serve_forever(poll_interval=.25)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        server.server_close()
+    from .resources import process_lock
+    # A second process, even on another port, cannot resume/write this state.
+    # Recovery begins only after both state ownership and port binding succeed.
+    with process_lock(args.state/'helper.lock'):
+        token_path = args.state/"helper-key.txt"
+        if not token_path.exists():
+            token_path.write_text(secrets.token_urlsafe(32))
+        token = token_path.read_text().strip()
+        if len(token) < 32:
+            raise ValueError("Invalid helper key file")
+        manager = Manager(args.state,None if args.cache_only else partial(align,deadline=args.deadline),
+                          capture_enabled=not args.cache_only)
+        server = make_server(manager,token,args.port)
+        try:
+            recovery = manager.resume()
+            print(f"Spotifixer local helper ({args.aligner}): http://127.0.0.1:{server.server_port}; key file: {token_path.resolve()}",flush=True)
+            if recovery['resumed'] or recovery['rejected']:
+                print(json.dumps({'recovery':recovery}),flush=True)
+            server.serve_forever(poll_interval=.25)
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 import re
-from .core import ROOT,atomic
+from .core import ROOT,atomic,alignment_output
 from .convert import convert_ctm
 
 
@@ -26,11 +26,11 @@ def align(session,deadline=None):
     if period_end-time.time() < 120:
         raise TimeoutError("Insufficient time before the work-period deadline")
     python = ROOT / "experiments/lyrics-alignment/.venv/Scripts/python.exe"
-    config = session.directory/"alignment-config.json"
-    atomic(config,{"jobs":[{"id":"capture","audio":(session.directory/"audio.wav").relative_to(ROOT).as_posix(),
+    output = alignment_output(session.directory)
+    config = session.directory/(output.name+'-config.json')
+    atomic(config,{"jobs":[{"id":"capture","audio":(getattr(session,'model_audio',None) or session.directory/"audio.wav").relative_to(ROOT).as_posix(),
                            "lyrics":(session.directory/"lyrics.txt").relative_to(ROOT).as_posix()}]})
-    output = session.directory/"alignment"
-    with (session.directory/"aligner.log").open("w",encoding="utf-8") as log:
+    with (session.directory/(output.name+'-aligner.log')).open("x",encoding="utf-8") as log:
         subprocess.run([str(python),str(ROOT/"experiments/cached-alignment/prepare_nus.py"),
                         "--config",str(config),"--output",str(output),"--deadline",str(period_end)],
                        check=True,stdout=log,stderr=subprocess.STDOUT,cwd=ROOT)

@@ -38,7 +38,7 @@ def verify(config,output,runtime,archive,ffmpeg,deadline,expected_ctm=None):
         subprocess.run(command,cwd=isolated,stdout=log,stderr=subprocess.STDOUT,check=True,
                        timeout=min(180,int(deadline-time.time())))
     run=json.loads((result/'run.json').read_text())
-    if run['status']!='complete' or run['command'][-1]!='direct':
+    if run['status']!='complete' or run.get('runtime_backend')!='direct':
         raise ValueError('Isolated learner did not use the direct runtime')
     expected=digest(expected_ctm) if expected_ctm else None
     actual=digest(result/'ctm')

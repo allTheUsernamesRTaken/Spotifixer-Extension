@@ -155,6 +155,7 @@ test("visible mode distinguishes plain lyrics, learning and estimated saved timi
   await expect(page.locator('#mode-label')).toHaveText('Plain lyrics.');
   for (const [status, expected] of [
     ['recording', 'Learning timestamps for your next listen…'],
+    ['queued', 'Waiting to generate timestamps for your next listen…'],
     ['aligning', 'Generating timestamps for your next listen…'],
     ['cached', 'Estimated sync · saved locally.'],
   ]) {

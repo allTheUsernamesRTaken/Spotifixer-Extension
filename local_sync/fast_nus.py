@@ -14,7 +14,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
-from .core import ROOT,atomic
+from .core import ROOT,atomic,alignment_output
 from .convert import model_tokens,VOCABULARY
 from .resources import ffmpeg,process_lock
 
@@ -44,7 +44,8 @@ def run(config,output,deadline,index=INDEX,archive=None,acoustic_scores=False,ru
     meta={'status':'preparing','started_at':datetime.now(timezone.utc).isoformat(),'pid':os.getpid(),
           'mode':'completed recording / offline NUS with exact '+('archived' if archive else 'indexed')+' lexicon',
           'research_acoustic_scores':acoustic_scores,
-          'deadline_epoch':deadline,'source_sha256':{p.name:sha(p) for p in snapshot.iterdir()}}
+          'deadline_epoch':deadline,'source_sha256':{p.name:sha(p) for p in snapshot.iterdir()},
+          'runtime_backend':'direct' if runtime else 'container'}
     atomic(output/'run.json',meta)
     began=time.perf_counter()
     try:
@@ -98,7 +99,8 @@ def run(config,output,deadline,index=INDEX,archive=None,acoustic_scores=False,ru
         remaining=int(deadline-time.time())
         if remaining<30:raise TimeoutError('Insufficient time before deadline')
         command=['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',str(min(remaining,1800)),
-                 'bash',linux(snapshot/'launch_fast_nus.sh'),linux(vendor),linux(output),'direct' if runtime else 'container']
+                 'bash',linux(snapshot/'launch_fast_nus.sh'),linux(vendor),linux(output),'direct' if runtime else 'container',
+                 linux(ROOT/'experiments/cached-alignment/results/legacy-linux.lock')]
         meta.update(status='running',command=command)
         atomic(output/'run.json',meta)
         tick=time.perf_counter()
@@ -135,10 +137,10 @@ def align(session,deadline=None,archive=None,acoustic_outliers=False,runtime=Non
     from .convert import convert_ctm
     period_end=min(deadline or time.time()+1800,time.time()+1800)
     if period_end-time.time()<30:raise TimeoutError('Insufficient time before work-period deadline')
-    config=session.directory/'alignment-config.json'
-    atomic(config,{'jobs':[{'id':'capture','audio':(session.directory/'audio.wav').relative_to(ROOT).as_posix(),
+    output=alignment_output(session.directory)
+    config=session.directory/(output.name+'-config.json')
+    atomic(config,{'jobs':[{'id':'capture','audio':(getattr(session,'model_audio',None) or session.directory/'audio.wav').relative_to(ROOT).as_posix(),
                            'lyrics':(session.directory/'lyrics.txt').relative_to(ROOT).as_posix()}]})
-    output=session.directory/'alignment'
     with process_lock(ROOT/'experiments/cached-alignment/results/legacy.lock'):
         run(config,output,period_end,archive=archive,acoustic_scores=acoustic_outliers,
             runtime=runtime,ffmpeg_path=ffmpeg_path)

@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (05:00 UTC October16)
+## Resumed work (05:08 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -147,6 +147,20 @@ for newly queued completed captures, without rescanning/realigning historical
 experiments or altering original caches. Test duplicate finish, one worker,
 queue bounds, corrupt recording rejection, cache-only startup, process restart
 and UI queued labels before another actual-model integration check.
+IMPLEMENTED in current working tree (not yet released): one active/two pending
+durable completions; hash/size/identity-validated restart recovery limited to
+new ledger entries; at most3interrupted attempts; historical captures untouched.
+Each retry preserves old model input/config/output in separate attempt paths.
+State lock acquired before key creation, port binding before recovery. Linux
+flock inherited by model children prevents competing inference after a Windows
+helper crash. Queued UI label and status polling added. Test first reproduced
+busy-discard failure. Helper33passed/1opt-in skipped; focused browser22passed.
+CURRENTJOB exec (see tool handle): `python scripts/verify-sync-recovery.py
+--capture local_sync/.state/qa-1792124703184/jobs/645a5ebc4ba3c76e89c2290f
+--deadline 1792288800`: actual native model kill/restart on copied saved tab
+capture, original attempts preserved, generated CTM must match original exactly.
+No other model/helper job. Next: finish this QA, full browser suite, standalone
+runtime check and default capture-through-highlight QA; only then packagev129.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.

@@ -18,6 +18,7 @@
     const status = current.remoteTimings ? "Synced lyrics from the provider."
       : state?.track_key !== current.track.key ? "Plain lyrics."
       : state.status === "cached" ? "Estimated sync · saved locally."
+      : state.status === "queued" ? "Waiting to generate timestamps for your next listen…"
       : state.status === "aligning" || state.status === "ready_to_align" ? "Generating timestamps for your next listen…"
       : state.status === "recording" ? "Learning timestamps for your next listen…"
       : "Plain lyrics.";

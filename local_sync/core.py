@@ -71,6 +71,7 @@ class Session:
     last_position: float = 0.
     timings: list | None = None
     model_profile: str = "NUS structural support checks"
+    attempts: int = 0
 
     def fail(self,reason):
         self.status,self.reason = "plain",reason
@@ -140,6 +141,81 @@ class Manager:
         self.aligner = aligner
         self.capture_enabled = capture_enabled
         self.active_job = None
+        self.pending = []
+        self.resumed = False
+
+    def _save_queue(self):
+        ids = ([self.active_job] if self.active_job else [])+self.pending
+        atomic(self.state/'alignment-queue.json', {'schema':1, 'pending':[
+            {'directory':self.sessions[sid].directory.name, 'attempts':self.sessions[sid].attempts}
+            for sid in ids]})
+
+    def resume(self):
+        """Enroll only this helper's explicit durable completions after owning its port/state."""
+        result = {'resumed':0, 'rejected':0}
+        with self.lock:
+            if self.resumed or not self.capture_enabled or self.aligner is None:
+                return result
+            self.resumed = True
+            path = self.state/'alignment-queue.json'
+            if not path.is_file(): return result
+            # Preserve the previous receipt even if a corrupt entry is rejected.
+            if path.stat().st_size > 4096:
+                return {**result, 'rejected':1}
+            raw = path.read_bytes()
+            (self.state/f'alignment-queue-before-recovery-{time.time_ns()}.json').write_bytes(raw)
+            try:
+                ledger = json.loads(raw)
+                if not isinstance(ledger,dict) or ledger.get('schema') != 1 or not isinstance(ledger.get('pending'),list) or len(ledger['pending']) > 3:
+                    raise ValueError('Invalid durable queue')
+                seen = set()
+                for entry in ledger['pending']:
+                    try:
+                        name,attempts = entry['directory'],entry['attempts']
+                        if (not isinstance(name,str) or not re.fullmatch(r'[a-f0-9]{24}',name)
+                            or name in seen or type(attempts) is not int or not 0 <= attempts < 3):
+                            raise ValueError('Invalid or repeatedly interrupted job')
+                        seen.add(name)
+                        directory = self.state/'jobs'/name
+                        if directory.resolve().parent != (self.state/'jobs').resolve():
+                            raise ValueError('Job path leaves local recording directory')
+                        for filename in ('session.json','capture.json','audio.pcm','lyrics.txt'):
+                            if (directory/filename).resolve().parent != directory.resolve():
+                                raise ValueError('Recording file leaves its job')
+                        if any((directory/filename).stat().st_size > 300000 for filename in ('session.json','capture.json','lyrics.txt')):
+                            raise ValueError('Oversized recording metadata')
+                        metadata = json.loads((directory/'session.json').read_text(encoding='utf-8'))
+                        capture = json.loads((directory/'capture.json').read_text(encoding='utf-8'))
+                        key = identity(metadata['track'],metadata['lines'])
+                        sid = metadata['id']
+                        samples,offset,last = capture['samples'],capture['position_offset'],capture['last_position']
+                        if (metadata.get('key') != key or not isinstance(sid,str) or not re.fullmatch(r'[A-Za-z0-9_-]{16,40}',sid)
+                            or sid in self.sessions or type(samples) is not int or not 0 < samples <= 1203*16000
+                            or type(offset) not in (int,float) or not math.isfinite(offset) or not -2 <= offset <= .75
+                            or type(last) not in (int,float) or not math.isfinite(last)
+                            or capture.get('sample_rate') != 16000 or capture.get('status') != 'ready_to_align'
+                            or offset+samples/16000 < metadata['track']['duration']-.1
+                            or last < metadata['track']['duration']-.1 or last > metadata['track']['duration']+.5
+                            or (directory/'audio.pcm').stat().st_size != samples*2
+                            or (directory/'lyrics.txt').read_text(encoding='utf-8') != '\n'.join(metadata['lines'])):
+                            raise ValueError('Incomplete or mismatched recording')
+                        with (directory/'audio.pcm').open('rb') as audio:
+                            if hashlib.file_digest(audio,'sha256').hexdigest() != capture.get('pcm_sha256'):
+                                raise ValueError('Recording checksum changed')
+                        cached = self.lookup(metadata['track'],metadata['lines'])
+                        if cached['status'] == 'cached': continue
+                        session = Session(metadata['track'],metadata['lines'],directory,key,id=sid,
+                                          samples=samples,offset=offset,last_position=last,status='queued',attempts=attempts)
+                        self.sessions[sid] = session
+                        self.pending.append(sid)
+                        result['resumed'] += 1
+                    except (ValueError,KeyError,TypeError,OSError):
+                        result['rejected'] += 1
+            except (ValueError,TypeError):
+                result['rejected'] += 1
+            self._save_queue()
+            self._start_next()
+        return result
 
     def lookup(self,track,lines):
         """Read a matching cache without creating, cancelling or recording a session."""
@@ -189,7 +265,7 @@ class Manager:
                 if session.status in ("recording","ready_to_align"):
                     session.fail("Capture replaced by a new track or session.")
             for sid in list(self.sessions):
-                if time.monotonic()-self.sessions[sid].updated > 600:
+                if self.sessions[sid].status not in ('queued','aligning') and time.monotonic()-self.sessions[sid].updated > 600:
                     del self.sessions[sid]
             if len(self.sessions) >= 16:
                 raise ValueError("Too many active sessions")
@@ -224,23 +300,45 @@ class Manager:
     def finish(self,sid):
         with self.lock:
             session = self.get(sid)
-            if session.status == "aligning" or session.status == "cached":
+            if session.status in ("queued","aligning","cached"):
                 return session.summary()
             if session.status != "ready_to_align":
                 return session.fail("A complete uninterrupted playthrough is needed for timestamps.")
-            if self.active_job is not None or self.aligner is None:
-                return session.fail("Local aligner is busy. Showing plain lyrics.")
-            session.status = "aligning"
+            if self.aligner is None:
+                return session.fail("Local aligner is unavailable. Showing plain lyrics.")
+            if len(self.pending) >= 2:
+                return session.fail("Local alignment queue is full. Plain lyrics remain available.")
+            session.status = "queued"
+            session.reason = "Waiting for another recording to finish aligning." if self.active_job else None
+            self.pending.append(sid)
+            self._save_queue()
+            self._start_next()
+            return session.summary()
+
+    def _start_next(self):
+        # Caller owns the RLock. Durable order contains at most one active and
+        # two waiting completions; never spawn competing model workers.
+        if self.active_job is None and self.pending:
+            sid = self.pending.pop(0)
+            session = self.get(sid)
             self.active_job = sid
+            session.status,session.reason = 'aligning',None
+            session.attempts += 1
+            self._save_queue()
             def work():
                 try:
-                    with wave.open(str(session.directory/"audio.wav"),"wb") as output:
-                        output.setnchannels(1); output.setsampwidth(2); output.setframerate(16000)
-                        # A boundary flush may contain a short prefix of the next
-                        # song. Keep the raw capture, but trim the model input at
-                        # this track's measured duration/offset.
-                        session.alignment_samples = min(session.samples,max(1,math.ceil((session.track["duration"]-session.offset)*16000)))
-                        output.writeframes((session.directory/"audio.pcm").read_bytes()[:session.alignment_samples*2])
+                    # A crashed writer may have left a partial WAV. Each attempt
+                    # gets its own model input; raw received PCM is never changed.
+                    session.alignment_samples = min(session.samples,max(1,math.ceil((session.track["duration"]-session.offset)*16000)))
+                    pcm = (session.directory/'audio.pcm').read_bytes()[:session.alignment_samples*2]
+                    audio_path = session.directory/('audio.wav' if session.attempts==1 else f'audio-retry-{session.attempts-1}.wav')
+                    session.model_audio = audio_path
+                    if audio_path.exists():
+                        raise ValueError('Preserving an existing model input attempt')
+                    else:
+                        with wave.open(str(audio_path),"wb") as output:
+                            output.setnchannels(1); output.setsampwidth(2); output.setframerate(16000)
+                            output.writeframes(pcm)
                     segments = self.aligner(session)
                     # Map capture sample time to the Spotify playback clock.
                     shifted = [{"text":x["text"],"start":max(0.,x["start"]+session.offset) if x["start"] is not None else None,
@@ -261,5 +359,14 @@ class Manager:
                 finally:
                     with self.lock:
                         self.active_job = None
+                        self._save_queue()
+                        self._start_next()
             threading.Thread(target=work,name="local-completed-alignment",daemon=True).start()
-            return session.summary()
+
+
+def alignment_output(directory):
+    """A retry never overwrites a previous inference attempt or its receipts."""
+    for suffix in ('', '-retry-1', '-retry-2'):
+        path = directory/('alignment'+suffix)
+        if not path.exists() and not (directory/(path.name+'-config.json')).exists(): return path
+    raise ValueError('Alignment retry limit reached')
