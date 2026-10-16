@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-10-16T04:43:00Z",
+  "hypothesis": "The released NUS chain model also contains a pretrained cross-entropy head. Its per-frame normalized scores may be more suitable for forward path sums than the sequence-trained chain scores.",
+  "model": "Use installed pretrained output-xent, renamed output through Kaldi ReadEditConfig. Remove the unused chain branch; retain original transition model. No training, human timestamps, external download or prior fitting.",
+  "comparison": "Original-chain v2 control predictions versus auxiliary-head predictions; same five songs, model-independent graph bytes, original transitions, explicit graph scales1, stream-v10, frames60, stride.24, beam100, maxactive3000, forward mass and original graph weights.",
+  "songs": ["jam01", "jam02", "fresh03", "fresh08", "new01"],
+  "checks": ["same input dimension40 and PDF5448", "unchanged transition model and identical paired graph hashes", "pretrained auxiliary components remain; original chain output removed", "finite causal packets and output trace contract"],
+  "gate": "Unchanged: all five coverage>=85%, precision>=95%, P95 IPC/compute/gating<2s; line mass>=.9 and voiced mass>=.5. No retuning from annotations.",
+  "reference_role": "Evaluation only after all new predictions complete and are hashed. Existing control scores are frozen regression, not fresh heldout.",
+  "limits": "Pretraining overlap unknown; no claim of newly trained ML. Conditional path mass is not calibrated correctness.",
+  "resources": "Existing CPU assets only, one model job, <=256MiB new outputs; no redistribution.",
+  "deadline_utc": "2026-10-18T02:00:00Z"
+}
