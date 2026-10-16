@@ -8,8 +8,14 @@ do not transfer or resume the previous chat's Goal.
 
 The owner's new work-period direction authorizes implementation now and
 supersedes conflicting older restrictions. Training a custom streaming model is
-the primary investigation. Compare pretrained initialization/features with
-training from scratch under comparable conditions; neither must win.
+the primary investigation. Latest owner steering makes **training from scratch
+the primary model path**, to gain experience beyond prior YOLO fine-tuning. Every
+learned acoustic parameter on that path starts randomly; do not silently use a
+pretrained encoder/features and call it scratch training. Existing architectures,
+fixed signal processing and standard training libraries are appropriate.
+Retain pretrained comparisons when informative; neither initialization must win.
+The prior poor wav2vec2/MMS/singing-CTC, Whisper, NUS and SOFA results are relevant
+baselines, not evidence that pretraining is untested or that scratch must succeed.
 
 The owner closed the previous SOFA experiments on 2026-10-16. Preserve their
 evidence and archived states. Existing models may be reused as teachers,

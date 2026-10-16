@@ -85,7 +85,7 @@ recordings are regression data. Separate label corrections, acoustic changes and
 tracker changes so a data curve has a defensible interpretation. Rebuild the
 roughly 200-song pilot on better supervision before the main fits.
 
-## Recommendation after DALI verification
+## Current model direction after owner preference and benchmark review
 
 Use audited DALI English pairs plus independently sourced community charts for
 the roughly 200-song pilot, if access is granted. Reserve artist-disjoint human-
@@ -93,20 +93,42 @@ corrected references such as MUSDB18's word extension for independent evaluation
 check artist/recording overlap across datasets before any split. DALI's proposed
 NCC-quality split is not itself proof of an artist-disjoint highlighting test.
 
-Prioritize a full pretrained speech representation adapted to received-audio
-windows with a custom streaming head/tracker. Retain matched scratch training as
-an ablation, allow either to win, and verify future-audio exclusion and actual
-latency for every encoder. The current CNN-only initialization prototype does
-not establish whether full pretraining helps. In the ISMIR 2022 paper, DSingtest
+Owner now prioritizes scratch training to gain experience beyond previous YOLO
+fine-tuning. Start with the implemented 5.5M-parameter CNN/three-unidirectional-GRU
+character-CTC/singing model with all learned weights random. Keep pretrained
+comparisons secondary, allow either to win, and verify future-audio exclusion and
+actual latency for every encoder. Existing checkpoints/infrastructure are useful
+benchmarks; a bigger borrowed model is not automatically the next experiment.
+
+Correction to the prior generic pretrained recommendation: full speech wav2vec2
+`WAV2VEC2_ASR_BASE_960H`, MMS and `mikezzb/wav2vec2-base-singing` were already tested
+by the earlier `online-ctc/backend.py` pipeline and failed live gates. A six-artist
+NUS-weak-label fine-tune also failed, and a larger adaptation overfit. See
+`docs/LOCAL_SYNC_RESULTS.md` §ML iterations. Full wav2vec2-base-960h is the exact
+cached comparison candidate, not an untried or proven solution. The new pilot's
+CNN-only initialization comparison is a different, narrower question.
+
+In the ISMIR 2022 paper, DSingtest
 word error was 12.99% with speech pretraining/fine-tuning versus 39.13% without
 either, after convergence (table 3). These offline transcription results support
 the investigation; they are not Spotifixer performance or a scratch impossibility.
 
+Archived failures are directly relevant to this product, but do not isolate
+pretrained versus random initialization with the new data/objective/tracker.
+Whisper base.en reached16.86% first-listen coverage on8songs. NUS weighted forward
+v10 reached53.10–80.93% on5regression songs, failing gates despite low compute.
+Its much better completed-recording cache scores use future audio and are a
+different product mode. Selected SOFA heads reached0–8.24% on5regression songs;
+the final full SOFA adaptation was never quality-evaluated before closure.
+Do not rank these unlike sets/configurations as a single acoustic leaderboard,
+claim the final SOFA adaptation failed a test it never ran, or resume its track.
+
 Resume-value judgment: prioritize a working feature with defensible data,
 controlled initialization/data-size ablations, measured quality/latency/compute,
 seek/repeat/silence recovery and extension integration. Scratch training is
-valuable when its comparison teaches something or wins a useful tradeoff; it is
-not an outcome requirement. Do not present planned experiments as completed.
+valuable as the owner's chosen primary learning objective and when it teaches a
+useful tradeoff; scratch success is not guaranteed by prior baseline failures.
+Do not present planned experiments as completed.
 
 Access evidence: direct v2 page fetch returned HTTP429 once; indexed official
 record confirms restricted files/access form. GitHub versions README still says

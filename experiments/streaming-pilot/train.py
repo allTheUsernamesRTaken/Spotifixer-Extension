@@ -37,10 +37,16 @@ def fit(args):
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    corpus = Corpus(args.cohort, args.review)
+    if args.source=='community':
+        from human_corpus import HumanCorpus
+        if args.mode!='smoke' or args.initialization!='scratch' or args.review is None:
+            raise ValueError('Three exposed community songs support a scratch engineering diagnostic only; not the main pilot')
+        corpus=HumanCorpus(args.cohort,args.review)
+    else:
+        corpus = Corpus(args.cohort, args.review)
     if args.mode == 'pilot' and args.review is None:
         raise ValueError('Pilot fit requires a resolved listening review; --mode smoke is explicitly weak/synthetic engineering only')
-    subset = set(corpus.plan['scaling_subsets'][str(args.subset)])
+    subset = set(corpus.plan['scaling_subsets'][str(args.subset)]) if args.source=='muljam' else set(corpus.songs)
     train = [row for row in corpus.records['train'] if row['id'] in subset]
     valid = corpus.records['valid']
     if args.mode == 'smoke':
@@ -51,9 +57,13 @@ def fit(args):
     else:
         valid = [valid[i] for i in np.linspace(0,len(valid)-1,min(160,len(valid)),dtype=int)]
     payload = lambda rows: [{key:row[key] for key in ('id','line','left','right','targets','label_status')} for row in rows]
-    sources = {name:sha256(HERE/name) for name in ('train.py','corpus.py','model.py','audit.py','data.py')}
-    contract = {'initialization':args.initialization,'mode':args.mode,'subset':args.subset,'seed':args.seed,
-                'selection_sha256':sha256(args.cohort/'selection.json'), 'sources':sources,
+    names=['train.py','corpus.py','model.py','audit.py','data.py']
+    if args.source=='community': names+=['human_corpus.py','ultrastar.py']
+    sources = {name:sha256(HERE/name) for name in names}
+    selection=args.cohort/('manifest.json' if args.source=='community' else 'selection.json')
+    contract = {'initialization':args.initialization,'mode':args.mode,'source':args.source,
+                'subset':args.subset if args.source=='muljam' else None,'seed':args.seed,
+                'selection_sha256':sha256(selection), 'sources':sources,
                 'train_examples_sha256':hashlib.sha256(json.dumps(payload(train),sort_keys=True).encode()).hexdigest(),
                 'valid_examples_sha256':hashlib.sha256(json.dumps(payload(valid),sort_keys=True).encode()).hexdigest(),
                 'review_sha256':sha256(args.review) if args.review else None,
@@ -72,7 +82,9 @@ def fit(args):
             shutil.copyfile(HERE/name,source/name)
         run = {'schema':1,'status':'preparing','started_at':utc_now(),'contract':contract,'history':[],
                'train_examples':len(train),'validation_examples':len(valid),'train_artists':len({row['id'] for row in train}),
-               'meaning':'weak-label engineering smoke; not a quality or scaling experiment' if args.mode=='smoke' else 'review-sampled weak training pilot; most labels remain model-generated'}
+               'meaning':('community-chart scratch diagnostic; exposed regression train/development; no quality or scaling claim'
+                          if args.source=='community' else 'weak-label engineering smoke; not a quality or scaling experiment')
+                         if args.mode=='smoke' else 'review-sampled weak training pilot; most labels remain model-generated'}
         atomic_json(args.output/'run.json',run)
     model = Acoustic(args.initialization,args.seed).cuda()
     front = list(model.features.parameters())
@@ -164,6 +176,7 @@ def fit(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--cohort',type=Path,default=HERE/'results/pilot-v1')
+    p.add_argument('--source',choices=['muljam','community'],default='muljam')
     p.add_argument('--review',type=Path)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--mode',choices=['smoke','pilot'],default='smoke')

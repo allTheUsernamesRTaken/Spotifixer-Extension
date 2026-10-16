@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated 2026-10-16T21:22Z. **Feature incomplete; three human-chart samples pass owner spot check.**
+Updated 2026-10-16T21:47Z. **Feature incomplete; scratch training is now primary.**
 Starting commit`2d7b623`; previous chat remains paused. This chat's Goal was
 created separately and reports PAUSED after interruption. Owner said continue;
 no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
@@ -13,6 +13,11 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
 - Latest steering prioritizes human-authored/corrected timed lyrics. YouTube
   acquisition permitted; open-source-only data is not required for private work.
   Preserve source terms and recording identity. Do not resume SOFA variations.
+- Owner now explicitly prefers scratch training after previous YOLO fine-tuning.
+  All learned acoustic weights start randomly. Pretrained models are secondary
+  comparisons; neither must win. AGENTS.md replaces the earlier primary
+  fine-tuning recommendation. Prior full wav2vec2/MMS/singing-CTC failures are
+  relevant; don't describe these cached backbones as untried or proven solutions.
 - Exact previous closure: [SOFA archive](PROJECT_STATUS_20261016_SOFA_CLOSED.md).
 
 ## Data and decisions
@@ -68,7 +73,10 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   COMPLETE321.9s: training weakCER55.7%, dev87.9%; best checkpoint selected by weak
   dev loss, not final training loss. This is NOT a pretrained-vs-scratch result
   or scaling result. Preserved`results/{smoke-*,overfit-scratch-v2}`; no serving.
-- Received replay harness implemented/compiles, not exercised end to end yet.
+- Received replay now exercised with the new selected scratch checkpoint:
+  187packets/44.88s of exposed development audio, plain lyrics only, no reference
+  times supplied. Startup1.99s, serviceP95 .137s, max startup queue1.76s. This is
+  a functional partial replay, not highlighting accuracy or live-browser proof.
   Tracker thresholds/recovery remain experimental; no verified feature quality.
 - Offline unprompted Whisper triage of same3clips COMPLETE (online-ctc venv).
   Model disagreement is not human truth. Original wrong-venv failed attempt
@@ -92,10 +100,25 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   or automatic acoustic offset correction were used for the new three charts.
   Compact source/hash/verification receipt:
   `docs/evidence/2026-10-16/human-chart-review-v1.json`.
+- New `HumanCorpus` pins the chart/source manifest and actual owner report,
+  validates converted/audio hashes, derives phrase/note/gap supervision without
+  teachers and rejects synthetic reviews or inferred word-level certification.
+  125available train crops/2artists,51dev/1artist; diagnostic uses8fixed examples
+  each. All3recordings are exposed regression data. Gap labels remain supplied-
+  chart negatives, not verified absence of omitted vocals. Crop/report guards
+  pass2tests; stream/gradient/reset/no-pretrained-load contracts pass4tests.
+- **Human-chart scratch diagnostic COMPLETE**,1200steps/242.92s fitting time.
+  Initial240s cap checkpointed1191; own optimizer/RNG resumed to1200 under300s cap.
+  Final training CER29.23%, dev98.03% on the tiny diagnostic; selected step200 by
+  predeclared dev loss, with100%devCER. This is overfit/plumbing evidence, not a
+  useful model, main pilot, initialization comparison or scaling result.
+  Weights/source/history/replay remain ignored at`results/human-scratch-{diagnostic,replay}-v1`.
+  Compact receipt:`docs/evidence/2026-10-16/human-scratch-diagnostic-v1.json`.
 
 ## Owned jobs and next action
 
-- No training, teacher or replay job running. Two loopback audit servers remain:
+- No training, teacher or replay running; GPU process list empty after completion.
+  Scratch exec2911/resume and replay exec1196 exited0. Two loopback audit servers remain:
   exec29359/PID10508 (venv wrapper21556),`serve_audit.py --directory
   experiments/streaming-pilot/results/audit-v1 --port8794`.
   User exported review; do not request it again.
@@ -112,8 +135,9 @@ no exposed tool can resume a Goal, so do not claim ACTIVE without verification.
   Current prototype initializes only the CNN, unlike the paper's full pretrained
   context encoder. Compare nested50/100/200 before500/1000; preserve artist-held
   development/test boundaries and measure actual first-listen quality/latency.
-  Recommendation: full pretrained speech representation + custom streaming
-  head/tracker as primary approach, matched scratch ablation retained. DALI is a
+  Current owner choice: scratch CNN/GRU/CTC first, pretrained comparisons retained.
+  Exact cached pretrained control is wav2vec2-base-960h, already failed in the
+  previous causal pipeline; it has no verified advantage on the new task. DALI is a
   preferred larger training candidate after access/filtering/audit, independently
   corrected held-out references for evaluation. Neither initialization must win.
   Reuse model/trainer/evaluator after repairing data, then matched initialization/

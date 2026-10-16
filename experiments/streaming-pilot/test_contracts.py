@@ -1,5 +1,6 @@
 """Independent stream, supervision and split contracts; no test corpus access."""
 import unittest
+from unittest.mock import patch
 import numpy as np
 import torch
 from model import Acoustic, ReceivedStream, PACKET, LABELS, WINDOW, lengths
@@ -10,6 +11,17 @@ class Contracts(unittest.TestCase):
     def setUpClass(cls):
         torch.set_num_threads(4)
         cls.model = Acoustic('scratch').eval()
+
+    def test_scratch_never_loads_pretrained_weights(self):
+        import torchaudio
+        with patch.object(torchaudio.pipelines.WAV2VEC2_ASR_BASE_960H,'get_model',side_effect=AssertionError('Pretrained load in scratch path')):
+            with patch('torch.load',side_effect=AssertionError('Checkpoint load in scratch path')):
+                fresh=Acoustic('scratch',seed=19)
+        self.assertTrue(all(parameter.requires_grad for parameter in fresh.parameters()))
+        # Normalization scales/biases legitimately start at one/zero. Compare a
+        # learned convolution kernel, whose fresh values must depend on the seed.
+        kernel=lambda module:next(p for p in module.parameters() if p.ndim==3)
+        self.assertFalse(torch.equal(kernel(fresh.features),kernel(self.model.features)))
 
     def test_exact_lengths_and_gradients(self):
         model = self.model.train()

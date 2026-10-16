@@ -6,8 +6,10 @@ pilot is authorized by a positive check of different karaoke charts. Three linke
 community-chart recordings now have provisionally positive owner spot checks.
 DALI is the preferred larger training candidate after access, filtering and audit;
 see `docs/research/HUMAN_TIMED_SOURCES.md`. Neither is certified word-level truth
-by those spot checks. Full pretrained speech representations are the recommended
-next model comparison; they are not implemented by the CNN-only prototype below.
+by those spot checks. The owner now prioritizes **training from scratch**, having
+already fine-tuned YOLO models. Every learned acoustic weight in the primary path
+is random at initialization. Standard architecture/library reuse is permitted.
+Pretrained models remain comparisons, with neither required to win.
 
 The initial custom model uses the cached LibriSpeech wav2vec 2.0 convolutional
 front end, a learned projection, three unidirectional GRU layers, a character CTC
@@ -15,7 +17,20 @@ head and a separate singing head. The matched scratch model has the same
 architecture and randomly initialized front end. This comparison measures
 **pretrained convolutional initialization**, not the value of a full pretrained
 Transformer. Neither approach is required to win. Full pretrained encoders are
-a subsequent option if diagnosis shows this limited initialization is inadequate.
+a secondary option if a concrete diagnosis justifies it. Full wav2vec2 speech,
+MMS and a singing-adapted wav2vec2 checkpoint already failed earlier causal
+baselines; don't present them as previously untried solutions.
+
+The three-song community-chart source is implemented in `human_corpus.py` and
+accepted only by `train.py --source community --mode smoke --initialization scratch`.
+It pins the source manifest and actual owner report, checks converted/audio
+hashes, uses supplied phrase/note/gap times and reads no alignment teacher.
+Bloodbound/Brothers of Metal fit; Powerwolf development, fixed by identity before
+losses. All are exposed regression recordings. This is a plumbing/learning
+diagnostic with two training artists, not the roughly 200-song main pilot or an
+independent generalization result. Supplied-chart gap labels may omit vocals;
+they are not human-certified silence. Conservative boundary masks retain that
+uncertainty. Original MulJam outputs and source snapshots remain unchanged.
 
 Every 240 ms the model recomputes an at-most-eight-second **received** window.
 Group normalization sees that window, so this is bounded-window streaming, not
