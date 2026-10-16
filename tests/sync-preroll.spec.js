@@ -138,3 +138,19 @@ test('an unknown or replaced track cannot contribute PCM to the next transcript'
   expect(c.requests.filter(r => r.path.endsWith('/pcm')).map(r => r.body[0])).toEqual([30]);
   expect(c.requests.filter(r => r.path.endsWith('/pcm'))[0].path).toBe('/sessions/third/pcm');
 });
+
+test('pausing after playback starts invalidates an attempt even if no PCM arrived', async () => {
+  const c = await capture();
+  await c.clock(0, { lines: ['new lyrics'] });
+  await c.clock(1, { lines: ['new lyrics'], paused: true });
+  expect(c.states.at(-1).status).toBe('plain');
+  expect(c.requests.some(r => r.path === '/sessions/next/cancel')).toBe(true);
+});
+
+test('a playing tab with no received audio releases capture after eight seconds', async () => {
+  const c = await capture();
+  await c.clock(0, { lines: ['new lyrics'] });
+  await c.clock(9, { lines: ['new lyrics'], elapsed: 9000 });
+  expect(c.scope.inspect()).toBeNull();
+  expect(c.states.at(-1).reason).toMatch(/No tab audio arrived/);
+});

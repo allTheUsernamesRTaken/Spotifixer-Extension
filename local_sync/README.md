@@ -1,6 +1,6 @@
 # Local timestamp learning (development preview)
 
-Spotifixer 1.2.8 can record the selected Spotify tab locally and generate lyric
+Spotifixer 1.2.9 can record the selected Spotify tab locally and generate lyric
 timestamps for later listens. **The first listen still displays plain lyrics.**
 This does not obtain future Spotify audio. No audio is uploaded and no paid API
 is used. Current timestamps are estimates, with occasional alignment errors.
@@ -115,6 +115,18 @@ Restart the song from the beginning and let it
 finish without interruption. When local alignment finishes, replay the song to
 see its current line highlighted. The popup reports progress. **Stop** releases
 capture; saved timings remain on disk and can load on a later panel/page opening.
+
+Completed recordings wait in a bounded local queue when another song is aligning:
+one active job and up to two waiting. Restarting the learning helper resumes its
+queued completed recordings after validating their audio hashes and metadata.
+Partial or changed recordings are rejected. Cache-only startup never resumes
+learning, and older recordings outside this new queue are left alone. A job gets
+at most three attempts after interruptions; retry files preserve earlier attempts.
+The helper locks its state and the Linux model worker to prevent competing writers.
+The local queue and audio are separate from the browser's timestamp cache.
+If a playing tab supplies no audio packets for eight seconds, capture stops with
+a retry message. Pausing after playback starts invalidates the attempt even when
+the browser has not delivered its first audio packet.
 
 Pausing or seeking during recording invalidates that attempt. Restarting the
 song starts another attempt; interrupted recordings cannot enter the cache.

@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (05:08 UTC October16)
+## Resumed work (05:12 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -155,12 +155,23 @@ State lock acquired before key creation, port binding before recovery. Linux
 flock inherited by model children prevents competing inference after a Windows
 helper crash. Queued UI label and status polling added. Test first reproduced
 busy-discard failure. Helper33passed/1opt-in skipped; focused browser22passed.
-CURRENTJOB exec (see tool handle): `python scripts/verify-sync-recovery.py
+COMPLETED exec3968: `python scripts/verify-sync-recovery.py
 --capture local_sync/.state/qa-1792124703184/jobs/645a5ebc4ba3c76e89c2290f
 --deadline 1792288800`: actual native model kill/restart on copied saved tab
 capture, original attempts preserved, generated CTM must match original exactly.
-No other model/helper job. Next: finish this QA, full browser suite, standalone
-runtime check and default capture-through-highlight QA; only then packagev129.
+PASSED12.29s: real helper killed during native NUS inference, restarted, exact
+original CTM reproduced, PCM and previous attempt inputs unchanged. Four lyric
+lines cached; source was a saved real-tab CSD capture, not new live Spotify.
+Receipt`local_sync/.state/recovery-qa-1792127206956946800/receipt.json`.
+Standalone stdlib runtime check PASSED6.75s, exactCTM, isolated-v129-check/.
+Full browser suite84passed/2opt-ins skipped1.4min before the extra guards below.
+Concurrent audio QA got noPCM and failed pause expectation; isolated sequential
+rerun PASSED44.6s, qa-1792127399083/. It exercised pause/restart, close/reopen,
+natural next-track finish, actual model/cache/highlight/helper-off replay.
+The noPCM case revealed a real missing guard: pause after playback now cancels
+even before the firstPCM, and8s of playing without received audio releases capture
+with a retry message. Focused9tests pass. Updated full suite running (see current
+exec handle); then sequential actual-model QA remains before packagingv129.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.

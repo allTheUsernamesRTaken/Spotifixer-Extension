@@ -56,6 +56,9 @@ function beginTrack(session, snapshot) {
   session.remote = null;
   session.remoteTrack = snapshot?.track?.key || null;
   session.sequence = 0;
+  session.hadPlayback = snapshot?.paused === false;
+  session.playingSince = session.hadPlayback ? Date.now() : null;
+  session.lastPCMAt = null;
   if (previous?.status === "recording") void api(session, `/sessions/${previous.id}/cancel`, "").catch(() => {});
 }
 
@@ -157,13 +160,22 @@ async function poll(session) {
     if (snapshot.track.key !== session.remoteTrack || (sought && !["cached", "provider"].includes(session.remote?.status))) {
       beginTrack(session, snapshot);
     }
+    if (snapshot.paused === false) {
+      session.hadPlayback = true;
+      session.playingSince ??= Date.now();
+    }
+    if (session.remote?.status === 'recording' && snapshot.paused === false
+      && Date.now()-(session.lastPCMAt ?? session.playingSince) > 8000) {
+      await stop(session, 'No tab audio arrived. Restart local sync to try again.');
+      return;
+    }
     if (!snapshot.lines?.length) {
       if (previous?.paused !== snapshot.paused) resetAudio(session);
       await publish(session, { status: "plain", track_key: snapshot.track.key,
         reason: "Waiting for this track's plain lyrics.", timings: null });
     } else if (!session.remote) {
       await selectTrack(session, snapshot, true);
-    } else if (snapshot.paused && session.sequence && session.remote.status === "recording"
+    } else if (snapshot.paused && session.hadPlayback && session.remote.status === "recording"
       && snapshot.positionSeconds < snapshot.track.duration - .5) {
       session.remote = await api(session, `/sessions/${session.remote.id}/cancel`, "");
       await publish(session, session.remote);
@@ -218,6 +230,7 @@ async function start(message) {
       }
       if (active !== session || session.stopping || event.data.epoch !== session.epoch
         || (session.remote && session.remote.status !== "recording")) return;
+      if (event.data.pcm.byteLength) session.lastPCMAt = Date.now();
       if (session.finishing) return;
       const snapshot = session.snapshot;
       if (!snapshot?.track) return;
