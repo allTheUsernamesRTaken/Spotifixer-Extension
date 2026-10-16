@@ -1,0 +1,14 @@
+{
+  "created_utc":"2026-10-16T04:17:00Z",
+  "mode":"causal received-PCM replay; unchanged original graph weights",
+  "reference_role":"evaluation only after all five prediction files completed and hashed",
+  "motivation":"earlier forward experiment locally normalized graph weights and changed pronunciation priors; isolate summing paths from that prior change",
+  "songs":["jam01","jam02","eval01","eval05","fresh08"],
+  "config":{"binary":"stream-v10","frames":60,"stride":0.24,"beam":100,"max_active":3000,"score_memory":0,"commit_lag_words":0},
+  "algorithm":"log-semiring sum of original FST path weights and acoustic likelihoods; acyclic epsilon closure without local normalization; normalize emitting frontier each frame; sum prefix scores by line",
+  "prediction":"largest line mass >=0.9 and voiced mass >=0.5; same frozen rule as earlier forward experiment; no threshold fitting",
+  "limits":"frontier mass conditions on known transcript and approximate pruning, not calibrated correctness; all songs inspected regression data",
+  "checks":["independent brute-force original-weight epsilon path enumeration","common logit offset invariance","epsilon cycle rejection"],
+  "gate":"coverage>=0.85, precision>=0.95, P95 IPC/compute/gating delay<2s; retain all missed lines; do not retune from annotations",
+  "deadline_utc":"2026-10-18T02:00:00Z"
+}
