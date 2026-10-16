@@ -24,7 +24,9 @@ no second writer. Usage19% consumed, actual reset timestamp
 verified ACTIVE in the scheduler database for **2026-10-16 05:06:00 UTC**,
 after the actual displayed reset05:04:38UTC. IDspotifixer-reset-checkpoint,
 target thread01a13ef0-201b-78d3-a7b4-0141b193e239. Pause after it fires; no new
-thread/writer, no credit used. This supersedes the older paused scheduling notes.
+thread/writer, no credit used. At04:38UTC a fresh allowance check showed available
+headroom; heartbeat then PAUSED and scheduler verified next_run_at=null. No
+continuation is currently scheduled. This supersedes the older scheduling notes.
 
 Automated extension reload + persistent browser restart check passed5.5s:
 `local_sync/.state/reload-qa-1792124074644/receipt.json`. Actual unpacked extension
@@ -87,7 +89,15 @@ Next: inspect annotation-free line/voice-mass diagnostics to separate path failu
 from gate failure, then choose the next causal approach. Do not retune gates from
 these evaluation-only references. Existing shipping completed-recording behavior
 and original Fireflies cache remain unchanged. C:free30,754,504,704bytes at04:37UTC;
-no new downloads in this period. One continuation still verified05:06UTC.
+no new downloads in this period. No continuation currently scheduled.
+Speech-only transition ablation plan55446a2/sourcefc7471a also failed allfive:
+coverage7.40/45.33/60.80/64.06/45.54%, versus52.48/67.83/85.01/72.90/68.18%original.
+Silence retained exactly,23,320teacherframes, original acoustic payload unchanged,
+silver likelihood improved on both fixed validation artists. REJECTED; this
+rules out merely removing the silence updates. Receipt
+`docs/evidence/2026-10-16/transition-map-v3.json`. All predictions saved before refs.
+No owned model/helper jobs remain. Next: inspect the released model's auxiliary
+cross-entropy acoustic head and compare causal behavior without training on refs.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.
