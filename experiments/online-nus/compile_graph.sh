@@ -2,12 +2,14 @@
 set -euo pipefail
 project="$1"
 output="$2"
+model_path="${3:-}"
 vendor="$project/experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign"
 cd "$vendor"
 singularity exec --bind /mnt/c:/mnt/c kaldi.simg /bin/bash -c '
   set -euo pipefail
   source ./path.sh
   model=exp_asru_PHON/chain/cnn-tdnn_sp
+  model_file="${2:-$model/final.mdl}"
   lang=data/lang_asru_PHON_final_mirex
   lexicon="$lang/L.fst"
   if test -f "$1/L.fst"; then lexicon="$1/L.fst"; fi
@@ -19,6 +21,6 @@ singularity exec --bind /mnt/c:/mnt/c kaldi.simg /bin/bash -c '
     lexicon="$1/L.fst"
   fi
   compile-train-graphs --read-disambig-syms="$lang/phones/disambig.int" \
-    "$model/tree" "$model/final.mdl" "$lexicon" \
+    "$model/tree" "$model_file" "$lexicon" \
     "ark:$1/text.int" "ark:$1/graph.ark"
-' bash "$output"
+' bash "$output" "$model_path"

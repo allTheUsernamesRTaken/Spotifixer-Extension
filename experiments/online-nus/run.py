@@ -55,6 +55,8 @@ def run(args):
           'lyrics':str(args.lyrics.resolve()),'lyrics_sha256':sha256(args.lyrics),'stride':args.stride,
           'frames_per_chunk':args.frames,'beam':args.beam,'endpoint_scores':args.endpoint_scores,'deadline_epoch':args.deadline,'max_seconds':args.max_seconds,
           'binary_sha256':sha256(HERE/'.build'/args.binary),
+          'model_override':str(args.model.resolve()) if args.model else None,
+          'model_override_sha256':sha256(args.model) if args.model else None,
           'duration_prior':{'consonant_seconds':args.consonant_max,'vowel_seconds':args.vowel_max},
           'score_memory_seconds':args.score_memory,'max_active':args.max_active,
           'commit_lag_words':args.commit_lag_words,'commit_stability_seconds':args.commit_stability,
@@ -82,13 +84,14 @@ def run(args):
                 reader=ArchivedLexicon(args.lexicon_archive)
                 try: meta['lexicon']=reader.extract(word_ids,args.output/'L.fst',deadline=args.deadline)
                 finally: reader.close()
-            subprocess.run(['wsl','-d','Ubuntu-24.04','--','timeout','180','bash',linux(HERE/'compile_graph.sh'),linux(ROOT),linux(args.output)],
+            subprocess.run(['wsl','-d','Ubuntu-24.04','--','timeout','180','bash',linux(HERE/'compile_graph.sh'),linux(ROOT),linux(args.output),linux(args.model) if args.model else ''],
                            stdout=log,stderr=subprocess.STDOUT,check=True)
         meta['graph_seconds']=perf_counter()-tick
         meta['graph_sha256']=sha256(args.output/'graph.ark')
     command=['wsl','-d','Ubuntu-24.04','--','timeout','--signal=TERM','--kill-after=10s',
              str(min(1800,max(1,int(args.deadline-datetime.now(timezone.utc).timestamp())))),
              'bash',linux(HERE/'launch.sh'),linux(ROOT),linux(args.output),str(args.frames),str(args.beam),str(args.endpoint_scores).lower(),args.binary,str(args.consonant_max),str(args.vowel_max),str(args.score_memory),str(args.max_active),str(args.commit_lag_words),str(args.commit_stability),str(args.forward_mass).lower(),str(args.partial_word_times).lower(),str(meta['known_duration_metadata']) if args.known_duration else '0',str(args.original_forward_weights).lower()]
+    command.append(linux(args.model) if args.model else '')
     with (args.output/'decoder.log').open('w') as log:
         tick=perf_counter()
         proc=subprocess.Popen(command,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
@@ -182,9 +185,11 @@ if __name__=='__main__':
     p.add_argument('--max-seconds',type=float)
     p.add_argument('--small-lexicon',action='store_true')
     p.add_argument('--reuse-graph',type=Path)
+    p.add_argument('--model',type=Path,help='Research-only model override; forces recompilation of its transition graph')
     p.add_argument('--lexicon-archive',type=Path,help='Exact original song pronunciations from the prepared archive')
     p.add_argument('--vowel-repeats',type=int,default=4)
     args=p.parse_args()
+    if args.model and args.reuse_graph:p.error('Model overrides require a newly compiled matching graph')
     if args.forward_mass and (not args.endpoint_scores or args.score_memory or args.commit_lag_words):
         p.error('Forward mass requires endpoint scores, no discount and no commitment')
     if args.original_forward_weights and not args.forward_mass:p.error('Original weights require forward mass')

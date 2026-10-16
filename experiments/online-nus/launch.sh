@@ -16,6 +16,7 @@ forward="${13:-false}"
 word_times="${14:-false}"
 known_duration="${15:-0}"
 original_weights="${16:-false}"
+model_path="${17:-}"
 vendor="$project/experiments/lyrics-alignment/.tools/vendor/NUSAutoLyrixAlign"
 commit_options=()
 forward_options=()
@@ -37,6 +38,7 @@ if test "$commit_lag" != 0; then
   commit_options+=("--commit-lag-words=$commit_lag" "--commit-stability=$commit_stability")
 fi
 cd "$vendor"
+model_path="${model_path:-$vendor/exp_asru_PHON/chain/cnn-tdnn_sp/final.mdl}"
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 exec singularity exec --bind /mnt/c:/mnt/c kaldi.simg \
   "$project/experiments/online-nus/.build/$binary" \
@@ -49,4 +51,4 @@ exec singularity exec --bind /mnt/c:/mnt/c kaldi.simg \
   "${word_time_options[@]}" \
   "${duration_options[@]}" \
   --consonant-max="$consonant" --vowel-max="$vowel" --phone-symbol-table="$vendor/data/lang_asru_PHON_final_mirex/phones.txt" \
-  "$vendor/exp_asru_PHON/chain/cnn-tdnn_sp/final.mdl" "$output/graph.ark"
+  "$model_path" "$output/graph.ark"
