@@ -14,7 +14,7 @@ New-download cap 5 GiB; new-output cap 15 GiB. Current new downloads ~2 GiB.
 Allowance tool at launch: 20% used, reset 2026-10-15 11:16:03 UTC. No automation
 needed or created. Frozen overnight evidence preserved.
 
-## Resumed work (04:39 UTC October16)
+## Resumed work (04:45 UTC October16)
 
 Owner explicitly renewed and clarified Saturday10pm. Same single agent/model constraints;
 resource caps remain cumulative. Git clean at5d6e5d8, no owned helper/model job.
@@ -96,8 +96,16 @@ Silence retained exactly,23,320teacherframes, original acoustic payload unchange
 silver likelihood improved on both fixed validation artists. REJECTED; this
 rules out merely removing the silence updates. Receipt
 `docs/evidence/2026-10-16/transition-map-v3.json`. All predictions saved before refs.
-No owned model/helper jobs remain. Next: inspect the released model's auxiliary
-cross-entropy acoustic head and compare causal behavior without training on refs.
+New auxiliary-head comparison plan517e2d8: installed model23.3Mparameters has
+pretrained output-xent logsoftmax over5448PDFs. Select it instead of sequence
+chain output, no training or downloads. Extraction checks transition mapping/
+weights and exact selected pretrained parameter values after serialization;
+chain branch removed. Every causal graph must hash-identically to original
+control fromtransition-map-causal-v2. Same gates/config/songs, predictions frozen
+before references. CURRENTJOB exec33494: `python experiments/online-nus/compare_xent.py
+--deadline 1792288800`. Output`experiments/online-nus/results/xent-head-v1/`.
+Next: wait, check frozen hashes, evaluate with unchanged evaluator, then choose
+from evidence; don't assume the auxiliary head is better because normalized.
 v127 previously had77passing browser tests and an actual
 capture/close/reopen/align/helper-off replay test47.1s. Real Edge v127 check can
 wait for a manual reload; it is separate from controlled-browser evidence.
