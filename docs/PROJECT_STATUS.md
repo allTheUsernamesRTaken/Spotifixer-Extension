@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~06:00UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~06:14UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -22,17 +22,26 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-**exec57322 RUNNING**, one CPU model job, no helper or GPU training job:
+**exec23187 RUNNING**, one causal CPU replay job (GPU parity check first), no helper:
 
 ```powershell
-.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/prepare_muljam_features.py --deadline 1792288800
+.\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/replay_muljam_ctc.py --deadline 1792288800
 ```
 
-Output `experiments/online-nus/results/muljam-cohort-v1/features/manifest.json`.
-Last observed:48/74songs complete, six8song batches, ~99-128s/batch,
-cohort1,482,438,948bytes. Poll the **same handle** before considering restart;
-an observation timeout is not process termination. Script resumes completed
-checksummed batches and preserves interrupted attempt folders.
+Output `experiments/online-nus/results/muljam-causal-v1/`.
+Do NOT score references until all10predictions frozen.json exists/validates.
+Poll the **same handle** before considering restart; an observation timeout
+is not process termination. Trainer's latest/best own checkpoints preserved.
+Prior exec57322 COMPLETED terminal0:74/74features,64train/10valid,511,880training
+frames,1008.14s summed batch wall time. Cohort1,858,123,240bytes (<2GiB),
+maxfloat16crop quantizationerror.0075302; fullprecision original feature arks kept.
+All past/failed attempt folders preserved.
+Prior exec54604 COMPLETED terminal0:both3000step fits. Linear38.99s GPU, selected
+step3000, weakvalidationCTC25.140->3.919/PER.8415, peakallocated39,203,328bytes.
+Temporal47.08s, selectedstep400byfixedweakCE25.546->3.366/PER.8447, peakallocated
+86,532,096bytes. Later temporal checkpoints overfit. These are WEAK LABEL metrics,
+not causal lyric timing accuracy or totalVRAM. Model/head source and full curves
+saved under`experiments/online-nus/results/muljam-ctc-v1/`.
 Windows model lock `experiments/cached-alignment/results/legacy.lock`; inherited
 Linux lock `legacy-linux.lock` prevents overlapping orphan model children.
 
@@ -75,7 +84,8 @@ Decoder frozen before training/quality outcomes: `muljam-decoder-plan-v1.json`,
 open-ended CTC log-sums, linepathmass.9, nonblank evidence.5 within1.2s of received
 endpoint; no hard commit/duration prior/playback delay. Mass isn't calibrated.
 
-After exec57322 completes, run sequentially, inspecting each result:
+Training is complete; replay command is already running. After exec23187
+completes, run evaluation (never start a competing trainer/replay):
 
 ```powershell
 .\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/train_muljam_ctc.py --deadline 1792288800
@@ -83,7 +93,7 @@ After exec57322 completes, run sequentially, inspecting each result:
 .\experiments\lyrics-alignment\.venv\Scripts\python.exe -X utf8 experiments/online-nus/evaluate_muljam_ctc.py
 ```
 
-Trainer not yet run. Each head seed0, AdamWlr.001, batch16,3000steps/30min maximum,
+Each head seed0, AdamWlr.001, batch16,3000steps/30min maximum,
 lowest mean weak-validation CTC loss selects checkpoint including initial.
 No human reference input. Check CPU/GPU and trained causal parity before replay.
 All10predictions on jam01/jam02/fresh03/fresh08/new01 must complete/hash/freeze
@@ -126,6 +136,11 @@ Global caps remain **5GiBnew downloads/15GiBnew outputs**, cumulative. New downl
 cap2GiB; feature script checks after each8song batch. Preserve allfailed outputs,
 recordings, models and receipts; keep large assets ignored. Check free space
 before new heavy work; do not treat host free-space delta as project output use.
+Creation-time inventory found11,389,286,594bytes of current new project files
+(10.61GiB), INCLUDING downloads, before last feature batches. This is a conservative
+current-files check, not a measurement of deleted temps/overwritten old files.
+`experiments/online-nus/results/resource-inventory-20261016.json`; latestC:free
+28,824,530,944bytes. Verify fresh allowance before any scheduling; lastcheck30%used.
 `.gitattributes` now preserves Bash LF; Git CRLF previously broke WSL startup.
 
 All earlier causal candidates failed and remain research-only: Whisper/CTC

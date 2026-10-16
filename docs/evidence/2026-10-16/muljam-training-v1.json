@@ -1,0 +1,65 @@
+{
+  "plan_commit": "9370a57",
+  "preprocessing_commit": "2422b50",
+  "mode": "weakly supervised training; no human references or causal quality scores used",
+  "models": [
+    {
+      "kind": "linear",
+      "status": "complete",
+      "parameters": 10280,
+      "completed_steps": 3000,
+      "train_artists": 64,
+      "validation_artists": 10,
+      "train_crops": 1504,
+      "validation_crops": 318,
+      "elapsed_training_seconds": 38.991912099998444,
+      "peak_gpu_allocated_bytes": 39203328,
+      "selected_sha256": "b2bc95e55b9242411cb6f3b79613f2790a567d84d15d98231de4bfe1499b28b0",
+      "feature_manifest_sha256": "81bca5c24b9c21b1b530b3f5e406a117bee87b6ac849279b38aabe972f4f6298",
+      "trainer_source_sha256": "7fff0b15ad2c8b0999a98afe134bc83f77dba4259a724f64c57be9c80c7776c6",
+      "head_source_sha256": "0e39739cf0e177173b9715dcf6b735643eba7d1721deeed2afffe50b5092831d",
+      "selected_step": 3000,
+      "initial_validation": {
+        "ctc_loss": 25.140202072431457,
+        "weak_phone_error_rate": 4.082028701891716,
+        "blank_frame_fraction": 0.025612472160356347
+      },
+      "selected_validation": {
+        "ctc_loss": 3.918761547256566,
+        "weak_phone_error_rate": 0.8414872798434442,
+        "blank_frame_fraction": 0.9155807231199355
+      },
+      "result_path": "experiments/online-nus/results/muljam-ctc-v1/linear/result.json",
+      "result_sha256": "2ebe2c19b7a5ec5a640c79e09e859f05b1f19422e9a8f69367f0b2be2ab1c905"
+    },
+    {
+      "kind": "temporal",
+      "status": "complete",
+      "parameters": 90408,
+      "completed_steps": 3000,
+      "train_artists": 64,
+      "validation_artists": 10,
+      "train_crops": 1504,
+      "validation_crops": 318,
+      "elapsed_training_seconds": 47.084985200010124,
+      "peak_gpu_allocated_bytes": 86532096,
+      "selected_sha256": "308e0242e99f9ee03d06472fb9b8e68a059383e3d9497211b60bae774fcd0d2f",
+      "feature_manifest_sha256": "81bca5c24b9c21b1b530b3f5e406a117bee87b6ac849279b38aabe972f4f6298",
+      "trainer_source_sha256": "7fff0b15ad2c8b0999a98afe134bc83f77dba4259a724f64c57be9c80c7776c6",
+      "head_source_sha256": "0e39739cf0e177173b9715dcf6b735643eba7d1721deeed2afffe50b5092831d",
+      "selected_step": 400,
+      "initial_validation": {
+        "ctc_loss": 25.54638868607815,
+        "weak_phone_error_rate": 3.978147423352903,
+        "blank_frame_fraction": 0.005757475240487134
+      },
+      "selected_validation": {
+        "ctc_loss": 3.366122179811106,
+        "weak_phone_error_rate": 0.8447488584474886,
+        "blank_frame_fraction": 0.9558830498033455
+      },
+      "result_path": "experiments/online-nus/results/muljam-ctc-v1/temporal/result.json",
+      "result_sha256": "a85c66e2d227549f6f3553718898166aeb81f7d41759d04f331e722870f666a6"
+    }
+  ]
+}
