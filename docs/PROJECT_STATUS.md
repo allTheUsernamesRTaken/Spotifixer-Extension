@@ -1,6 +1,6 @@
 # Spotifixer current checkpoint
 
-Updated October16,2026 ~09:00UTC. **Feature incomplete:** completed-recording
+Updated October16,2026 ~16:10UTC. **Feature incomplete:** completed-recording
 cached syncing works; reliable first-listen syncing is not established.
 
 ## Authority and continuation
@@ -24,7 +24,8 @@ cached syncing works; reliable first-listen syncing is not established.
 
 ## Owned job now
 
-No live model/helper job. exec11661/86298/17002/19467 all COMPLETE, exit0.
+No live model/helper job before the next validation launch. Prior
+exec11661/86298/17002/19467 all COMPLETE, exit0.
 SOFA context validation selected context0 by MODEL NLL23.177 vs23.593 at240ms;
 silver coverage3.29/3.09%. All5selected human regression gates FAILED, coverage
 3.55/4.55/19.57/.48/2.04%, precision28.25/12.59/35.15/8.83/4.36%.
@@ -46,8 +47,20 @@ Next frozen plan `sofa-frame-plan-v1.json`: received-only6s native vocal windows
 aligner uses frame/boundary heads, unlike initial CTC trial. Verify normalized
 graph and actual-capture prefix contracts first, then all40MODEL validation
 predictions/selection, then selected5human regression. No new download needed.
-Implementing `sofa_heads.py`, `sofa_edge.py`, replay/scoring/contracts; no live
-quality job yet. No browser reload or user action needed.
+Source implementation COMPLETE: `sofa_heads.py`, `sofa_edge.py`,
+`replay_sofa_heads.py`; shared`score_sofa.py --family heads`.
+Contract52362 PASSED: exact original-head parity, exact pre6s prefix acoustic AND
+tracking state under future replacement for raw/vocals, later sensitivity,
+stochastic graph/exhaustive47paths error1.11e-16, finite silence, bounded PCM.
+Original67254 failed only verifier normalization on a constant separated window;
+preservedv1, correctionv2 explicitly tests blank fallback and defers parity to a
+nonconstant window. `sofa-head-contract-v2.json`.
+Raw warm acoustic serviceP95~30ms; vocals~.91-.93s/1spacket, peak982MB. Thus
+separation may cause backlog after tracking; actual queues will be measured.
+Next run `replay_sofa_heads.py --output experiments/online-nus/results/sofa-head-validation-v1 --deadline 1792288800`.
+After all40freeze,`score_sofa.py --family heads --input experiments/online-nus/results/sofa-head-validation-v1`;
+then selected5replay/evaluation in`results/sofa-head-causal-v1`.
+No browser reload or user action needed.
 
 ## Earlier SOFA contract and attempt provenance
 

@@ -15,12 +15,18 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input',type=Path,required=True)
     parser.add_argument('--human-regression',action='store_true')
-    parser.add_argument('--selection',type=Path,default=HERE/'results/sofa-validation-v2/selection.json')
-    parser.add_argument('--receipt',type=Path,default=ROOT/'docs/evidence/2026-10-16/sofa-causal-v1.json')
+    parser.add_argument('--family',choices=('ctc','heads'),default='ctc')
+    parser.add_argument('--selection',type=Path)
+    parser.add_argument('--receipt',type=Path)
     args=parser.parse_args(); args.input=args.input.resolve()
+    heads=args.family=='heads'
+    plan=HERE/('sofa-frame-plan-v1.json' if heads else 'sofa-causal-plan-v1.json')
+    variants=('raw_ctc','raw_edge','vocals_ctc','vocals_edge') if heads else ('context0','context240')
+    if args.selection is None: args.selection=HERE/('results/sofa-head-validation-v1/selection.json' if heads else 'results/sofa-validation-v2/selection.json')
+    if args.receipt is None: args.receipt=ROOT/('docs/evidence/2026-10-16/sofa-head-causal-v1.json' if heads else 'docs/evidence/2026-10-16/sofa-causal-v1.json')
     frozen_path=args.input/'frozen.json'; frozen=json.loads(frozen_path.read_text())
     experiment=json.loads((args.input/'experiment.json').read_text())
-    if experiment['plan_sha256']!=sha256(HERE/'sofa-causal-plan-v1.json'): raise ValueError('Frozen SOFA plan changed')
+    if experiment['plan_sha256']!=sha256(plan): raise ValueError('Frozen SOFA plan changed')
     if args.human_regression:
         target=args.receipt
         selection=json.loads(args.selection.read_text())
@@ -34,7 +40,7 @@ def main():
         parameters=json.loads((HERE/'results/phone-duration-v1/parameters.json').read_text())
         if experiment['mode']!='validation' or sha256(validation/'selection.json')!='c8de2a3a57edc26d6835f6ca9111333b9a14f0292e32bf64554248b8fb7e7d91':
             raise ValueError('Verified MODEL validation intervals required')
-        expected={(context,identity) for context in ('context0','context240') for identity in parameters['validation_ids_not_fitted']}
+        expected={(context,identity) for context in variants for identity in parameters['validation_ids_not_fitted']}
     if target.exists(): raise FileExistsError('Preserve completed selection/evidence')
     if len(frozen)!=len(expected) or {(row['variant'],row['id']) for row in frozen}!=expected:
         raise ValueError('All fixed SOFA predictions required before any timing scoring')
@@ -73,7 +79,7 @@ def main():
         else: item['negative_log_line_mass']=line_nll(events,json.loads(references.read_text()),metadata['audio_info']['duration_seconds'])
         songs.append(item)
         print(json.dumps({k:v for k,v in item.items() if k in ('id','variant','metrics','negative_log_line_mass','passes_gate')}),flush=True)
-    receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'plan_commit':'8b38ea7','plan_sha256':experiment['plan_sha256'],
+    receipt={'created_utc':datetime.now(timezone.utc).isoformat(),'plan_commit':'dc2926a' if heads else '8b38ea7','plan_sha256':experiment['plan_sha256'],
         'frozen_predictions_sha256':sha256(frozen_path),'experiment_sha256':sha256(args.input/'experiment.json'),'songs':songs,'source_sha256':sha256(__file__)}
     if args.human_regression:
         receipt.update(mode='Actual receivedPCM SOFA selected rightcontext replay, human evaluation only after all5frozen',
@@ -82,7 +88,7 @@ def main():
             decision='passes fixed regression gates; further verification required' if all(row['passes_gate'] for row in songs) else 'rejected for serving; causal quality gate failed')
     else:
         ranking=sorted([{'variant':variant,'mean_per_song_sung_line_nll':float(np.mean([s['negative_log_line_mass'] for s in songs if s['variant']==variant])),
-            'mean_silver_coverage':float(np.mean([s['metrics']['correct_line_coverage'] for s in songs if s['variant']==variant]))} for variant in ('context0','context240')],
+            'mean_silver_coverage':float(np.mean([s['metrics']['correct_line_coverage'] for s in songs if s['variant']==variant]))} for variant in variants],
             key=lambda row:(row['mean_per_song_sung_line_nll'],row['variant']))
         receipt.update(mode='Actual receivedPCM SOFA independent validation, MODEL timing labels only',
             reference_role='MODEL-generated CTM only, no human annotation input',selected=ranking[0]['variant'],ranking=ranking,

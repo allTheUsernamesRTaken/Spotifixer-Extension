@@ -1,0 +1,203 @@
+{
+  "passed": true,
+  "mode": "actual saved capture-prefix contracts, no timing annotations",
+  "graph": {
+    "passed": true,
+    "maximum_state_mass_error": 1.1102230246251565e-16,
+    "maximum_row_sum_error": 0.0,
+    "enumerated_paths": 47,
+    "checks": [
+      "optional word SP",
+      "repeated adjacent phone",
+      "absorbing terminal",
+      "open end",
+      "initial SP/phone mixture"
+    ]
+  },
+  "checks": [
+    {
+      "vocals": false,
+      "passed": true,
+      "runs": [
+        {
+          "changed_future": false,
+          "prefix_sha256": "cdd5ca4f97d4a88d3300b53dc87f3d11610cfe74922d10e031f3553b799c8cdf",
+          "all_sha256": "aa325dd2b76680df23257aef16d4e622b5f15722d7ec009ab83d7aa787f8ada2",
+          "prefix_tracker_states": [
+            {
+              "ctc": "e00a9940d07d0b4cf630728246ca99a6481cef8a24bbf363cfb2de2321f8f68d",
+              "edge": "d11769c4e49dbffe08f06950294789a459c183ddf0016281cecfe9658afc05f9"
+            },
+            {
+              "ctc": "5a28bb34d2c555de388da1954bb7ab72a0a89f8ecc85711fa834b5b0d1b49e92",
+              "edge": "872cfd4729c71d17753a269773b977d041a40b95dd301b5ceff30b042a57d17d"
+            },
+            {
+              "ctc": "57b0daf479ec7922b0f9b83822f0c016a6d6cb3988c4a605df97a39badd1b3c2",
+              "edge": "f9c25084ac1add2bcdeca050ef79e44c22f5d801003522c6887937b84041da0b"
+            },
+            {
+              "ctc": "a30bf320ca5fc117d5773faf3b7be21c41435c9dff59ec16dfc63d902dccb593",
+              "edge": "09ca8047f796e145e2ecb3c8bd9dce41b933379477f69e87179477bbdc4b5153"
+            },
+            {
+              "ctc": "f3d38f9b5095e86633e7ce5ff8a41e22dcfd858f6149bb1fcb7f8d923050c627",
+              "edge": "e92d5cfb1bc5ca85bdc0788c6f384bf40055be90dbad74177624c668a2494e3f"
+            },
+            {
+              "ctc": "24e5016ee4cd584379a5dfa24d18f0ab180a395ce88788fcc54d6bff31afe70c",
+              "edge": "98cce9f5771f7faab86eb9659b5870ef7e05983086993ad0fde63f19f05b2e5d"
+            }
+          ],
+          "original_head_max_error": 0.0,
+          "startup_seconds": 5.728520600008778,
+          "first_service_seconds": 0.6084660000051372,
+          "warm_service_p95": 0.02951750000647735,
+          "peak_gpu_allocated_bytes": 501910016,
+          "separation": null
+        },
+        {
+          "changed_future": true,
+          "prefix_sha256": "cdd5ca4f97d4a88d3300b53dc87f3d11610cfe74922d10e031f3553b799c8cdf",
+          "all_sha256": "52be65065f65e496c1b40dd7f11605570710beda97c938ecbe1e9bccda636f97",
+          "prefix_tracker_states": [
+            {
+              "ctc": "e00a9940d07d0b4cf630728246ca99a6481cef8a24bbf363cfb2de2321f8f68d",
+              "edge": "d11769c4e49dbffe08f06950294789a459c183ddf0016281cecfe9658afc05f9"
+            },
+            {
+              "ctc": "5a28bb34d2c555de388da1954bb7ab72a0a89f8ecc85711fa834b5b0d1b49e92",
+              "edge": "872cfd4729c71d17753a269773b977d041a40b95dd301b5ceff30b042a57d17d"
+            },
+            {
+              "ctc": "57b0daf479ec7922b0f9b83822f0c016a6d6cb3988c4a605df97a39badd1b3c2",
+              "edge": "f9c25084ac1add2bcdeca050ef79e44c22f5d801003522c6887937b84041da0b"
+            },
+            {
+              "ctc": "a30bf320ca5fc117d5773faf3b7be21c41435c9dff59ec16dfc63d902dccb593",
+              "edge": "09ca8047f796e145e2ecb3c8bd9dce41b933379477f69e87179477bbdc4b5153"
+            },
+            {
+              "ctc": "f3d38f9b5095e86633e7ce5ff8a41e22dcfd858f6149bb1fcb7f8d923050c627",
+              "edge": "e92d5cfb1bc5ca85bdc0788c6f384bf40055be90dbad74177624c668a2494e3f"
+            },
+            {
+              "ctc": "24e5016ee4cd584379a5dfa24d18f0ab180a395ce88788fcc54d6bff31afe70c",
+              "edge": "98cce9f5771f7faab86eb9659b5870ef7e05983086993ad0fde63f19f05b2e5d"
+            }
+          ],
+          "original_head_max_error": 0.0,
+          "startup_seconds": 1.947072399983881,
+          "first_service_seconds": 0.021901900006923825,
+          "warm_service_p95": 0.025730350011144765,
+          "peak_gpu_allocated_bytes": 501719040,
+          "separation": null
+        }
+      ]
+    },
+    {
+      "vocals": true,
+      "passed": true,
+      "runs": [
+        {
+          "changed_future": false,
+          "prefix_sha256": "337d27478bfc8a94da6463293ebaea14d0d90d96d1ebbe7c79e13fd1bb05aa7a",
+          "all_sha256": "da77da04a4d6c357fbcac4bf49a41f0bd9cec8d02572aba69076290f7c8a22d1",
+          "prefix_tracker_states": [
+            {
+              "ctc": "a273747c51cb1037123083da094b2904f527bd42a7144f51dbcc31d2e6e585ff",
+              "edge": "5d0e222ba454c5357bc8f6dd45a795ec60e9ec3c751164fc7fe3e037e3c675cf"
+            },
+            {
+              "ctc": "9db515fafb5c2bbe803db3e301f5c1f777cbb14e9734c7478418f46a73781c87",
+              "edge": "0f322b3b16f296e646eab448c134e63d06a2f03669f4cd5531be8a78122e648d"
+            },
+            {
+              "ctc": "21312102a759d48ade28ed346d3e5253809b32ae5c4846b0d4040f4f0e7a977b",
+              "edge": "5043a1d62e76f3d6b65cb9aadcbe2f5363207bf4f467c35911101ce26610462b"
+            },
+            {
+              "ctc": "c55f802a04ea028e29d5f1f88058b2bd0cefa16569bf6080067f34ae83cbadaf",
+              "edge": "47d34066dab38ba3224639623950deff4226fee7e25d3521a6c435a8d122b80b"
+            },
+            {
+              "ctc": "60819b4b8f3e7b5b69257f8f976586c0d48fab931d28ca4c9b66c6f7951783d5",
+              "edge": "7cdf4d188e6f4e00581fe659e1eec20836d5aaf77f1140dc477578e616688580"
+            },
+            {
+              "ctc": "b02fa2b2a1a9ed10b50dac84b85072aaab93546e63edeb6cc424ff045aae4480",
+              "edge": "23b5b4fe936945c6f50f34539fc07c70a65725277dcb9106501cc204a0cf4b36"
+            }
+          ],
+          "original_head_max_error": 0.0,
+          "startup_seconds": 3.0305324000073597,
+          "first_service_seconds": 0.5215716999955475,
+          "warm_service_p95": 0.9144818000058876,
+          "peak_gpu_allocated_bytes": 981639168,
+          "separation": {
+            "model": "htdemucs",
+            "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+            "context": "received acoustic window only",
+            "window_seconds": 6,
+            "shifts": 0,
+            "split": false
+          }
+        },
+        {
+          "changed_future": true,
+          "prefix_sha256": "337d27478bfc8a94da6463293ebaea14d0d90d96d1ebbe7c79e13fd1bb05aa7a",
+          "all_sha256": "608acfea6de8f7421a475ef1f0f72f645c1cc648fd70fac7b7fd540d304f25ef",
+          "prefix_tracker_states": [
+            {
+              "ctc": "a273747c51cb1037123083da094b2904f527bd42a7144f51dbcc31d2e6e585ff",
+              "edge": "5d0e222ba454c5357bc8f6dd45a795ec60e9ec3c751164fc7fe3e037e3c675cf"
+            },
+            {
+              "ctc": "9db515fafb5c2bbe803db3e301f5c1f777cbb14e9734c7478418f46a73781c87",
+              "edge": "0f322b3b16f296e646eab448c134e63d06a2f03669f4cd5531be8a78122e648d"
+            },
+            {
+              "ctc": "21312102a759d48ade28ed346d3e5253809b32ae5c4846b0d4040f4f0e7a977b",
+              "edge": "5043a1d62e76f3d6b65cb9aadcbe2f5363207bf4f467c35911101ce26610462b"
+            },
+            {
+              "ctc": "c55f802a04ea028e29d5f1f88058b2bd0cefa16569bf6080067f34ae83cbadaf",
+              "edge": "47d34066dab38ba3224639623950deff4226fee7e25d3521a6c435a8d122b80b"
+            },
+            {
+              "ctc": "60819b4b8f3e7b5b69257f8f976586c0d48fab931d28ca4c9b66c6f7951783d5",
+              "edge": "7cdf4d188e6f4e00581fe659e1eec20836d5aaf77f1140dc477578e616688580"
+            },
+            {
+              "ctc": "b02fa2b2a1a9ed10b50dac84b85072aaab93546e63edeb6cc424ff045aae4480",
+              "edge": "23b5b4fe936945c6f50f34539fc07c70a65725277dcb9106501cc204a0cf4b36"
+            }
+          ],
+          "original_head_max_error": 0.0,
+          "startup_seconds": 3.010940899985144,
+          "first_service_seconds": 0.7287810000125319,
+          "warm_service_p95": 0.9344645499950275,
+          "peak_gpu_allocated_bytes": 981639168,
+          "separation": {
+            "model": "htdemucs",
+            "checkpoint_sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+            "context": "received acoustic window only",
+            "window_seconds": 6,
+            "shifts": 0,
+            "split": false
+          }
+        }
+      ]
+    }
+  ],
+  "silence_frames": 261,
+  "fixture_sha256": "ac015bac1e67a8a28ed0d87b605ea6c9ffc51aea3b7b1ee998fa59d55840b121",
+  "source_sha256": {
+    "sofa_heads.py": "83a67e468c41c7f599a2aba63f837809e5b4f2203365385f068ee1aec86468c5",
+    "sofa_edge.py": "d3d05444478e49ed017063a3a136e95e5d4467bac1f7c1a05abaf3331861d618",
+    "sofa_stream.py": "794d7455b52509501dddcd54e3d535a118457ea50a1bc26ee36ab06714de8e8f",
+    "verify_sofa_heads.py": "5eaaf22448f0d1ecfbcf983ce6fc0396728d37a9f3ee6a9118defd98cd50cacf",
+    "sofa-frame-plan-v1.json": "846ca7bfa880a2ccf8b66ecdc8e1e29cd55adc40600aaf8302ad8bcef0598a1c"
+  },
+  "limits": "Protocol and source parity only; no line accuracy or live browser claim"
+}
