@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-10-16T00:18:00Z",
+  "mode": "causal received-packet replay with known player-duration metadata",
+  "annotation_role": "evaluation only after every prediction file is saved",
+  "hypothesis": "free prefix decoding can stay on long early pronunciations; a broad soft progress likelihood may discourage gross drift without a hard committed floor",
+  "songs": ["jam01","jam02","eval01","eval05","fresh08"],
+  "common": {"binary":"stream-v9","frames":60,"stride":0.24,"beam":100,"max_active":3000,"score_memory_seconds":5,"commit_lag_words":0},
+  "candidate": {
+    "known_duration": "WAV header duration as an explicit proxy for metadata already supplied by Spotify; no annotation boundary or future PCM enters the decoder",
+    "progress": "emitted word count / complete supplied word count",
+    "expected_progress": "clamp(decoded_frames * .03 / known_duration,0,1)",
+    "soft_penalty_each_frame": "0.5 * ((progress - expected_progress) / 0.25)^2 added to recency-discounted acoustic path cost",
+    "interpretation": "fixed heuristic clock prior; no fitted coefficients, calibrated probability, silence template or hard commitment"
+  },
+  "comparison": "preserved 5-second recency decoder with no progress prior; additionally report a word-proportional duration-only baseline without any acoustics",
+  "gate": "coverage>=0.85, precision>=0.95 and P95 measured IPC/compute delivery<2s; all misses remain; no threshold adjustment after scoring",
+  "limits": "all five songs inspected regression data; actual live metadata jitter not evaluated here",
+  "deadline_utc": "2026-10-16T02:00:00Z"
+}
