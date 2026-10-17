@@ -23,6 +23,19 @@ overlap with baseline pretraining before considering either for evaluation.
 The current paired studio-input experiment uses already acquired MUSDB sources;
 neither supplementary corpus is silently added to that control.
 
+Oct17 05:50Z NUS-48E follow-through: official author-linked Drive publicly serves
+the original paired files. README explicitly permits research-only use with
+paper citation. Prepared48sung performances (1.093GBoriginals+219MBPCM); spoken
+files excluded. Source formats include24bit stereo and16bit mono; preserve
+originals and explicit downmix/sample clock. Parse/flag/ignore ambiguous frame
+centers without shifting human times. Source activity check onall48 and visual
+four-recording waveform/phone-span audit found ADIZ-09 has a consistent2.88s
+offset candidate; quarantine, do not automatically repair.47pass physical timing
+triage, not phonetic/human-listening certification.9train/3dev singers fixed
+before payloads; accepted36train/11dev recordings. Composer overlap remains.
+Fresh acoustic phone CE training uses this **separate** supplement after the
+MUSDB input-curriculum control completed without useful benefit.
+
 [HSD](https://arxiv.org/html/2209.15640) explicitly avoids model initialization and
 has two-person phrase calibration, but its68 songs are62 Chinese/six Japanese;
 not an English-pilot replacement. Its note times are derived from notation and

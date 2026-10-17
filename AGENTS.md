@@ -81,6 +81,16 @@ oracle inputs and must be labeled separately. Repeated vocalization-only source
 sections can be acoustically ambiguous even when correctly transcribed; do not
 interpret coarse section identity scores as exact sung-line highlighting gold.
 
+NUS-48E is a separate small phonetic supplement: public author-linked sung audio
+with manually annotated phone intervals. Spoken annotations are automatic and
+excluded. Preserve original times; flag overlaps, mask ambiguous/unknown frames,
+and quarantine the ADIZ-09 recording with a large timing-offset candidate. Its
+36 training / 11 accepted development recordings have disjoint singers but
+overlapping compositions; they are not independent song counts or final test
+data. Keep direct frame classification, CTC sequence loss and supplied-lyric
+tracking distinct: the dense phone model's output0 means annotated silence,
+not CTC blank. All learned acoustic weights on this route also start fresh.
+
 Implement a concrete streaming design: explain received-audio matching to
 supplied lyrics, silence/repeated sections, lost-position recovery and seeking.
 Train a useful baseline and compare pretrained versus scratch initialization

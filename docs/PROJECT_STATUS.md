@@ -1,7 +1,7 @@
 # Spotifixer current work period
 
-Updated 2026-10-17T02:14Z. **Feature incomplete. Scratch LR control complete;
-paired studio-input curriculum running.** Native Goal ACTIVE in this chat;
+Updated 2026-10-17T05:50Z. **Feature incomplete. Studio curriculum complete;
+fresh human-phone acoustic training running.** Native Goal exists in this chat;
 previous chat remains paused. Starting checkpoint: 2d7b623. Authority: [AGENTS.md](../AGENTS.md).
 
 - Deadline: **October 17, 2026, 22:00 Toronto = October 18 02:00Z,
@@ -15,6 +15,9 @@ previous chat remains paused. Starting checkpoint: 2d7b623. Authority: [AGENTS.m
   [00:20 checkpoint](PROJECT_STATUS_20261017_0020.md),
   [02:02 archive](PROJECT_STATUS_20261017_0202.md).
   Historical next actions are not current authority.
+- Goal tool reported PAUSED after the interruption at05:47Z. Latest owner
+  continuation authorizes current work; available status API cannot resume it.
+  No replacement Goal created, no completion claimed, previous chat remains paused.
 
 ## Data
 
@@ -42,6 +45,16 @@ Three inspected metal charts stay regression; four exact English UltraStar pairs
 are a tiny supplement, two mismatches rejected, Jonathan Coulton reserved.
 DALI v2 access pending owner request; no files acquired. [Source provenance](research/HUMAN_TIMED_SOURCES.md).
 Existing five inspected songs are regression, not untouched test data.
+
+New small phonetic supplement: NUS-48E original human sung-phone labels, not
+spoken automatic annotations.48performances/20compositions/12singers; fixed9train/
+3dev singers before payloads. About1.093GB originals+219MB16kPCM, source formats
+include24bit stereo and16bit mono. Original timestamps retained; overlapping,
+unknown and zero-phone frames masked. All48 activity/time checks complete;
+**ADIZ-09 quarantined** for2.88s offset candidate globally/in all thirds. Four
+paired plots visually inspected; no listening or phone-by-phone certification.
+36train/11accepteddev recordings, overlapping compositions; not final test data.
+Research-only official README/citation terms preserved. [Source/preflight receipt](evidence/2026-10-17/nus-human-phone-source-and-fit-v1.json).
 
 ## Models and actual results
 
@@ -89,6 +102,20 @@ and2.878/3.073; weak temporal interaction. Oracle original vocals do not rescue
 this current model consistently; cleaner-input training remains a hypothesis.
 [Control terminal and paired launch](evidence/2026-10-16/lr-control-terminal-curriculum-launch-v1.json).
 
+Studio curriculum completed3000additional updates in1398.74s,86.0MBGPUallocated;
+lastdevCER82.87% versus82.77%control. Frozen jam01 replay0%coverage/precision,
+3.421sincorrect display/all42missed. No meaningful benefit; do not repeat this
+input-only experiment. Full source/weights/evidence preserved.
+
+New **2,071,593-parameter phone CNN/GRU** keeps the spectral trunk/state/20msgrid
+but all learned weights start fresh. Human frame phone cross-entropy plus.1voice
+BCE replaces weakly localized character CTC.40outputs =39phones+annotatedsilence;
+silence is **not CTC blank**. Train-only frequency weights; no pretrained acoustic
+component/previous character/probe warmstart. Classification is not highlighting.
+Real CPU four-example update finite,12tests pass. Fresh random acoustic30.72s
+probe P95CPU14.83ms/GPU6.37ms, CPUqueue0; GPUcoldmaximum.444s/queue.204s,
+8768retainedfloat32elements. Excludes tracker/capture/transport/endurance.
+
 Older strongest NUS weighted-forward v10 has five exposed-regression coverages
 53.10/69.08/80.93/68.06/73.10%, all-display precision55.51/65.99/68.04/59.26/58.91%,
 35.4–56.4s false gap display. Still fails gates; runtimes historical.
@@ -124,38 +151,34 @@ tests (including long context). [Integration receipt](evidence/2026-10-16/live-s
 
 ## Owned jobs and next actions
 
-**Only heavy GPU job: PID10128 / exec40743, wrapper33804.**
-Output: experiments/streaming-pilot/results/musdb-mel-studio-curriculum-v1.
-Same own7180 parent, rows, objective, AdamW moments, RNG and LR schedule as
-completed control. Only training PCM differs: original-vocal/mixture interpolation
-at gains0/.25/.5/1, all four ramp to full mixtures by1500; last1500updates full
-mixtures. Same gain across causal prefix/target. Validation/inference full mixtures.
-Initial160dev metrics **bit-exact to control** (CER88.15%,loss2.17078), row/parent
-contracts equal. At250updates devCER83.62% versus control82.48% at250; too early
-for an outcome, no improvement claimed. Fit running.
+**Only heavy GPU job: PID9320 / exec29648, wrapper30444.**
+Output: experiments/streaming-pilot/results/nus-phone-ce-scratch-v1.
+Fresh weights,36human-phone training recordings/9singers;88fixeddevelopment crops
+from11recordings/3singers. Initial dev voiced-phone accuracy .733%, mean loss3.7645.
+Frame-supervised4s crops,8s no-grad causal priming,4microbatch,AdamW3e-4,
+100stepwarmup/cosinedecay/clip5/FP32. Fit bounded4000updates/2400s/workdeadline.
 Command (separate option/value tokens):
 
 ~~~
-experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_mel_curriculum.py
---parent experiments/streaming-pilot/results/musdb-mel-scratch-pilot-v1/latest.pt
---review docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json
---output experiments/streaming-pilot/results/musdb-mel-studio-curriculum-v1
---steps 3000 --eval-every 250 --ramp-updates 1500 --max-seconds 2400 --deadline 1792288800
+experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_phone_ce.py
+--corpus experiments/streaming-pilot/results/nus48e-corpus-v1
+--audit experiments/streaming-pilot/results/nus48e-corpus-audit-v1/audit.json
+--output experiments/streaming-pilot/results/nus-phone-ce-scratch-v1
+--steps 4000 --eval-every 250 --max-seconds 2400 --deadline 1792288800
 ~~~
 
-Do not edit sources in its contract, including train_mel_curriculum.py,
-curriculum_audio.py,continue_mel.py,train.py/model/data.
+Do not edit sources in its contract, including train_phone_ce.py,phone_model.py,
+nus48e.py,nus48e_corpus.py,mel_model.py,incremental_model.py,model.py,data.py.
 Cooperative stop: stop-request.json inside output saves state/reason, not a Goal pause.
-Pretrained exec98079/PID33476 and control exec79851/PID35004 verified terminal
-exit0 before this launch. CPU continuation replays exec48050/61222 and extended
-diagnosis exec15046 complete; no other training job queued or live.
-Exact studio source clocks, full-mixture bit equality and one CPU optimizer
-update were checked; that probe did not warmstart the GPU run. About16.1GiB free.
+All older fits, source acquisition/audits and runtime preflight terminal. At05:47Z
+no Python processes remained; current fit launched only afterward. About14.6GiB
+free. No other heavy GPU job queued/live. Prior observations/timeouts never used
+as grounds to restart a live job.
 
-Inspect250/1000and terminal paired dev curves, then frozen received replay and
-fixed learning controls versus the completed LR control. Do not extend or collect
-more by default if phonetic/temporal evidence remains weak. Input curriculum is
-an explicit hypothesis; current-model oracle vocals provided no clear rescue.
+Inspect250/1000and terminal human-phone learning, especially voiced classes and
+silence errors. Implement supplied-lyric phone tracking with explicit silence
+semantics, measured received availability and seek/repeat recovery. A successful
+clean frame classifier still needs polyphonic robustness and highlighting proof.
 
 Evaluate actual first-listen output before extending. Keep data-input, acoustic
 and tracker changes distinct. Diagnose remaining failures before scaling;
@@ -163,6 +186,6 @@ nested25/50/74 and roughly200-song expansion remain unfinished. No more blind
 blank-bias/display-threshold trials. A useful converged comparison, untouched
 artist-held-out evaluation and real Spotify highlighting quality remain outstanding.
 
-Listening servers preserved:8794 exec29359/PID10508 (wrapper21556),
-8795 exec30536/PID37768 (wrapper24024),8796 exec6349/PID7004 (wrapper37740).
-Owner source review complete; preserve exports/progress. Previous chat stays paused.
+Old listening servers stopped by the interruption (noPythonprocesses at05:47Z).
+Their8794/8795/8796 assets/exports/progress remain preserved; owner MUSDB review
+complete. Previous chat stays paused.
