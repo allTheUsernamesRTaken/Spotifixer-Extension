@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T06:03:52.235026+00:00",
+  "meaning": "new dense-phone HMM, frozen early first-listen failure and prepared input-only domain experiment; no feature promotion",
+  "tracker": {
+    "implementation_sha256": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+    "semantics": "dense-silence HMM, optional gaps, direct adjacent identical-phone transition; aggregate training-only dwell/priors, CE weight correction. Not CTC.",
+    "statistics_path": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\nus48e-phone-statistics-v1.json",
+    "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+    "timing_inputs": "received frame times only; no song duration/reference times/future samples",
+    "recovery": "periodic4s same-window global/local evidence, partial phone starts; repeated exact line pronunciations abstain after seeking until distinct context localizes",
+    "test_limits": "Independent exhaustive Markov path sums and perfect-phoneme recovery tests are algorithm evidence, not learned-model accuracy"
+  },
+  "early_replay": {
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\phone-jam01-early-v1",
+    "run_sha256": "dcc7d6117070828bbdef5801bd6dd9ead71765df931734b5ed79c8cd26229c61",
+    "checkpoint_step": 750,
+    "checkpoint_sha256": "5cfa86b2d687ce784c54369885beac41cd3fbaf1524cfd6f6cc014b8e3efdb57",
+    "events_sha256": "c3cd93bba92f435a735180ed94d1b7b1ba9a479d4618baaa56bb59b54884bf1d",
+    "emissions_sha256": "5825f24b0dd0a53c82a947f18137245c312659f3662fc823ac97e17d6b39e8e4",
+    "evaluation_sha256": "51bd15907527b3de1b0ee4f26b7f8a512941c3a4a238f217343877ac7a37ce5f",
+    "pronunciation_sha256": "4802001946485bf49413b9ba1003550bb9a892f454c0882e41b88f48a9b6cd60",
+    "metrics": {
+      "correct_line_coverage": 0.09898573726467784,
+      "display_precision": 0.07019343134496202,
+      "sung_abstention_rate": 0.09422763637303103,
+      "unacquired_lines": 39,
+      "displayed_seconds": 216.02271139984828,
+      "predicted_nonsung_seconds": 77.26972817851266,
+      "nonsung_seconds": 89.36946038849997,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 0.023598199972184375,
+        "p95": 0.0860681000049226,
+        "max": 3.8002441000042015
+      },
+      "queue_seconds": {
+        "count": 1011,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 3.779985000020824
+      },
+      "real_time_factor": 0.1386314295829585
+    },
+    "reference_policy": "Already exposed jam01 references read only after complete prediction log; not untouched test",
+    "interpretation": "Higher displayed coverage at7.02%all-display precision is not an improvement over the strongest baseline at55.51%precision. Music mistaken for singing; no acceptance gates relaxed."
+  },
+  "likelihood_diagnostic": {
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\phone-jam01-early-diagnosis-v1",
+    "events_sha256": "7405cde9a1ef3965e6eb949975538e6b681c232c41723155cea9545521c44536",
+    "line_index_parity": true,
+    "events": 1011,
+    "positive_rolling_log_ratio_fraction": 0.9910979228486647,
+    "meaning": "Inherited measured acoustic/readiness costs, newly timed tracker. Unigram-null compatibility positive99.1%, so no worthwhile null-gate sweep justified. Not correctness calibration or fresh runtime."
+  },
+  "backgrounds": {
+    "train_manifest_sha256": "d3f03eb485d797b241603caf360f83b6785f42326970ae1301933f9923fe02e8",
+    "train_clips": 717,
+    "train_songs": 58,
+    "dev_manifest_sha256": "cfcc0e4edd784d41f119c298b3950eea182428cc820558e4aa12cb38d2db3d51",
+    "dev_clips": 149,
+    "dev_songs": 16,
+    "train_dev_artist_overlap": false,
+    "provenance": "Author d/no-singing MUSDB sections,300ms source margins,whole4s crops; original studio vocals must stay below conservative energy threshold. No separator/ASR/teacher.",
+    "source_limits": "Stem energy is an additional weak screen, not per-frame human certification; original owner MUSDB spotcheck scope retained",
+    "failed_attempt": "train-v1 preserved, external-stop.json records WinError5; v2 retries atomic metadata replacement and reuses verified clips only"
+  },
+  "paired_experiment_preflight": {
+    "path": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\phone-background-real-preflight-v1\\preflight.json",
+    "sha256": "e25369ae8ddd4dd30287882f6fbcc425a604d85e0a0d8378f07865f6bd653d44",
+    "report": {
+      "meaning": "real four-example CPU update; unchanged original phone targets/crop RNG, shared overlay prefix clock; no saved model/warmstart or GPU use",
+      "sources": {
+        "train_phone_background.py": "1ab961483bc6aaf69ab8046a7ce5337df2f2d8f265a10140c95a86c7fe08bd34",
+        "phone_background.py": "6a6cae56e6351927665e55fa200c79d32371ab9119035cfd310f4485a72059de",
+        "train_phone_ce.py": "e95ad0872ed0258324e3da69be733464130ff44e550419a88a1b01e461141c26",
+        "phone_alignment.py": "372adeffa7274f21c382c6b93d9ff3f5813a068fccfb6dcc6a47f38c21de4089",
+        "replay_phone.py": "782c00b29a6dc52dbe7d744565562adcc5fd7050d83d4a1b9a6d1149771b9503"
+      },
+      "background_manifest_sha256": "d3f03eb485d797b241603caf360f83b6785f42326970ae1301933f9923fe02e8",
+      "background_clips": 717,
+      "records": [
+        {
+          "id": "MCUR-04",
+          "first": 6209,
+          "frames": 200
+        },
+        {
+          "id": "MCUR-12",
+          "first": 165,
+          "frames": 200
+        },
+        {
+          "id": "KENN-04",
+          "first": 7909,
+          "frames": 200
+        },
+        {
+          "id": "JTAN-07",
+          "first": 1990,
+          "frames": 200
+        }
+      ],
+      "losses": [
+        3.756582260131836,
+        3.773487091064453,
+        3.7507407665252686,
+        3.7664718627929688
+      ],
+      "unclipped_gradient_norm": 0.660536527633667,
+      "phone_targets_unchanged": true,
+      "crop_choice_rng_equal": true,
+      "clean_input_bit_exact": true,
+      "gpu_initialized": false,
+      "test_payloads_opened": false
+    },
+    "plan": "Fresh same seed/model/NUS crop RNG/labels/objective/LR/clean-dev selector, separate augmentation RNG. Three4samplemicrobatches overlay+5/0/-5dB music relative to declared crop-RMS floor; one sample bit-exact clean. Same200frame target/8s prefix clock.",
+    "launch_status": "Not launched; clean-control GPU job still owns lock.4000updates/2400s/deadline, serial only.",
+    "source_note": "Phone matcher gained diagnostic telemetry after this preflight; overlay/trainer/waveform code unchanged."
+  },
+  "tests": {
+    "passed": 21,
+    "seconds": 2.258,
+    "scope": "source/clock/phone CE/overlay crop RNG and labels, dense-HMM independent recurrence/gaps/recovery/repeat abstention, actual CPU packet replay/tail, frozen retracking parity/hash rejection"
+  },
+  "clean_control_progress_snapshot": {
+    "step": 2250,
+    "validation": {
+      "loss": 1.3786007146276957,
+      "unweighted_CE": 1.1677364040289562,
+      "frame_accuracy": 0.6393135193498892,
+      "macro_accuracy_supported_classes": 0.4648948887191068,
+      "voiced_phone_accuracy": 0.5394365121783614,
+      "silence_false_phone_rate": 0.07,
+      "voice_loss": 0.039955539230670016,
+      "known_frames": 17597,
+      "class_support": [
+        4500,
+        341,
+        101,
+        1192,
+        504,
+        137,
+        1901,
+        1301,
+        414,
+        733,
+        491,
+        1031,
+        771,
+        60,
+        117,
+        452,
+        73,
+        20,
+        72,
+        73,
+        161,
+        56,
+        60,
+        48,
+        91,
+        591,
+        323,
+        394,
+        75,
+        98,
+        144,
+        451,
+        65,
+        277,
+        71,
+        109,
+        140,
+        129,
+        30,
+        0
+      ],
+      "class_correct": [
+        4185,
+        102,
+        10,
+        631,
+        275,
+        31,
+        1109,
+        512,
+        117,
+        453,
+        236,
+        822,
+        473,
+        21,
+        5,
+        387,
+        32,
+        6,
+        12,
+        36,
+        104,
+        17,
+        22,
+        18,
+        45,
+        258,
+        188,
+        223,
+        26,
+        44,
+        53,
+        392,
+        59,
+        161,
+        11,
+        49,
+        59,
+        56,
+        10,
+        0
+      ]
+    },
+    "train_loss": 0.7249730078577995,
+    "elapsed_seconds": 898.2465530000045,
+    "learning_rate": 0.0001433926558716431,
+    "gradient_norm": 3.267831325531006
+  },
+  "test_payloads_opened": false,
+  "data_scaling_complete": false,
+  "feature_complete": false,
+  "paid_run_or_upload": false
+}

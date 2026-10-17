@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated 2026-10-17T05:50Z. **Feature incomplete. Studio curriculum complete;
+Updated 2026-10-17T06:05Z. **Feature incomplete. Studio curriculum complete;
 fresh human-phone acoustic training running.** Native Goal exists in this chat;
 previous chat remains paused. Starting checkpoint: 2d7b623. Authority: [AGENTS.md](../AGENTS.md).
 
@@ -116,6 +116,19 @@ Real CPU four-example update finite,12tests pass. Fresh random acoustic30.72s
 probe P95CPU14.83ms/GPU6.37ms, CPUqueue0; GPUcoldmaximum.444s/queue.204s,
 8768retainedfloat32elements. Excludes tracker/capture/transport/endurance.
 
+Dense-phone HMM now matches supplied lyric pronunciations with optional silence,
+train-only dwell/priors and received-only recovery; repeated lines abstain after
+ambiguous seeks.21combined source/model/overlay/HMM/replay contracts pass.
+Frozen750phone checkpoint jam01:9.90%coverage/**7.02%all-display precision**,
+39/42unacquired,77.27sfalsegap display. Not a baseline improvement at matched
+precision. CPU serviceP95 .0861s, warm queue0/coldmax3.780s; concurrent GPU,
+no capture/transport. Whole received1250controls: sampled two dev singers56–57%
+raw voiced-phone accuracy;16pure dev music clips93.6%voice-positive frames.
+No clear long-history failure, strong instrumental-domain failure. Default frozen
+retracking matches all1011line decisions; likelihood diagnostic99.1%positive,
+so no null-threshold sweep justified. [Design](../experiments/streaming-pilot/PHONE_DESIGN.md),
+[frozen replay/preflight](evidence/2026-10-17/phone-hmm-and-background-plan-v1.json).
+
 Older strongest NUS weighted-forward v10 has five exposed-regression coverages
 53.10/69.08/80.93/68.06/73.10%, all-display precision55.51/65.99/68.04/59.26/58.91%,
 35.4–56.4s false gap display. Still fails gates; runtimes historical.
@@ -155,6 +168,7 @@ tests (including long context). [Integration receipt](evidence/2026-10-16/live-s
 Output: experiments/streaming-pilot/results/nus-phone-ce-scratch-v1.
 Fresh weights,36human-phone training recordings/9singers;88fixeddevelopment crops
 from11recordings/3singers. Initial dev voiced-phone accuracy .733%, mean loss3.7645.
+At2250updates dev voiced-phone accuracy53.94%; best observed55.19%at1750.
 Frame-supervised4s crops,8s no-grad causal priming,4microbatch,AdamW3e-4,
 100stepwarmup/cosinedecay/clip5/FP32. Fit bounded4000updates/2400s/workdeadline.
 Command (separate option/value tokens):
@@ -179,6 +193,21 @@ Inspect250/1000and terminal human-phone learning, especially voiced classes and
 silence errors. Implement supplied-lyric phone tracking with explicit silence
 semantics, measured received availability and seek/repeat recovery. A successful
 clean frame classifier still needs polyphonic robustness and highlighting proof.
+
+Prepared next serial fit:`train_phone_background.py`, fresh
+`results/nus-phone-background-scratch-v1`, same4000updates/eval250/2400scap,
+corpus/audit/seed/LR/crop RNG/labels/clean-dev selector. Add
+`--backgrounds experiments/streaming-pilot/results/musdb-instrumental-train-v2`.
+717four-second clips from58training songs, author no-singing sections with300ms
+margins and quiet original studio vocals.149clips from16dev songs stay separate,
+artists disjoint. One microbatch clean; three overlay+5/0/-5dB music relative to
+max(cropRMS,.015), same scalar across prefix/target. Separate augmentation RNG;
+targets/clocks unchanged. Real four-example CPU preflight passes, no warmstart.
+**Do not launch until PID9320/exec29648 terminal**; no overlay job live/queued.
+Background train-v1 failed on Windows atomic replace; partial files preserved,
+external-stop.json authoritative. Completed v2 retries transient metadata writes
+and reuses hash-verified clips. Whole CPU diagnosis exec19833 complete at
+`results/phone-received-diagnosis-early-v1`. No paid compute needed.
 
 Evaluate actual first-listen output before extending. Keep data-input, acoustic
 and tracker changes distinct. Diagnose remaining failures before scaling;

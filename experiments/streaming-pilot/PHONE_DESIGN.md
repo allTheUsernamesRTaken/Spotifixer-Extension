@@ -1,0 +1,49 @@
+# Direct human-phone acoustic experiment
+
+The character CTC fits barely learned words. The separate NUS-48E supplement
+provides original human phone intervals, so the same small cached CNN/GRU can
+learn sounds directly. All learned weights start fresh. Fixed spectral processing,
+the20ms frame grid and packet/full parity stay explicit. The40outputs represent
+39phones and silence; silence is not a CTC blank. Unknown/overlapping frame
+targets are excluded, and one recording with a2.88s offset candidate is quarantined.
+The36train/11dev recordings have disjoint singers but overlapping compositions.
+This is a small acoustic supplement, not a claim of48unique training songs.
+
+`phone_alignment.py` maps supplied lyric words to cached CMU pronunciations,
+falling back to cached text-only G2P. The first pronunciation is a limitation.
+The graph alternates phone and optional silence states. A phone can repeat,
+advance through silence or move directly to the next phone, including an identical
+adjacent phone. Mean dwell probabilities and class priors come only from training
+annotations. No song timestamps, total duration or future audio guide progress.
+Weighted-CE class factors are undone before Bayes prior correction for likelihoods.
+
+The graph holds a forward distribution over possible positions. Recent matched
+phone evidence, voice and line mass gate display; conditional mass is not
+calibrated correctness. A periodic four-second comparison tests local versus
+global positions using the same received observations. Seeking clears audio and
+tracker state. Identical repeated lines remain ambiguous after global seeking;
+distinctive context must localize an occurrence before displaying it. No guessed
+time selects a chorus. Independent path enumeration tests the recurrence.
+
+`replay_phone.py` snapshots own checkpoints, pronunciations, statistics and source,
+processes240ms packets including the final tail, and measures cold readiness,
+acoustics, tracking and queue. References enter the unchanged evaluator only
+after prediction logs freeze. Cached emissions permit paired tracker diagnosis.
+This is received replay, not live-browser proof or a completed timestamp cache.
+
+Early750-update jam01 results:9.90%coverage at only7.02%all-display precision;
+77.27s false display during89.37s of gaps. Instrumental intro median singing
+probability.967 exposes a domain problem. No quality promotion or threshold
+relaxation follows from the larger displayed coverage.
+
+The next paired input experiment keeps fresh initialization, NUS crop RNG,
+original labels/times, optimizer, learning-rate schedule and clean-dev selector.
+Only training PCM changes: three of four samples receive music overlays, one
+remains bit-exact clean. Backgrounds are human no-singing MUSDB training sections,
+with300ms margins and a strict quiet-original-vocal energy screen. Backgrounds
+from development artists are kept separate for diagnosis. No model generates
+these labels or separates audio. Peak scaling and a target-RMS floor are declared
+training augmentation, never inference normalization. A separate augmentation
+RNG preserves the paired example sequence. This tests input robustness, not
+dataset size or initialization. Pure classification still cannot prove the
+requested first-listen feature.

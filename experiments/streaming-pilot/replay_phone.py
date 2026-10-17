@@ -1,0 +1,98 @@
+"""Dense-phone model+lyric HMM on received PCM; no reference timing input.
+
+Cached state and optional exact received emissions; startup/service/queue included.
+This is packet replay, not live Spotify or a completed-recording timestamp cache.
+"""
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+import shutil
+from time import perf_counter,time
+import wave
+import numpy as np
+import torch
+from data import HERE,ROOT,atomic_json,sha256
+from model import PACKET
+from phone_alignment import PhoneTracker,Config,pronounce
+from phone_model import PhoneAcoustic,PhoneStream
+from recovery import append_event,process_lock,utc_now
+
+
+def replay(args,dictionary=None):
+    if time()>=args.deadline:raise TimeoutError('Work-period deadline')
+    torch.set_num_threads(4);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+    args.output.mkdir(parents=True,exist_ok=False);source=args.output/'source';source.mkdir()
+    names=('replay_phone.py','phone_alignment.py','phone_model.py','nus48e.py','mel_model.py','incremental_model.py','model.py')
+    for name in names:shutil.copyfile(HERE/name,source/name)
+    start=perf_counter();checkpoint=args.output/'checkpoint.pt';shutil.copyfile(args.checkpoint,checkpoint)
+    state=torch.load(checkpoint,map_location='cpu',weights_only=False);contract=state['contract']
+    if contract['architecture']!='mel_phone_frame_ce' or contract['output0_semantics']!='annotated_silence_NOT_CTC_blank':
+        raise ValueError('Expected own human frame-supervised phone model, not CTC')
+    for name in ('phone_model.py','nus48e.py','mel_model.py','incremental_model.py','model.py'):
+        if contract['sources'][name]!=sha256(HERE/name):raise ValueError('Acoustic source contract changed')
+    shutil.copyfile(args.statistics,args.output/'statistics.json');statistics=json.loads((args.output/'statistics.json').read_text())
+    if (statistics['prepared_manifest_sha256']!=contract['prepared_manifest_sha256']
+            or statistics['audit_sha256']!=contract['activity_audit_sha256']
+            or statistics['class_counts']!=contract['class_counts']
+            or statistics['class_weights']!=contract['class_weights']):raise ValueError('Statistics differ from model training-only source')
+    lyrics=[line.strip() for line in args.lyrics.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
+    tokens,line_ids,pronunciation=pronounce(lyrics,dictionary)
+    atomic_json(args.output/'pronunciations.json',pronunciation)
+    config=Config();tracker=PhoneTracker(tokens,line_ids,len(lyrics),statistics,config)
+    model=PhoneAcoustic().to(args.device).eval();model.load_state_dict(state['model']);stream=PhoneStream(model,args.device)
+    if args.device=='cuda':torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats()
+    readiness=perf_counter()-start
+    with wave.open(str(args.audio)) as handle:
+        if (handle.getframerate(),handle.getnchannels(),handle.getsampwidth())!=(16000,1,2):raise ValueError('Expected normalized mono16kPCM16')
+        duration=handle.getnframes()/16000
+    run={'schema':1,'status':'running','started_at':utc_now(),'mode':'received-packet dense human-phone HMM replay; not live browser',
+        'architecture':'mel_phone_frame_ce','checkpoint_source':str(args.checkpoint.resolve()),'checkpoint_sha256':sha256(checkpoint),
+        'checkpoint_step':state['step'],'training_contract':contract,'device':args.device,
+        'audio':str(args.audio.resolve()),'audio_sha256':sha256(args.audio),'audio_info':{'duration_seconds':duration},
+        'lyrics':str(args.lyrics.resolve()),'lyrics_sha256':sha256(args.lyrics),'readiness_seconds':readiness,
+        'statistics_sha256':sha256(args.output/'statistics.json'),'pronunciation_sha256':sha256(args.output/'pronunciations.json'),
+        'source_sha256':{name:sha256(source/name) for name in names},'tracker_config':asdict(config),
+        'semantics':'dense silence0, optional silence states, geometric training-only phone dwell; undo CE class weights and train priors',
+        'limitations':'no reference/audio stems/future samples accepted; no browser/capture/transport overhead; conditional graph mass is not correctness calibration'}
+    atomic_json(args.output/'run.json',run);(args.output/'events.jsonl').touch()
+    previous=readiness;received=0;sequence=0;observations=[];limit=round(args.max_seconds*16000) if args.max_seconds else None
+    with wave.open(str(args.audio)) as handle:
+        while limit is None or received<limit:
+            if time()>=args.deadline:run['status']='deadline_stopped';break
+            begin=perf_counter();raw=handle.readframes(min(PACKET,limit-received) if limit else PACKET)
+            if not raw:break
+            received+=len(raw)//2;endpoint=received/16000;packet=np.frombuffer(raw,dtype='<i2').astype(np.float32)/32768
+            preprocessing=perf_counter()-begin;begin=perf_counter();log_probs,voice,times=stream.accept(packet)
+            if args.device=='cuda':torch.cuda.synchronize()
+            acoustic=perf_counter()-begin;begin=perf_counter()
+            prediction=tracker.accept(log_probs.numpy(),voice.numpy(),times.numpy(),endpoint);tracking=perf_counter()-begin
+            service=preprocessing+acoustic+tracking;available_start=max(endpoint,previous)
+            event={'sequence':sequence,'prefix_end':endpoint,'window_start':0.,'window_end':endpoint,
+                'inference_start':available_start,'inference_seconds':acoustic,'preprocess_seconds':preprocessing,
+                'tracking_seconds':tracking,'service_seconds':service,'queue_seconds':available_start-endpoint,
+                'available_at':available_start+service,'latest_acoustic_time':float(times[-1]) if len(times) else None,**prediction}
+            append_event(args.output/'events.jsonl',event);previous=event['available_at'];sequence+=1
+            if args.save_emissions:observations.append((log_probs.numpy(),voice.numpy(),times.numpy()))
+    run.update(status=('partial_smoke' if args.max_seconds and received/16000<duration else 'complete') if run['status']=='running' else run['status'],
+        finished_at=utc_now(),received_seconds=received/16000,events=sequence,events_sha256=sha256(args.output/'events.jsonl'),
+        peak_gpu_bytes=torch.cuda.max_memory_allocated() if args.device=='cuda' else None)
+    if args.save_emissions:
+        np.savez_compressed(args.output/'emissions.npz',log_probs=np.concatenate([r[0] for r in observations]) if observations else np.empty((0,40),dtype=np.float32),
+            voice=np.concatenate([r[1] for r in observations]) if observations else np.empty(0,dtype=np.float32),
+            times=np.concatenate([r[2] for r in observations]) if observations else np.empty(0,dtype=np.float64),
+            packet_frame_ends=np.cumsum([len(r[2]) for r in observations],dtype=np.int64))
+        run['emissions_sha256']=sha256(args.output/'emissions.npz')
+    atomic_json(args.output/'run.json',run)
+    print(json.dumps({k:run[k] for k in ('status','events','checkpoint_step','received_seconds','readiness_seconds')}),flush=True)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    for name in ('audio','lyrics','checkpoint','statistics','output'):parser.add_argument('--'+name,type=Path,required=True)
+    parser.add_argument('--device',choices=['cpu','cuda'],default='cpu');parser.add_argument('--save-emissions',action='store_true')
+    parser.add_argument('--max-seconds',type=float);parser.add_argument('--deadline',type=float,required=True);args=parser.parse_args()
+    if args.max_seconds is not None and (not np.isfinite(args.max_seconds) or args.max_seconds<=0):parser.error('Invalid replay limit')
+    if args.device=='cuda':
+        with process_lock(ROOT/'experiments/streaming-alignment/results/gpu.lock'):replay(args)
+    else:replay(args)
