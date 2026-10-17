@@ -21,12 +21,13 @@ from phone_background import Backgrounds,AugmentedCorpus
 from phone_model import PhoneAcoustic
 from phone_sequence_corpus import mixture_example,row_hash
 from phone_hmm_loss import dense_phone_path_loss
+from phone_activity_anchor import dense_activity_loss
 from train_phone_ce import choose_record,cropped_loss,learning_rate
 from incremental_model import supervised_chunk
 from recovery import process_lock,utc_now
 
 
-def path_loss(model,corpus,record,statistics,weights,device):
+def path_loss(model,corpus,record,statistics,weights,device,voice_anchor=0.):
     pcm,prefix,target,voice,known=mixture_example(corpus,record)
     dense,activity=supervised_chunk(model,torch.from_numpy(pcm)[None].to(device),
         torch.from_numpy(prefix)[None].to(device) if len(prefix) else None)
@@ -34,10 +35,11 @@ def path_loss(model,corpus,record,statistics,weights,device):
     alignment=dense_phone_path_loss(dense[0],target.tolist(),statistics['stay_probabilities'],weights)
     mask=torch.from_numpy(known).to(device)
     activity_loss=torch.nn.functional.binary_cross_entropy_with_logits(activity[0,mask],torch.from_numpy(voice).to(device)[mask]) if known.any() else activity.sum()*0
-    result=alignment+.1*activity_loss
+    anchor=dense_activity_loss(dense[0],torch.from_numpy(voice).to(device),mask,weights)
+    result=alignment+.1*activity_loss+voice_anchor*anchor
     if not torch.isfinite(result):raise ValueError('Nonfinite dense-path supervision')
     negative=known&(voice==0)
-    return result,{'dense_path_loss':float(alignment.detach()),'weak_activity_loss':float(activity_loss.detach()),
+    return result,{'dense_path_loss':float(alignment.detach()),'weak_activity_loss':float(activity_loss.detach()),'dense_activity_anchor':float(anchor.detach()),
         'weak_negative_frames':int(negative.sum()),'weak_negative_voice_false':int(((activity[0].detach().sigmoid().cpu().numpy()>=.6)&negative).sum())}
 
 
@@ -67,7 +69,7 @@ def fit(args):
     original=[original[i] for i in np.linspace(0,len(original)-1,min(160,len(original)),dtype=int)]
     expected_valid,_=phone_rows(original)
     if row_hash(eligible)!=row_hash(train) or row_hash(expected_valid)!=row_hash(valid):raise ValueError('Canonical human-source words/rows changed')
-    sources={name:sha256(HERE/name) for name in ('train_phone_paths.py','phone_hmm_loss.py','phone_alignment.py',
+    sources={name:sha256(HERE/name) for name in ('train_phone_paths.py','phone_hmm_loss.py','phone_activity_anchor.py','phone_alignment.py',
         'phone_sequence_corpus.py','phone_background.py','phone_model.py','train_phone_ce.py','nus48e.py','nus48e_corpus.py',
         'musdb_corpus.py','prepare_musdb.py','corpus.py','mel_model.py','incremental_model.py','model.py','data.py')}
     for name in ('phone_model.py','nus48e.py','mel_model.py','incremental_model.py','model.py'):
@@ -78,6 +80,8 @@ def fit(args):
         'review_sha256':sha256(args.review),'background_manifest_sha256':music.hash,'accepted_backgrounds':len(music.clips),
         'train_rows_sha256':row_hash(train),'valid_rows_sha256':row_hash(valid),'dense_dev_rows_sha256':row_hash(dense_valid),
         'steps':args.steps,'base_lr':args.lr,'seed':args.seed,'microbatch':4,'warmup_updates':100,
+        'dense_activity_anchor_weight':args.voice_anchor,
+        'dense_activity_anchor_meaning':'extra BCE tying summed39corrected phone posteriors to same weak studio activity mask; no phone identities or timestamps generated',
         'initialization_scope':'all learned acoustic weights originate in own fresh initialization; continued parent, no external features/teachers',
         'loss':'half clean/overlaid manual NUS frame CE; half actual-mixture complete dense-phone HMM path NLL/frame; all weak activity weight.1',
         'new_optimizer':True,'model_output_semantics':'same40dense classes,0annotatedsilence; no CTC blank or sparse sequence head',
@@ -112,7 +116,7 @@ def fit(args):
             aug.snr_db=None if index==0 else noise_rng.choice([5.,0.,-5.]);record=choose_record(nus,rng)
             value,_=cropped_loss(model,aug,record,weights,device);(value/4).backward();values.append(float(value.detach()))
         for index in range(2):
-            record=rng.choice(train);value,detail=path_loss(model,mus,record,stats,weights,device)
+            record=rng.choice(train);value,detail=path_loss(model,mus,record,stats,weights,device,args.voice_anchor)
             (value/4).backward();values.append(float(value.detach()));details.append({'id':record['id'],'line':record['line'],**detail})
         norm=torch.nn.utils.clip_grad_norm_(model.parameters(),5)
         if not torch.isfinite(norm):raise ValueError('Nonfinite path gradients')
@@ -132,10 +136,12 @@ def fit(args):
             for record in dense_valid:
                 value,detail=cropped_loss(model,nus,record,weights,device,measure=True);dense.append(float(value));matrix+=detail['confusion']
             for record in valid:
-                value,detail=path_loss(model,mus,record,stats,weights,device);path.append(float(value));details.append(detail)
+                value,detail=path_loss(model,mus,record,stats,weights,device,args.voice_anchor);path.append(float(value));details.append(detail)
         return {'loss':float((np.mean(dense)+np.mean(path))/2),'dense_clean_loss':float(np.mean(dense)),
             'dense_clean_voiced_phone_accuracy':float(matrix.diagonal()[1:].sum()/max(1,matrix[1:].sum())),
             'mixture_path_loss':float(np.mean(path)),
+            'unweighted_dense_path_loss':float(np.mean([r['dense_path_loss'] for r in details])),
+            'dense_activity_anchor_BCE':float(np.mean([r['dense_activity_anchor'] for r in details])),
             'weak_negative_voice_false_rate':sum(r['weak_negative_voice_false'] for r in details)/max(1,sum(r['weak_negative_frames'] for r in details))}
     if not resuming:
         scores=validate();best=scores['loss'];run['history'].append({'step':0,'validation':scores,'elapsed_seconds':perf_counter()-started})
@@ -163,8 +169,9 @@ if __name__=='__main__':
     parser.add_argument('--seed',type=int,default=0);parser.add_argument('--steps',type=int,default=2000)
     parser.add_argument('--eval-every',type=int,default=100);parser.add_argument('--stop-after',type=int,default=100)
     parser.add_argument('--lr',type=float,default=.0001);parser.add_argument('--max-seconds',type=int,default=2400)
+    parser.add_argument('--voice-anchor',type=float,default=0.,help='0preserves original dense-path objective;1ties sound occupancy to same weak studio activity target')
     parser.add_argument('--deadline',type=float,required=True);parser.add_argument('--preflight',action='store_true');args=parser.parse_args()
-    if args.steps<=100 or min(args.eval_every,args.max_seconds)<1 or args.stop_after<0:parser.error('Invalid bounded path-fit options')
+    if args.steps<=100 or min(args.eval_every,args.max_seconds)<1 or args.stop_after<0 or args.voice_anchor not in (0.,1.):parser.error('Invalid bounded path-fit options')
     learning_rate(0,args.steps,args.lr)
     if args.preflight:fit(args)
     else:

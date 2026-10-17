@@ -1,15 +1,16 @@
 # Spotifixer current work period
 
-Updated2026-10-17T07:18Z. **Feature incomplete; native Goal usageLimited.**
-Verified07:17Z. No new feature work launched after this observation. The single
-already-owned100update dense-path pilot checkpoints automatically; no next job
-queued. Morning wake-up inspects actual status before resuming. Previous chat
-remains paused. Implementation/evidence checkpoint9584d8a, plus this status note.
+Updated2026-10-17T07:33Z. **Feature incomplete; native Goal ACTIVE.**
+Automatic continuation restored ACTIVE, verified07:18Z after the short07:17Z
+usageLimited observation. Preserve that history; no reset credit was consumed.
+The dense-path pilots are checkpointed; matched full-encoder comparison underway.
+Morning wake-up remains a fallback and inspects actual status before resuming. Previous chat
+remains paused. Latest implementation/evidence checkpoint1084307.
 Start2d7b623; authority [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
   Preserve a resumable checkpoint then; unfinished is not success.
-- One agent/one heavy GPU job. Old storage caps removed;13.48GiB free at06:51Z.
+- One agent/one heavy GPU job. Old storage caps removed;8.81GiB free at07:33Z.
   Laptop sufficient. No paid run, upload, push or rollout. Cloud needs approved
   maximum charge and total ceiling before its first paid run.
 - Scratch is primary; pretrained comparison remains required, neither must win.
@@ -155,95 +156,69 @@ plumbing, not learned quality. [Helper instructions](../experiments/streaming-pi
 
 ## Owned jobs and next action
 
-**Only heavy GPU job PID41472 / exec2373 / wrapper4500**, output
-experiments/streaming-pilot/results/nus-phone-mixture-path-scratch-v1.
-Completed sequence-stage history below (preserved, not current dense-path code):
-continued own scratch overlay-selected3250 weights with a separate CTC blank.
-Four-example accumulation: clean manual NUS frame CE, overlaid NUS CE and two
-actual human-author MUSDB phone-sequence CTC sections. Canonical pronunciations
-are not manually timed phones.1889accepted sections/73train songs,160fixed dev.
-Data/objective change, not initialization ablation. No external acoustic weights.
-Seven tests pass: parent/export bit equality, packet/future/priming parity,
-separate blank gradients, text feasibility, CTC scaling and strict resume guards.
-CPU preflight's9s "uh uh" with2sounds exposed excessive per-phone loss weighting;
-per-frame scaling brings this crop176.94→.7896 and norm567.14→7.206, labels intact.
-[Preflight receipt](evidence/2026-10-17/phone-real-mixture-sequence-preflight-v1.json).
+One heavy GPU job: **primary anchored dense-phone continuation PID4964 /
+exec69811 / wrapper4736**, output
+experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v1,
+voice-anchor1, steps2000, eval100, stop-after500, max-seconds2400, deadline1792288800.
+Same sources/options as100pilot; changed only review stopping step. It restores
+optimizer and all RNG states. Use the archived full command, anchored output
+and explicit --voice-anchor1; do not rerun the unanchored historical command.
+CPU received scratch replay exec35721 and pretrained replay exec7546, outputs
+phone-jam01-emformer-{scratch,pretrained}-100-v1.
+Check actual terminal status before starting the next GPU job. Both encoder
+100update arms are checkpointed. Historical detailed commands/
+sequence-stage state remain in [07:33 archive](PROJECT_STATUS_20261017_0733.md).
 
-Original v1 completed250updates/152.35s/85.47MB GPU then checkpointed for review.
-Clean phone accuracy56.39%→52.63%, sequence PER95.97%→97.08%, blank97.99%→99.34%.
-Lower sequence loss is not recognition success. Early jam01 export also fails
-(table),36.64s false gap display. Pipeline-normalized means are not gold timing.
-The1000review found55.31%clean phone accuracy,96.0%mixture phone error,
-99.22%blank; actual jam01 still fails(table),29.94s false gap display. Unchanged
-control completed2000 at846.55s cumulative,56.20%clean sounds,96.68%sequence PER,
-99.45%blank. Actual jam01 5.941%coverage/7.000%precision,38missed,31.91s false gaps.
-The12training-crop875checkpoint diagnostic has sequence/dense trunk gradient
-ratio.125; CTC alone.08246, weak activity contributes too. Raw gradients are
-not AdamW update magnitudes or a population estimate. One CTC-only coefficient4
-arm now continues from the same frozen1000state, unchanged activity/frame losses
-and unweighted dev selector. Unit coefficient exactly reproduces old loss/all
-parameter gradients;4xblank gradient, activity gradient unchanged. Actual initial
-candidate matches model/optimizer/both sample RNGs/Torch CPU+GPU RNGs and all
-dev metrics bit-for-bit. Control and arm both1000→2000 updates, completed.
-[Review/diagnosis](evidence/2026-10-17/phone-sequence-1000-review-v1.json),
-[paired starting-state verification](evidence/2026-10-17/phone-CTC-balance-start-v1.json).
+The real-mixture CTC control and4xcoefficient continuation completed2000updates.
+The4xarm worsened coverage/precision5.94/7.00%→5.28/5.94%, with more false gaps;
+no further coefficient/blank-bias sweep. [Frozen comparison](evidence/2026-10-17/phone-CTC-balance-terminal-v1.json).
+Resume contract repair and exact optimizer/RNG parity are archived, not undone.
 
-Coefficient4 did not help: final sequence PER96.68%→98.31%, blank99.45%→99.79%,
-received jam01 coverage5.941%→5.283%, precision7.000%→5.945%, missed38→39 and
-false gap display31.91s→35.56s. Dense clean sounds56.20%→56.55%does not rescue
-product quality. All8logged row/LR pairs and final RNG/optimizer step counters
-match. [Frozen paired result](evidence/2026-10-17/phone-CTC-balance-terminal-v1.json).
-Do not launch more coefficient/blank-bias trials on this evidence.
+Dense complete-phone HMM path training instead retains NUS frame anchors and
+actual human-author MUSDB words. Canonical pronunciations/latent paths are not
+manual phone times. Original100update run completed178.35s/85.47MB but collapsed
+to dense silence: mean silence posterior.801 on sung jam01 frames; coverage1.02%,
+96.57%sung abstention,41/42missed. Lower path loss alone was misleading.
 
-Current pilot instead sums complete dense-phone/silence paths through the human
-author words, using the runtime topology and training-only NUS dwell statistics.
-No CTC sparse-peak head. Starts from own original overlay-selected3250 parent;
-same frame CE/mixture rows and weak activity, new objective/new AdamW moments.
-Canonical phones/latent paths are not manually timed mixture gold, and no path
-is exported as labels. Three independent tests pass: scalar complete-path
-enumeration, finite-difference gradients, unreachable-state NaN prevention,
-repeated phones and silence. CPU4example preflight5.46s, norm6.57, losses
-1.934/1.449/2.058/1.998. Initial GPU100update runtime/retention/quality review
-before extending. Initial full dev check completed40.998s; clean sounds56.39%
-exactly match the parent, mixture path loss1.79418. GPU275MiB total observed;
-not a training peak or isolated speed claim. Test payloads remain sealed.
-[Scoped dense-path preflight](evidence/2026-10-17/phone-dense-path-preflight-v1.json).
+A paired correction additionally supervises the summed39sound posterior using
+the same weak original-studio-vocal activity target. No new words or phone times.
+Both100update runs have identical final sample/noise/TorchCPU/GPU RNGs and parent.
+The anchored run completed193.37s/85.47MB: clean-phone55.17%, sung silence.196,
+gap silence.589. Received coverage4.18%/precision7.18%,49.43%sung abstention,
+41/42missed,11.67s false gaps. It reduces collapse but still fails highlighting.
+[Paired review and frozen evidence](evidence/2026-10-17/phone-path-anchor-100-review-v1.json).
+Primary continuation may extend to500updates with unchanged tracker/scorer.
 
-Resume guard rejected tuple-vsJSON-list labels before more updates. Repaired in
-an explicit v2 fork; v1/source/receipts remain unchanged. Actual initial v2 saved
-state matches v1 tensors, optimizer, both sample RNGs and Torch CPU/GPU RNGs
-bit-for-bit. Strict guards still reject changed data/model/loss/schedule sources.
-[Repair/state verification](evidence/2026-10-17/phone-sequence-resume-repair-v1.json).
+The secondary full-encoder comparison now uses the same40dense phone targets and
+cached Emformer architecture in both arms, differing only in learned encoder
+initialization. All scratch acoustic weights are fresh; both arms share disclosed
+fixed LibriSpeech normalization constants and identical fresh heads. Same original
+human NUS intervals sampled directly at40ms centers, same crop/noise RNGs,
+clean/+5/0/-5dB profiles, weightedCE+.1human activity,77accepted fixed dev crops.
+Eleven end crops lack real right context and are excluded rather than padded.
+This63.648M architecture differs from the2.072M primary CNN/GRU; do not confound
+architecture and initialization. CPU paired contracts differ only in initialization
+and its description; four examples match. Scratch100fit completed71.16s/1.428GB
+peak GPU, clean voiced-phone19.84%. Pretrained100completed88.96s under concurrent
+CPU replay, same1.428GB peak, clean voiced-phone27.67%. No runtime-speed comparison
+under different CPU contention or convergence conclusion from100updates.
 
-~~~
-experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_phone_paths.py
---parent experiments/streaming-pilot/results/phone-background-terminal-v1/selected.pt
---statistics experiments/streaming-pilot/results/nus48e-phone-statistics-v1.json
---corpus experiments/streaming-pilot/results/nus48e-corpus-v1
---audit experiments/streaming-pilot/results/nus48e-corpus-audit-v1/audit.json
---backgrounds experiments/streaming-pilot/results/musdb-instrumental-train-v2
---mixtures experiments/streaming-pilot/results/musdb-corpus-v1
---review docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json
---train-rows experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2/train-phonetic-rows.json
---dev-rows experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2/dev-phonetic-rows.json
---output experiments/streaming-pilot/results/nus-phone-mixture-path-scratch-v1
---steps 2000 --eval-every 100 --stop-after 100 --max-seconds 2400 --deadline 1792288800
-~~~
+Seven focused activity/model/data/replay tests pass across the latest runs:
+anchor gradient semantics, direct interval masks, train/inference parity, packet
+boundaries/future exclusion, reset state, equal heads/fixed constants, and actual
+CPU encoder→HMM events/tail timing. Native replay snapshots sources/statistics/
+checkpoint, uses same train-duration dwell policy at40ms and retains incomplete
+encoder tail as scored abstention. Both arms keep original20ms training priors
+and the50frame recovery minimum (2s at40ms); disclose when comparing architectures.
 
-Do not edit sources listed in this run's contract while it lives. Same output/
-options restore optimizer/RNG. stop-request.json checkpoints; not a Goal pause.
-Background PID17600/exec94254 and v1PID17996/exec75228 exited0 before v2 launch.
-Control PID26904/exec74016 exited0 before arm launch. CPU probes/replays complete;
-Coefficient4 PID7492/exec54402 exited0 before dense-path launch.
-original failed restart exec25319 exited1 with no
-updates. Export snapshots checkpoints before reading/hashing, removes only the
-training blank, retains full stage provenance. Current export is still dense
-silence semantics, not CTC inference or calibrated correctness after joint loss.
-Old listening servers stopped;8794/8795/8796 assets/exports/progress preserved.
+Next: freeze/score both encoder100received replays, verify paired crop/RNG/LR
+state; continue promising pilots under bounded review. Finish actual quality
+comparisons before claiming pretraining/scratch wins. Preserve all source/run
+snapshots; never edit a live trainer's contracted dependencies. Laptop has about
+8.8GiB free after initial encoder snapshots, keep5GiB floor before any larger fit.
+No cloud, new dataset payloads or external uploads started.
 
-Measure dense-path100update runtime/retention and received replay before extending.
-Keep unchanged
-HMM/statistics/scoring as the first comparison and separate any tracker changes.
-No blind threshold/blank-bias trials or collecting thousands. Data scaling,
-useful scratch/pretrained comparison, untouched artist-held-out evaluation and
-real Spotify highlighting quality remain unfinished. Previous chat stays paused.
+Data scaling, useful scratch/pretrained quality, untouched artist-held-out
+evaluation and real Spotify highlighting remain unfinished. Test payloads stay
+sealed; old listening servers/assets/exports remain preserved. Wake-up remains
+ACTIVE for06:55Toronto and current chat only. Previous chat stays paused.

@@ -123,3 +123,34 @@ remain unchanged. CPU four-example preflight takes5.46s with finite norm6.57.
 `train_phone_paths.py` begins from the original own overlay-selected3250 parent,
 retains the clean/overlaid human frame anchors and tests100GPU updates before
 extending. No new learned frontend, outside teacher or test annotations enter.
+
+The100update path pilot exposed a failure of this latent objective: it can lower
+loss while assigning most sung frames to dense silence. An activity-head BCE
+alone does not constrain the separate phone softmax. `phone_activity_anchor.py`
+therefore also supervises the total39sound probability after undoing CE weights,
+using the same existing weak original-vocal activity target. It chooses no phone
+identity and invents no boundaries. Original clips/times and the unanchored run
+stay frozen. Paired100update sample/noise/Torch RNGs match. Sung silence falls
+.801→.196, but received coverage4.18%/precision7.18%and41/42missed lines still fail.
+The weak target can miss quiet vocals or include bleed/breaths; it is not gold.
+
+`emformer_phone.py` supplies a separate same-architecture initialization control.
+Both63.648M arms have identical fresh40phone/voice heads, fixed official speech
+normalization constants, native40ms centers,160ms main+40ms real context, cached
+attention state and zero dropout. Scratch loads no learned encoder weights;
+the comparison arm loads the full cached official speech encoder. Training uses
+original human NUS intervals directly at native centers, never rounded20ms
+labels. Crops require real right context;77of88fixed development crops qualify.
+Same crop/noise RNGs, overlay profiles and learning rates are shared. This
+compares encoder initialization within Emformer, not architecture against the
+2.072M primary CNN/GRU. Eight-second prefixes retain gradients in this arm.
+
+`replay_emformer_phone.py` receives240ms PCM packets, records actual model/HMM
+cost and startup/backlog, and emits no incomplete final blocks or padded future.
+It converts the same train-duration geometric dwell policy to40ms. Original
+20ms training class priors and the50frame recovery minimum remain disclosed
+(2s history at native40ms, versus1s at20ms). References enter only after frozen
+prediction logs. Tests establish native masks, train/cached-inference equality,
+packet independence, future exclusion, seek/reset and received tail accounting;
+none establish learned highlighting quality. Scratch100updates take71.16s and
+1.428GB peak GPU, so this bounded pair fits the local laptop without cloud.

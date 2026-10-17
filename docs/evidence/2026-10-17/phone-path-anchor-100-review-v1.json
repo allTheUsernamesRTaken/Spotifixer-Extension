@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T07:32Z",
+  "meaning": "dense silence-collapse diagnosis and anchored100update review, not highlighting success",
+  "paired_runs": [
+    {
+      "path": "experiments/streaming-pilot/results/nus-phone-mixture-path-scratch-v1/run.json",
+      "sha256": "3d0ba91fcd3e2ca66f59107383f58fa8c9179b11817719a9d47e2dda3fb782c2"
+    },
+    {
+      "path": "experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v1/run.json",
+      "sha256": "424837911898a5e920502cd158785efa9e08ca1439e72070c199a38fe877b0af"
+    }
+  ],
+  "paired_final_rng_equality": {
+    "rng": true,
+    "noise_rng": true,
+    "torch_rng": true,
+    "cuda_rng": true
+  },
+  "parent_sha256": "same frozen original overlay3250 parent, see run contracts",
+  "unanchored_terminal_validation": {
+    "loss": 1.0731617556764501,
+    "dense_clean_loss": 1.454667625461959,
+    "dense_clean_voiced_phone_accuracy": 0.527983507673513,
+    "mixture_path_loss": 0.6916558858909412,
+    "weak_negative_voice_false_rate": 0.07615459268139521
+  },
+  "anchored_terminal_validation": {
+    "loss": 1.4399801645168653,
+    "dense_clean_loss": 1.396540019597689,
+    "dense_clean_voiced_phone_accuracy": 0.5517294036802322,
+    "mixture_path_loss": 1.4834203094360419,
+    "unweighted_dense_path_loss": 1.0598414954773034,
+    "dense_activity_anchor_BCE": 0.3897838793971459,
+    "weak_negative_voice_false_rate": 0.18793172346863046
+  },
+  "diagnosis": {
+    "path": "experiments/streaming-pilot/results/phone-path-anchor-100-diagnosis-v1.json",
+    "sha256": "d5b0d2865501f8b8d90cb760b9516d4fbd1fb59bfe9402af4143e99e5cc260f9"
+  },
+  "received_replays": [
+    {
+      "run": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-path-100-v1/run.json",
+        "sha256": "a03f9db3e2edf05bf707cdca11cd877aaf288a7503e96acc320bf15911209bc6"
+      },
+      "evaluation": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-path-100-v1/evaluation.json",
+        "sha256": "40eae275d07273a79af41ce239f4fce61529351ffacc5f88f01513a38005e3c1"
+      },
+      "correct_line_coverage": 0.010172772118202595,
+      "display_precision": 0.22347665944516848,
+      "sung_abstention_rate": 0.9657250350642244,
+      "unacquired_lines": 41,
+      "predicted_nonsung_seconds": 1.722677093326248,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 0.014595500018913299,
+        "p95": 0.060321200027829036,
+        "max": 2.094038299974054
+      },
+      "queue_seconds": {
+        "count": 1011,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 2.077624399991473
+      }
+    },
+    {
+      "run": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-path-anchor-100-v1/run.json",
+        "sha256": "0a33fbc290077aaee04fed528238be04e2667cb97de0889bf765ff1a6221d648"
+      },
+      "evaluation": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-path-anchor-100-v1/evaluation.json",
+        "sha256": "80100d323e5d42922c0850b9afa9b395f3eebb569db925733acc7b0e098dd1f5"
+      },
+      "correct_line_coverage": 0.04178569582169033,
+      "display_precision": 0.07181061846777352,
+      "sung_abstention_rate": 0.4942752298727324,
+      "unacquired_lines": 41,
+      "predicted_nonsung_seconds": 11.667164851556247,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 0.015569799987133592,
+        "p95": 0.06205129998852499,
+        "max": 2.160319999986095
+      },
+      "queue_seconds": {
+        "count": 1011,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 2.143975000004284
+      }
+    }
+  ],
+  "supervision": "same existing weak original studio-vocal activity target additionally supervises sum39sound posterior; no new words/phone times/teacher labels",
+  "tests": "2activity-anchor tests pass; full encoder3model/data tests pass; new native replay2tests pass after tuple/list vocabulary comparison repair",
+  "full_encoder_preflight": {
+    "runs": [
+      {
+        "path": "experiments/streaming-pilot/results/emformer-phone-scratch-preflight-v1/run.json",
+        "sha256": "9209856fa5b12d726939c13d9a5135f9620ab4387629e932301e22cda8e667de"
+      },
+      {
+        "path": "experiments/streaming-pilot/results/emformer-phone-pretrained-preflight-v2/run.json",
+        "sha256": "c28e056aed3e08269a6b7aa38af7d18ee27eace820f63cdd9c57aa75fe6c7702"
+      }
+    ],
+    "contract_differences": {
+      "initialization": [
+        "scratch",
+        "pretrained"
+      ],
+      "initialization_scope": [
+        "all learned acoustic encoder/phone/activity weights fresh",
+        "full cached official speech encoder, fresh phone/activity heads"
+      ]
+    },
+    "four_example_rows_identical": true,
+    "parameters": 63647785,
+    "dev_native_crops": 77,
+    "dev_native_context_rejects": {
+      "insufficient_real_right_context": 11
+    },
+    "limitations": "CPU gradient check only, no recognition/quality result; fixed speech normalization shared, no learned pretrained scratch encoder"
+  },
+  "decision": "anchor reduces silence collapse but tracker still fails; permit bounded continuation with unchanged tracker/scorer, alongside matched full-encoder comparison; no gate sweep",
+  "limitations": "exposed jam01 regression, no final test/live Spotify; synthetic overlays/NUS singer held-out not independent compositions; no paid run"
+}
