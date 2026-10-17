@@ -213,6 +213,12 @@ are bit-exact between policies, unchanged voice/phone gates govern display. Six
 CTC/replay tests pass, including sung tail→silence and reset/future contracts.
 Not a measured quality improvement; the old collapsed head's failing phone gate
 already prevents this policy from rescuing it. Test separately on the new pilot.
+Training-only original-stem energy diagnosis: among14372half-second text windows
+with original-vocal RMS>=.015,41.16%fall below-5dB and12.64%below-10dB relative to
+mix-minus-vocal residual. Existing overlays stop at-5dB. This supports inspecting
+harder accompaniment after the current fixed-label pilot, not a proven cause or
+an augmentation change in the initialization pair. Residual energy/threshold are
+approximate, not human activity labels. [Reproducible source hashes/results](evidence/2026-10-17/training-mixture-balance-v2.json).
 
 The real-mixture CTC control and4xcoefficient continuation completed2000updates.
 The4xarm worsened coverage/precision5.94/7.00%→5.28/5.94%, with more false gaps;
