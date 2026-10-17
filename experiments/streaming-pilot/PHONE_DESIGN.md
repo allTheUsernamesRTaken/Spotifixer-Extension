@@ -181,3 +181,24 @@ The anchored dense continuation likewise fails after500updates:4.84%coverage,
 for4.55%of training text duration; that descriptive check does not justify a new
 removal/reweighting experiment or establish the main failure. Keep these results
 frozen while completing the matched full-encoder initialization comparison.
+
+`train_nus_phone_ctc.py` tests sequence supervision from the original manually
+annotated NUS phones. Earlier sequence training used canonical pronunciations of
+MUSDB words; the original NUS phone intervals had supervised dense CE only. This
+stage continues the own overlay3250 acoustic parent and adds a fresh separate
+blank head. It retains frame CE/activity BCE and the four original music profiles.
+It uses no external acoustic weights or MUSDB vocal/text labels. Shared sound
+logits make this a test of joint frame/sequence learning, not a guaranteed cure
+for the prior blank collapse.
+
+`nus_phone_sequences.py` keeps original interval order, adjacent identical sounds
+and original times. Unknown/ambiguous centers, source gaps/overlaps and tiny
+partly clipped edge phones exclude that crop's CTC loss; masked frame CE remains.
+An original silence-only crop has an empty sequence and trains blank. Fully
+contained short phones remain labels even without a frame center. The blank
+intercept is a disclosed training-only token-density heuristic. Source checks
+accept243/288deterministic train crops and63/88dev crops; seven target/actual-model
+gradient tests pass. This is implementation evidence, not listening certification
+or quality. After the full-encoder pair, review a bounded300update pilot against
+manual-phone error, dense accuracy and the unchanged received runtime before
+extending. NUS singer-held-out development still overlaps compositions.

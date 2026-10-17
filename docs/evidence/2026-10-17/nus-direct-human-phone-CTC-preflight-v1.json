@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T08:29:38.806946+00:00",
+  "scope": "implementation/source/gradient checks only; no GPU fit or quality inference",
+  "source_audit": {
+    "path": "experiments\\streaming-pilot\\results\\nus-human-phone-sequence-target-audit-v1\\audit.json",
+    "sha256": "62adb103375b94191ee046de8950954eb80a77a3448cb3d61425dc455332df57",
+    "splits": {
+      "train": {
+        "recordings": 36,
+        "deterministic_crops": 288,
+        "accepted_sequence_crops": 243,
+        "rejections": {
+          "tiny_partial_edge_phone": 31,
+          "unknown_or_ambiguous_frame_centers": 5,
+          "overlapping_source_phone_intervals": 5,
+          "unannotated_source_gap": 4
+        },
+        "target_phone_intervals": 3635
+      },
+      "valid": {
+        "recordings": 11,
+        "deterministic_crops": 88,
+        "accepted_sequence_crops": 63,
+        "rejections": {
+          "tiny_partial_edge_phone": 18,
+          "overlapping_source_phone_intervals": 3,
+          "unannotated_source_tail": 1,
+          "unknown_or_ambiguous_frame_centers": 3
+        },
+        "target_phone_intervals": 769
+      }
+    }
+  },
+  "preflight": {
+    "path": "experiments\\streaming-pilot\\results\\nus-human-phone-ctc-preflight-v1\\run.json",
+    "sha256": "464fb3cb2e2734a055aa2bf3b165b700d9456f7303351ed9e89c11b7e5e4ff80",
+    "mode": "CPU4example_gradient_preflight_ONLY",
+    "losses": [
+      2.5411434173583984,
+      2.038571834564209,
+      3.480633497238159,
+      2.043382406234741
+    ],
+    "gradient_norm": 6.440694808959961,
+    "target_counts": {
+      "accepted": 4
+    },
+    "elapsed_seconds": 2.7161285000038333
+  },
+  "lineage": "own fully scratch-initialized dense parent; separate CTC blank fresh with original-training-phone density intercept",
+  "parent_sha256": "a53eaeaee5cd8dccfcd4e59f0422af4f59ce131d26e78a6e65d89c1b3ae4767e",
+  "source_hashes": {
+    "train_nus_phone_ctc.py": "765d26d1bcaeecc997bc3889d77807b07ee26e90f3f926f2dedbeac84182953c",
+    "nus_phone_sequences.py": "916fa35674ded4170e4c0dd93696db15e8a1356df0ce41ca5be794da604cbf7c",
+    "phone_sequence.py": "c4f8232b61025cdfbf0b6f13762d0a1e0c6d2ec5a03803d0683e21378c93c071",
+    "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+    "phone_background.py": "9c8742da94bbf81828504e6e705e51f5c1e674be88c3c88ca082b9d5c8e03ad4",
+    "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+    "nus48e_corpus.py": "fefd261f988e38bf3954995871f1fbf7891f58d1fda55c836df6e05ecad71eea",
+    "train_phone_ce.py": "e95ad0872ed0258324e3da69be733464130ff44e550419a88a1b01e461141c26",
+    "train.py": "8195e4a4584731a64cca10d5c7e88c774379e217e25fdcadce3451a8eb89dafe",
+    "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+    "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+    "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+    "data.py": "0c2fe79dd28171ec6c431a3db1c890eeee4d59fcb7c189b1068ffc733a019062"
+  },
+  "tests": {
+    "command": "python -X utf8 -m unittest test_nus_phone_sequences test_nus_phone_ctc_loss",
+    "passed": 7,
+    "checks": [
+      "original adjacent repeated intervals retained",
+      "source gaps/overlaps/unknown and tiny partial edges excluded from sequence loss",
+      "ambiguous sequence keeps dense CE gradients",
+      "actual empty silence transcript trains separate CTC blank",
+      "actual model finite gradients for both heads"
+    ]
+  },
+  "plan": "after matched encoder pair releases GPU, run at most300updates on a2000step schedule; review manual phone PER, dense accuracy and unchanged received tracker before extension",
+  "limits": "same singer-held-out NUS development with overlapping compositions; overlays are synthetic; source audit is not new listening certification"
+}

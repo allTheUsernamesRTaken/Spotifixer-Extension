@@ -1,12 +1,15 @@
 # Spotifixer current work period
 
-Updated2026-10-17T08:09Z. **Feature incomplete; native Goal last reported usageLimited08:04Z.**
+Updated2026-10-17T08:30Z. **Feature incomplete; native Goal ACTIVE, verified08:11Z.**
 Owner explicitly continued after reporting a reset and revising its time08:57.
 Earlier automatic continuation restored ACTIVE07:18Z after07:17usageLimited;
-preserve that history, no manual status override. Current user-authorized local
-work continues: scratch full-encoder fit and dense-path500received review.
+08:04still reported usageLimited, but the new owner continuation now reports
+ACTIVE. No manual status override. Do not treat an earlier controller flag as
+proof that a new authorized turn cannot work or end an active build for it.
+Current local work: matched pretrained full-encoder fit, scratch quality review,
+and a source-checked direct human-phone CTC pilot prepared for the next GPU slot.
 Morning wake-up remains a fallback and inspects actual status before resuming. Previous chat
-remains paused. Latest implementation/evidence checkpointba3482b.
+remains paused. Latest implementation/evidence checkpointe873796.
 Start2d7b623; authority [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
@@ -159,29 +162,45 @@ plumbing, not learned quality. [Helper instructions](../experiments/streaming-pi
 
 ## Owned jobs and next action
 
-One heavy GPU job: **full-encoder scratch phone continuation PID9120 /
-exec75497 / wrapper42956**, output
-experiments/streaming-pilot/results/emformer-phone-scratch-v1,
-initialization scratch, steps2000, eval100, stop-after2000, max-seconds2400,
-deadline1792288800. Same original NUS/audit/train-backgrounds arguments.
-It restores its100state/optimizer/RNG; original100evidence frozen separately.
+One heavy GPU job: **full-encoder pretrained continuation PID19208 /
+launcher392**, output results/emformer-phone-pretrained-v1. Same original
+2000step/eval100/stop2000/2400s cumulative budget, deadline1792288800.
+The scratch arm completed2000/1227.03s/1.432GBpeakGPU. Its fixed development-loss
+selector chooses1900. Thin selected/terminal exports and full originals preserved.
+Received jam01 selected1900:12.67%coverage/19.32%precision,36/42missed;
+terminal2000:5.31%/11.74%,40/42missed. Neither approaches the older baseline.
+[Frozen scratch terminal review](evidence/2026-10-17/full-encoder-phone-scratch-2000-review-v1.json).
 Primary anchored dense-path v2completed500/789.45s/85.47MB and is checkpointed.
 Its continuation command requires --resume-from v1/latest.pt alongside the same
 original parent/data arguments; v2restores its latest state, never fresh100.
 CPU native synthetic-overlay diagnosis: scratch exec70085 complete; pretrained
 exec30416 complete. Received encoder100replays both complete and scored.
-Check actual terminal status before starting the next GPU job. Encoder pretrained
-arm remains checkpointed100. **Owned serial tail batch PID2832 / exec19613 /
-wrapper11068** waits on the exact scratch PID9120, then runs/resumes pretrained
-to2000only if scratch completed2000and the pair contracts match. Output
+Check actual terminal status before starting the next GPU job. **Owned resumed
+serial batch PID34628 / exec77291 / wrapper35132** resumes pretrained from284
+after a safe5GiB-floor stop. Prior batch/checkpoint retained. Output
 results/phone-encoder-pair-completion-v1/batch.json and pretrained-training.log.
 Do not manually launch pretrained while this batch is alive. It stops for review
 on a source failure, stop request, unmatched completion or deadline; child also
 enforces cumulative2400s and5GiB floor. No scheduler/account action beyond the
 separately authorized heartbeat, no quality promotion. This is a bounded two-arm
-local batch, not another training framework. Current phase: waiting_owned_scratch.
+local batch, not another training framework. Current phase: training_pretrained;
+latest verified600. Read-only resource monitor PID39224 / exec98908 records
+free space/commit/checkpoint sizes in results/encoder-storage-monitor-v1.
+FreeC7.477GB at08:29Z. Serialize large CPU model exports/evaluations with this
+full-encoder GPU fit until the earlier transient storage drop is explained.
 Historical detailed commands/
 sequence-stage state remain in [07:33 archive](PROJECT_STATUS_20261017_0733.md).
+
+Direct human-phone CTC pipeline is prepared, not yet GPU-trained. Original NUS
+interval sequences retain repeated phones and source clocks; unsafe CTC crops
+keep valid dense CE. Source checks accept243/288train and63/88dev crops. Seven
+target/model-gradient checks pass, including silence-only empty transcripts.
+CPU4example preflight:2.716s, finite gradient6.44. Continue original own scratch
+overlay3250 weights, no outside teacher or MUSDB word/vocal labels. Next GPU slot:
+train_nus_phone_ctc.py, steps2000/eval100/stop-after300/max-seconds1200/deadline
+1792288800, original NUS/audit/708train-backgrounds and parent selected.pt from
+results/phone-background-terminal-v1. Review before extending. No independence or
+first-listen quality claim. [Source/preflight receipt](evidence/2026-10-17/nus-direct-human-phone-CTC-preflight-v1.json).
 
 The real-mixture CTC control and4xcoefficient continuation completed2000updates.
 The4xarm worsened coverage/precision5.94/7.00%→5.28/5.94%, with more false gaps;

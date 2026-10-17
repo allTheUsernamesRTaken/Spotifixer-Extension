@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T08:29:39.178624+00:00",
+  "training": {
+    "frozen_run": "experiments\\streaming-pilot\\results\\phone-encoder-terminal-v1\\scratch-run.json",
+    "sha256": "f5f0dbb9ef33e2f753f6a25011fc7b4acede76ba01150074122d98bdcc036136",
+    "status": "complete",
+    "step": 2000,
+    "elapsed_seconds": 1227.0283105000271,
+    "peak_gpu_bytes": 1432326656,
+    "terminal_validation": {
+      "loss": 1.5565662496517618,
+      "frame_accuracy": 0.6014285714285714,
+      "voiced_phone_accuracy": 0.4880790190735695,
+      "silence_false_phone_rate": 0.03446389496717724,
+      "known_native_frames": 7700,
+      "class_support": [
+        1828,
+        168,
+        51,
+        492,
+        246,
+        69,
+        846,
+        517,
+        206,
+        330,
+        242,
+        464,
+        288,
+        8,
+        59,
+        227,
+        37,
+        9,
+        31,
+        32,
+        81,
+        27,
+        27,
+        19,
+        42,
+        289,
+        156,
+        175,
+        37,
+        47,
+        67,
+        211,
+        20,
+        127,
+        37,
+        49,
+        59,
+        66,
+        14,
+        0
+      ],
+      "class_correct": [
+        1765,
+        58,
+        12,
+        220,
+        81,
+        16,
+        424,
+        250,
+        91,
+        265,
+        71,
+        405,
+        152,
+        0,
+        3,
+        152,
+        12,
+        4,
+        0,
+        7,
+        37,
+        4,
+        14,
+        4,
+        7,
+        65,
+        66,
+        99,
+        11,
+        6,
+        18,
+        194,
+        12,
+        25,
+        7,
+        16,
+        28,
+        23,
+        7,
+        0
+      ]
+    }
+  },
+  "models": {
+    "selected": {
+      "step": 1900,
+      "checkpoint": "experiments\\streaming-pilot\\results\\phone-encoder-terminal-v1\\scratch-selected.pt",
+      "sha256": "bfe0be52a8bc99b74b36b2b1c0102cf93c9e4c3ce5b0d59d4ca1090ce71978c1",
+      "bytes": 254801616,
+      "replay": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-selected-v1",
+      "events_sha256": "337a9d8261da74856edf1e5bc2055db22517cc58d627ae0587f1b3f968897688",
+      "evaluation_sha256": "74d472d9b9794694d75da3f7ef844d9d370167be00a8972c01e45a96ebdc2626",
+      "metrics": {
+        "correct_line_coverage": 0.12673290150227398,
+        "display_precision": 0.1932200250622213,
+        "sung_abstention_rate": 0.569139427860554,
+        "unacquired_lines": 36,
+        "predicted_nonsung_seconds": 34.47313266733982,
+        "stable_acquisition_delay_seconds": {
+          "count": 6,
+          "p50": 1.2354144183947398,
+          "p95": 3.2109837818170774,
+          "max": 3.2109837818170774
+        },
+        "inference_seconds": {
+          "count": 1011,
+          "p50": 0.08457140001701191,
+          "p95": 0.1623453999927733,
+          "max": 0.21262230002321303
+        },
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.09900849999394268,
+          "p95": 0.19248540000990033,
+          "max": 4.440438800016418
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 4.35567550002248
+        },
+        "incorrect_jumps": 20
+      },
+      "run_sha256": "8749fdd4635cd05046278233819a447c6e290027d8fae041afcd3068e2d1d924"
+    },
+    "terminal": {
+      "step": 2000,
+      "checkpoint": "experiments\\streaming-pilot\\results\\phone-encoder-terminal-v1\\scratch-terminal.pt",
+      "sha256": "3f018669e5a4cbc52debfd056b922737091aada1869e78e3e50913f0e8b65636",
+      "bytes": 254801616,
+      "replay": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-2000-v1",
+      "events_sha256": "f218b08af0db4335f889d8546e44db9a50d1c9f37ebcb93cff85e1371c2e4a37",
+      "evaluation_sha256": "fbfb969cb198ced70a3c69eed7ba928a48a44abe0df5127a9f43cf8b142ba14d",
+      "metrics": {
+        "correct_line_coverage": 0.05310298063108189,
+        "display_precision": 0.11737488128204235,
+        "sung_abstention_rate": 0.6935278685285793,
+        "unacquired_lines": 40,
+        "predicted_nonsung_seconds": 22.35769487454999,
+        "stable_acquisition_delay_seconds": {
+          "count": 2,
+          "p50": 3.794700335267862,
+          "p95": 5.404130179698967,
+          "max": 5.404130179698967
+        },
+        "inference_seconds": {
+          "count": 1011,
+          "p50": 0.09582279997994192,
+          "p95": 0.1582238000119105,
+          "max": 0.20265439999639057
+        },
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.112630400020862,
+          "p95": 0.1779040000110399,
+          "max": 3.8274648000567684
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 3.7535767000133635
+        },
+        "incorrect_jumps": 21
+      },
+      "run_sha256": "e28f3736eabcbbd1bc1e8c748402c86f1a2b91fdaf17098624c4fa7edfda1907"
+    }
+  },
+  "selection": "original fixed development loss selects1900 before regression replay; terminal2000 remains separately frozen",
+  "limitations": "already exposed jam01 regression, CPU received240ms replay, no browser/capture overhead, no held-out generalization or matched-precision quality win",
+  "conclusion": "both scratch checkpoints fail useful highlighting and the older baseline remains stronger; wait for matched pretrained terminal before initialization conclusions"
+}
