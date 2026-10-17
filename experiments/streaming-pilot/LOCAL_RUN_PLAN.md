@@ -1,6 +1,15 @@
-# First manual-data scratch fit
+# Historical scratch plans and current execution pointer
 
-Current at2026-10-17T02:14Z: original scratch fit checkpointed7180; it remains
+Current2026-10-17T06:24Z: human-phone clean fit completed4000updates, but selected/
+terminal received highlighting still fails. The only GPU job is now
+`train_phone_background.py`,exec94254/PID17600, output
+`results/nus-phone-background-scratch-v1`. Fresh matched input-only control with
+708accepted human no-singing backgrounds. Exact commands, owned sources and next
+diagnostics are in`docs/PROJECT_STATUS.md`; that is the current authority.
+Below is preserved **historical** planning, not current job ownership or restart
+instructions. Deadline remains2026-10-18T02:00Z; one heavy GPU job, no paid run.
+
+Historical at2026-10-17T02:14Z: original scratch fit checkpointed7180; it remains
 immutable and underfit. Full pretrained Emformer completed2000updates in1550s,
 peak1.76GB; best devCER69.56%, last70.41%. This is not useful highlighting.
 The LR control completed3000additional updates in1444.55s: devCER88.15→82.77%,
