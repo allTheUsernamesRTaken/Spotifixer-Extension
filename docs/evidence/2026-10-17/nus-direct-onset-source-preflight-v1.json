@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T09:22:43.983068+00:00",
+  "meaning": "derived original-human-phone onset conversion, causal model/graph contracts and CPU gradients; no trained quality claim",
+  "source_audit": {
+    "path": "experiments\\streaming-pilot\\results\\nus-phone-onset-source-v1\\audit.json",
+    "sha256": "df0a72d5828fda825f4d9fb07f8bbaad2a9e6a9fe47330316034dc54f8618aeb"
+  },
+  "source_splits": {
+    "train": {
+      "recordings": 36,
+      "source_positive_phone_intervals": 19231,
+      "represented_positive_onsets": 19155,
+      "represented_fraction": 0.9960480474234309,
+      "known_frames": 254016,
+      "excluded": {
+        "ambiguous_source_onset_overlap": 26,
+        "no_frame_center_inside_original_phone": 24,
+        "neighboring_unresolvable_event_mask": 24,
+        "ambiguous_original_onset_center": 2
+      },
+      "derived_center_delay_seconds": {
+        "p50": 0.009877000000003022,
+        "p95": 0.018967900000001234,
+        "max": 0.0199990000000021
+      }
+    },
+    "valid": {
+      "recordings": 11,
+      "source_positive_phone_intervals": 5927,
+      "represented_positive_onsets": 5905,
+      "represented_fraction": 0.9962881727686856,
+      "known_frames": 80797,
+      "excluded": {
+        "no_frame_center_inside_original_phone": 7,
+        "ambiguous_source_onset_overlap": 9,
+        "neighboring_unresolvable_event_mask": 5,
+        "ambiguous_original_onset_center": 1
+      },
+      "derived_center_delay_seconds": {
+        "p50": 0.009821999999999775,
+        "p95": 0.018915600000003963,
+        "max": 0.019997999999993965
+      }
+    }
+  },
+  "training_statistics": {
+    "positive_events": 19155,
+    "negative_frames": 234861,
+    "known_frames": 254016,
+    "positive_weight": 12.2610806577917,
+    "initial_onset_prior": 0.07540863567649282,
+    "meaning": "training-only derived boundary counts; weighted BCE log odds corrected by log(positive_weight) at inference, not certified probability calibration"
+  },
+  "preflight": {
+    "artifact": {
+      "path": "experiments\\streaming-pilot\\results\\nus-phone-onset-preflight-v1\\run.json",
+      "sha256": "b7b90c66e5b4f788c1f6c64db4ef2ba855c98cd22c782b324bb38471702f581d"
+    },
+    "mode": "CPU4example_gradient_preflight_ONLY",
+    "losses": [
+      3.014838218688965,
+      3.124237537384033,
+      4.383852958679199,
+      3.279195785522461
+    ],
+    "gradient_norm": 5.979883670806885,
+    "elapsed_seconds": 3.965627500001574
+  },
+  "tests": {
+    "passed": 22,
+    "command": "python -X utf8 -m unittest test_phone_onset_training test_phone_onset_model test_nus_phone_onsets test_phone_ctc_runtime test_phone_replay test_phone_separate_sequence"
+  },
+  "model_lineage": "own fully scratch-trained dense parent retained; new512input onset projection freshly initialized, no outside acoustic weights",
+  "semantics": "event0no new onset, not acoustic silence or repeat-collapsing CTC blank; one phone advance per event, original repeat onsets retained",
+  "limits": "source quantization/representation is not acoustic identifiability or new human listening; original times unchanged; same singer-disjoint/composition-overlapping dev, synthetic overlays; recent-phone hold can still abstain on long sung tails"
+}

@@ -1,10 +1,11 @@
 # Spotifixer current work period
 
-Updated2026-10-17T09:00Z. **Feature incomplete; native Goal ACTIVE, verified08:11Z.**
+Updated2026-10-17T09:32Z. **Feature incomplete; native Goal ACTIVE, verified09:31Z.**
 Owner continued after a reset; earlier usageLimited controller state did not
 prevent the new authorized turn. Do not end an active build because of that
 historical flag. Previous chat stays paused. Start2d7b623; latest implementation
-checkpoint26f3f8e. Authority: [AGENTS.md](../AGENTS.md).
+checkpoint lineage includes e94ac39; actual repository HEAD is authoritative.
+Authority: [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
   Preserve a resumable checkpoint then; unfinished is not success.
@@ -31,23 +32,28 @@ results/phone-encoder-pair-completion-v1. Serial fit minimum observed free
 space6.727GB; this does not establish the cause of the earlier transient drop.
 Keep large CPU evaluations separate from a full-encoder GPU fit.
 
-**One GPU job: independent phone-head control PID20776 / exec27708**,
-train_nus_phone_ctc_heads.py, output results/nus-phone-human-ctc-heads-v1.
-Same original parent phone-background-terminal-v1/selected.pt, NUS/audit and708
-train backgrounds, steps2000/eval100/stop-after300/max-seconds1200/deadline1792288800.
-Separate sound projection copies own parent rows; no outside acoustic weights.
-Shared-head original stopped300/151.60s and stays preserved/resumable; its actual
-sequence-head received replay completed with0coverage/all42missed. No gate changes.
+**No owned GPU/CPU job remains active.** Onset pilot PID17912 / exec94415completed
+its300review checkpoint in116.67s. Output results/nus-phone-onset-scratch-v1;
+same original own overlay3250parent, NUS/audit/708backgrounds, new onset source
+audit, steps2000/eval100/stop300/max1200/deadline1792288800. It is not a completed
+2000update fit. Frozen300and reconstructed initialization at phone-onset-300-v1;
+original optimizer/RNG state remains resumable. Both categorical received replays
+exec21157/80509completed/scored; no duplicate model job needed.
 
-CPU full-encoder pretrained synthetic-overlay diagnosis exec95420, output
-results/phone-emformer-pretrained-2000-noise-v1; three of four conditions complete.
-Scratch counterpart exec48026 completed. Same fixed77native development crops,
-dev146backgrounds, clean/+5/0/-5profiles. No other owned heavy job.
-Do not duplicate these jobs. First-listen replays23579/15184and diagnostics39327/
-17122finished. Next review300head control against frozen shared300under the same
-human-phone references, source/crop/RNG/LR contracts and received tracker. Extend
-only with useful evidence; no threshold/blank-bias series. Keep acoustic, data,
-tracking and head-sharing effects distinct.
+Independent-head control PID20776 / exec27708also stopped300, both its actual
+replay and shared300yield0coverage/all42missed. Matched final sampling/noise/Torch
+RNG, crop/label records, target counts and optimizer LRs verified. No early cure.
+Both encoder synthetic-overlay jobs48026/95420completed, exact4input chains match.
+[Head-control result](evidence/2026-10-17/nus-human-phone-head-sharing-300-v1.json),
+[encoder robustness](evidence/2026-10-17/full-encoder-phone-2000-robustness-v1.json).
+
+Next implement/compare dense acoustic HMM matching with learned onset/voice
+transition guidance against fixed-duration matching on the same300checkpoint.
+The categorical event graph reached only line1of42despite915expected event mass
+versus616supplied phones. More loss reduction alone will not fix that decoder.
+Keep frozen categorical controls; no confidence/blank-bias sweep. Dense evidence
+must remain active during no-onset frames/held notes. Then assess whether to
+extend the source onset fit toward1000under its unchanged2000step schedule.
 
 ## Data and source authority
 
@@ -163,6 +169,22 @@ RNG match, all4preflight losses bit-equal, same data/loss/schedule. Additional
 learn separately. Clip5unchanged; gradient geometry differs.23focused model/loss/
 runtime/export checks pass. No trained benefit claimed.
 [Control preflight](evidence/2026-10-17/nus-human-phone-separate-head-preflight-v1.json).
+[Its matched300result](evidence/2026-10-17/nus-human-phone-head-sharing-300-v1.json):
+PER88.30%vs87.26%shared,0received coverage; not a convergence-limit finding.
+
+Direct onset supervision represents19155/19231training and5905/5927dev positive
+source phones (99.60%/99.63%) at original20ms centers; masks ambiguous/short events,
+does not shift source times. Train-only positive weight12.261. Own CNN/GRU plus
+fresh512input onset head uses current hidden and its causal difference; no future.
+300updates: clean onset AP.0396→.4889, positive rate.0611; fixed posterior.5
+precision78.95%/recall5.58%. Dense voiced-phone56.39%→54.66%. No useful first-listen
+result: initial and300categorical replays both0coverage/0precision/all42missed,
+only reach line1. Model/clock/source-matched comparison frozen separately.
+[Source/preflight](evidence/2026-10-17/nus-direct-onset-source-preflight-v1.json),
+[actual categorical failure](evidence/2026-10-17/onset-categorical-300-review-v1.json).
+23focused tests pass including dense/event stream chronology, long held
+phone→silence, repeated event graph path enumeration, actual typed loader and
+rejection of event0as dense silence. These establish contracts, not lyric quality.
 CTC replay exposes previous-line trailing blanks as a separate policy, preserving
 the original gap default. Blank means no label, not acoustic silence. Identical
 CTC paths; unchanged voice/phone gates. Six runtime/replay tests pass; no learned

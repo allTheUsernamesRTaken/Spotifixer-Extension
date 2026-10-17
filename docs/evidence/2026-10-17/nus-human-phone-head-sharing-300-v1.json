@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T09:22:43.943943+00:00",
+  "meaning": "bounded300update head-sharing control, not convergence limit",
+  "shared_checkpoint": {
+    "path": "experiments\\streaming-pilot\\results\\nus-phone-human-ctc-scratch-v1\\latest.pt",
+    "sha256": "18afa2d00194cfd1503b4bbc29b1e7f306a04e52ce27be1a0dddb6ed26062bda"
+  },
+  "separate_checkpoint": {
+    "path": "experiments\\streaming-pilot\\results\\phone-human-ctc-heads-300-v1\\dense.source.pt",
+    "sha256": "3915f0879bcc4c401b71ea8197ecaebdc1057b2ce21aa77dc3233925a016024d"
+  },
+  "sampling_noise_Torch_rng_equality": {
+    "rng": true,
+    "noise_rng": true,
+    "torch_rng": true,
+    "cuda_rng": true
+  },
+  "logged_crop_profile_label_records_equal": true,
+  "final_optimizer_LRs_equal": true,
+  "accepted_rejected_target_counts_equal": true,
+  "shared_terminal_validation": {
+    "loss": 1.6333249430216832,
+    "dense_loss": 1.4134319560750475,
+    "CTC_per_frame": 0.21989298694663578,
+    "voiced_phone_accuracy": 0.547529968695121,
+    "original_human_phone_error_rate": 0.8725617685305592,
+    "sequence_reference_phones": 769,
+    "sequence_reference_errors": 671,
+    "sequence_crops": 63,
+    "sequence_rejections": {
+      "tiny_partial_edge_phone": 18,
+      "overlapping_source_phone_intervals": 3,
+      "unannotated_source_tail": 1,
+      "unknown_or_ambiguous_frame_centers": 3
+    },
+    "mean_blank_fraction": 0.9302272573113441
+  },
+  "separate_terminal_validation": {
+    "loss": 1.6139053103453709,
+    "dense_loss": 1.4101284866633994,
+    "CTC_per_frame": 0.2037768236819714,
+    "voiced_phone_accuracy": 0.547759028785218,
+    "original_human_phone_error_rate": 0.88296488946684,
+    "sequence_reference_phones": 769,
+    "sequence_reference_errors": 679,
+    "sequence_crops": 63,
+    "sequence_rejections": {
+      "tiny_partial_edge_phone": 18,
+      "overlapping_source_phone_intervals": 3,
+      "unannotated_source_tail": 1,
+      "unknown_or_ambiguous_frame_centers": 3
+    },
+    "mean_blank_fraction": 0.936079528182745
+  },
+  "separate_elapsed_seconds": 521.3540196999966,
+  "separate_peak_gpu_bytes": 69423616,
+  "received_replay": {
+    "run": {
+      "path": "experiments\\streaming-pilot\\results\\phone-jam01-human-ctc-heads-300-v1\\run.json",
+      "sha256": "a3cb1eb63e75723d850ac1675867cb2bf7c4d1bb9fec022b200b77bf8063ffdf"
+    },
+    "events": {
+      "path": "experiments\\streaming-pilot\\results\\phone-jam01-human-ctc-heads-300-v1\\events.jsonl",
+      "sha256": "c625a0b99d85b20e63f05073f6270053784b27002187916c419afbd350bbbaa6"
+    },
+    "evaluation": {
+      "path": "experiments\\streaming-pilot\\results\\phone-jam01-human-ctc-heads-300-v1\\evaluation.json",
+      "sha256": "f5a5b6314b7e83fc803b718139336e3e69c23ea75144dada9dadd0c9a35de06a"
+    },
+    "metrics": {
+      "correct_line_coverage": 0.0,
+      "display_precision": null,
+      "sung_abstention_rate": 1.0,
+      "unacquired_lines": 42,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 0.01592160001746379,
+        "p95": 0.06970199997886084,
+        "max": 8.07863410002552
+      }
+    }
+  },
+  "decision": "no early deletion/received-quality cure from independent heads; preserve both300states instead of another coefficient/bias/architecture sweep. Investigate original manually timed onset supervision.",
+  "limits": "different concurrent local loads, not isolated throughput; one short control does not prove longer training or all separate-head designs fail"
+}

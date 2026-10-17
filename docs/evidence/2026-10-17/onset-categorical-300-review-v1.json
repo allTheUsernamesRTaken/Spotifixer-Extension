@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T09:39:55.533317+00:00",
+  "source_sha256": "2eb77d29e8376721a75daeae6c96e62b76fb657766291f205e692e0f0fd03898",
+  "meaning": "same-tracker pre/post joint-onset training received comparison on exposed regression; no source changed between these two replays",
+  "runtime_source_sha256": {
+    "replay_phone.py": "6227e6e8ee515e9ef87456a94b260b86b46d86b25c168819877014ac4eb7a844",
+    "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+    "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+    "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+    "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+    "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+    "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+    "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+    "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d"
+  },
+  "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624",
+  "replays": [
+    {
+      "label": "initial",
+      "run_sha256": "5ea9c7e92329a0ca18146b041e4b4626c88b6a29148728f84ab6c6b7e3000980",
+      "events_sha256": "af45e159332913c0f94251db3b5b89e0f464289d3b157654163cd2baf8899a2c",
+      "checkpoint_sha256": "581117a296cd7c4cd2138c996e34dd87b008b5f8e1d0716a62209e4a569b789d",
+      "evaluation_sha256": "09d9f1ac09eed2d3714927099149f98f010c73bcfb3a124dd0117cf9d0732aac",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "sung_abstention_rate": 0.6766617689392551,
+        "unacquired_lines": 42,
+        "predicted_nonsung_seconds": 17.00346373024604,
+        "real_time_factor": 0.07249496172237846
+      },
+      "best_line_histogram": {
+        "-1": 71,
+        "0": 581,
+        "1": 359
+      },
+      "maximum_best_line": 1,
+      "expected_onset_count_sum": 1128.911865234375,
+      "mean_onset_probability_sung": 0.08971984684467316,
+      "mean_onset_probability_gaps": 0.09887328743934631,
+      "supplied_phones": 616
+    },
+    {
+      "label": "trained300",
+      "run_sha256": "e4214dda2a952cf3cc2bb340628ca9b4a7fb1e89badce398be94826376a787a7",
+      "events_sha256": "569328d0d7b877c7a702dddfbbdcad925423cdd577977a2418f9034eaa8ed901",
+      "checkpoint_sha256": "60826566d0a81d811a0094cc31d9310fc298b7328ef88a50ffbf8ba7d1a2e40c",
+      "evaluation_sha256": "4cf4ee07d8be408252d6e52b613e6f5dae5174226d9de0be059536855c2226ba",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "sung_abstention_rate": 0.7339940812366517,
+        "unacquired_lines": 42,
+        "predicted_nonsung_seconds": 12.489137507849676,
+        "real_time_factor": 0.07900530653307944
+      },
+      "best_line_histogram": {
+        "-1": 79,
+        "0": 476,
+        "1": 456
+      },
+      "maximum_best_line": 1,
+      "expected_onset_count_sum": 915.4561157226562,
+      "mean_onset_probability_sung": 0.07983054965734482,
+      "mean_onset_probability_gaps": 0.06804171949625015,
+      "supplied_phones": 616
+    }
+  ],
+  "clean_validation_initial": {
+    "loss": 2.6997705941850487,
+    "voiced_phone_accuracy": 0.5639459418187371,
+    "onset_average_precision": 0.03963662530848809,
+    "onset_positive_fraction": 0.06113164628945124,
+    "onset_grid_counts_at_point5": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1075,
+      "known_frames": 17585
+    },
+    "onset_grid_precision_at_point5": 0.0,
+    "onset_grid_recall_at_point5": 0.0
+  },
+  "clean_validation300": {
+    "loss": 2.1782925095070493,
+    "voiced_phone_accuracy": 0.5466137283347331,
+    "onset_average_precision": 0.4889335732889312,
+    "onset_positive_fraction": 0.06113164628945124,
+    "onset_grid_counts_at_point5": {
+      "true_positive": 60,
+      "false_positive": 16,
+      "false_negative": 1015,
+      "known_frames": 17585
+    },
+    "onset_grid_precision_at_point5": 0.7894736842105263,
+    "onset_grid_recall_at_point5": 0.05581395348837209
+  },
+  "decision": "categorical prefix tracker barely advances through supplied lyrics despite onset-count mass. Preserve this failed design; compare dense-frame matching that also uses acoustic evidence during no-onset frames.",
+  "limits": "joint training changes trunk/dense/onset weights; not a pure onset-head-only ablation. Cleaner onset ranking is not useful received highlighting; no artist-held-out test or live-browser claim"
+}

@@ -4,6 +4,8 @@ Cached state and optional exact received emissions; startup/service/queue includ
 This is packet replay, not live Spotify or a completed-recording timestamp cache.
 Default: dense human silence/HMM. --sequence-output: actual separate learned
 CTC blank and standard repeated-phone topology; never relabel dense silence.
+--event-output: directly supervised phone-onset events with a no-onset self-loop;
+identical adjacent phone events remain distinct, without CTC repeat collapse.
 """
 import argparse
 from dataclasses import asdict
@@ -26,14 +28,23 @@ def replay(args,dictionary=None):
     torch.set_num_threads(4);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     args.output.mkdir(parents=True,exist_ok=False);source=args.output/'source';source.mkdir()
     sequence_output=getattr(args,'sequence_output',False)
+    event_output=getattr(args,'event_output',False)
+    if sequence_output and event_output:raise ValueError('Choose CTC or directly timed phone events')
     end_blank_line=getattr(args,'ctc_end_blank_line','gap')
     if not sequence_output and end_blank_line!='gap':raise ValueError('CTC display policy requires actual sequence output')
     names=('replay_phone.py','phone_alignment.py','phone_model.py','nus48e.py','mel_model.py','incremental_model.py','model.py')
     if sequence_output:names+=('phone_ctc_runtime.py','phone_sequence.py')
+    if event_output:names+=('phone_onset_model.py','phone_event_runtime.py')
     for name in names:shutil.copyfile(HERE/name,source/name)
     start=perf_counter();checkpoint=args.output/'checkpoint.pt';shutil.copyfile(args.checkpoint,checkpoint)
     state=torch.load(checkpoint,map_location='cpu',weights_only=False);contract=state['contract']
-    if sequence_output:
+    if event_output:
+        if (contract['architecture']!='mel_phone_frame_onset_events'
+                or contract['event_output0']!='no_new_phone_onset_NOT_silence_NOT_CTC_repeat_blank'):
+            raise ValueError('Expected actual directly supervised onset-event head')
+        base=contract['parent_contract']
+        if contract['sources']['phone_onset_model.py']!=sha256(HERE/'phone_onset_model.py'):raise ValueError('Onset acoustic source changed')
+    elif sequence_output:
         if (contract['architecture'] not in ('mel_phone_frame_ce_sequence','mel_phone_frame_ce_independent_sequence')
                 or contract['sequence_output0']!='separate_learned_CTC_blank'):raise ValueError('Expected actual separately trained CTC head')
         base=contract['parent_contract']
@@ -44,7 +55,7 @@ def replay(args,dictionary=None):
             names+=(name,);shutil.copyfile(HERE/name,source/name)
     else:
         if contract['architecture']!='mel_phone_frame_ce' or contract['output0_semantics']!='annotated_silence_NOT_CTC_blank':
-            raise ValueError('Expected own dense human-phone model; sequence blank needs explicit --sequence-output')
+            raise ValueError('Expected own dense phone model; sequence/event outputs need an explicit mode')
         base=contract
     for name in ('phone_model.py','nus48e.py','mel_model.py','incremental_model.py','model.py'):
         if contract['sources'][name]!=sha256(HERE/name):raise ValueError('Acoustic source contract changed')
@@ -56,7 +67,13 @@ def replay(args,dictionary=None):
     lyrics=[line.strip() for line in args.lyrics.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
     tokens,line_ids,pronunciation=pronounce(lyrics,dictionary)
     atomic_json(args.output/'pronunciations.json',pronunciation)
-    if sequence_output:
+    if event_output:
+        from phone_onset_model import PhoneOnsetEventAcoustic
+        from phone_event_runtime import PhoneEventTracker,PhoneEventStream
+        config=Config(prior_power=0.);tracker=PhoneEventTracker(tokens,line_ids,len(lyrics),config,base['class_weights'])
+        model=PhoneOnsetEventAcoustic(base['class_weights'],contract['onset_statistics']['positive_weight']).to(args.device).eval()
+        stream=PhoneEventStream(model,args.device)
+    elif sequence_output:
         from phone_ctc_runtime import PhoneCtcTracker,PhoneCtcAcoustic,PhoneCtcStream
         config=Config(prior_power=0.);tracker=PhoneCtcTracker(tokens,line_ids,len(lyrics),config,end_blank_line)
         if contract['architecture']=='mel_phone_frame_ce_independent_sequence':
@@ -89,6 +106,11 @@ def replay(args,dictionary=None):
             ctc_end_blank_line=end_blank_line,
             statistics_role='original human training-source provenance only; no dwell/class-weight/prior correction applied')
         atomic_json(args.output/'run.json',run)
+    if event_output:
+        run.update(architecture='mel_phone_onset_events',mode='received directly timed phone-onset events; not live browser',
+            semantics='event0no new phone onset, not silence or CTC repeat blank; one phone advance per event frame, repeats do not collapse; same-frame dense posterior confirms ongoing phone under unchanged voice/phone thresholds',
+            statistics_role='original dense training-source provenance; event probabilities use contract training class/positive weights, no HMM dwell/prior correction')
+        atomic_json(args.output/'run.json',run)
     previous=readiness;received=0;sequence=0;observations=[];limit=round(args.max_seconds*16000) if args.max_seconds else None
     with wave.open(str(args.audio)) as handle:
         while limit is None or received<limit:
@@ -99,22 +121,28 @@ def replay(args,dictionary=None):
             preprocessing=perf_counter()-begin;begin=perf_counter();log_probs,voice,times=stream.accept(packet)
             if args.device=='cuda':torch.cuda.synchronize()
             acoustic=perf_counter()-begin;begin=perf_counter()
-            prediction=tracker.accept(log_probs.numpy(),voice.numpy(),times.numpy(),endpoint);tracking=perf_counter()-begin
+            if event_output:prediction=tracker.accept(log_probs.numpy(),voice.numpy(),times.numpy(),endpoint,stream.last_dense_log_probs.numpy())
+            else:prediction=tracker.accept(log_probs.numpy(),voice.numpy(),times.numpy(),endpoint)
+            tracking=perf_counter()-begin
             service=preprocessing+acoustic+tracking;available_start=max(endpoint,previous)
             event={'sequence':sequence,'prefix_end':endpoint,'window_start':0.,'window_end':endpoint,
                 'inference_start':available_start,'inference_seconds':acoustic,'preprocess_seconds':preprocessing,
                 'tracking_seconds':tracking,'service_seconds':service,'queue_seconds':available_start-endpoint,
                 'available_at':available_start+service,'latest_acoustic_time':float(times[-1]) if len(times) else None,**prediction}
             append_event(args.output/'events.jsonl',event);previous=event['available_at'];sequence+=1
-            if args.save_emissions:observations.append((log_probs.numpy(),voice.numpy(),times.numpy()))
+            if args.save_emissions:
+                observation=(log_probs.numpy(),voice.numpy(),times.numpy())
+                if event_output:observation+=(stream.last_dense_log_probs.numpy(),)
+                observations.append(observation)
     run.update(status=('partial_smoke' if args.max_seconds and received/16000<duration else 'complete') if run['status']=='running' else run['status'],
         finished_at=utc_now(),received_seconds=received/16000,events=sequence,events_sha256=sha256(args.output/'events.jsonl'),
         peak_gpu_bytes=torch.cuda.max_memory_allocated() if args.device=='cuda' else None)
     if args.save_emissions:
+        additional={'dense_log_probs':np.concatenate([row[3] for row in observations]) if observations else np.empty((0,40),dtype=np.float32)} if event_output else {}
         np.savez_compressed(args.output/'emissions.npz',log_probs=np.concatenate([r[0] for r in observations]) if observations else np.empty((0,40),dtype=np.float32),
             voice=np.concatenate([r[1] for r in observations]) if observations else np.empty(0,dtype=np.float32),
             times=np.concatenate([r[2] for r in observations]) if observations else np.empty(0,dtype=np.float64),
-            packet_frame_ends=np.cumsum([len(r[2]) for r in observations],dtype=np.int64))
+            packet_frame_ends=np.cumsum([len(r[2]) for r in observations],dtype=np.int64),**additional)
         run['emissions_sha256']=sha256(args.output/'emissions.npz')
     atomic_json(args.output/'run.json',run)
     print(json.dumps({k:run[k] for k in ('status','events','checkpoint_step','received_seconds','readiness_seconds')}),flush=True)
@@ -125,6 +153,7 @@ if __name__=='__main__':
     for name in ('audio','lyrics','checkpoint','statistics','output'):parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--device',choices=['cpu','cuda'],default='cpu');parser.add_argument('--save-emissions',action='store_true')
     parser.add_argument('--sequence-output',action='store_true',help='Actual separately learned CTC blank/phone head, never dense silence-as-blank')
+    parser.add_argument('--event-output',action='store_true',help='Directly timed phone-onset head; no-onset is neither dense silence nor CTC repeat blank')
     parser.add_argument('--ctc-end-blank-line',choices=('gap','previous_line'),default='gap',
         help='Original gap baseline or retain previous line through trailing blanks under unchanged voice/phone gates')
     parser.add_argument('--max-seconds',type=float);parser.add_argument('--deadline',type=float,required=True);args=parser.parse_args()

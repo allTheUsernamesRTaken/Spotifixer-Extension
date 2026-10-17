@@ -101,11 +101,16 @@ interval sequences, retaining adjacent repeated sounds and excluding ambiguous
 sequence crops while keeping valid dense-frame supervision. It continues the own
 scratch-trained overlay parent; no external acoustic weights or canonical-word
 targets enter this stage. Source-target checks are not new listening certification.
-The shared-head300 pilot loses phone recall despite lower CTC loss. A single
-matched independent-sound-head control copies the same own parent sound rows and
-seeded blank, with unchanged data/loss/schedule. Treat head sharing as a tested
-hypothesis, not a proven cause; do not conflate this change with initialization
-or data scaling. Original shared-head trainer/checkpoints remain resumable.
+Both shared/independent-head300 CTC pilots lose phone recall despite lower loss;
+their matched control does not establish a head-sharing cure. Preserve both.
+Direct phone-onset labels now derive from the first original20ms center inside
+each human phone interval, masking ambiguous/unrepresentable events. Original
+times remain unchanged; these are derived event labels, not human CTC blanks.
+The onset model continues own scratch weights and adds a fresh causal onset head.
+Its initial categorical event tracker stalls despite improved boundary ranking.
+Preserve that evidence; investigate dense acoustic matching with learned onset
+transition guidance, and keep model, tracker, initialization and data effects
+distinct. No loss/target-representation result proves useful highlighting.
 
 Implement a concrete streaming design: explain received-audio matching to
 supplied lyrics, silence/repeated sections, lost-position recovery and seeking.
