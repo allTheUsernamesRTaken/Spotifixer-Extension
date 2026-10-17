@@ -116,7 +116,7 @@
     if (contexts.some(context => context.documentUrl !== offscreenURL)) throw new Error("Another extension audio document is active.");
     if (contexts.length) await chrome.offscreen.closeDocument();
     await chrome.offscreen.createDocument({ url: "sync-offscreen.html", reasons: ["USER_MEDIA"],
-      justification: "Record the explicitly selected Spotify tab locally to estimate timestamps after a completed listen." });
+      justification: "Capture the explicitly selected Spotify tab for local lyric syncing." });
     for (let attempt = 0; attempt < 10; attempt++) {
       const status = await chrome.runtime.sendMessage({ type: "syncOffscreenStatus" }).catch(() => null);
       if (status?.ready) return;
@@ -145,7 +145,7 @@
         try {
           const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
           if (!tab?.url?.startsWith("https://open.spotify.com/")) throw new Error("Open the Spotify web player first.");
-          const settings = await chrome.storage.local.get("syncHelperKey");
+          const settings = await chrome.storage.local.get(["syncHelperKey", "syncExperimentalStreaming"]);
           if (!settings.syncHelperKey) throw new Error("Enter the key from the local helper first.");
           const snapshot = await chrome.tabs.sendMessage(tab.id, { type: "syncSnapshot" });
           if (!snapshot?.track || !snapshot.lines?.length || !snapshot.track.duration) throw new Error("Open the lyrics panel or Spotifixer button and wait for lyrics to load.");
@@ -156,7 +156,8 @@
           captureToken = crypto.randomUUID();
           let timeout;
           const result = await Promise.race([
-            chrome.runtime.sendMessage({ type: "syncOffscreenStart", streamId, key: settings.syncHelperKey, snapshot, captureToken }),
+            chrome.runtime.sendMessage({ type: "syncOffscreenStart", streamId, key: settings.syncHelperKey, snapshot, captureToken,
+              streaming: settings.syncExperimentalStreaming === true }),
             new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error("Local audio capture startup timed out.")), 15000); }),
           ]).finally(() => clearTimeout(timeout));
           if (!result?.ok) throw new Error(result?.error || "Local capture did not start.");

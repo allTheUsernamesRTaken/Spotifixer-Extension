@@ -20,7 +20,7 @@ from recovery import append_event, process_lock, utc_now
 
 def received_packets(handle,architecture,max_seconds=None):
     """Incremental accepts the actual final tail; legacy windowed stays exact."""
-    if architecture not in ('windowed','incremental','mel'):raise ValueError('Unknown architecture')
+    if architecture not in ('windowed','incremental','mel','emformer'):raise ValueError('Unknown architecture')
     if max_seconds is not None and (not math.isfinite(max_seconds) or max_seconds<=0):
         raise ValueError('Invalid replay limit')
     limit=round(max_seconds*16000) if max_seconds is not None else None
@@ -39,7 +39,7 @@ def replay(args):
         raise TimeoutError('Work-period deadline')
     args.output.mkdir(parents=True,exist_ok=False)
     source=args.output/'source';source.mkdir()
-    names=['replay.py','model.py','tracker.py','corpus.py','incremental_model.py','mel_model.py']
+    names=['replay.py','model.py','tracker.py','corpus.py','incremental_model.py','mel_model.py','emformer_model.py']
     for name in names: shutil.copyfile(HERE/name,source/name)
     with wave.open(str(args.audio)) as handle:
         if (handle.getframerate(),handle.getnchannels(),handle.getsampwidth())!=(16000,1,2):
@@ -54,9 +54,13 @@ def replay(args):
     checkpoint_hash=sha256(checkpoint)
     state=torch.load(checkpoint,map_location='cpu',weights_only=False)  # Own local fit only.
     architecture=state['contract'].get('architecture','windowed')
-    right_context=args.right_context if args.right_context is not None else (.24 if architecture=='windowed' else 0.)
+    right_context=args.right_context if args.right_context is not None else (.24 if architecture=='windowed' else .04 if architecture=='emformer' else 0.)
     device=getattr(args,'device','cuda')
-    if architecture in ('incremental','mel'):
+    if architecture=='emformer':
+        if args.right_context not in (None,.04):raise ValueError('Emformer has fixed40ms right blocks, not configurable release delay')
+        from emformer_model import EmformerAcoustic,EmformerStream
+        model=EmformerAcoustic(initialization='scratch').to(device).eval();stream=EmformerStream(model,device)
+    elif architecture in ('incremental','mel'):
         from incremental_model import IncrementalAcoustic,IncrementalStream
         if architecture=='mel':
             from mel_model import MelAcoustic
@@ -77,9 +81,11 @@ def replay(args):
          'lyrics':str(args.lyrics.resolve()),'lyrics_sha256':sha256(args.lyrics),
          'audio_info':{'duration_seconds':duration},'source_sha256':{name:sha256(source/name) for name in names},
          'right_context_seconds':right_context,'readiness_seconds':ready,
+         'block_context':{'main_seconds':.16,'right_seconds':.04,'spectral_right_seconds':.0125} if architecture=='emformer' else None,
          'final_partial_packet_policy':'unprocessed; remains in scoring denominator' if architecture=='windowed' else 'received and processed',
          'architecture':architecture,
-         'acoustic_history':('recomputed received window, at most8seconds' if architecture=='windowed'
+         'acoustic_history':('cached bounded attention keys/values since reset' if architecture=='emformer'
+                             else 'recomputed received window, at most8seconds' if architecture=='windowed'
                              else 'cached GRU state since reset; bounded frontend tails'),
          'limitations':'no network/browser/capture overhead; no quality evidence without independently reviewed references'}
     atomic_json(args.output/'run.json',run)
@@ -128,7 +134,7 @@ if __name__=='__main__':
     parser.add_argument('--lyrics',type=Path,required=True)
     parser.add_argument('--checkpoint',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--right-context',type=float,help='Emission release delay; incremental defaults0, legacy windowed.24s')
+    parser.add_argument('--right-context',type=float,help='Release delay for CNN/GRU: default0incremental,.24windowed. Emformer fixed.04right blocks.')
     parser.add_argument('--device',choices=['cpu','cuda'],default='cuda')
     parser.add_argument('--max-seconds',type=float)
     parser.add_argument('--deadline',type=float,required=True)

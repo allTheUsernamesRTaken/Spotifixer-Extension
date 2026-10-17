@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated 2026-10-17T00:34Z. **Feature incomplete; scratch training running.**
+Updated 2026-10-17T01:27Z. **Feature incomplete; full pretrained comparison running.**
 Starting checkpoint: `2d7b623`. This chat's native Goal is ACTIVE; the previous
 chat remains paused. Current authority is [AGENTS.md](../AGENTS.md).
 
@@ -84,6 +84,11 @@ tails/GRU state; this changes training behavior, not an equivalent optimization.
   dev correct-text CTC 3.20/3.72; oracle original-vocal inputs 3.14/3.11,
   reset-mixture 3.16/3.89. No large history-reset benefit. Audio/target reversal
   interaction is weak (train .004 / dev .038); diagnostic, not accuracy.
+  **Terminal time-limit checkpoint7180**, exec45864 exited0/PID30820 gone.
+  Last evaluated7000devCER87.72%; best observed6500CER85.56%. Saved optimizer,
+  RNG, source and weights. Elapsed3905.84s exceeded its3600s requested cap; old
+  trainer does not distinguish the time/storage/deadline guard in metadata.
+  Do not claim exact cap enforcement, useful convergence or feature success.
 - First complete jam01 received replay, frozen **1500 checkpoint**, complete:
   **0% coverage, 100% sung abstention, all 42 lines missed**, precision undefined
   because nothing displayed. CPU service P95 104.7ms, zero backlog, RTF .344.
@@ -100,10 +105,22 @@ tails/GRU state; this changes training behavior, not an equivalent optimization.
   Concurrent with primary GPU training; excludes tracker/capture/transport.
   Parallel/cached, train/eval, official-spectrum, future/chunk/seek/gradient
   contracts pass. Real train-section CPU CTC/activity forward/backward is finite;
-  **zero optimizer updates**, no fine-tuned quality claim.73train songs/1,888crops
+  Initial contract receipt predates fine-tuning.73train songs/1,888crops
   and16dev/463crops eligible: one source-train tail lacks real right context;
   one development transcript exceeds available40ms CTC frames. Do not hide this
   data difference. [Receipt](evidence/2026-10-16/emformer-streaming-contract-v1.json).
+- Serial GPU training probe COMPLETE: six updates on one duplicated real crop,
+  microbatch4, median.560/.598s per optimizer step,1,499,388,928Bpeak allocation.
+  Memory/throughput only; **full fit starts from official weights, not this probe**.
+- Full pretrained Emformer fit running: same160dev section identities,1,888eligible
+  training crops (one removed),50train artists. Different capacity/context/grid/
+  prefix gradients and encoderLR from scratch; not a pure initialization ablation.
+  At400devCER94.82%, not useful. AdamW encoder2e-5/heads1e-3,100update warmup,
+  microbatch4, CTC+.1weakactivity, best dev-loss and extra best-CER diagnostics.
+- Frozen scratch replay5000:0%coverage, all42lines missed/100%sung abstention.
+  Terminal7180replay:0%coverage/0%display precision,1.208sincorrect display,
+  99.50%sung abstention, all42lines missed. CPU serviceP95 .1058s, no queue.
+  [Integration, replays and fit receipts](evidence/2026-10-16/live-stream-integration-v1.json).
 - Strongest older NUS weighted-forward v10: five exposed-regression coverages
   53.10/69.08/80.93/68.06/73.10%; all-display precision
   55.51/65.99/68.04/59.26/58.91%. Still fails gates; 35.4–56.4s false gap display.
@@ -124,40 +141,56 @@ reset both states and clear display; repeated text reacquires with a global prio
 not timestamp guesses. Duplicate/old packets reject before mutation. Predictions
 expire after two missed 240ms packets; processing errors clear state. Four tests
 with the real spectral model pass (including injected display/error states for
-lifecycle checks). **Class only; not connected to the production helper/UI.**
+lifecycle checks). Now connected to an **explicit experimental** local CPU helper
+and extension checkbox; default completed-recording cache remains separate.
 Existing42 focused tests passed; eight session/encoder tests passed together,
 plus two new supervision tests. The same session boundary supports either model.
 
-Shipped extension/local helper still provide **completed-recording cache** and
-plain first-listen lyrics. No model quality promotion or live-browser claim.
+Controlled Chromium test passed actual tabCapture→240msPCM→authenticated loopback
+HTTP→CPU model/tracker→background/content. Pause, seek/resume, metadata track
+change and stop clear state; captured audio/actual responses/source snapshots/
+screenshots persist at`results/live-capture-e2e-v4`.13packets,0nonabstaining
+predictions. Metadata change reuses the same exposed CSD fixture audio; **not
+Spotify catalog playback or highlighting accuracy**. Injected-envelope tests
+separately verify visible nonempty rendering/expiry. v1test used wrong CDP scope
+and failed before capture; preserved. v2/v3/v4passed after harness correction.
+Full extension suite93passed/3opt-in skipped(96total); explicit capture test
+separately passed. Python HTTP/model tests4passed; existing cache helper12passed;
+replay contracts3passed. Model-source replacement during loading is now tested.
+Popup screenshot visually inspected; plaintext/experimental/cache modes distinct.
+
+No useful quality promotion or public rollout. Existing completed-recording cache
+and provider timestamps remain separately usable. Local instructions:
+[STREAMING_HELPER.md](../experiments/streaming-pilot/STREAMING_HELPER.md).
 Model design and limits: [DESIGN.md](../experiments/streaming-pilot/DESIGN.md).
 
 ## Owned jobs and next actions
 
-Only live heavy GPU job: **PID30820 / exec45864**, output
-`experiments/streaming-pilot/results/musdb-mel-scratch-pilot-v1`.
+Only live heavy GPU job: **PID33476 / exec98079** (wrapper32924), output
+`experiments/streaming-pilot/results/musdb-emformer-pretrained-v1`.
 Command (separate option/value tokens):
 
 ```
-experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train.py
---source musdb --architecture mel --cohort experiments/streaming-pilot/results/musdb-corpus-v1
+experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_emformer.py
 --review docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json
---output experiments/streaming-pilot/results/musdb-mel-scratch-pilot-v1
---mode pilot --initialization scratch --blank-initialization empirical
---steps 10000 --eval-every 250 --microbatch 4 --max-seconds 3600 --deadline 1792288800
+--output experiments/streaming-pilot/results/musdb-emformer-pretrained-v1
+--initialization pretrained --mode pilot --steps 2000 --eval-every 100
+--microbatch 4 --max-seconds 3600 --warmup 100 --deadline 1792288800
 ```
 
-All weights fresh; no capacity-probe warmstart. Resume requires exact frozen
-source/data/options, optimizer and RNG. Do not edit its model/trainer source
-during this attempt. Cooperative stop: write `stop-request.json` in its output;
+Full official speech encoder, fresh CTC/activity heads; no probe warmstart.
+Resume requires exact frozen source/data/options, optimizer and RNG. Do not edit
+`train_emformer.py`,`emformer_model.py`,`emformer_supervision.py` or its other hashed
+training sources during this attempt. Cooperative stop: write `stop-request.json` in its output;
 trainer saves latest state and terminal status. This does not pause the Goal.
 CPU diagnosis/replay exec94694/8502/63994 completed. CPU Emformer runtime exec42953
 and asset acquisition exec60011 complete. No other heavy GPU job. Detailed outputs
-remain ignored; existing sources and receipts preserved.
+remain ignored; existing sources and receipts preserved. Old scratch job and
+GPU runtime probe exec6172/PID34056 exited0; no scratch training currently live.
+CPU replay exec40977 complete; controlled-browser helper stopped/capture released.
 
-Continue this bounded fit: spectral audio dependence and first nonempty dev text
-justify observing learning beyond initial collapse. Check around 5000 and at cap;
-freeze weights before replay. Dev loss checkpoint selection can favor empty
+Continue the bounded pretrained comparison; check500/1000and terminal state.
+Freeze weights before replay. Dev loss checkpoint selection can favor empty
 early models, so report both loss selection and later decoding rather than silently
 changing selection. Diagnose before extending; no more blind blank-bias variations.
 If learning improves, evaluate actual availability/precision/coverage, then choose
@@ -165,15 +198,19 @@ a converged pretrained comparison and nested25/50/74-song scales.
 If not, diagnose acoustic/text/SNR/optimization failures before collecting more.
 A full pretrained encoder remains a distinct secondary baseline. A scratch
 Conformer is an eligible challenger, not a requirement or presumed fix.
-The full Emformer encoder is prepared as a secondary baseline; its bounded
-trainer is **not integrated yet**. After the current GPU attempt finishes or is
-cooperatively checkpointed, measure its serial GPU training runtime/memory and
-wire40ms supervision into the trainer. Model size, context, and full-prefix
-gradients differ from the small scratch path; use common eligible data and report
-these differences. This is separate from the completed matched CNN-only control.
+The bounded full Emformer trainer is now integrated and running. GPU probe fits
+locally; no paid compute needed. Its40ms output and actual lookahead are declared
+in replay metadata; partial3.1415sCPU replay processed14packets. Model size,
+context and full-prefix gradients differ from the small scratch path; report
+these differences. The matched CNN-only initialization control remains separate.
+Scratch remains primary: after this comparison, diagnose the scratch run's high
+learning-rate oscillation and weak lexical signal; a controlled continued fit
+with a declared learning-rate schedule is preferable to blind architecture/
+blank-bias variations. Keep old trainer source/checkpoints resumable. Scaling
+and a useful converged scratch/pretrained comparison remain unfinished.
 
-Connect capture/session/prediction/highlighting only with explicit experimental
-mode and stale-generation guards. Verify track changes, pauses, seeks, repeats,
+Capture/session/prediction/highlighting now has explicit experimental mode and
+stale-generation guards. Further quality verification must cover repeats,
 silence and confidence fallback. Preserve first-listen, intentional playback delay
 and completed-recording cache as separate modes. Coarse MUSDB sections do not
 supply sung-line gold; current scoring uses exposed reviewed regression references.

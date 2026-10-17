@@ -3,7 +3,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { test, expect } = require('@playwright/test');
 
-async function capture() {
+async function capture({ streaming = false } = {}) {
   let now = 10000, listener, worklet;
   let snapshot = { track: { key: 'old', duration: 60 }, lines: ['old'],
     positionSeconds: 0, paused: true, wallMs: now };
@@ -21,7 +21,7 @@ async function capture() {
       async close() { this.state = 'closed'; }
     },
     AudioWorkletNode: class {
-      constructor() { worklet = this; this.port = { postMessage: message => {
+      constructor(context, name, options) { worklet = this; this.packetSamples = options.processorOptions.packetSamples; this.port = { postMessage: message => {
         if (message.type === 'reset') this.epoch = message.epoch;
       } }; }
       connect(target) { return target; }
@@ -46,8 +46,14 @@ async function capture() {
       if (parsed.pathname === '/sessions') {
         const request = JSON.parse(body);
         result = { id: request.track.key, track_key: request.track.key,
-          status: request.track.key === 'old' ? 'cached' : 'recording' };
-      } else if (parsed.pathname.endsWith('/pcm')) result = { id: 'next', status: 'recording' };
+          status: !streaming && request.track.key === 'old' ? 'cached' : 'recording' };
+      } else if (parsed.pathname.endsWith('/pcm')) {
+        if (scope.holdPCM) await new Promise(resolve => { scope.releasePCM = resolve; });
+        result = { id: 'next', status: 'recording', ...(streaming ? {
+          mode: 'first-listen experimental', line_index: 0, prediction: { line_index: 0, audio_endpoint: Number(parsed.searchParams.get('position')) },
+          prediction_ttl_seconds: .48, generation: 1, sequence: Number(parsed.searchParams.get('sequence')) + 1,
+        } : {}) };
+      }
       else if (parsed.pathname.endsWith('/cancel') || parsed.pathname === '/cache') result = { status: 'plain' };
       else throw new Error('Unexpected helper request: ' + parsed.pathname);
       return { ok: true, json: async () => result };
@@ -56,9 +62,10 @@ async function capture() {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../sync-offscreen.js'), 'utf8') +
     '\nglobalThis.tick = () => poll(active); globalThis.inspect = () => active; globalThis.waitDrain = () => drain(active);', scope);
   const started = await new Promise(resolve => listener({ type: 'syncOffscreenStart', key: 'local',
-    captureToken: 'token', snapshot }, { id: 'test', url: 'background.js' }, resolve));
+    captureToken: 'token', snapshot, streaming }, { id: 'test', url: 'background.js' }, resolve));
   expect(started).toEqual({ ok: true });
-  return { requests, states, scope,
+  return { requests, states, scope, packetSamples: worklet.packetSamples,
+    stop: () => new Promise(resolve => listener({ type: 'syncOffscreenStop' }, { id: 'test', url: 'background.js' }, resolve)),
     async clock(position, { key = 'next', lines = [], paused = false, providerTimings = false,
       elapsed = 1000 } = {}) {
       now += elapsed;
@@ -67,7 +74,7 @@ async function capture() {
       await scope.tick();
     },
     packet(marker = 1, epoch = worklet.epoch) {
-      const pcm = new Int16Array(16000); pcm.fill(marker);
+      const pcm = new Int16Array(streaming ? 3840 : 16000); pcm.fill(marker);
       worklet.port.onmessage({ data: { epoch, pcm: pcm.buffer } });
     },
     async settle() { await new Promise(resolve => setImmediate(resolve)); await scope.waitDrain(); },
@@ -153,4 +160,43 @@ test('a playing tab with no received audio releases capture after eight seconds'
   await c.clock(9, { lines: ['new lyrics'], elapsed: 9000 });
   expect(c.scope.inspect()).toBeNull();
   expect(c.states.at(-1).reason).toMatch(/No tab audio arrived/);
+});
+
+test('explicit live mode uses240ms packets and reacquires after pause or seek', async () => {
+  const c = await capture({ streaming: true });
+  expect(c.packetSamples).toBe(3840);
+  await c.clock(0, { lines: ['new lyrics'] });
+  await c.clock(.24, { lines: ['new lyrics'], elapsed: 240 });c.packet(7);await c.settle();
+  expect(JSON.parse(c.requests.filter(r => r.path === '/sessions').at(-1).body).mode).toBe('first-listen experimental');
+  const before = c.states.at(-1);
+  expect(before.mode).toBe('first-listen experimental');expect(before.expires_at_ms).toBeGreaterThan(0);
+  await c.clock(.24, { lines: ['new lyrics'], paused: true, elapsed: 0 });
+  expect(c.states.at(-1).line_index).toBeUndefined();
+  await c.clock(.24, { lines: ['new lyrics'], elapsed: 0 });
+  await c.clock(.48, { lines: ['new lyrics'], elapsed: 240 });c.packet(8);await c.settle();
+  expect(c.states.at(-1).capture_epoch).toBeGreaterThan(before.capture_epoch);
+  expect(c.requests.filter(r => r.path.endsWith('/pcm')).map(r => new URLSearchParams(r.query).get('sequence'))).toEqual(['0','0']);
+  const epoch=c.scope.inspect().epoch;
+  await c.clock(20, { lines: ['new lyrics'], elapsed: 240 });c.packet(99,epoch);
+  await c.clock(20.24, { lines: ['new lyrics'], elapsed: 240 });c.packet(9);await c.settle();
+  expect(c.requests.filter(r => r.path.endsWith('/pcm')).map(r => r.body[0])).toEqual([7,8,9]);
+});
+
+test('live waiting buffer is bounded but expired history permits acquisition at the current position', async () => {
+  const c=await capture({streaming:true});await c.clock(0);
+  for(let index=1;index<=51;index++){await c.clock(index*.24,{elapsed:240});c.packet(index);}
+  expect(c.scope.inspect().prerollExpired).toBe(true);expect(c.scope.inspect().preroll).toEqual([]);
+  await c.clock(12.24,{lines:['new lyrics'],elapsed:0});await c.settle();
+  expect(c.states.at(-1).status).toBe('recording');
+  await c.clock(12.48,{lines:['new lyrics'],elapsed:240});c.packet(55);await c.settle();
+  expect(c.requests.filter(r=>r.path.endsWith('/pcm')).map(r=>r.body[0])).toEqual([55]);
+});
+
+test('an in-flight live response cannot publish again after capture stops', async () => {
+  const c=await capture({streaming:true});await c.clock(0,{lines:['new lyrics']});
+  c.scope.holdPCM=true;await c.clock(.24,{lines:['new lyrics'],elapsed:240});c.packet(1);
+  await new Promise(resolve=>setImmediate(resolve));expect(c.scope.releasePCM).toBeTruthy();
+  await c.stop();const count=c.states.length;expect(c.states.at(-1).status).toBe('plain');
+  c.scope.releasePCM();await new Promise(resolve=>setImmediate(resolve));
+  expect(c.states).toHaveLength(count);expect(c.scope.inspect()).toBeNull();
 });

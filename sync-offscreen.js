@@ -19,7 +19,8 @@ async function api(session, path, body = null) {
 }
 
 function publish(session, state, stopped = false) {
-  if (active !== session) return Promise.resolve();
+  if (active !== session || (session.stopping && !stopped)) return Promise.resolve();
+  if (session.streaming) state = { ...state, capture_id: session.captureToken, capture_epoch: session.epoch };
   session.state = state;
   return chrome.runtime.sendMessage({ type: "syncProgress", state, stopped, captureToken: session.captureToken });
 }
@@ -59,6 +60,7 @@ function beginTrack(session, snapshot) {
   session.hadPlayback = snapshot?.paused === false;
   session.playingSince = session.hadPlayback ? Date.now() : null;
   session.lastPCMAt = null;
+  if (session.streaming) void publish(session, { status: 'plain', track_key: snapshot?.track?.key, timings: null });
   if (previous?.status === "recording") void api(session, `/sessions/${previous.id}/cancel`, "").catch(() => {});
 }
 
@@ -72,13 +74,14 @@ async function selectTrack(session, snapshot, preserveAudio = false) {
     await publish(session, session.remote);
     return;
   }
-  const request = JSON.stringify({ track: snapshot.track, lines: snapshot.lines });
+  const request = JSON.stringify({ track: snapshot.track, lines: snapshot.lines,
+    mode: session.streaming ? 'first-listen experimental' : 'completed-recording cache' });
   // Expired history may still have a cache, but must never pretend to be a
   // complete playthrough. A seek back to the start resets this condition.
   const expired = session.prerollExpired;
-  let remote = await api(session, expired ? "/cache" : "/sessions", request);
+  let remote = await api(session, expired && !session.streaming ? "/cache" : "/sessions", request);
   if (active !== session || session.stopping || session.epoch !== epoch) return;
-  if (remote.status !== "cached" && (expired || session.prerollExpired)) {
+  if (!session.streaming && remote.status !== "cached" && (expired || session.prerollExpired)) {
     if (remote.status === "recording") void api(session, `/sessions/${remote.id}/cancel`, "").catch(() => {});
     remote = { status: "plain", track_key: snapshot.track.key, timings: null,
       reason: "Lyrics arrived after the audio buffer expired. Restart the song to learn timestamps." };
@@ -109,6 +112,8 @@ async function drain(session) {
       if (packet.preroll) session.prerollDebt = Math.max(0, session.prerollDebt - 1);
       if (remote.status === "ready_to_align") remote = await api(session, `/sessions/${id}/finish`, "");
       if (session.epoch !== packet.epoch || active !== session || session.stopping) continue;
+      if (session.streaming) remote.expires_at_ms = Math.min(packet.capturedAt + 480,
+        Date.now() + Math.max(0, Math.min(.48, remote.prediction_ttl_seconds || 0)) * 1000);
       session.remote = remote;
       await publish(session, remote);
     }
@@ -157,7 +162,8 @@ async function poll(session) {
       if (active !== session || session.stopping) return;
     }
     session.snapshot = snapshot;
-    if (snapshot.track.key !== session.remoteTrack || (sought && !["cached", "provider"].includes(session.remote?.status))) {
+    if (snapshot.track.key !== session.remoteTrack || (sought && !["cached", "provider"].includes(session.remote?.status))
+      || (session.streaming && previous && previous.paused !== snapshot.paused)) {
       beginTrack(session, snapshot);
     }
     if (snapshot.paused === false) {
@@ -175,7 +181,7 @@ async function poll(session) {
         reason: "Waiting for this track's plain lyrics.", timings: null });
     } else if (!session.remote) {
       await selectTrack(session, snapshot, true);
-    } else if (snapshot.paused && session.hadPlayback && session.remote.status === "recording"
+    } else if (!session.streaming && snapshot.paused && session.hadPlayback && session.remote.status === "recording"
       && snapshot.positionSeconds < snapshot.track.duration - .5) {
       session.remote = await api(session, `/sessions/${session.remote.id}/cancel`, "");
       await publish(session, session.remote);
@@ -196,7 +202,7 @@ async function poll(session) {
 async function start(message) {
   if (starting || active) throw new Error("Local capture is already active.");
   starting = true;
-  const session = { key: message.key, captureToken: message.captureToken, snapshot: message.snapshot,
+  const session = { key: message.key, captureToken: message.captureToken, snapshot: message.snapshot, streaming: message.streaming === true,
     queue: [], preroll: [], epoch: 0, sequence: 0, lastStatusPoll: 0 };
   active = session;
   try {
@@ -207,7 +213,9 @@ async function start(message) {
     const context = session.context = new AudioContext({ sampleRate: 16000 });
     if (context.sampleRate !== 16000) throw new Error("The browser did not provide 16 kHz audio.");
     await context.audioWorklet.addModule("sync-pcm-worklet.js");
-    const node = session.node = new AudioWorkletNode(context, "sync-pcm");
+    const node = session.node = new AudioWorkletNode(context, "sync-pcm", {
+      processorOptions: { packetSamples: session.streaming ? 3840 : 16000 },
+    });
     node.port.postMessage({ type: "reset", epoch: session.epoch });
     const source = session.source = context.createMediaStreamSource(session.stream);
     const muted = context.createGain(); muted.gain.value = 0;
@@ -218,7 +226,7 @@ async function start(message) {
         const flush = session.flush;
         if (!flush || flush.requestId !== event.data.flushed || flush.epoch !== event.data.epoch) return;
         if (active === session && !session.stopping && event.data.pcm.byteLength) {
-          session.queue.push({ pcm: event.data.pcm, epoch: flush.epoch, position: flush.position, paused: false });
+          session.queue.push({ pcm: event.data.pcm, epoch: flush.epoch, position: flush.position, paused: false, capturedAt: Date.now() });
           void drain(session).finally(flush.resolve);
         } else {
           // A final full packet can still be awaiting its HTTP acknowledgement
@@ -237,10 +245,10 @@ async function start(message) {
       if (!session.sequence && snapshot.paused) return;
       if (!Number.isFinite(snapshot.positionSeconds) || Date.now() - snapshot.wallMs > 750) { void stop(session, "Playback clock unavailable."); return; }
       const position = Math.min(snapshot.track.duration, snapshot.positionSeconds + (snapshot.paused === false ? (Date.now() - snapshot.wallMs) / 1000 : 0));
-      const packet = { pcm: event.data.pcm, epoch: session.epoch, position, paused: snapshot.paused !== false };
+      const packet = { pcm: event.data.pcm, epoch: session.epoch, position, paused: snapshot.paused !== false, capturedAt: Date.now() };
       if (!session.remote) {
         if (session.prerollExpired) return;
-        if (session.preroll.length >= PREROLL_PACKETS) {
+        if (session.preroll.length >= (session.streaming ? 50 : PREROLL_PACKETS)) {
           session.preroll.length = 0; session.prerollExpired = true;
         } else session.preroll.push({ ...packet, preroll: true });
         return;

@@ -58,7 +58,7 @@ def make_server(manager,token,port=43128):
         def do_GET(self):
             if not self.check(self.path != "/health"): return
             if self.path == "/health":
-                self.reply(200,{"ok":True,"protocol":1,"mode":"completed-recording cache",
+                self.reply(200,{"ok":True,"protocol":getattr(manager,"protocol",1),"mode":getattr(manager,"mode","completed-recording cache"),
                                 "learning_enabled":manager.capture_enabled,"process_id":os.getpid()})
                 return
             match = re.fullmatch(r"/sessions/([A-Za-z0-9_-]+)/status",self.path)
@@ -82,6 +82,9 @@ def make_server(manager,token,port=43128):
                     raise ValueError("Truncated request")
                 if self.path in ("/sessions","/cache"):
                     data = json.loads(body)
+                    if (self.path == "/sessions" and data.get("mode","completed-recording cache")
+                            != getattr(manager,"mode","completed-recording cache")):
+                        raise ValueError("Start the local helper for the selected sync mode.")
                     result = manager.lookup(data["track"],data["lines"]) if self.path == "/cache" else manager.create(data["track"],data["lines"])
                 else:
                     parsed = urlsplit(self.path)

@@ -272,3 +272,56 @@ test('capture snapshots expose new track identity while its lyrics are pending',
   expect(received.providerTimings).toBe(false);
   await expect(page.locator('[aria-current]')).toHaveCount(0);
 });
+
+async function liveState(page) {
+  await setup(page);
+  await page.evaluate(() => {
+    window.testNow = Date.now(); Date.now = () => window.testNow;
+    window.live = { id: 'session-one', mode: 'first-listen experimental', status: 'recording',
+      track_key: fixture.track.key, capture_id: 'capture-one', capture_epoch: 4,
+      generation: 2, sequence: 10, line_index: 1, prediction: { line_index: 1, audio_endpoint: .2 },
+      expires_at_ms: testNow + 480, timings: null };
+    window.sendLive = state => listeners[0]({ type: 'syncState', state }, { id: 'test' }, () => {});
+    sendLive(live);
+  });
+}
+
+test('received live prediction expires and clears immediately for paused or moved playback', async ({ page }) => {
+  await liveState(page);
+  await expect(page.locator('[aria-current="true"]')).toHaveText('second');
+  await page.evaluate(() => { testNow += 481; document.dispatchEvent(new Event('visibilitychange')); });
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+  await page.evaluate(() => { live.expires_at_ms = testNow + 480; live.sequence++; sendLive(live); });
+  await expect(page.locator('[aria-current="true"]')).toHaveText('second');
+  await page.locator('button').evaluate(node => node.setAttribute('aria-label', 'Play'));
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+  await page.evaluate(() => {
+    document.querySelector('button').setAttribute('aria-label', 'Pause');
+    document.querySelector('input').setAttribute('value', '3500');
+    document.querySelector('[data-testid="playback-position"]').textContent = '0:03';
+  });
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+});
+
+test('older live epochs, model generations and packet sequences cannot restore obsolete highlights', async ({ page }) => {
+  await liveState(page);
+  for (const fields of [{ capture_epoch: 3, generation: 99, sequence: 999 }, { generation: 1, sequence: 11 }, { sequence: 9 }]) {
+    await page.evaluate(fields => sendLive({ ...live, ...fields, line_index: 0,
+      prediction: { ...live.prediction, line_index: 0 } }), fields);
+    await expect(page.locator('[aria-current="true"]')).toHaveText('second');
+  }
+  await page.evaluate(() => sendLive({ status: 'plain', track_key: fixture.track.key, timings: null,
+    capture_id: live.capture_id, capture_epoch: 5 }));
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+  await page.evaluate(() => sendLive(live));
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+});
+
+test('malformed live indices, far-future expiry and inconsistent prediction envelopes stay plain', async ({ page }) => {
+  await liveState(page);
+  for (const fields of [{ line_index: -1 }, { line_index: 2 }, { line_index: 1.1 },
+    { expires_at_ms: Number.MAX_SAFE_INTEGER }, { prediction: { line_index: 0, audio_endpoint: .2 } }, { generation: undefined }]) {
+    await page.evaluate(fields => { live.sequence++; sendLive({ ...live, ...fields }); }, fields);
+    await expect(page.locator('[aria-current="true"]')).toHaveCount(0);
+  }
+});

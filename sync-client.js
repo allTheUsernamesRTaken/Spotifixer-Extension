@@ -8,6 +8,7 @@
   let manualUntil = 0;
   let stateRevision = 0;
   let observedTrack = null;
+  let captureOrder = null;
 
   function effectiveState() {
     return current?.remoteTimings ? { status: "cached", track_key: current.track.key, timings: current.remoteTimings } : state;
@@ -20,6 +21,7 @@
       : state.status === "cached" ? "Estimated sync · saved locally."
       : state.status === "queued" ? "Waiting to generate timestamps for your next listen…"
       : state.status === "aligning" || state.status === "ready_to_align" ? "Generating timestamps for your next listen…"
+      : state.mode === "first-listen experimental" && state.status === "recording" ? "Live lyric sync · experimental."
       : state.status === "recording" ? "Learning timestamps for your next listen…"
       : "Plain lyrics.";
     if (current.statusNode.textContent !== status) current.statusNode.textContent = status;
@@ -27,10 +29,17 @@
   }
 
   function updateState(nextState) {
+    if (typeof nextState?.capture_id === 'string' && Number.isInteger(nextState.capture_epoch)) {
+      if (captureOrder?.id === nextState.capture_id && nextState.capture_epoch < captureOrder.epoch) return;
+      if (state?.id === nextState.id && state?.capture_id === nextState.capture_id
+        && (nextState.generation < state.generation || nextState.sequence < state.sequence)) return;
+      captureOrder = { id: nextState.capture_id, epoch: nextState.capture_epoch };
+    }
     state = nextState;
     describe();
     clearInterval(timer); timer = null;
-    if (effectiveState()?.status === "cached" && !document.hidden && current?.output.isConnected && !current.detached) timer = setInterval(paint, 100);
+    if ((effectiveState()?.status === "cached" || effectiveState()?.mode === "first-listen experimental")
+      && !document.hidden && current?.output.isConnected && !current.detached) timer = setInterval(paint, 100);
     paint();
   }
 
@@ -88,6 +97,18 @@
         const line = prediction.timings[i];
         if (line.enabled !== false && line.start <= clock.positionSeconds && clock.positionSeconds < line.end) index = i;
       }
+    } else if (prediction?.mode === 'first-listen experimental' && prediction.status === 'recording'
+      && prediction.track_key === clock.track?.key && clock.paused === false
+      && typeof prediction.id === 'string' && typeof prediction.capture_id === 'string'
+      && Number.isInteger(prediction.capture_epoch) && Number.isInteger(prediction.generation)
+      && Number.isInteger(prediction.sequence) && prediction.generation >= 0 && prediction.sequence >= 0
+      && Number.isInteger(prediction.line_index) && prediction.line_index >= 0 && prediction.line_index < current.lines.length
+      && prediction.prediction?.line_index === prediction.line_index
+      && Number.isFinite(prediction.expires_at_ms) && Date.now() <= prediction.expires_at_ms
+      && prediction.expires_at_ms <= Date.now() + 500
+      && Number.isFinite(prediction.prediction.audio_endpoint) && Number.isFinite(clock.positionSeconds)
+      && Math.abs(prediction.prediction.audio_endpoint - clock.positionSeconds) <= .65) {
+      index = prediction.line_index;
     }
     const next = index === null ? null : current.nodes[index];
     if (selected === next) return;

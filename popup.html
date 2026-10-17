@@ -17,10 +17,11 @@
   <h1>✨Thank you for installing Spotifixer!</h1>
   <b style="font-size: large;">🎵Just open Spotify on your browser, and the lyrics will show up!🎵</b>
   <hr>
-  <h2>Local timestamp learning</h2>
-  <p>Saved timings replay automatically, even when the helper is off. To learn a new song, run the local helper, start local sync here and play from the beginning without pausing or seeking. First listens show plain lyrics.</p>
+  <h2 id="sync-mode-title">Local timestamp learning</h2>
+  <p id="sync-mode-description">Saved timings replay automatically, even when the helper is off. To learn a new song, run the local helper, start local sync here and play from the beginning without pausing or seeking. First listens show plain lyrics.</p>
   <label for="helper-key">Local helper key</label>
   <input id="helper-key" type="password" autocomplete="off" style="width:100%;box-sizing:border-box;margin:8px 0">
+  <label style="display:block;margin:8px 0"><input id="experimental-streaming" type="checkbox">Try live lyric sync (experimental)</label>
   <button id="start-sync">Start local sync</button>
   <button id="stop-sync" disabled>Stop</button>
   <p id="sync-status" role="status">Local sync is off.</p>

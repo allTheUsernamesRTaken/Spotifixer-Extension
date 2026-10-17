@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T01:24:21.952890+00:00",
+  "meaning": "experimental first-listen integration and failed quality replays; feature incomplete",
+  "browser": {
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\live-capture-e2e-v4",
+    "receipt_sha256": "1dcbb81e234b296bee4e149391eaf1e4f86ac335d39a6f26558f696d517a050c",
+    "source_sha256": {
+      "popup.html": "144516be5c6cf1419c06b79c36a22919c3148f2e6941fcfa22e537e15de15f9a",
+      "popup.js": "900641e3a713a2d8b02199bd37f651d839d2da63cb6bd6823d930cc29afbed3a",
+      "sync-background.js": "a03873570244db302a38f42282ec6fd5ebe39e0d90869486f1ede4d9f745f70a",
+      "sync-client.js": "96f6a05b72de6fd37fa03c78636356ba0b063911c0e72fa20aef89328c267224",
+      "sync-offscreen.js": "ddf4b763845f7a73ef503c0b5e79a86e20c5c78de4944d2d27f2f7440c4cb279",
+      "sync-pcm-worklet.js": "6d606ea95c2416e5e437f0d545061f031fb5b07e1442346fc0139f92d3340a6e",
+      "experiments\\streaming-pilot\\incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+      "experiments\\streaming-pilot\\mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+      "experiments\\streaming-pilot\\serve_stream.py": "b92003e8f6abdb107d608637601efe6b984631e91c75c18b2874a2f09e808d91",
+      "experiments\\streaming-pilot\\stream_session.py": "50bb6ed5ab201e95dfa8d93bb0f718976da745e13aca5b36ee72d54d8f91f256",
+      "local_sync\\server.py": "b6ea6249c5859ccc5719793e72e4ad2a18c3e35ae224349725e8f5c6f027c3aa",
+      "tests\\sync-live-roundtrip.spec.js": "cfc3e831ba5ce4e1d2968a5e5244e7b021abee1a2ed983741341d705bc85f43e"
+    },
+    "checkpoints": {
+      "checkpoint-db7916dab2f383e5.pt": "db7916dab2f383e52c79c9d234a27f5a86dd59ea7478c4b947a4572151b97fbd"
+    },
+    "mode": "controlled Chromium real tabCapture \u2192 PCM \u2192 CPU model/tracker \u2192 extension; not Spotify catalog playback or quality gold",
+    "packets": 13,
+    "nonabstaining_packets": 0,
+    "sampled_display_events": 103,
+    "nonempty_display_samples": 0,
+    "jobs": [
+      {
+        "id": "0aWnlFi4Jni1FnPyuMLUmVnU",
+        "events": 8,
+        "hashes": {
+          "audio.pcm": "4d76b47972cf7cc7fe66f7cfbc93f67cdc4cb0046c6e2da5cef0f9d888c411fb",
+          "events.jsonl": "7206544bb326f222d265cb433ce157c1f32be1095cfefbdb103b119960022deb",
+          "finished.json": "4f311dcbac1e5c282b3c4f2592e5d57d1a28eb04043f066944f7c659f9502314",
+          "session.json": "0a4649fe1f4589c8ca440d07745298b493893ae41039c1d227d1fdbdf0203437"
+        }
+      },
+      {
+        "id": "IaK1XdDwFD-9FBLk_cRmpaHB",
+        "events": 3,
+        "hashes": {
+          "audio.pcm": "e84096506d0e217056aff4394557fcf382f443ec0df2d82f88fdcf0368395d4f",
+          "events.jsonl": "278c4e1cd534de65400ec9d3c41ca52ff7201795f0e1f9122e46177ef9147d9f",
+          "finished.json": "1cea90ed703e23ca8509abd7d856401b7298e357bca3f2788d6e51cda1db4775",
+          "session.json": "a98e831ca8a34383d759032ea556298ec41276beb50e16e129a20843aeeaeff3"
+        }
+      },
+      {
+        "id": "PqbQDEt6vgn-lFHBTtK5i0zI",
+        "events": 0,
+        "hashes": {
+          "finished.json": "da890395c5c282f748a64f3e2d235353a7e8208a0972cc38708ff5b0fc484f47",
+          "session.json": "abe8c822d5d37c03ec3f7b6cb9a4ba98719f9b24a19707d691876f0c58b87021"
+        }
+      },
+      {
+        "id": "V7tMSl57MSl0zS8d71QeKO9V",
+        "events": 2,
+        "hashes": {
+          "audio.pcm": "115efcb8fb16a2640d7e85dc07ef821d9fe4b4d7d897123c40831b706f6d5991",
+          "events.jsonl": "b93bdaf8485fe4b13f6dc65f2cf69479932df9168c8dcaf2bbcb702fdb23e7fd",
+          "finished.json": "4a520da4e3ab1590125e04ef8cd65cfc14ad59fbd09d9ea6c91065e5262709b5",
+          "session.json": "52c31850fa789270123d28a67f0f6f9584bacd0c438c813189b6c780e2622bba"
+        }
+      },
+      {
+        "id": "YKlYnsnhJ606V6SM8diz9Ab5",
+        "events": 0,
+        "hashes": {
+          "finished.json": "62aa5a6ced79c074416fedb44ac2294cee928617d535232bfde841125b146b18",
+          "session.json": "a0204b4bf8e1fab8672ae2cb4b40a566d5a77e943446493179dcd54528e86aa3"
+        }
+      }
+    ],
+    "simulated_metadata_change_same_audio": true,
+    "evidence": "actual tabCapture/worklet/HTTP/CPU model+tracker/background/content; pauses/seek/resume/track metadata change/stop passed",
+    "limits": "controlled exposed CSD fixture; no Spotify catalog playback, no independent quality reference. Synthetic tests separately verify nonempty rendering/expiry.",
+    "screenshots": {
+      "final-state.png": "f5b3e07ee4808694ac9c13f42c605a118fdd3b4895e5c5151250aed11e38d05d",
+      "live-popup.png": "50fee4b98cde117cdb4d74a9cb68a3e5988bd8d557703bd8191305eb39297003",
+      "stopped.png": "f5b3e07ee4808694ac9c13f42c605a118fdd3b4895e5c5151250aed11e38d05d"
+    }
+  },
+  "verification": {
+    "extension_suite": "93 passed,3 opt-in skipped;96total in1.4minutes",
+    "explicit_capture_e2e": "v2/v3/v4 passed; v1 incorrect page-level CDP action failed, preserved. Finalv4 includes source snapshots.",
+    "python_http_model_tests": "4passed in2.197s, including source replacement after checkpoint copy",
+    "existing_cache_helper_regressions": "12passed in1.166s",
+    "replay_contracts": "3passed in0.541s; Emformer CLI3.1415s/14packets partial smoke passed",
+    "no_model_quality_claim": true
+  },
+  "replays": [
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-jam01-replay-v2",
+      "checkpoint_step": 5000,
+      "checkpoint_sha256": "db7916dab2f383e52c79c9d234a27f5a86dd59ea7478c4b947a4572151b97fbd",
+      "hashes": {
+        "run.json": "a0ac8e9c99587c4e8aaa1665ce1efa904e898932dbc8da68bb8e2a69d206fd9a",
+        "events.jsonl": "5b56cab6e8a540c17c5f7b763cea7ef009a18877a7ad7dd0ff72e0eeb5273d7a",
+        "evaluation.json": "454963e77674a95d8854aeb36a4a8dac5ab5524d390e29642896811e3713aa18"
+      },
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": null,
+        "displayed_seconds": 0,
+        "unacquired_lines": 42,
+        "sung_abstention_rate": 1.0,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.07654200002434663,
+          "p95": 0.08894260000670329,
+          "max": 0.11530249999486841
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.317660412826639
+      },
+      "reference_read_policy": "exposed jam01 references only after predictions frozen",
+      "runtime_limits": "CPU replay while another GPU fit and/or browser tests ran; capture/network excluded"
+    },
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-jam01-replay-v3",
+      "checkpoint_step": 7180,
+      "checkpoint_sha256": "357b08ecdc14b84afe4dfabce0b565274b025d8a753d96a3a8c56cb3ccc816c3",
+      "hashes": {
+        "run.json": "d6f1553c607fef44849939f22a9ca038292bc5a774f1850203137e5f81dbf9b6",
+        "events.jsonl": "0edbabb3792c8a54979f5d143fe21c3e050a9fa38113f672e09daff664861777",
+        "evaluation.json": "88a9ed7a756049b27b05e58c45226e952755e56b785424d868ae9f740595df8a"
+      },
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "displayed_seconds": 1.207743899972428,
+        "unacquired_lines": 42,
+        "sung_abstention_rate": 0.9950320508848218,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.08209599999827333,
+          "p95": 0.10578630000236444,
+          "max": 0.1630118999746628
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.3152806548740944
+      },
+      "reference_read_policy": "exposed jam01 references only after predictions frozen",
+      "runtime_limits": "CPU replay while another GPU fit and/or browser tests ran; capture/network excluded"
+    }
+  ],
+  "test_payloads_read": false,
+  "paid_compute_used": false,
+  "emformer_training_runtime": {
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\emformer-training-runtime-v1",
+    "sha256": "0bbf1e5ff84395560e235ba98a46dfe913af3d610a46818b7fb85806521ee458",
+    "status": "complete",
+    "steps": 6,
+    "elapsed_seconds": 10.449769999977434,
+    "peak_gpu_bytes": 1499388928,
+    "optimizer_step_medians": [
+      0.5598216999787837,
+      0.597966399975121
+    ],
+    "meaning": "one real crop duplicated; serial GPU throughput/memory only, never warmstarts the full fit"
+  },
+  "scratch_fit": {
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\musdb-mel-scratch-pilot-v1",
+    "run_sha256": "e2fb431419f7b1249942fa6bbbaac9effb82fd6ede55a9b9978f774f2aca0746",
+    "status": "checkpointed_budget_stop",
+    "step": 7180,
+    "elapsed_seconds": 3905.837601700012,
+    "last_evaluated_step": 7000,
+    "last_validation": {
+      "loss": 2.2502888857590735,
+      "ctc": 2.2024423430790194,
+      "voice": 0.47846541735343634,
+      "blank_fraction": 0.9762168947607279,
+      "character_errors": 27.71875,
+      "characters": 31.6,
+      "weak_character_error_rate": 0.8771756329113924,
+      "text_examples": 109,
+      "gap_examples": 51,
+      "text_ctc": 3.202879608224291,
+      "gap_ctc": 0.06425289404304589
+    },
+    "latest_sha256": "357b08ecdc14b84afe4dfabce0b565274b025d8a753d96a3a8c56cb3ccc816c3",
+    "peak_gpu_bytes": 85420544,
+    "limits": "Time guard stopped at7180; elapsed3905.84s exceeded requested3600s. Reason not distinguished by old trainer; do not claim exact cap enforcement or convergence."
+  },
+  "scratch_learning_controls": {
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-learning-controls-v2",
+    "sha256": "82a192fa8488a060fa0f6f03a8ced3126e1a21aa083036e3b810d2e901c812c8",
+    "checkpoint_step": 5000,
+    "summary": {
+      "train": {
+        "examples": 16,
+        "text_examples": 8,
+        "character_error_rate": 0.9261083743842364,
+        "empty_text_decodes": 1,
+        "mean_text_blank_probability": 0.9178946167230606,
+        "mean_text_logit_time_std": 1.1529893353581429,
+        "mean_text_ctc": 3.1552087491842613,
+        "mean_silent_audio_ctc": 6.202119196724618,
+        "mean_reversed_audio_ctc": 3.2539008197349486,
+        "mean_probability_change_vs_silence": 0.005482104083057493,
+        "mean_controls": {
+          "reset_mixture": 3.3118374280072125,
+          "primed_original_vocals": 3.1663181661168727,
+          "reset_original_vocals": 3.133389453580767,
+          "real_audio_reversed_target_ctc": 3.4237976021274856,
+          "reversed_audio_reversed_target_ctc": 3.505648160905811,
+          "temporal_text_interaction": 0.016841511772361983
+        }
+      },
+      "valid": {
+        "examples": 16,
+        "text_examples": 8,
+        "character_error_rate": 0.8654970760233918,
+        "empty_text_decodes": 2,
+        "mean_text_blank_probability": 0.9163375571370125,
+        "mean_text_logit_time_std": 1.0783604085445404,
+        "mean_text_ctc": 2.8055160463705247,
+        "mean_silent_audio_ctc": 5.6453017461707296,
+        "mean_reversed_audio_ctc": 2.9474003033755998,
+        "mean_probability_change_vs_silence": 0.005607712628261652,
+        "mean_controls": {
+          "reset_mixture": 2.8672616435821743,
+          "primed_original_vocals": 3.02771954198655,
+          "reset_original_vocals": 3.019500346611689,
+          "real_audio_reversed_target_ctc": 3.0587938421857084,
+          "reversed_audio_reversed_target_ctc": 3.1308822668724217,
+          "temporal_text_interaction": 0.06979583231836156
+        }
+      }
+    }
+  },
+  "pretrained_fit_progress": {
+    "snapshot": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\emformer-fit-start-record-v1\\run.json",
+    "sha256": "7c1ffe939fc0b37f186c02ea8cb5c8e3432f37978d2927945b787e27396525e7",
+    "status": "running",
+    "pid": 33476,
+    "last_checkpoint": {
+      "step": 300,
+      "validation": {
+        "loss": 2.316921025858028,
+        "character_error_rate": 0.9551028481012658,
+        "text_ctc": 3.311855276790234,
+        "gap_ctc": 0.07089186083598464,
+        "blank_fraction": 0.9785987503826619,
+        "voice": 0.3812284884857945,
+        "text_examples": 109,
+        "gap_examples": 51
+      },
+      "elapsed_seconds": 243.2005410999991,
+      "optimizer_step_median_seconds": 0.6865102000010666,
+      "gradient_norm": 6.718735694885254,
+      "learning_rate_scale": 1.0
+    },
+    "limits": "one full speech encoder comparison; changes architecture/context/capacity/prefix gradients. Same160dev identities,1888/1889eligible train crops. No model advantage established."
+  }
+}

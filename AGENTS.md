@@ -19,6 +19,9 @@ streaming conditions; neither initialization must win. Separate architecture,
 normalization/state changes and initialization effects in conclusions.
 Current scratch candidate uses cached CNN/GRU state and per-frame normalization;
 preserve the original recomputed-window baseline and frozen runtime evidence.
+The extension now has an opt-in experimental first-listen path alongside the
+completed-recording cache. Controlled tab-capture plumbing is verified; current
+models have not established useful highlighting quality. Do not equate those.
 CNN-only pretrained initialization is a narrow comparison, not a substitute for
 evaluating the value of a full pretrained encoder. Neither is presumed better.
 The prior poor wav2vec2/MMS/singing-CTC, Whisper, NUS and SOFA results are relevant

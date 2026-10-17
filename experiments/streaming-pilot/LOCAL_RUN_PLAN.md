@@ -1,5 +1,20 @@
 # First manual-data scratch fit
 
+Current at2026-10-17T01:25Z: the spectral scratch fit checkpointed its time limit
+at7180updates (last evaluated7000CER87.72%), preserving all weights/optimizer/RNG.
+It is not useful yet: terminal jam01replay0%correct coverage,1.208sincorrect
+display. Full Emformer pretrained comparison is now the only GPU job:
+`results/musdb-emformer-pretrained-v1`,2000updates/eval100/microbatch4/3600scap,
+encoderLR2e-5/heads1e-3/warmup100. Serial six-update duplicated-crop runtime probe
+used1.50GBGPU and~.56–.60s/optimizer step; full fit starts fresh from official
+encoder weights. Sources/checkpoints frozen. No paid compute needed.
+
+The experimental capture/helper/extension path is implemented and controlled
+Chromium real tabCapture passed, with actual model abstention recorded. Existing
+cache mode remains separate. See`STREAMING_HELPER.md` and PROJECT_STATUS.md for
+current jobs; the original run plan below is preserved history, not an instruction
+to restart the stopped scratch attempts or run competing GPU jobs.
+
 Historical raw-wave attempt: v1 externally stopped after the1000update checkpoint because its
 development decodes remained empty and a500checkpoint diagnostic found almost
 no audio dependence plus saturated GRU units. Keep all v1 files; `external-stop.json`
@@ -16,7 +31,7 @@ CNN-pretrained500update control also completed with100%devCER, but somewhat more
 audio dependence. These are short optimization/initialization diagnostics, not
 full-encoder convergence results. Keep every source/checkpoint/receipt.
 
-Current primary job:`results/musdb-mel-scratch-pilot-v1`,architecture`mel`, all
+Original primary job:`results/musdb-mel-scratch-pilot-v1`,architecture`mel`, all
 learned weights fresh. Fixed spectral frontend/residual CNN/threeuniGRUs has2.07M
 parameters. Same74song data, loss, seed, optimizer and empiricalblankbias;10k/
 3600scap, eval250, microbatch4. No warmstart from the four-section capacity probe.
@@ -30,8 +45,8 @@ Secondary full pretrained-encoder candidate is now prepared in
 and activity heads,63.64Mparameters. This is distinct from the narrow matched
 CNN-kernel control and changes architecture/capacity/context versus2.07Mscratch.
 CPU acousticP95 .1308s fits240ms cadence in a30.72s short probe; no tracker/capture
-cost included. No GPU baseline job or fine-tuning has started. Local assets307.1MB
-are hashed and ignored. Current scratch GPU job retains priority.
+cost included. At this preparation stage no GPU fine-tuning had started. Local
+assets307.1MB are hashed and ignored; current execution status is above.
 
 Its `emformer_supervision.py` preserves global160ms block phase, at most8s prefix,
 whole author text, real right context and40ms output frames. One crop per source
@@ -40,8 +55,9 @@ use a common eligible pool for a controlled comparison. Nearest-frame activity
 proxy remains weak. Parallel encoder backprop includes prefix gradients, unlike
 the scratch no-grad prime; declare/match this when interpreting results. A real
 CPU forward/backward passed without optimizer updates. After the current fit is
-terminal, measure GPU training memory/runtime, then integrate bounded/resumable
-fine-tuning. Do not run a second heavy GPU job or claim fine-tuned accuracy yet.
+terminal, the plan was to measure GPU training memory/runtime and integrate
+bounded/resumable fine-tuning; that work is now implemented as recorded above.
+Do not run a second heavy GPU job or claim useful accuracy from the probe.
 
 Start after the owner's positive report for all12prepared MUSDB checks. Keep
 that report at its exact source/check hashes; no per-field exported verdicts,

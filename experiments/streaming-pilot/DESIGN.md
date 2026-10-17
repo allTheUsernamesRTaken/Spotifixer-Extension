@@ -205,10 +205,17 @@ FP32/fourCPUthreads measured acousticP95 **5.94msCPU/3.41msGPU**, zero warm back
 on30.72s. Batch4/7.20scrop+8spriming training used125.0MBallocated and0.0736s/step;
 actual trainer microbatch accumulation differs. Retained state9128float32elements.
 Neither capture/tracker/transport nor long thermal behavior is included.
-The full74song scratch spectral fit is now running with the same loss/data/
+The full74song scratch spectral fit launched with the same loss/data/
 optimizer/empiricalblankprior, eval250,10kupdate/3600scumulative cap. Auxiliary
 learning/gradient/sensitivity checks and actual received highlighting still decide
 whether to continue; runtime and small overfitting alone cannot pass product gates.
+
+Subsequent measured result: that scratch fit checkpointed its time limit at7180
+updates; last evaluated7000devCER87.72%, best observed6500CER85.56%. Complete
+jam01replays at5000/7180both have0%correct coverage. The terminal checkpoint
+displays1.208sincorrectly; all42lines missed. Preserve this failure and diagnose
+optimization/lexical evidence rather than scaling blindly. Actual elapsed3905.84s
+exceeded requested3600s; the old trainer records a shared budget-stop status.
 
 The lyric tracker will maintain open-ended CTC path mass over the supplied text,
 with explicit line-gap states. Singing evidence gates display; blanks alone do
@@ -224,7 +231,12 @@ reset acoustic and tracker state together; duplicate packets reject before
 mutation. Displays expire after two absent240ms packets and inference errors
 clear prior state. Generation/track identity accompanies predictions so the
 consumer can reject old responses after a reset. This is experimental Python
-logic, not yet the production helper/UI. Contract tests are not quality evidence.
+logic. An opt-in CPU helper now connects it to the real extension worklet,
+background and content renderer, separate from completed-recording cache mode.
+Controlled captured-audio testing passed pauses, seeks, metadata track change and
+stop;13actual model packets all abstained. The metadata change reuses one exposed
+CSDrecording; no Spotify catalog quality claim. Visible nonempty expiry tests
+inject predictions and are distinct from acoustic quality evidence.
 
 The secondary full pretrained candidate is the official speech
 [Emformer](https://arxiv.org/abs/2010.10759) encoder from the
@@ -236,7 +248,8 @@ Global centered spectral frames wait for real12.5ms right samples.160ms main
 blocks plus40ms right blocks use cached attention; output grid40ms. End-of-input
 tails are not padded into invented observations. Tests verify the official
 spectrum, parallel/cached and train/eval parity, future replacement, gradients,
-packet boundaries, bounded state and seek clock. No fine-tuning yet.
+packet boundaries, bounded state and seek clock. A bounded full-encoder fit is
+now running after the scratch job terminated; no useful quality established.
 
 An acoustic-only CPU probe gaveP95 .1308s at240ms packets on30.72s while the
 scratch GPU job continued; no warm queue,615,980retained float32elements. This is
@@ -244,7 +257,12 @@ not accuracy, thermal endurance, GPU capacity or full helper latency. Author
 sections map to40ms frames with whole text and real right context; one train and
 one dev crop fail tail/CTC feasibility. Shared eligible data and declared
 full-prefix versus no-grad-priming differences are needed for comparison. Real
-CPU forward/backward is finite; no optimizer updates or paid run occurred.
+CPU forward/backward was finite. A subsequent serialGPU six-update duplicated-
+crop probe used1.50GB and~.56–.60s/optimizer step. The full fit starts from official
+weights with fresh heads, encoderLR2e-5/head1e-3 and100stepwarmup. Its corpus omits
+one train crop for real right context, retaining the same160dev identities as the
+scratch fit. New trainer saves full source/data contracts, RNG/optimizer and
+best-loss/extra best-CER diagnostics. No paid run occurred.
 
 Historical MulJam train/dev/test were separated by artist ID and normalized name. The 50-song
 training subset is nested inside 200. Existing 64 training and 10 dev recordings
