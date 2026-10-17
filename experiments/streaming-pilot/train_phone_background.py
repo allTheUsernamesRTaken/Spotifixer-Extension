@@ -39,6 +39,7 @@ def fit(args):
         'selection':'minimum balanced development loss; not a highlighting acceptance criterion',
         'training_PCM_policy':'microbatch0original,1/2/3overlay human no-singing training music at+5/0/-5dB relative to max(clean crop RMS,.015); unchanged original phone targets',
         'background_manifest_sha256':backgrounds.hash,'augmentation_seed':args.seed+991,'background_db_profile':[None,5.,0.,-5.],
+        'background_relative_vocal_RMS_cap':.02,'accepted_background_clips':len(backgrounds.clips),'excluded_background_clips':backgrounds.excluded,
         'paired_control':'nus-phone-ce-scratch-v1; same fresh weights/crops/RNG/objective/LR/dev selector; only training PCM altered',
         'split_scope':'singer-held-out development, compositions overlap; independent MUSDB final test remains sealed'}
     if (args.output/'run.json').exists():

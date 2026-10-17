@@ -1,7 +1,11 @@
 import random
+from pathlib import Path
+import tempfile
 import unittest
+import wave
 import numpy as np
-from phone_background import overlay,AugmentedCorpus
+from phone_background import overlay,AugmentedCorpus,Backgrounds
+from data import atomic_json,sha256
 
 
 class PhoneBackgroundContracts(unittest.TestCase):
@@ -39,6 +43,33 @@ class PhoneBackgroundContracts(unittest.TestCase):
             augmented.snr_db=snr;pcm,prefix,target,record=augmented.example('fixture',0,4)
             np.testing.assert_array_equal(target,np.arange(4));self.assertEqual(record,{'original':True})
             self.assertEqual(float(pcm[0]),float(np.float32(.1 if snr is None else .05)))
+
+    def test_background_hash_split_and_no_singing_margin_guards(self):
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name);audio=root/'one.wav'
+            values=(np.sin(np.arange(64000)*.08)*2000).astype('<i2')
+            with wave.open(str(audio),'wb') as handle:
+                handle.setnchannels(1);handle.setsampwidth(2);handle.setframerate(16000);handle.writeframes(values.tobytes())
+            row={'id':'one.wav','left_sample':4800,'right_sample':68800,'source_section_start':0.,'source_section_end':6.,
+                'max_original_vocal_frame_rms':.0001,'vocal_rejection_threshold':.0003,'mixture_rms':.04,'sha256':sha256(audio)}
+            manifest={'status':'complete','split':'train','test_backgrounds':False,'clips':[row]}
+            atomic_json(root/'manifest.json',manifest)
+            library=Backgrounds(root);self.assertEqual(len(library.audio(0)),64000)
+            target=np.ones(1000,dtype=np.float32)*.1;prefix=np.zeros(320,dtype=np.float32)
+            clean,context,_=library.mix(target,prefix,random.Random(0),None)
+            np.testing.assert_array_equal(clean,target);np.testing.assert_array_equal(context,prefix)
+            with self.assertRaisesRegex(ValueError,'intended source split'):Backgrounds(root,'valid')
+            row['max_original_vocal_frame_rms']=.001;atomic_json(root/'manifest.json',manifest)
+            with self.assertRaisesRegex(ValueError,'guard differs'):Backgrounds(root)
+            row['max_original_vocal_frame_rms']=.0001;row['left_sample']=0;row['right_sample']=64000
+            atomic_json(root/'manifest.json',manifest)
+            with self.assertRaisesRegex(ValueError,'guard differs'):Backgrounds(root)
+            row['left_sample']=4800;row['right_sample']=68800;row['sha256']='changed'
+            atomic_json(root/'manifest.json',manifest)
+            with self.assertRaisesRegex(ValueError,'identity'):Backgrounds(root)
+            row['sha256']=sha256(audio);row['mixture_rms']=.001
+            atomic_json(root/'manifest.json',manifest)
+            with self.assertRaisesRegex(ValueError,'sufficiently clean'):Backgrounds(root)
 
 
 if __name__=='__main__':unittest.main()

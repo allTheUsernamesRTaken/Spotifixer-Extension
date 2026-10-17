@@ -204,11 +204,14 @@ Prepared next serial fit:`train_phone_background.py`, fresh
 `results/nus-phone-background-scratch-v1`, same4000updates/eval250/2400scap,
 corpus/audit/seed/LR/crop RNG/labels/clean-dev selector. Add
 `--backgrounds experiments/streaming-pilot/results/musdb-instrumental-train-v2`.
-717four-second clips from58training songs, author no-singing sections with300ms
+717candidate four-second clips from58training songs, author no-singing sections with300ms
 margins and quiet original studio vocals.149clips from16dev songs stay separate,
 artists disjoint. One microbatch clean; three overlay+5/0/-5dB music relative to
 max(cropRMS,.015), same scalar across prefix/target. Separate augmentation RNG;
-targets/clocks unchanged. Real four-example CPU preflight passes, no warmstart.
+targets/clocks unchanged. Relative source residual check excludes9clips whose
+max original-vocal frame RMS exceeds2%music RMS:708accepted training clips.
+Updated`results/phone-background-real-preflight-v2` four-example CPU step passes,
+no warmstart. Old preflight/diagnostics remain frozen at their earlier clip policy.
 **Do not launch until PID9320/exec29648 terminal**; no overlay job live/queued.
 Background train-v1 failed on Windows atomic replace; partial files preserved,
 external-stop.json authoritative. Completed v2 retries transient metadata writes

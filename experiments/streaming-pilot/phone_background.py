@@ -40,6 +40,13 @@ class Backgrounds:
                     or row['right_sample']/16000>row['source_section_end']-.3+1e-8
                     or row['max_original_vocal_frame_rms']>=row['vocal_rejection_threshold']
                     or sha256(path)!=row['sha256']):raise ValueError('Background source identity/guard differs')
+        # Overlay gain can amplify a very quiet crop. Also cap residual vocal
+        # energy relative to the music, so a quiet absolute stem is insufficient.
+        # Source clips remain preserved; filtering is independent of model scores.
+        if any(not np.isfinite(row['mixture_rms']) or row['mixture_rms']<=0 for row in self.clips):raise ValueError('Invalid source music energy')
+        self.excluded=[r['id'] for r in self.clips if r['max_original_vocal_frame_rms']>.02*r['mixture_rms']]
+        self.clips=[r for r in self.clips if r['id'] not in self.excluded]
+        if not self.clips:raise ValueError('No sufficiently clean instrumental sources')
 
     @lru_cache(maxsize=512)
     def audio(self,index):

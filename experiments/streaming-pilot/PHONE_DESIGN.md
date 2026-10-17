@@ -48,6 +48,12 @@ RNG preserves the paired example sequence. This tests input robustness, not
 dataset size or initialization. Pure classification still cannot prove the
 requested first-listen feature.
 
+Before the paired fit, a source-only residual check also excludes clips whose
+maximum original-vocal frame RMS exceeds2%of the music crop RMS. Quiet absolute
+energy alone could be amplified by the overlay. Nine of717candidate training
+clips are excluded; all source files remain preserved. The updated four-example
+CPU preflight confirms the same foreground crop RNG/targets and finite gradients.
+
 The experimental helper now accepts these own dense-phone checkpoints with
 `--phone-statistics`. Model and statistics are snapshotted/validated before
 capture; the same session controller clears cached acoustic and phone-HMM state
