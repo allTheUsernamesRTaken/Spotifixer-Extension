@@ -279,4 +279,22 @@ voice and onset labels; mixtures add weak voice and dense sound-occupancy BCE.
 Empty-text gaps supervise only original-stem-screened interior frames. Four
 focused checks cover masked gap gradients, no invented onset negatives, finite
 all-head text gradients and train→no_grad-validation JIT parity. Actual four-
-example CPU preflight is finite; no trained mixture improvement is presumed.
+example CPU preflight is finite. Its100update review reduces weak gap voice
+false positives but worsens actual coverage (4.95→3.27%) and clean/overlaid local
+phone occurrence matching. Hold it, preserving full optimizer/source snapshots.
+
+`diagnose_onset_matching.py` crosses model versus oracle emissions and transitions
+on human-phone queries.59accepted4s NUS dev crops track82.55%clean/51.19%with fixed
+-5dB accompaniment; mixture100falls to79.92%/37.75%. With oracle emissions and
+model transitions the noisy controls exceed99.4%. Both overlay runs have identical
+input PCM/query/augmentation hashes. This is an oracle local diagnostic, with no
+full-lyric/recovery/display/latency claim. A full206s clean recording additionally
+shows substantial position errors despite77.98%exact occurrence accuracy. Keep
+that long-context problem separate from the accompaniment effect.
+
+`train_phone_onsets_profile.py` preserves the original trainer and changes only
+the accompaniment profile to clean/0/-5/-10dB. Original-mode preflight losses,
+gradient norm and crop records reproduce the frozen original bit-for-bit; hard
+mode gradients are finite. Same own dense parent/fresh onset seed, human labels,
+sampling, model and2000schedule; compare fixed1000review points. A stronger
+synthetic overlay is not natural-mixture ground truth or a completed scaling study.

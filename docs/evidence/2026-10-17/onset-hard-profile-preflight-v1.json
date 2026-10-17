@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T10:32:40.488730+00:00",
+  "meaning": "single matched accompaniment-strength control, not a new architecture or dataset-size result",
+  "original_preflight_sha256": "b7b90c66e5b4f788c1f6c64db4ef2ba855c98cd22c782b324bb38471702f581d",
+  "clone_original_preflight_sha256": "47a0be9d89f9aa790809179c7201f3b42101d45bd151255a2228a76e9979b52f",
+  "original_four_losses_gradient_and_records_bit_equal": true,
+  "hard_preflight_sha256": "bcd2bf3abf69aca9c1727260edd7ac6095e76be350d564cdb09ae4299c550e9b",
+  "hard_losses": [
+    3.014838218688965,
+    3.6410562992095947,
+    5.2420148849487305,
+    3.770904541015625
+  ],
+  "hard_gradient_norm": 5.600521564483643,
+  "source_sha256": {
+    "train_phone_onsets_profile.py": "9ade0f9f83eda138d444c702055e9250461b82efc21e843c5f2e6846e3249563",
+    "train_phone_onsets.py": "a498ac50b2b588c51108daf3167c2fb56688fe3e9f8cde31914e3b97dce883ff",
+    "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+    "nus_phone_onsets.py": "9fcad3f0541eac001d7028985de3764ad1316cf05ec07a77f4f2d873e29f287a",
+    "nus_phone_sequences.py": "916fa35674ded4170e4c0dd93696db15e8a1356df0ce41ca5be794da604cbf7c",
+    "phone_background.py": "9c8742da94bbf81828504e6e705e51f5c1e674be88c3c88ca082b9d5c8e03ad4",
+    "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+    "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+    "nus48e_corpus.py": "fefd261f988e38bf3954995871f1fbf7891f58d1fda55c836df6e05ecad71eea",
+    "train_phone_ce.py": "e95ad0872ed0258324e3da69be733464130ff44e550419a88a1b01e461141c26",
+    "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+    "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+    "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+    "data.py": "0c2fe79dd28171ec6c431a3db1c890eeee4d59fcb7c189b1068ffc733a019062"
+  },
+  "original_profiles": [
+    null,
+    5.0,
+    0.0,
+    -5.0
+  ],
+  "new_profiles": [
+    null,
+    0.0,
+    -5.0,
+    -10.0
+  ],
+  "matched": {
+    "parent_sha256": "a53eaeaee5cd8dccfcd4e59f0422af4f59ce131d26e78a6e65d89c1b3ae4767e",
+    "parent_step": 3250,
+    "seed": 0,
+    "steps": 2000,
+    "lr": 0.0001,
+    "warmup": 100,
+    "onset_statistics": {
+      "positive_events": 19155,
+      "negative_frames": 234861,
+      "known_frames": 254016,
+      "positive_weight": 12.2610806577917,
+      "initial_onset_prior": 0.07540863567649282,
+      "meaning": "training-only derived boundary counts; weighted BCE log odds corrected by log(positive_weight) at inference, not certified probability calibration"
+    }
+  },
+  "budget": "local one GPU job;1000review under original2000schedule,1200seconds cumulative and fixed1792288800deadline;5GiB free-space floor; no acquisition/cloud/upload",
+  "limits": "harder overlays use original human phone clocks; training dB relative to crop RMS floor is not literal natural-mixture stem SNR; received quality not presumed"
+}

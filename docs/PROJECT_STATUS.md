@@ -1,17 +1,17 @@
 # Spotifixer current work period
 
-Updated2026-10-17T10:14Z. **Feature incomplete; native Goal ACTIVE, verified10:09Z.**
+Updated2026-10-17T10:30Z. **Feature incomplete; native Goal ACTIVE, verified10:09Z.**
 Owner continued after a reset; earlier usageLimited controller state did not
 prevent the new authorized turn. Do not end an active build because of that
 historical flag. Previous chat stays paused. Start2d7b623; latest implementation
-checkpoint lineage includes e55f7d6; actual repository HEAD is authoritative.
+checkpoint lineage includes5528136; actual repository HEAD is authoritative.
 Authority: [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
   Preserve a resumable checkpoint then; unfinished is not success.
 - One agent/one heavy GPU job. Scratch primary, pretrained control required.
   Preserve code/audio/weights/receipts. Large assets ignored. Old storage caps
-  removed; C had6.35GB free at10:14Z. Preserve5GiB operating headroom.
+  removed; C had6.12GB free at10:27Z. Preserve5GiB operating headroom.
 - Local laptop sufficient for current fits. No paid run, upload, push or rollout.
   First paid cloud run needs an approved maximum charge and total ceiling.
 
@@ -32,16 +32,23 @@ results/phone-encoder-pair-completion-v1. Serial fit minimum observed free
 space6.727GB; this does not establish the cause of the earlier transient drop.
 Keep large CPU evaluations separate from a full-encoder GPU fit.
 
-**One GPU job: real-mixture onset pilot PID23372 / exec9620**, output
-experiments/streaming-pilot/results/onset-mixture-scratch-v1. Trainer
-train_onset_mixtures.py: original onset1000parent, unchanged human-source rows,
-two NUS timed-anchor/two mixture examples per update, same cached model. New
-dynamic complete-path objective +weak voice/dense activity anchors. Fresh AdamW,
-2000schedule/eval100/stop100/max2400s/deadline1792288800; no other GPU job.
-CPU4example preflight5.64s, finite gradient norm5.52; four supervision/resume-mode
-tests pass. Empty gaps supervise only stem-screened interior frames, not edges.
-Initial held-out dev: clean phone55.17%, onset AP.5607, weak-gap voice false38.98%.
-This stage changes data/objective; it is not a pure initialization comparison.
+**One GPU job: matched harder-accompaniment onset fit PID43924 / exec49975**,
+output experiments/streaming-pilot/results/nus-phone-onset-hard-v1. Explicit
+trainer fork train_phone_onsets_profile.py preserves original source/trainer.
+Same own dense3250parent/fresh seeded onset head, NUS labels/audit/backgrounds,
+crops/RNG/loss/optimizer/2000schedule as original onset1000. Only training overlay
+profile changes clean/+5/0/-5 to clean/0/-5/-10dB relative to crop RMS floor.
+steps2000/eval100/stop1000/max1200s/deadline1792288800. Verified500clean phone
+55.73%/onset AP.5144; intermediate loss is not a quality result. Original-profile
+preflight reproduces all four losses, gradient norm and records bit-for-bit;
+harder-profile preflight finite norm5.60. No new GPU job until this one stops.
+
+Real-mixture onset pilot23372/exec9620stopped100,194.26s/85.5MB, preserved at
+results/onset-mixture-scratch-v1; frozen full/inference copies onset-mixture-100-v1.
+Dev gap voice false38.98→18.70%, but dense silence on weak sung positives10.39→
+26.01%. Actual jam01coverage3.27%/precision6.51%,41missed,8.83s false gap display;
+parent4.95%/7.50%,40missed,19.21s false gap display. Hold this loss/data stage.
+[100review](evidence/2026-10-17/onset-mixture-100-and-oracle-review-v1.json).
 
 Original onset fit stopped1000for review,375.43s/69.3MB peakGPU; fixed2000schedule
 not complete. Original full resumable checkpoint retained. Frozen1000export at
@@ -64,11 +71,23 @@ Both encoder synthetic-overlay jobs48026/95420completed, exact4input chains matc
 [Head-control result](evidence/2026-10-17/nus-human-phone-head-sharing-300-v1.json),
 [encoder robustness](evidence/2026-10-17/full-encoder-phone-2000-robustness-v1.json).
 
-Next: review100mixture updates against frozen1000parent; inspect retained manual
-phones/onsets, weak gap false positives, actual received highlighting and runtime.
-Continue only on informative evidence; no confidence/blank-bias sweep. The
-categorical graph stall remains archived. Dynamic latent paths are not phone-time
-gold. No mixture improvement or data-scaling result claimed yet.
+Crossed ORACLE diagnosis on59source-safe4s NUS dev crops (9272sung frames):
+exact human-phone occurrence tracking82.55%clean→51.19%with fixed-5dB accompaniment.
+Oracle emissions/model transitions restore99.48%; model emissions/oracle
+transitions75.80%. Mixture100worsens clean79.92%/overlay37.75%; overlay PCM,
+augmentation/query hashes match. This identifies an acoustic weakness under this
+synthetic control, not exact lyric highlighting or proof about natural mixtures.
+Full clean SAMF-18(the longest accepted dev recording,206.246s) with exact
+represented human-phone query and240ms cached model packets:77.98%occurrence
+accuracy, mean11.625phone position error; oracle emissions99.02%. No graph reset
+within recording/recovery/display gates, excluded source events masked. Unknown
+frames not counted as gaps. Three diagnostic packet/oracle sanity tests pass.
+[Frozen diagnosis and source archive](evidence/2026-10-17/onset-accompaniment-oracle-diagnosis-v1.json).
+
+Next: freeze harder1000and compare to original1000on matched synthetic diagnosis
+and all five exposed received regressions with unchanged tracker/display gates.
+Inspect actual availability/abstention/gaps/drift and fixed selectivity, not just
+clean AP. No confidence/blank-bias sweep. No data-scaling result claimed yet.
 
 ## Data and source authority
 

@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T10:28:58.374668+00:00",
+  "meaning": "crossed ORACLE phonetic-position diagnosis, no actual lyric highlighting or latency claim",
+  "same_59_overlay_inputs_and_pronunciations": true,
+  "same_overlay_input_PCM_hashes": true,
+  "overlay_source_archive": "experiments\\streaming-pilot\\results\\onset-matching-diagnosis-v2-source.py",
+  "overlay_source_archive_sha256": "8018cc5b639f724db30557ae81d303ebf31b84d6d2279eb3247b5b324cd90dd5",
+  "conditions": [
+    {
+      "name": "onset-matching-parent-oracle-v1",
+      "source_file_sha256": "f293fed27b679254221d205c721aff9380bf98c8716472404341e506a30e2578",
+      "query_hash": "1c7675e7dec801066c8eee109a5dacb6042434771a7834677b30181025a313ec",
+      "crops": 59,
+      "aggregate": {
+        "model_emissions_model_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 7654,
+          "phone_occurrence_accuracy": 0.8254961173425367,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.024129746835443038,
+          "mean_absolute_phone_position_error": 0.3918248490077653
+        },
+        "model_emissions_oracle_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 8793,
+          "phone_occurrence_accuracy": 0.9483390854184642,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.13125539257981017
+        },
+        "oracle_emissions_model_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 9237,
+          "phone_occurrence_accuracy": 0.9962251941328731,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.0037748058671268334
+        },
+        "oracle_emissions_oracle_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 9272,
+          "phone_occurrence_accuracy": 1.0,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.0
+        }
+      },
+      "limits": "human sequence and exact crop scope are oracle inputs; graphs reset each4s, no recovery/display gates; source-safe subset/compositions overlap; oracle probabilities fixed.9999, no fitted thresholds; prior-corrected argmax is a likelihood diagnostic, not a calibrated classifier"
+    },
+    {
+      "name": "onset-matching-mixture100-oracle-v1",
+      "source_file_sha256": "93b620d8119c51f221a05df3eae3795cd3090fd40d8f4d0512d385348739c1d0",
+      "query_hash": "1c7675e7dec801066c8eee109a5dacb6042434771a7834677b30181025a313ec",
+      "crops": 59,
+      "aggregate": {
+        "model_emissions_model_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 7410,
+          "phone_occurrence_accuracy": 0.7991803278688525,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.020569620253164556,
+          "mean_absolute_phone_position_error": 0.5496117342536669
+        },
+        "model_emissions_oracle_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 8624,
+          "phone_occurrence_accuracy": 0.9301121656600517,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.19887834339948232
+        },
+        "oracle_emissions_model_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 9238,
+          "phone_occurrence_accuracy": 0.9963330457290768,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.0036669542709232097
+        },
+        "oracle_emissions_oracle_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 9272,
+          "phone_occurrence_accuracy": 1.0,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.0
+        }
+      },
+      "limits": "human sequence and exact crop scope are oracle inputs; graphs reset each4s, no recovery/display gates; source-safe subset/compositions overlap; oracle probabilities fixed.9999, no fitted thresholds; prior-corrected argmax is a likelihood diagnostic, not a calibrated classifier"
+    },
+    {
+      "name": "onset-matching-parent-minus5-oracle-v1",
+      "source_file_sha256": "8a4d5705b0a5b9f2409c18ec1afc5297ee68c97d0e2d1b6be9b1defe1c7e2586",
+      "query_hash": "1c7675e7dec801066c8eee109a5dacb6042434771a7834677b30181025a313ec",
+      "crops": 59,
+      "aggregate": {
+        "model_emissions_model_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 4746,
+          "phone_occurrence_accuracy": 0.5118636755823986,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.14794303797468356,
+          "mean_absolute_phone_position_error": 2.105802415875755
+        },
+        "model_emissions_oracle_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 7028,
+          "phone_occurrence_accuracy": 0.7579810181190682,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.8011216566005177
+        },
+        "oracle_emissions_model_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 9224,
+          "phone_occurrence_accuracy": 0.994823123382226,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.005176876617773943
+        },
+        "oracle_emissions_oracle_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 9272,
+          "phone_occurrence_accuracy": 1.0,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.0
+        }
+      },
+      "limits": "human sequence and exact crop scope are oracle inputs; graphs reset each4s, no recovery/display gates; source-safe subset/compositions overlap; oracle probabilities fixed.9999, no fitted thresholds; prior-corrected argmax is a likelihood diagnostic, not a calibrated classifier"
+    },
+    {
+      "name": "onset-matching-mixture100-minus5-oracle-v1",
+      "source_file_sha256": "122a6b010b6700aa57b69c521edaae39595c4fc597dc93f945f597ea0335e24f",
+      "query_hash": "1c7675e7dec801066c8eee109a5dacb6042434771a7834677b30181025a313ec",
+      "crops": 59,
+      "aggregate": {
+        "model_emissions_model_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 3500,
+          "phone_occurrence_accuracy": 0.37748058671268336,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.036787974683544306,
+          "mean_absolute_phone_position_error": 3.5167169974115615
+        },
+        "model_emissions_oracle_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 5813,
+          "phone_occurrence_accuracy": 0.6269413287316652,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 2.011971527178602
+        },
+        "oracle_emissions_model_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 9228,
+          "phone_occurrence_accuracy": 0.9952545297670405,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.004745470232959448
+        },
+        "oracle_emissions_oracle_transitions": {
+          "sung_frames": 9272,
+          "correct_occurrence_frames": 9272,
+          "phone_occurrence_accuracy": 1.0,
+          "gap_frames": 2528,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.0
+        }
+      },
+      "limits": "human sequence and exact crop scope are oracle inputs; graphs reset each4s, no recovery/display gates; source-safe subset/compositions overlap; oracle probabilities fixed.9999, no fitted thresholds; prior-corrected argmax is a likelihood diagnostic, not a calibrated classifier"
+    },
+    {
+      "name": "onset-matching-parent-full-SAMF18-oracle-v1",
+      "source_file_sha256": "be779236b4d9a449ba98e8706ed44f506a3f313847327e5f37144b782425c9aa",
+      "query_hash": "5dcc0dd9539ba519a057f65b89a8c2591ef25138fc3886fabc2a5b039ecdb1cb",
+      "crops": 1,
+      "aggregate": {
+        "model_emissions_model_transitions": {
+          "sung_frames": 8176,
+          "correct_occurrence_frames": 6376,
+          "phone_occurrence_accuracy": 0.7798434442270059,
+          "gap_frames": 2134,
+          "gap_phone_false_rate": 0.05857544517338332,
+          "mean_absolute_phone_position_error": 11.625
+        },
+        "model_emissions_oracle_transitions": {
+          "sung_frames": 8176,
+          "correct_occurrence_frames": 7761,
+          "phone_occurrence_accuracy": 0.9492416829745597,
+          "gap_frames": 2134,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 1.0814579256360077
+        },
+        "oracle_emissions_model_transitions": {
+          "sung_frames": 8176,
+          "correct_occurrence_frames": 8096,
+          "phone_occurrence_accuracy": 0.9902152641878669,
+          "gap_frames": 2134,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.009784735812133072
+        },
+        "oracle_emissions_oracle_transitions": {
+          "sung_frames": 8176,
+          "correct_occurrence_frames": 8176,
+          "phone_occurrence_accuracy": 1.0,
+          "gap_frames": 2134,
+          "gap_phone_false_rate": 0.0,
+          "mean_absolute_phone_position_error": 0.0
+        }
+      },
+      "limits": "human phone sequence/query scope are oracle inputs; no recovery/display gates; source-safe subset/compositions overlap; oracle probabilities fixed.9999, no fitted thresholds; prior-corrected argmax is a likelihood diagnostic, not a calibrated classifier; full-mode unrepresented/ambiguous phone occurrences excluded, original times unchanged"
+    }
+  ],
+  "full_recording_selection": "SAMF-18: longest accepted development recording by original duration metadata;206.246s, not chosen by outcome",
+  "decision": "hold100mixture-word stage: degraded clean and accompaniment phone matching; one matched stronger-accompaniment training control keeps original manual phone/onset labels and all sampling/model/loss settings"
+}
