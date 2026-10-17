@@ -102,7 +102,7 @@ def load_checkpoint(checkpoint,state):
         if sha256(snapshot)!=checkpoint_hash:raise ValueError('Checkpoint snapshot changed')
         temporary.unlink()  # Identical redundant copy created by this call only.
     else:temporary.replace(snapshot)
-    record=torch.load(snapshot,map_location='cpu',weights_only=False)  # Own locally trained checkpoint only.
+    record=torch.load(snapshot,map_location='cpu',weights_only=False,mmap=True)  # Own locally trained checkpoint only.
     architecture=record['contract']['architecture']
     for name in ('model.py','incremental_model.py','mel_model.py'):
         expected=record['contract'].get('sources',{}).get(name)
@@ -122,6 +122,15 @@ def load_checkpoint(checkpoint,state):
         for name in ('phone_model.py','nus48e.py'):
             if record['contract']['sources'][name]!=sha256(HERE/name):raise ValueError('Phone source differs from training contract')
         model=PhoneAcoustic();factory=PhoneStream
+    elif architecture=='emformer_dense_phone':
+        from emformer_phone import EmformerPhoneAcoustic,EmformerPhoneStream
+        contract=record['contract']
+        if (contract.get('output0_semantics')!='human_silence_NOT_CTC_blank'
+                or contract.get('native_frame_seconds')!=.04):raise ValueError('Native phone checkpoint semantics differ')
+        for name in ('emformer_phone.py','emformer_model.py','nus48e.py','phone_alignment.py'):
+            if contract['sources'][name]!=sha256(HERE/name):raise ValueError('Native phone source differs from training contract')
+        if contract['asset_receipt_sha256']!=sha256(HERE/'.models/emformer-v1/receipt.json'):raise ValueError('Native phone assets changed')
+        model=EmformerPhoneAcoustic(initialization='scratch');factory=EmformerPhoneStream
     else:raise ValueError('Expected an incremental model checkpoint')
     model.load_state_dict(record['model']);model.training_contract=record['contract']
     return model.eval(),factory,checkpoint_hash,record['step']
@@ -140,11 +149,21 @@ def load_phone_tracker_factory(path,state,contract,dictionary=None):
             or statistics['audit_sha256']!=contract['activity_audit_sha256']
             or statistics['class_counts']!=contract['class_counts'] or statistics['class_weights']!=contract['class_weights']):
         raise ValueError('Phone statistics differ from acoustic training data')
+    source_digest=digest;frame_seconds=.02;conversion_source=None
+    if contract['architecture']=='emformer_dense_phone':
+        from replay_emformer_phone import native_statistics
+        statistics=native_statistics(statistics,contract);frame_seconds=.04
+        native_path=state/('phone-native40-statistics-'+source_digest[:16]+'.json')
+        if native_path.exists():
+            if json.loads(native_path.read_text())!=statistics:raise ValueError('Native statistics snapshot changed')
+        else:atomic_json(native_path,statistics)
+        digest=sha256(native_path);conversion_source=sha256(HERE/'replay_emformer_phone.py')
     PhoneTracker([1],[0],1,statistics)  # Validate dwell/prior/vocabulary before capture.
     def factory(lines):
         tokens,line_ids,receipt=pronounce(lines,dictionary)
         tracker=PhoneTracker(tokens,line_ids,len(lines),statistics)
         tracker.provenance={**receipt,'statistics_sha256':digest,'tracker_source_sha256':sha256(HERE/'phone_alignment.py'),
+            'source_statistics_sha256':source_digest,'native_frame_seconds':frame_seconds,'conversion_source_sha256':conversion_source,
             'semantics':'human dense phone/silence HMM; no CTC blank or timing references'}
         return tracker
     return factory
@@ -163,7 +182,7 @@ if __name__=='__main__':
     with process_lock(args.state/'helper.lock'):
         torch.set_num_threads(4)
         model,factory,checkpoint_hash,step=load_checkpoint(args.checkpoint,args.state)
-        phone=model.training_contract['architecture']=='mel_phone_frame_ce'
+        phone=model.training_contract['architecture'] in ('mel_phone_frame_ce','emformer_dense_phone')
         if phone!=(args.phone_statistics is not None):parser.error('Dense-phone checkpoints require --phone-statistics; other models do not use it')
         tracker_factory=load_phone_tracker_factory(args.phone_statistics,args.state,model.training_contract) if phone else None
         key=args.state/'helper-key.txt'

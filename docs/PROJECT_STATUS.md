@@ -1,11 +1,11 @@
 # Spotifixer current work period
 
-Updated2026-10-17T07:42Z. **Feature incomplete; native Goal ACTIVE.**
+Updated2026-10-17T07:49Z. **Feature incomplete; native Goal ACTIVE.**
 Automatic continuation restored ACTIVE, verified07:18Z after the short07:17Z
 usageLimited observation. Preserve that history; no reset credit was consumed.
 Dense-path validation repaired; primary scratch continuation underway.
 Morning wake-up remains a fallback and inspects actual status before resuming. Previous chat
-remains paused. Latest implementation/evidence checkpoint6a53403.
+remains paused. Latest implementation/evidence checkpointe3173e1.
 Start2d7b623; authority [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
@@ -162,9 +162,9 @@ experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v2,
 voice-anchor1, steps2000, eval100, stop-after500, max-seconds2400, deadline1792288800.
 Explicit --resume-from results/nus-phone-mixture-path-anchor-v1/latest.pt is
 required alongside the same original parent/data arguments. It restores the
-latest v2state (currently157), not fresh100. Old run/source remain preserved.
+latest v2state (400review durable), not fresh100. Old run/source remain preserved.
 CPU native synthetic-overlay diagnosis: scratch exec70085 complete; pretrained
-exec30416 live. Received encoder100replays both complete and scored.
+exec30416 complete. Received encoder100replays both complete and scored.
 Check actual terminal status before starting the next GPU job. Both encoder
 100update arms are checkpointed. Historical detailed commands/
 sequence-stage state remain in [07:33 archive](PROJECT_STATUS_20261017_0733.md).
@@ -218,6 +218,15 @@ contracts differ only in initialization and its description. Version2points to
 frozen100metadata/replay checkpoints; v1kept as creation-time mutable-run record.
 Actual received jam01 coverage scratch0%/pretrained1.373%,42/41missed; both fail.
 Do not declare pretraining/scratch quality or convergence from this early check.
+All four synthetic input chains match: raw clean/+5/0/-5dB phone accuracy
+scratch19.84/13.62/10.98/9.30%, full-pretrained27.67/25.36/24.06/20.88%.
+These offline primed native-grid metrics do not prove actual mixture highlighting.
+[Early quality/noise review](evidence/2026-10-17/full-encoder-phone-100-review-v1.json).
+CPU packet service P95 .180/.181s under differing concurrent load; after10received
+seconds newest-acoustic-center age at availability P95 .284/.281s, cold readiness
+4.44/4.94s. Age includes packet/context/compute and differs from line detection
+delay. No browser/network/capture overhead or isolated speed claim.
+[Clock-specific runtime receipt](evidence/2026-10-17/full-encoder-phone-runtime-100-v1.json).
 
 Seven focused activity/model/data/replay tests pass across the latest runs:
 anchor gradient semantics, direct interval masks, train/inference parity, packet
@@ -234,12 +243,29 @@ snapshots; never edit a live trainer's contracted dependencies. Laptop has about
 8.8GiB free after initial encoder snapshots, keep5GiB floor before any larger fit.
 No cloud, new dataset payloads or external uploads started.
 
+Nested20/40/73training-recording pools are prepared before scaling fits, spanning
+20/40/50artists and.794/1.631/2.480h text sections. Selection hashes artist/source
+identity, independent of dev outcomes. Plan keeps original own overlay3250parent,
+NUS36frame anchors/background sources/objective/tracker fixed and logs actual
+sampled audio/compute. Counts are additional real-mixture supervision, not all
+prior acoustic data. Two selection/leakage tests pass. **No scaling fit/result
+yet**; results/phone-scaling-pools-v1.json is preparation only, not evidence that
+more acquisition helps.
+
 Checkpoint export now has an inference-only option:254.80MB instead of764.27MB
 with optimizer moments. Actual100model tensors/contract/step are bit-exact.
 Existing full originals and all100replay snapshots remain preserved. Future
 exports memory-map frozen/stopped inputs and verify hashes before publication;
 they must not read a running checkpoint. Use thin exports for later replays to
 retain operating headroom. Current free space fluctuates; inspect before fitting.
+
+Full-encoder dense phones now load through the opt-in CPU helper, with derived
+native40ms duration-statistics snapshots/provenance and explicit silence checks.
+Ten actual model/helper/session tests pass, including cached native encoder seek,
+pause/resume, packet gaps, old sequence/track rejection, expiry and no cache.
+Fixture weights establish loader/control behavior only; browser capture quality
+is unchanged/unverified for this new branch. [Helper usage](../experiments/streaming-pilot/STREAMING_HELPER.md).
+[Exact export/helper/pool preparation receipt](evidence/2026-10-17/full-encoder-phone-helper-and-scale-preparation-v1.json).
 
 Data scaling, useful scratch/pretrained quality, untouched artist-held-out
 evaluation and real Spotify highlighting remain unfinished. Test payloads stay

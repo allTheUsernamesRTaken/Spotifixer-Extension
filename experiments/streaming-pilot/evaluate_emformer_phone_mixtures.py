@@ -21,7 +21,7 @@ from emformer_phone_data import EmformerPhoneData
 def evaluate(args):
     if time()>=args.deadline:raise TimeoutError('Work-period deadline')
     args.output.mkdir(parents=True,exist_ok=False);digest=sha256(args.checkpoint)
-    state=torch.load(args.checkpoint,map_location='cpu',weights_only=False);contract=state['contract']
+    state=torch.load(args.checkpoint,map_location='cpu',weights_only=False,mmap=True);contract=state['contract']
     if sha256(args.checkpoint)!=digest:raise ValueError('Use a frozen checkpoint, not live latest.pt')
     if contract['architecture']!='emformer_dense_phone':raise ValueError('Expected native phone model')
     for name,value in contract['sources'].items():

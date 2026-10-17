@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T07:49Z",
+  "meaning": "local experimental loader/control and scaling preparation; feature quality remains failed/unverified",
+  "helper_tests": {
+    "command": "python -m unittest test_emformer_phone_session test_phone_session test_stream_helper test_stream_session",
+    "passed": 10,
+    "scope": "new actual random63.648M native-phone in-process capture/session lifecycle plus existing generic HTTP and CNN/GRU contracts",
+    "covered": [
+      "native40ms clock/dwell conversion/source hashes",
+      "cached attention and HMM clear on seeking",
+      "pause/resume",
+      "packet gaps and old sequences",
+      "track replacement",
+      "expiry",
+      "no timestamp cache",
+      "wrong native grid rejected"
+    ],
+    "not_established": "new branch browser capture, Spotify catalog audio or learned highlighting quality"
+  },
+  "sources": {
+    "serve_stream.py": "81650d3c8b3c2261995ecc8f5d58ee76c5b1ccba511fca03394acc9433c3e6c3",
+    "stream_session.py": "94ad4fed3314ee7c1e1b06082d8c2a2d1028e966544b892130800fa6bda977ec",
+    "test_emformer_phone_session.py": "c54857bdd77456e6b6031c4d4271eb70a2f5d08e97bf02c5a808f1248e0a67ef",
+    "replay_emformer_phone.py": "2a5de4dc7951f0ed3f4c47d6a9c4b1a5f42d12bed35f3f51af252151334d24cd",
+    "export_emformer_phone.py": "1414d7bdd8c56b8272830a99b6b6d86a2e54d63b94cf0395b57a66e15fe90164",
+    "prepare_phone_scaling.py": "f866d2c06f52beb1fff3fff43c2271633b6f40e2f9d2ed96d1627ab2b2c66559",
+    "test_phone_scaling.py": "22863e65e8aee920101f370760f8407663b4d1c2e15a633518726a81592bfabb"
+  },
+  "actual_exports": {
+    "scratch": {
+      "all_model_tensors_step_contract_bit_exact": true,
+      "source_sha256": "a9ac15443980e7a38f2a4aa331156ae5c548f46ce0f1812b646123dfc1f11bbf",
+      "export_sha256": "0b5f88a321c139ca4cfa1a0032e733e30b9ce77865bf860901a51db9a2e1ad00",
+      "source_bytes": 764268157,
+      "inference_bytes": 254801955
+    },
+    "pretrained": {
+      "all_model_tensors_step_contract_bit_exact": true,
+      "source_sha256": "295e9cee70fc790789ff32ab0641bb7f675816652fe7d5eb12a3e728e4e2d66f",
+      "export_sha256": "61cce25bd7aa6f2ba1c90db2d9e191d1d8c7788a714029c8c132f61448c4ce0b",
+      "source_bytes": 764268157,
+      "inference_bytes": 254803036
+    }
+  },
+  "export_source_note": "scratch export first byte-snapshot implementation preserved in results; pretrained export tested memory-mapped version. Full resumable originals retained.",
+  "scaling_preparation": {
+    "status": "prepared_NOT_TRAINED",
+    "pools_sha256": "23aedc76a15d267f0b27bc1e75d4b8dbc1b35133dc3523d1f71aa47988a8ae97",
+    "selection_tests_passed": 2,
+    "pools": [
+      {
+        "songs": 20,
+        "artists": 20,
+        "sections": 604,
+        "text_sections": 405,
+        "text_section_seconds": 2857.0,
+        "gap_section_seconds": 1463.0
+      },
+      {
+        "songs": 40,
+        "artists": 40,
+        "sections": 1190,
+        "text_sections": 833,
+        "text_section_seconds": 5870.0,
+        "gap_section_seconds": 2618.0
+      },
+      {
+        "songs": 73,
+        "artists": 50,
+        "sections": 1889,
+        "text_sections": 1254,
+        "text_section_seconds": 8926.7509375,
+        "gap_section_seconds": 4691.0
+      }
+    ],
+    "meaning": "additional real-mixture human-word supervision pools only; NUS/backgrounds/own-parent fixed; no scaling fit or result yet"
+  },
+  "resources": "one heavy GPU fit; no cloud, upload, push or rollout"
+}

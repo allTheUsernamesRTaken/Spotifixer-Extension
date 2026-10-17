@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "meaning": "actual CPU packet-replay latency, no capture/transport/browser overhead",
+  "clock": "event.available_at is received packet endpoint plus queue+measured service, with measured cold readiness",
+  "age_definition": "availability minus latest emitted acoustic center, carrying last center across packets with no new block; includes native real context and packetization",
+  "not_line_latency": "age of newest observation is not line-start detection latency; canonical evaluator missed-line/acquisition metrics remain unchanged",
+  "load": "non-isolated concurrent local CPU and one GPU training job; no arm speedup claim",
+  "arms": [
+    {
+      "initialization": "scratch",
+      "run_sha256": "7e65a3a9ce294a1d1038a2a9ddaa7d6c29a3dd6c50ce8d991cbd5e578b731cab",
+      "event_sha256": "4ccff47f33728e60895ff8a302d68ed24d1f93b4769f901950ffd137347c8854",
+      "newest_acoustic_center_age_at_availability": {
+        "count": 1011,
+        "p50": 0.2533063000033131,
+        "p95": 0.289460999988961,
+        "max": 4.373431800000835
+      },
+      "same_after_first10received_seconds": {
+        "count": 970,
+        "p50": 0.25305385001004765,
+        "p95": 0.2838616249919319,
+        "max": 0.32004079997074086
+      },
+      "received_seconds": 242.5569375,
+      "cold_readiness_seconds": 4.440898600005312
+    },
+    {
+      "initialization": "pretrained",
+      "run_sha256": "7d83070172c5d69d25b005360b5655d4e0967726f64c4d4684f8acb29b2282f9",
+      "event_sha256": "990e5e8990c61836e226a7b3abaf6ea24a2f8f328a12887c240b33356c76d7d2",
+      "newest_acoustic_center_age_at_availability": {
+        "count": 1011,
+        "p50": 0.2534404000058146,
+        "p95": 0.2924222999968329,
+        "max": 4.891488600007724
+      },
+      "same_after_first10received_seconds": {
+        "count": 970,
+        "p50": 0.2528506000258499,
+        "p95": 0.28057960500678975,
+        "max": 0.3173778000241114
+      },
+      "received_seconds": 242.5569375,
+      "cold_readiness_seconds": 4.9417465000005905
+    }
+  ]
+}

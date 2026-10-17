@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T07:45Z",
+  "meaning": "early same-architecture initialization review; not convergence/quality win",
+  "paired_start_and_training_equality": {
+    "path": "docs/evidence/2026-10-17/full-encoder-phone-100-pair-v2.json",
+    "sha256": "6253900b0766705218a08ce7c2daf2d92cfa01def13b9d1b5207967cdcea14f3"
+  },
+  "all_four_native_input_chains_identical": true,
+  "arms": [
+    {
+      "initialization": "scratch",
+      "offline_synthetic_diagnostic": {
+        "path": "experiments/streaming-pilot/results/emformer-phone-scratch-100-mixtures-v1/evaluation.json",
+        "sha256": "d727aa0529c89f67a997f4858a4aeb6ef38cbeadc72c878282c283aff8a89052"
+      },
+      "raw_phone_accuracy_clean_plus5_zero_minus5": [
+        0.1983991825613079,
+        0.1362397820163488,
+        0.1098433242506812,
+        0.09298365122615804
+      ],
+      "corrected_phone_accuracy_clean_plus5_zero_minus5": [
+        0.2125340599455041,
+        0.15514305177111717,
+        0.1364100817438692,
+        0.12227520435967303
+      ],
+      "voice_false_on_manual_silence_clean_plus5_zero_minus5": [
+        0.05415754923413567,
+        0.5929978118161926,
+        0.7450765864332604,
+        0.8517505470459519
+      ],
+      "received_replay": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-emformer-scratch-100-v1/run.json",
+        "sha256": "7e65a3a9ce294a1d1038a2a9ddaa7d6c29a3dd6c50ce8d991cbd5e578b731cab"
+      },
+      "received_evaluation": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-emformer-scratch-100-v1/evaluation.json",
+        "sha256": "9d8788684b8ccf900109031d36bf05f202e2310378d363dbe3e8bc5afd6a41d1"
+      },
+      "received_quality": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "sung_abstention_rate": 0.7992443066390057,
+        "unacquired_lines": 42,
+        "predicted_nonsung_seconds": 27.239256818175676
+      },
+      "received_runtime": {
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.10584100004052743,
+          "p95": 0.1800935999781359,
+          "max": 4.268431800000835
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 4.200898600005312
+        },
+        "real_time_factor": 0.4456680093945039
+      },
+      "readiness_seconds": 4.440898600005312
+    },
+    {
+      "initialization": "pretrained",
+      "offline_synthetic_diagnostic": {
+        "path": "experiments/streaming-pilot/results/emformer-phone-pretrained-100-mixtures-v1/evaluation.json",
+        "sha256": "fa71ed6050dacd4c23c377e9a0951f42ef6ea332325b79de23811c2f8ddee35d"
+      },
+      "raw_phone_accuracy_clean_plus5_zero_minus5": [
+        0.27673705722070846,
+        0.25357629427792916,
+        0.24063351498637603,
+        0.20878746594005448
+      ],
+      "corrected_phone_accuracy_clean_plus5_zero_minus5": [
+        0.23995231607629428,
+        0.22905313351498638,
+        0.22173024523160764,
+        0.19584468664850135
+      ],
+      "voice_false_on_manual_silence_clean_plus5_zero_minus5": [
+        0.06838074398249452,
+        0.12089715536105033,
+        0.1701312910284464,
+        0.3298687089715536
+      ],
+      "received_replay": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-emformer-pretrained-100-v1/run.json",
+        "sha256": "7d83070172c5d69d25b005360b5655d4e0967726f64c4d4684f8acb29b2282f9"
+      },
+      "received_evaluation": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-emformer-pretrained-100-v1/evaluation.json",
+        "sha256": "877df5c24c28be9295f1990a425140fe541e51f8dc5dbf7ec613cbe27afa88d4"
+      },
+      "received_quality": {
+        "correct_line_coverage": 0.01372704851314742,
+        "display_precision": 0.021913714061957964,
+        "sung_abstention_rate": 0.5956830860023815,
+        "unacquired_lines": 41,
+        "predicted_nonsung_seconds": 34.022430991126704
+      },
+      "received_runtime": {
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.11805310001363978,
+          "p95": 0.18080609999014996,
+          "max": 4.786488600007724
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 4.70174650000059
+        },
+        "real_time_factor": 0.4533542319322579
+      },
+      "readiness_seconds": 4.9417465000005905
+    }
+  ],
+  "activity_diagnosis": {
+    "path": "experiments/streaming-pilot/results/phone-encoder-100-activity-diagnosis-v1.json",
+    "sha256": "2502ca66e131c0fceb0f98b4654446b14c07ae1275d26d9866b3ab7b96329004"
+  },
+  "decision": "both100received replays fail; full pretraining improves early synthetic-noise phone recognition. Continue matched arms to2000 with unchanged data/objective/tracker before convergence conclusions; primary CNN/GRU scratch path remains separate.",
+  "limitations": "fixed77native dev crops and one exposed jam01 regression, no sealed test use. Different concurrent CPU work makes runtime observations non-isolated; no live browser/capture/transport overhead."
+}

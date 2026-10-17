@@ -60,3 +60,21 @@ tests validate model/statistics snapshot hashes, plain-text pronunciations,
 pause/seeks, stale-packet rejection and absence of a timestamp cache. They do
 not establish useful highlighting. Cached CMU/G2P text resources must already be
 installed locally; no acoustic API or online lyric-timing lookup is used.
+
+The same experimental helper also accepts the full-encoder40-class phone arms
+(`emformer_dense_phone`). Use an inference-only frozen export to avoid copying
+optimizer moments into a capture session. For example, the early scratch arm:
+
+```powershell
+experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/serve_stream.py --checkpoint experiments/streaming-pilot/results/phone-encoder-100-pair-v1/scratch-inference.pt --phone-statistics experiments/streaming-pilot/results/nus48e-phone-statistics-v1.json --state experiments/streaming-pilot/results/local-native-phone-session-new --deadline 1792288800
+```
+
+Its original training-only duration statistics are converted to the native40ms
+grid with the same policy as received replay. Both original and derived hashes,
+conversion source and text-pronunciation provenance are saved. Native clock and
+silence semantics are validated before capture. Cached attention/audio/HMM state
+clears on seek, dropped packets and pause/resume; track replacement invalidates
+the old session. Ten focused helper/session tests pass, including a real63.648M
+random-fixture encoder. That proves the new loader/control path, not learned
+highlighting or a new browser capture result. Both100update trained encoder
+replays still fail badly; these arms remain explicit experiments.
