@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T02:13:39.203047+00:00",
+  "meaning": "completed own-scratch LR control and serial paired studio-input launch; no useful highlighting established",
+  "control": {
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\musdb-mel-continuation-v1",
+    "run_sha256": "26569e1fb6165820cfe89fff4b4192e73646389e5e3dae541e94756fd61d5a05",
+    "latest_sha256": "8246f164d970717204ff789f25146c414b244fc8600693676dc30d2de2e05f86",
+    "steps": 3000,
+    "lineage_updates": 10180,
+    "elapsed_seconds": 1444.5507570999907,
+    "peak_gpu_bytes": 86000640,
+    "initial_evaluation": {
+      "step": 0,
+      "validation": {
+        "loss": 2.1707777523028198,
+        "character_error_rate": 0.8815268987341772,
+        "text_ctc": 3.1103314172237293,
+        "gap_ctc": 0.03232470368418623,
+        "voice": 0.4156097356230021,
+        "blank_fraction": 0.9866685952991248
+      },
+      "elapsed_seconds": 13.453252000006614
+    },
+    "last_evaluation": {
+      "step": 3000,
+      "lineage_updates": 10180,
+      "validation": {
+        "loss": 2.292301563359797,
+        "character_error_rate": 0.8277294303797469,
+        "text_ctc": 3.279447748026717,
+        "gap_ctc": 0.05403384248561719,
+        "voice": 0.40954501727828757,
+        "blank_fraction": 0.969780721142888
+      },
+      "elapsed_seconds": 1444.464911499992,
+      "learning_rates": [
+        1e-05,
+        2e-05
+      ]
+    },
+    "best_CER_observed": {
+      "step": 2000,
+      "lineage_updates": 9180,
+      "validation": {
+        "loss": 2.3049236486054725,
+        "character_error_rate": 0.8212025316455697,
+        "text_ctc": 3.2925740425739813,
+        "gap_ctc": 0.05872242941575892,
+        "voice": 0.43139803283847866,
+        "blank_fraction": 0.9700655534863472
+      },
+      "elapsed_seconds": 1005.5963462000072,
+      "learning_rates": [
+        3.251360940265833e-05,
+        6.502721880531667e-05
+      ]
+    },
+    "mean_loss_selected": {
+      "step": 750,
+      "lineage_updates": 7930,
+      "validation": {
+        "loss": 2.101480159748462,
+        "character_error_rate": 0.854628164556962,
+        "text_ctc": 3.0056914955104164,
+        "gap_ctc": 0.02889189304436977,
+        "voice": 0.44643544546561315,
+        "blank_fraction": 0.9813060827553273
+      },
+      "elapsed_seconds": 419.43458760000067,
+      "learning_rates": [
+        8.68447948799599e-05,
+        0.0001736895897599198
+      ]
+    },
+    "process_terminal": "exec79851 exited0 and PID35004 gone before curriculum launch"
+  },
+  "replays": [
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-jam01-continuation-v1",
+      "run_sha256": "0a96b9672fee2458863c23f304832901301aa81405003e13adc4ddf6f037d137",
+      "checkpoint_step": 3000,
+      "lineage_updates": 10180,
+      "checkpoint_sha256": "8246f164d970717204ff789f25146c414b244fc8600693676dc30d2de2e05f86",
+      "events_sha256": "3e742df65f7f8e0f3a956f09bce012e9a11511cca45b38f5baec7a94b7ef0f2f",
+      "evaluation_sha256": "6ff0d6796e8636d9eb29d2cb166b2497e328093473a0addb43e83e885caa284b",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "sung_abstention_rate": 0.9764876420192198,
+        "unacquired_lines": 42,
+        "displayed_seconds": 3.6017988000181447,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.017975299997488037,
+          "p95": 0.09878480000770651,
+          "max": 0.11565930000506341
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.13135324649365152
+      }
+    },
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-jam01-continuation-bestloss-v1",
+      "run_sha256": "70f1597e533bd73acbeb67e2de1f2ecd2fd131daed37d08f91e5366cbc7f1fb4",
+      "checkpoint_step": 750,
+      "lineage_updates": 7930,
+      "checkpoint_sha256": "e02e86f9812cdd914b33fb03f56febef0e52b7d2fd202841c05d35fc8cc26d2a",
+      "events_sha256": "58311615c15ffd276e2133c76a749171436b9d5d277fbd4a700a03521d5cef56",
+      "evaluation_sha256": "b661e2f8abde51bc3ea5002e5a05198ddbe6144d749cc8188bfb63e810c2812f",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "sung_abstention_rate": 0.992155138117789,
+        "unacquired_lines": 42,
+        "displayed_seconds": 1.2017346000240678,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.017323900014162064,
+          "p95": 0.08257360002608038,
+          "max": 0.10092550000990741
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.1219231212445328
+      }
+    }
+  ],
+  "reference_policy": "already exposed jam01 reference after each received CPU prediction log complete; same model/tracker gates as parent",
+  "runtime_limits": "CPU while new GPU training and sometimes CPU diagnosis active; no capture/transport, no isolated speedup claim",
+  "learning_diagnosis": {
+    "path": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-learning-continuation-v1\\diagnosis.json",
+    "sha256": "49aa9bb798ead7a3e22a3155e3c02b789e6b15a215c92d92560bb2b8f7c75928",
+    "summary": {
+      "train": {
+        "examples": 32,
+        "text_examples": 16,
+        "character_error_rate": 0.8482676224611708,
+        "empty_text_decodes": 1,
+        "mean_text_blank_probability": 0.8834511749446392,
+        "mean_text_logit_time_std": 1.2921675741672516,
+        "mean_text_ctc": 2.8125070495972704,
+        "mean_silent_audio_ctc": 6.172119390089465,
+        "mean_reversed_audio_ctc": 2.8693729892920095,
+        "mean_probability_change_vs_silence": 0.007864151782996487,
+        "mean_controls": {
+          "reset_mixture": 2.8100171131860607,
+          "primed_original_vocals": 2.8976898348136824,
+          "reset_original_vocals": 2.9213566651806246,
+          "real_audio_reversed_target_ctc": 3.1700022354700037,
+          "reversed_audio_reversed_target_ctc": 3.1979774354498725,
+          "temporal_text_interaction": 0.02889073971487091
+        }
+      },
+      "valid": {
+        "examples": 32,
+        "text_examples": 16,
+        "character_error_rate": 0.815,
+        "empty_text_decodes": 2,
+        "mean_text_blank_probability": 0.8991289064288139,
+        "mean_text_logit_time_std": 1.1671480126678944,
+        "mean_text_ctc": 2.877970605495698,
+        "mean_silent_audio_ctc": 5.578341268717409,
+        "mean_reversed_audio_ctc": 3.0729942586583694,
+        "mean_probability_change_vs_silence": 0.006791976751628681,
+        "mean_controls": {
+          "reset_mixture": 2.923400508114339,
+          "primed_original_vocals": 3.0185894703522287,
+          "reset_original_vocals": 2.9367642803226888,
+          "real_audio_reversed_target_ctc": 3.1659520605119855,
+          "reversed_audio_reversed_target_ctc": 3.288274012402304,
+          "temporal_text_interaction": 0.07270170127235301
+        }
+      }
+    },
+    "limits": "Fixed16text+16gap per split as parent, CPU no updates; original-vocal inputs are oracle. Weak temporal interaction, no consistent current-model clean-vocal rescue. Cleaner-training benefit remains a hypothesis, not established by those oracle inputs."
+  },
+  "curriculum_launch": {
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\musdb-mel-studio-curriculum-v1",
+    "pid": 10128,
+    "exec_session": 40743,
+    "wrapper_pid": 33804,
+    "contract": {
+      "initialization": "scratch",
+      "mode": "pilot",
+      "source": "musdb",
+      "architecture": "mel",
+      "context_priming_seconds": 8.0,
+      "subset": null,
+      "seed": 0,
+      "selection_sha256": "3eac357f6681b57adc53a3dddad1356654033454f6ba057e5d16a4382f7a9b7e",
+      "sources": {
+        "train_mel_curriculum.py": "333f03ef3ee042ddfced927d473434140855a687bcaf374f44684a3ad09c9ce0",
+        "continue_mel.py": "1dd7d05861463d9ac127e5b554bfe2de96f9b11953be027862e62a9d95af1564",
+        "curriculum_audio.py": "ba945ad3ea4b8ffa51ab77a277b4d450a9320ca430e268538fbd64df9dc87122",
+        "train.py": "8195e4a4584731a64cca10d5c7e88c774379e217e25fdcadce3451a8eb89dafe",
+        "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+        "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+        "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+        "musdb_corpus.py": "987573b9fff8cfa232fb8ee958e6f2ef2b7db8e01280076a6999bcda01d17ab3",
+        "data.py": "0c2fe79dd28171ec6c431a3db1c890eeee4d59fcb7c189b1068ffc733a019062"
+      },
+      "train_examples_sha256": "48e2b85e665df09741ad7a0e4da860b28103190c4aadb279ac2dd7b0ecc272e6",
+      "valid_examples_sha256": "c099219ce651ec903a4e146ebf23b2c30efbec2aad69877333893f44110550e6",
+      "review_sha256": "7f54a4cfd70f58e130aa842b3eba3d5083e217a06f8b2bf7446f828a37c96f7f",
+      "steps": 3000,
+      "microbatch": 4,
+      "frontend_lr": 0.0001,
+      "head_lr": 0.0002,
+      "voice_weight": 0.1,
+      "labels": [
+        "<blank>",
+        "'",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z",
+        "|"
+      ],
+      "voice_supervision": "original studio vocal stem RMS proxy; never exact human boundaries or inference input",
+      "blank_initialization": {
+        "method": "training target density heuristic; CTC blank bias only",
+        "prior": 0.9202826513735661
+      },
+      "initialization_scope": "continued own scratch-lineage model/AdamW/RNG; no pretrained speech weights or features",
+      "parent_checkpoint_sha256": "357b08ecdc14b84afe4dfabce0b565274b025d8a753d96a3a8c56cb3ccc816c3",
+      "parent_source": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\musdb-mel-scratch-pilot-v1\\latest.pt",
+      "parent_step": 7180,
+      "parent_elapsed_seconds": 3905.837601700012,
+      "blank_bias_reset": false,
+      "input_policy": "training-only original-vocal/mixture interpolation; identical gain over target and causal prefix; real mixtures for every validation/inference",
+      "curriculum_ramp_updates": 1500,
+      "microbatch_starting_background_gains": [
+        0.0,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "paired_control": "continue_mel.py from same7180parent, examples/RNG/loss/optimizer/LRs; input interpolation is the only training intervention versus that control",
+      "learning_rate_schedule": "cosine from declared rates to0.1timesrates across continuation updates",
+      "optimizer_policy": "carry parent AdamW moments and RNG; replace learning rates only"
+    },
+    "initial_evaluation": {
+      "step": 0,
+      "validation": {
+        "loss": 2.1707777523028198,
+        "character_error_rate": 0.8815268987341772,
+        "text_ctc": 3.1103314172237293,
+        "gap_ctc": 0.03232470368418623,
+        "voice": 0.4156097356230021,
+        "blank_fraction": 0.9866685952991248
+      },
+      "elapsed_seconds": 12.991908399999375
+    },
+    "initial_metrics_bit_exact_to_control": true,
+    "same_row_and_parent_contract_checks": true,
+    "status_at_receipt": "running",
+    "latest_progress_at_receipt": {
+      "step": 0,
+      "validation": {
+        "loss": 2.1707777523028198,
+        "character_error_rate": 0.8815268987341772,
+        "text_ctc": 3.1103314172237293,
+        "gap_ctc": 0.03232470368418623,
+        "voice": 0.4156097356230021,
+        "blank_fraction": 0.9866685952991248
+      },
+      "elapsed_seconds": 12.991908399999375
+    },
+    "max_seconds": 2400,
+    "deadline_epoch": 1792288800,
+    "one_heavy_GPU_job": true
+  },
+  "test_payloads_opened": false,
+  "data_scaling_complete": false,
+  "feature_complete": false,
+  "paid_run_or_upload": false
+}

@@ -1,18 +1,19 @@
 # First manual-data scratch fit
 
-Current at2026-10-17T02:02Z: original scratch fit checkpointed7180; it remains
+Current at2026-10-17T02:14Z: original scratch fit checkpointed7180; it remains
 immutable and underfit. Full pretrained Emformer completed2000updates in1550s,
 peak1.76GB; best devCER69.56%, last70.41%. This is not useful highlighting.
-The only GPU job is now`continue_mel.py`, output`results/musdb-mel-continuation-v1`:
-same scratch7180 model/data/AdamW/RNG, changed frontend1e-4/head2e-4 cosine to
-one tenth,3000additionalupdates/eval250/2400s cap. Initial devCER88.15%.
+The LR control completed3000additional updates in1444.55s: devCER88.15→82.77%,
+best observed82.12%, both latest and mean-loss-selected received replays0%correct
+coverage/all42missed. Its outputs/source are immutable.
 CPU replays/controls complete: best-CER1900 gives0.516%jam01
 coverage/4.48%all-display precision; mean-loss800 gives0.405%/19.06%. Both
 miss all42stable acquisitions. No paid compute needed; never overlap GPU jobs
 or change the active contract's sources. Source/context checks and a paired studio
-input curriculum are ready in`train_mel_curriculum.py`, with exact source clocks,
-bit-exact mixture endpoint and real CPU optimizer preflight. Start from SAME7180
-parent as the LR control, same data/optimizer/RNG/LRs, after that GPU job exits;
+input curriculum now runs in`train_mel_curriculum.py` (only GPU job,exec40743/
+PID10128), output`results/musdb-mel-studio-curriculum-v1`. Exact source clocks,
+bit-exact mixture endpoint and real CPU optimizer preflight checked. SAME7180
+parent as the LR control, same data/optimizer/RNG/LRs; initial dev metrics equal;
 training accompaniment gains0/.25/.5/1 ramp to1 over1500of3000updates.
 Validation/inference stay real mixtures. No new data, pretrained features or AI
 transcripts. Long cached/parallel encoder contract now covers12.8s/80blocks.

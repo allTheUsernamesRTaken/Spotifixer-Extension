@@ -1,7 +1,7 @@
 # Spotifixer current work period
 
-Updated 2026-10-17T02:02Z. **Feature incomplete. Scratch optimization running;
-paired studio-input curriculum prepared.** Native Goal ACTIVE in this chat;
+Updated 2026-10-17T02:14Z. **Feature incomplete. Scratch LR control complete;
+paired studio-input curriculum running.** Native Goal ACTIVE in this chat;
 previous chat remains paused. Starting checkpoint: 2d7b623. Authority: [AGENTS.md](../AGENTS.md).
 
 - Deadline: **October 17, 2026, 22:00 Toronto = October 18 02:00Z,
@@ -65,10 +65,11 @@ Architecture/capacity/context/prefix gradients/LRs differ from small scratch;
 | Frozen model / selector | Dev CER | jam01 correct coverage | All-display precision |
 | --- | ---: | ---: | ---: |
 | Scratch7180, repaired tracker |88.15%|0%|0%|
+| Scratch10180, continued LR / latest |82.77%|0%|0%|
 | Emformer800, original mean-loss selector |84.47%|0.405%|19.06%|
 | Emformer1900, separately reported best CER |69.56%|0.516%|4.48%|
 
-All three fail to stably acquire any of42 lines. Predictions freeze before
+All listed checkpoints fail to stably acquire any of42 lines. Predictions freeze before
 exposed references enter scoring. Lower CER does not establish highlighting.
 Best-CER replay CPU serviceP95 .204s, warm P95 queue0, cold maximum queue2.112s;
 concurrent training/CPU work, excludes capture/transport, not isolated runtime.
@@ -76,6 +77,17 @@ Full pretrained fixed16-text controls: train/dev CER62.13/69.83%;
 real versus reversed textCTC2.10/3.48 and2.85/3.80. It learns some acoustic order
 but still fails the product task. [Terminal/launch receipt](evidence/2026-10-16/emformer-terminal-and-scratch-continuation-v1.json),
 [selection/context evidence](evidence/2026-10-16/stream-context-and-curriculum-preflight-v1.json).
+
+Scratch LR control completed3000additional updates in1444.55s, peak86.0MBallocated
+GPU; total10180updates from fresh initialization. Best observed devCER82.12%
+at2000; original mean-loss selector chooses750/CER85.46%, separately measured.
+Latest and loss-selected received replays both0%coverage/precision, all42missed,
+3.602/1.202s wrong display. Latest CPU serviceP95 .0988s, zero queue, RTF .1314;
+concurrent new GPU fit/CPU diagnosis, not isolated/capture latency. Fixed16text+
+16gap train/dev CER84.83/81.50%, still underfit. Real/reversed textCTC2.813/2.869
+and2.878/3.073; weak temporal interaction. Oracle original vocals do not rescue
+this current model consistently; cleaner-input training remains a hypothesis.
+[Control terminal and paired launch](evidence/2026-10-16/lr-control-terminal-curriculum-launch-v1.json).
 
 Older strongest NUS weighted-forward v10 has five exposed-regression coverages
 53.10/69.08/80.93/68.06/73.10%, all-display precision55.51/65.99/68.04/59.26/58.91%,
@@ -112,36 +124,38 @@ tests (including long context). [Integration receipt](evidence/2026-10-16/live-s
 
 ## Owned jobs and next actions
 
-**Only heavy GPU job: PID35004 / exec79851, wrapper11556.**
-Output: experiments/streaming-pilot/results/musdb-mel-continuation-v1.
-Same own7180 parent, data, objective, AdamW moments and RNG; only declared LR
-schedule changed to frontend1e-4/head2e-4 cosine to one tenth. Latest snapshot:
-**2000 additional updates, devCER82.12%**.
+**Only heavy GPU job: PID10128 / exec40743, wrapper33804.**
+Output: experiments/streaming-pilot/results/musdb-mel-studio-curriculum-v1.
+Same own7180 parent, rows, objective, AdamW moments, RNG and LR schedule as
+completed control. Only training PCM differs: original-vocal/mixture interpolation
+at gains0/.25/.5/1, all four ramp to full mixtures by1500; last1500updates full
+mixtures. Same gain across causal prefix/target. Validation/inference full mixtures.
+Initial160dev metrics **bit-exact to control** (CER88.15%,loss2.17078), row/parent
+contracts equal. At250updates devCER83.62% versus control82.48% at250; too early
+for an outcome, no improvement claimed. Fit running.
 Command (separate option/value tokens):
 
 ~~~
-experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/continue_mel.py
+experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_mel_curriculum.py
 --parent experiments/streaming-pilot/results/musdb-mel-scratch-pilot-v1/latest.pt
 --review docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json
---output experiments/streaming-pilot/results/musdb-mel-continuation-v1
---steps 3000 --eval-every 250 --max-seconds 2400 --deadline 1792288800
+--output experiments/streaming-pilot/results/musdb-mel-studio-curriculum-v1
+--steps 3000 --eval-every 250 --ramp-updates 1500 --max-seconds 2400 --deadline 1792288800
 ~~~
 
-Do not edit sources in its contract, including continue_mel.py/train.py/model/data.
+Do not edit sources in its contract, including train_mel_curriculum.py,
+curriculum_audio.py,continue_mel.py,train.py/model/data.
 Cooperative stop: stop-request.json inside output saves state/reason, not a Goal pause.
-Pretrained exec98079/PID33476 verified terminal exit0. All CPU replays/diagnoses
-and curriculum CPU preflight complete; no other training job queued or live.
+Pretrained exec98079/PID33476 and control exec79851/PID35004 verified terminal
+exit0 before this launch. CPU continuation replays exec48050/61222 and extended
+diagnosis exec15046 complete; no other training job queued or live.
+Exact studio source clocks, full-mixture bit equality and one CPU optimizer
+update were checked; that probe did not warmstart the GPU run. About16.1GiB free.
 
-Next serial experiment is train_mel_curriculum.py in a fresh
-results/musdb-mel-studio-curriculum-v1 output, **after verifying this control exits**.
-Start again from the same7180 parent, same rows/RNG/loss/LRs and3000-update budget;
-only training PCM differs: original-vocal/mixture interpolation at background
-gains0/.25/.5/1, all four ramp to full mixtures by1500. Same gain over prefix/target;
-validation/inference always real mixtures. Exact studio source hashes/clocks,
-bit-exact full-mixture control and one real CPU optimizer update checked; no
-saved warmstart and no GPU curriculum run yet. Default max2400s/deadline guards.
-Run with the same parent/review/deadline/options above, plus --ramp-updates 1500
-as separate option/value tokens. Preserve the current trainer unchanged.
+Inspect250/1000and terminal paired dev curves, then frozen received replay and
+fixed learning controls versus the completed LR control. Do not extend or collect
+more by default if phonetic/temporal evidence remains weak. Input curriculum is
+an explicit hypothesis; current-model oracle vocals provided no clear rescue.
 
 Evaluate actual first-listen output before extending. Keep data-input, acoustic
 and tracker changes distinct. Diagnose remaining failures before scaling;
