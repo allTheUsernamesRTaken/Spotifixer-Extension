@@ -88,3 +88,15 @@ of a9s "uh uh" section. The new CTC loss averages over output frames for text
 and gaps, retaining its labels and clocks; the four-example gradient norm drops
 567.14→7.206. Both preflights stay frozen. This is loss scaling, not a new quality
 result. Initial GPU behavior must be measured before extending its budget.
+
+The real-mixture pilot still shows nearly all-blank CTC output after1000updates.
+Dense sound recognition survives, so a training-only gradient check separates
+the competing objectives: on12fixed crops the sequence/shared-trunk mean norm
+is.125of the dense norm; CTC alone is.08246. This tiny raw-gradient sample is
+not an AdamW update estimate or a universal explanation. One paired continuation
+tests CTC coefficient4, preserving the weak activity coefficient.1 and frame CE.
+Both arms start from exactly the same1000update tensors, optimizer moments and
+sampling/Torch RNGs; the3000update LR schedule and unweighted development selector
+stay fixed. Unit-coefficient loss/all gradients equal the original implementation
+bit-for-bit, and coefficient4 changes blank gradients while preserving the
+activity-head gradient. This is a loss-balance experiment, not data scaling.

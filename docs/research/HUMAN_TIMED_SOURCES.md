@@ -201,3 +201,21 @@ development/test sets (0.7/0.8h). The [author repository](https://github.com/gro
 requires permission for source audio. No request, payload download or third-party
 mirror acquisition. Its scaling evidence remains relevant research, but it does
 not solve our requirement for checked human training labels or mixture identity.
+
+Oct17 07:07Z GTSinger candidate inspection: [paper §3.3–3.4](https://arxiv.org/html/2409.13832v2)
+describes MFA drafts corrected by listening/spectrogram, including words, phones
+and unvoiced regions; an additional expert samples25%. This is human-corrected
+provenance, not unverified model-generated phone labels. Table2 gives13.13h
+English singing by only3singers, including repeated natural/technique versions.
+Pinned official [dataset](https://huggingface.co/datasets/GTSinger/GTSinger/tree/4426c862beed558b7e1cb8a4dce7e8c0c83bb208)
+filename inventory contains4827English singing WAVs,6.776GB, plus speech excluded
+from that count.32/32/36casefold title folders by singer; two provisional train
+singers give67title strings, the third dev singer32, with12shared title strings.
+These are not verified unique compositions or independent-song counts. Missing
+TextGrid partners for some WAVs require source-format inspection. No audio or
+annotation bodies downloaded;5.58MB of filenames and public license/README only,
+preserved in results/gtsinger-{source-check-v2,english-inventory-v1}.13.4GiB free
+does not justify grabbing every language or speech recording. The source license
+says CC BY-NC-SA and additionally includes indemnity/employer-authorization
+wording. No agreement represented/signed on behalf of the owner or employer;
+resolve before payload use if selected. Keep current mixture experiment primary.

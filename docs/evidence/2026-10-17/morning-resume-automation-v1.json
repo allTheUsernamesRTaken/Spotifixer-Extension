@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T07:11:00Z",
+  "authorization": "Owner requested a reawakening mechanism while asleep and stated the five-hour reset at 06:51 America/Toronto",
+  "automation_id": "spotifixer-morning-resume",
+  "kind": "native thread heartbeat",
+  "status_at_creation": "ACTIVE",
+  "scheduled_local_time": "2026-10-17T06:55:00-04:00",
+  "runs": 1,
+  "target": "current chat only; previous chat stays paused",
+  "behavior": "Inspect Goal, actual jobs and checkpoints; avoid duplicate work; resume authorized local work before deadline; disable after handling",
+  "work_period_deadline": "2026-10-17T22:00:00-04:00",
+  "constraints": "One agent and one heavy GPU job; no paid run, uploads, pushes or rollout; preserve all artifacts",
+  "runtime_requirement": "Laptop awake and Codex running for local work",
+  "account_limits": "Schedule cannot override usage limits; no reset credit consumed",
+  "usage_observation_20261017_0708Z": {"five_hour_used_percent": 1, "weekly_used_percent": 92},
+  "evidence": "automation_update create returned automationId and ACTIVE; automation TOML was read back with current thread target and one occurrence; view rendered app card",
+  "documentation": "https://developers.openai.com/training/walkthroughs/scheduled-tasks"
+}

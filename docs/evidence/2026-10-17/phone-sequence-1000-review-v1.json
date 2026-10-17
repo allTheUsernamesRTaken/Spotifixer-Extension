@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T07:04:21.262845+00:00",
+  "meaning": "Own real-mixture sequence pilot review and diagnosis, feature still fails. No final-test data.",
+  "replays": [
+    {
+      "step": 250,
+      "run_sha256": "3ef6aa9c0cb0cb20d5eb4a4a48f7dd857f9167c4cdb4fde017b0c0e7613021f4",
+      "events_sha256": "4dd1f3a8f725b8d672947401f2ff4e7911db5228f11770902b9afe2103c5b2ef",
+      "evaluation_sha256": "322cb08b4702be02f7a1b5fe2428a749eb005edcd0d76f6c1fe481c10d9c1d1a",
+      "checkpoint_sha256": "a9655e67cfe3c65c5c62727de5cd63dfc84b99026038acc8efd98bbaa2e4a4c3",
+      "metrics": {
+        "correct_line_coverage": 0.04256836105480123,
+        "display_precision": 0.04570660784983096,
+        "sung_abstention_rate": 0.30785539957065966,
+        "unacquired_lines": 40,
+        "predicted_nonsung_seconds": 36.64163556384254,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.015551399992546067,
+          "p95": 0.06259489999501966,
+          "max": 2.2179969999904277
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 2.1994685000006573
+        },
+        "real_time_factor": 0.10035593230922837
+      }
+    },
+    {
+      "step": 1000,
+      "run_sha256": "709157b2d449837b75abce58f6621f7b123aef11d77f1316e8bc8d261fdfc62e",
+      "events_sha256": "c6ef9b94dd4db9532992198498b4b6a5a5ce0074a3f61019b344904058cea767",
+      "evaluation_sha256": "19eb064bdd14a21bb494bd97a2dff8d7b419adaab10e2883270d36a0e2aec290",
+      "checkpoint_sha256": "6716b688b827ff44672dd1b10e4a70929d95b3c2033e6fc20c26e6964b9b14db",
+      "metrics": {
+        "correct_line_coverage": 0.0792401533328432,
+        "display_precision": 0.09244172585092801,
+        "sung_abstention_rate": 0.33823275004593434,
+        "unacquired_lines": 38,
+        "predicted_nonsung_seconds": 29.936368344603032,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.0071189999871421605,
+          "p95": 0.03568399997311644,
+          "max": 1.6856118000193965
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 1.6784223000193015
+        },
+        "real_time_factor": 0.04926492321020544
+      }
+    }
+  ],
+  "gradient_diagnosis": {
+    "directory": "experiments\\streaming-pilot\\results\\phone-sequence-gradient-diagnosis-v2",
+    "diagnosis_sha256": "cbfe41c303ed0a289a2cfd058ff71c8118c91396f18a2c4d3a27db14f16c408e",
+    "data": {
+      "schema": 1,
+      "checkpoint_step": 875,
+      "checkpoint_sha256": "509bf5808aaa23c371c61ac45ad93be5a41cb9ef99a3220bdbeeac16dd654410",
+      "meaning": "12fixed training-only examples, equal objective means. Raw gradient diagnostic only, not AdamW step balance or quality.",
+      "dense_mean_trunk_norm": 2.0985605716705322,
+      "sequence_mean_trunk_norm": 0.2620600759983063,
+      "sequence_to_dense_norm_ratio": 0.12487610429525375,
+      "CTC_only_mean_trunk_norm": 0.17304304242134094,
+      "weak_activity_only_mean_trunk_norm": 0.16162988543510437,
+      "CTC_to_dense_norm_ratio": 0.08245796710252762,
+      "mean_gradient_cosine": 0.13474206626415253,
+      "elapsed_seconds": 21.52365610000561,
+      "examples": [
+        {
+          "domain": "dense",
+          "example": {
+            "id": "KENN-12",
+            "first": 237,
+            "frames": 200,
+            "overlay_db": null
+          },
+          "loss": 0.820088803768158,
+          "shared_trunk_gradient_norm": 3.893514394760132
+        },
+        {
+          "domain": "dense",
+          "example": {
+            "id": "PMAR-11",
+            "first": 3242,
+            "frames": 200,
+            "overlay_db": 0.0
+          },
+          "loss": 2.8188726902008057,
+          "shared_trunk_gradient_norm": 6.310722351074219
+        },
+        {
+          "domain": "dense",
+          "example": {
+            "id": "PMAR-15",
+            "first": 4880,
+            "frames": 200,
+            "overlay_db": null
+          },
+          "loss": 1.088666558265686,
+          "shared_trunk_gradient_norm": 6.023613452911377
+        },
+        {
+          "domain": "dense",
+          "example": {
+            "id": "NJAT-07",
+            "first": 2313,
+            "frames": 200,
+            "overlay_db": -5.0
+          },
+          "loss": 3.0149431228637695,
+          "shared_trunk_gradient_norm": 6.45282506942749
+        },
+        {
+          "domain": "dense",
+          "example": {
+            "id": "NJAT-07",
+            "first": 1919,
+            "frames": 200,
+            "overlay_db": null
+          },
+          "loss": 1.3626441955566406,
+          "shared_trunk_gradient_norm": 3.3771297931671143
+        },
+        {
+          "domain": "dense",
+          "example": {
+            "id": "MPUR-06",
+            "first": 8,
+            "frames": 200,
+            "overlay_db": 0.0
+          },
+          "loss": 0.30973178148269653,
+          "shared_trunk_gradient_norm": 1.6071100234985352
+        },
+        {
+          "domain": "sequence",
+          "example": {
+            "id": "musdb13",
+            "line": 8,
+            "detail": {
+              "phones": 55,
+              "errors": 55,
+              "ctc": 0.42817622423171997,
+              "voice": 0.041395153850317,
+              "blank_fraction": 1.0,
+              "weak_negative_frames": 0,
+              "weak_negative_voice_false": 0
+            }
+          },
+          "loss": 0.43231573700904846,
+          "shared_trunk_gradient_norm": 0.4924233853816986
+        },
+        {
+          "domain": "sequence",
+          "example": {
+            "id": "musdb63",
+            "line": 33,
+            "detail": {
+              "phones": 0,
+              "errors": 0,
+              "ctc": 0.0070031448267400265,
+              "voice": 0.10462579876184464,
+              "blank_fraction": 1.0,
+              "weak_negative_frames": 270,
+              "weak_negative_voice_false": 0
+            }
+          },
+          "loss": 0.017465725541114807,
+          "shared_trunk_gradient_norm": 0.23230454325675964
+        },
+        {
+          "domain": "sequence",
+          "example": {
+            "id": "musdb71",
+            "line": 2,
+            "detail": {
+              "phones": 0,
+              "errors": 0,
+              "ctc": 0.011459696106612682,
+              "voice": 0.10085630416870117,
+              "blank_fraction": 1.0,
+              "weak_negative_frames": 270,
+              "weak_negative_voice_false": 0
+            }
+          },
+          "loss": 0.021545326337218285,
+          "shared_trunk_gradient_norm": 0.5116404891014099
+        },
+        {
+          "domain": "sequence",
+          "example": {
+            "id": "musdb20",
+            "line": 11,
+            "detail": {
+              "phones": 6,
+              "errors": 6,
+              "ctc": 0.0627383291721344,
+              "voice": 0.21495868265628815,
+              "blank_fraction": 1.0,
+              "weak_negative_frames": 0,
+              "weak_negative_voice_false": 0
+            }
+          },
+          "loss": 0.08423420041799545,
+          "shared_trunk_gradient_norm": 0.5464407801628113
+        },
+        {
+          "domain": "sequence",
+          "example": {
+            "id": "musdb41",
+            "line": 6,
+            "detail": {
+              "phones": 20,
+              "errors": 20,
+              "ctc": 0.25302204489707947,
+              "voice": 0.1158972978591919,
+              "blank_fraction": 1.0,
+              "weak_negative_frames": 0,
+              "weak_negative_voice_false": 0
+            }
+          },
+          "loss": 0.26461178064346313,
+          "shared_trunk_gradient_norm": 0.8142896890640259
+        },
+        {
+          "domain": "sequence",
+          "example": {
+            "id": "musdb89",
+            "line": 49,
+            "detail": {
+              "phones": 0,
+              "errors": 0,
+              "ctc": 0.012736926786601543,
+              "voice": 0.2544001042842865,
+              "blank_fraction": 1.0,
+              "weak_negative_frames": 270,
+              "weak_negative_voice_false": 2
+            }
+          },
+          "loss": 0.03817693889141083,
+          "shared_trunk_gradient_norm": 1.0148669481277466
+        }
+      ],
+      "test_payloads_opened": false,
+      "sources": {
+        "diagnose_phone_gradients.py": "5178750db435991cae85582c591a2a2f774d34b872d461c2839195a7db4a8b02",
+        "continue_phone_sequence.py": "66cd8115911ca3b0f46d4188adfb99a78d325334f57cf4854313dcd5dac53599"
+      }
+    },
+    "scope": "6dense crops(3clean/3overlay),6mixture sections(3text/3gaps), fixed training-only seed. Raw mean gradients, not AdamW update magnitudes or a population estimate."
+  },
+  "decision": "Keep unweighted continuation as control. Prepare one CTC coefficient4 arm from frozen1000step weights, optimizer and both RNGs; same LR/data, activity unchanged. CTC-only raw trunk norm is.08246of dense norm on this small fixed sample; testing, not assuming, the cause. Unit-weight helper loss/all gradients exact versus old; activity gradient remains unchanged at4."
+}

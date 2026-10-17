@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T07:06:19.836261+00:00",
+  "meaning": "Actual paired continuation start, before candidate updates; not quality success",
+  "parent_sha256": "d063b36f9694f6fe5cf8a0f951706e03b2bf82d58ce025e6325d4b98e88ccf52",
+  "candidate_initial_sha256": "04a75add76e56d3e93bd3540ceb96d80cf4993fd42db93e0072c4f7ad20e61c5",
+  "bit_exact_state_checks": {
+    "model": true,
+    "optimizer": true,
+    "rng": true,
+    "noise_rng": true,
+    "torch_rng": true,
+    "cuda_rng": true,
+    "step": true,
+    "best": true
+  },
+  "validation_metrics_bit_exact": true,
+  "starting_validation": {
+    "loss": 0.8024899167160832,
+    "dense_clean_loss": 1.345931434263052,
+    "dense_clean_voiced_phone_accuracy": 0.553103764220814,
+    "mixture_sequence_loss": 0.25904839916911443,
+    "mixture_phone_error_rate": 0.96,
+    "weak_negative_voice_false_rate": 0.2473026203116972,
+    "mixture_blank_fraction": 0.9922271076589823
+  },
+  "intervention": "Only real-mixture CTC coefficient1to4; voice coefficient.1 and dense CE fixed. Same data/RNG/optimizer/LR. Control and candidate1000to2000updates.",
+  "unit_tests": "Unit weight matches old loss/all parameter gradients bit-for-bit;4xblank gradient with unchanged activity gradient",
+  "sources": {
+    "continue_phone_sequence.py": "7b91d20335d489a60eb4c58cfc9e05a4efd43aa4a057bdefaa56088b8d91c2bd",
+    "test_phone_balance.py": "ed267b09f2fdad35cbc880a8b4b47fd6566dfacfb2db3827097ee4ba8bafe361"
+  }
+}

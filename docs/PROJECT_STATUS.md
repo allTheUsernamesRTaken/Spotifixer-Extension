@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated2026-10-17T06:52Z. **Feature incomplete; own phone real-mixture adaptation running.**
+Updated2026-10-17T07:10Z. **Feature incomplete; paired sequence-loss balance fit running.**
 Native Goal ACTIVE (confirmed06:20Z); previous chat remains paused.
 Start2d7b623; authority [AGENTS.md](../AGENTS.md).
 
@@ -15,6 +15,14 @@ Start2d7b623; authority [AGENTS.md](../AGENTS.md).
   [02:02 history](PROJECT_STATUS_20261017_0202.md),
   [06:23 preserved checkpoint](PROJECT_STATUS_20261017_0623.md).
   Historical commands are not current authority.
+
+Owner requested a reset wake-up while asleep. Native one-time thread heartbeat
+`spotifixer-morning-resume` ACTIVE for **October17 06:55Toronto**, four minutes
+after stated06:51reset. Current chat only, previous chat remains paused. It checks
+actual jobs/Goal/checkpoints before resuming, avoids duplicate work, preserves
+22:00deadline and disables itself after handling. Requires laptop awake/Codex
+running for local execution; cannot override account limits. At07:08Z account
+reported five-hour1%used/weekly92%used. No reset credit consumed/account change.
 
 ## Data and supervision
 
@@ -70,6 +78,7 @@ completed2000. Architecture/data/context/grid/objective differences are declared
 | Own phones +music overlays, selected3250 |6.939%|7.332%|38/42|
 | Own phones +music overlays, terminal4000 |8.496%|8.956%|38/42|
 | Own phones +real-mixture CTC, early250 |4.257%|4.571%|40/42|
+| Own phones +real-mixture CTC, early1000 |7.924%|9.244%|38/42|
 
 Already exposed regression, not final test. References enter only after prediction
 logs freeze. Native-vsPCM16 resampling differs by<=1LSB, declared. Different
@@ -141,8 +150,8 @@ plumbing, not learned quality. [Helper instructions](../experiments/streaming-pi
 
 ## Owned jobs and next action
 
-**Only heavy GPU job PID21344 / exec39317 / wrapper38740**, output
-experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2.
+**Only heavy GPU job PID7492 / exec54402 / wrapper32372**, output
+experiments/streaming-pilot/results/nus-phone-mixture-sequence-weight4-v1.
 Continue own scratch overlay-selected3250 weights; separate new CTC blank.
 Four-example accumulation: clean manual NUS frame CE, overlaid NUS CE and two
 actual human-author MUSDB phone-sequence CTC sections. Canonical pronunciations
@@ -157,9 +166,21 @@ per-frame scaling brings this crop176.94→.7896 and norm567.14→7.206, labels 
 Original v1 completed250updates/152.35s/85.47MB GPU then checkpointed for review.
 Clean phone accuracy56.39%→52.63%, sequence PER95.97%→97.08%, blank97.99%→99.34%.
 Lower sequence loss is not recognition success. Early jam01 export also fails
-(table),36.64s false gap display. Continue to1000 for diagnosis after less than
-one pass of mixture sections; inspect blank dominance, dense retention and real
-highlighting before extending. Pipeline-normalized means are not gold timing.
+(table),36.64s false gap display. Pipeline-normalized means are not gold timing.
+The1000review found55.31%clean phone accuracy,96.0%mixture phone error,
+99.22%blank; actual jam01 still fails(table),29.94s false gap display. Unchanged
+control completed2000 at846.55s cumulative,56.20%clean sounds,96.68%sequence PER,
+99.45%blank. Actual jam01 5.941%coverage/7.000%precision,38missed,31.91s false gaps.
+The12training-crop875checkpoint diagnostic has sequence/dense trunk gradient
+ratio.125; CTC alone.08246, weak activity contributes too. Raw gradients are
+not AdamW update magnitudes or a population estimate. One CTC-only coefficient4
+arm now continues from the same frozen1000state, unchanged activity/frame losses
+and unweighted dev selector. Unit coefficient exactly reproduces old loss/all
+parameter gradients;4xblank gradient, activity gradient unchanged. Actual initial
+candidate matches model/optimizer/both sample RNGs/Torch CPU+GPU RNGs and all
+dev metrics bit-for-bit. Control and arm both1000→2000 updates; current arm1625.
+[Review/diagnosis](evidence/2026-10-17/phone-sequence-1000-review-v1.json),
+[paired starting-state verification](evidence/2026-10-17/phone-CTC-balance-start-v1.json).
 
 Resume guard rejected tuple-vsJSON-list labels before more updates. Repaired in
 an explicit v2 fork; v1/source/receipts remain unchanged. Actual initial v2 saved
@@ -168,29 +189,33 @@ bit-for-bit. Strict guards still reject changed data/model/loss/schedule sources
 [Repair/state verification](evidence/2026-10-17/phone-sequence-resume-repair-v1.json).
 
 ~~~
-experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_phone_sequence.py
---parent experiments/streaming-pilot/results/phone-background-terminal-v1/selected.pt
+experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/continue_phone_sequence.py
+--parent experiments/streaming-pilot/results/phone-sequence-1000-v1.source.pt
+--parent-best experiments/streaming-pilot/results/phone-sequence-gradient-diagnosis-v1/checkpoint.pt
 --corpus experiments/streaming-pilot/results/nus48e-corpus-v1
 --audit experiments/streaming-pilot/results/nus48e-corpus-audit-v1/audit.json
 --backgrounds experiments/streaming-pilot/results/musdb-instrumental-train-v2
 --mixtures experiments/streaming-pilot/results/musdb-corpus-v1
 --review docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json
---output experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2
---resume-from experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v1/latest.pt
---steps 3000 --eval-every 125 --stop-after 1000 --max-seconds 2400 --deadline 1792288800
+--train-rows experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2/train-phonetic-rows.json
+--dev-rows experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2/dev-phonetic-rows.json
+--output experiments/streaming-pilot/results/nus-phone-mixture-sequence-weight4-v1
+--ctc-weight 4 --eval-every 125 --stop-after 2000 --max-seconds 2400 --deadline 1792288800
 ~~~
 
-Do not edit sources listed in this run's contract while it lives. Same output,
-resume-from and training options restore optimizer/RNG; stop-after is a review
-budget, not a changed schedule or Goal pause. stop-request.json also checkpoints.
+Do not edit sources listed in this run's contract while it lives. Same output/
+options restore optimizer/RNG. stop-request.json checkpoints; not a Goal pause.
 Background PID17600/exec94254 and v1PID17996/exec75228 exited0 before v2 launch.
-CPU probes/replays complete; original failed restart exec25319 exited1 with no
+Control PID26904/exec74016 exited0 before arm launch. CPU probes/replays complete;
+original failed restart exec25319 exited1 with no
 updates. Export snapshots checkpoints before reading/hashing, removes only the
 training blank, retains full stage provenance. Current export is still dense
 silence semantics, not CTC inference or calibrated correctness after joint loss.
 Old listening servers stopped;8794/8795/8796 assets/exports/progress preserved.
 
-Continue fit and review1000; freeze predictions before references. Keep unchanged
+Finish arm2000; freeze/export and compare received replay against the same-parent
+control before any further training. Preserve paired row/RNG/learning-rate checks.
+Keep unchanged
 HMM/statistics/scoring as the first comparison and separate any tracker changes.
 No blind threshold/blank-bias trials or collecting thousands. Data scaling,
 useful scratch/pretrained comparison, untouched artist-held-out evaluation and
