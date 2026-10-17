@@ -170,6 +170,12 @@ selector chooses1900. Thin selected/terminal exports and full originals preserve
 Received jam01 selected1900:12.67%coverage/19.32%precision,36/42missed;
 terminal2000:5.31%/11.74%,40/42missed. Neither approaches the older baseline.
 [Frozen scratch terminal review](evidence/2026-10-17/full-encoder-phone-scratch-2000-review-v1.json).
+Fixed confidence-filter diagnostics also fail to rescue scratch: tightening graph
+mass .95→.999 changes selected jam01precision19.32%→16.07%, coverage12.67%→2.97%.
+The older baseline's same predefined family trades coverage for precision across
+five exposed recordings; at .99, precision ranges68.84–93.05%and coverage36.59–59.47%.
+No deployment threshold selected and numeric masses are not matched confidence.
+[All fixed points, unchanged clocks/denominators](evidence/2026-10-17/fixed-phone-selectivity-review-v1.json).
 Primary anchored dense-path v2completed500/789.45s/85.47MB and is checkpointed.
 Its continuation command requires --resume-from v1/latest.pt alongside the same
 original parent/data arguments; v2restores its latest state, never fresh100.
