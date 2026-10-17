@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T07:13:50.821141+00:00",
+  "meaning": "Single paired CTC-loss intervention, actual received regression; no final test or threshold changes",
+  "paired_sample_LR_checks": [
+    {
+      "step": 1125,
+      "sampled_examples_equal": true,
+      "learning_rate_equal": true
+    },
+    {
+      "step": 1250,
+      "sampled_examples_equal": true,
+      "learning_rate_equal": true
+    },
+    {
+      "step": 1375,
+      "sampled_examples_equal": true,
+      "learning_rate_equal": true
+    },
+    {
+      "step": 1500,
+      "sampled_examples_equal": true,
+      "learning_rate_equal": true
+    },
+    {
+      "step": 1625,
+      "sampled_examples_equal": true,
+      "learning_rate_equal": true
+    },
+    {
+      "step": 1750,
+      "sampled_examples_equal": true,
+      "learning_rate_equal": true
+    },
+    {
+      "step": 1875,
+      "sampled_examples_equal": true,
+      "learning_rate_equal": true
+    },
+    {
+      "step": 2000,
+      "sampled_examples_equal": true,
+      "learning_rate_equal": true
+    }
+  ],
+  "final_sample_Torch_RNG_equal": true,
+  "optimizer_update_counters_equal": true,
+  "control_validation": {
+    "loss": 0.7770004426752248,
+    "dense_clean_loss": 1.3058082648256624,
+    "dense_clean_voiced_phone_accuracy": 0.5620371077345957,
+    "mixture_sequence_loss": 0.24819262052478736,
+    "mixture_phone_error_rate": 0.9667692307692307,
+    "weak_negative_voice_false_rate": 0.2330878575098476,
+    "mixture_blank_fraction": 0.9945494797080755
+  },
+  "weight4_validation": {
+    "loss": 0.7715013216688849,
+    "dense_clean_loss": 1.3037105098430237,
+    "dense_clean_voiced_phone_accuracy": 0.5655493624494159,
+    "mixture_sequence_loss": 0.23929213349474593,
+    "mixture_phone_error_rate": 0.9830769230769231,
+    "weak_negative_voice_false_rate": 0.23794028657875207,
+    "mixture_blank_fraction": 0.9979368597269058
+  },
+  "control_run_sha256": "8589948babdd6c8190767c03cc5f37efca17ea3e2069ecd31364850f3400d486",
+  "weight4_run_sha256": "648f5f01d85758da4a0a5d98d90e7602c201022e3642fdd851d78457ebc3bcfa",
+  "control_received": {
+    "correct_line_coverage": 0.05941014687866656,
+    "display_precision": 0.070000620276928,
+    "unacquired_lines": 38,
+    "sung_abstention_rate": 0.35956990293951135,
+    "predicted_nonsung_seconds": 31.90569876488199,
+    "end_to_end_seconds": {
+      "count": 1011,
+      "p50": 0.015846099995542318,
+      "p95": 0.06172840000363067,
+      "max": 2.362168600016739
+    },
+    "queue_seconds": {
+      "count": 1011,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 2.3444438000058287
+    },
+    "real_time_factor": 0.10268911479812509
+  },
+  "weight4_received": {
+    "correct_line_coverage": 0.052832012965704465,
+    "display_precision": 0.05944803149653774,
+    "unacquired_lines": 39,
+    "sung_abstention_rate": 0.34339878502416765,
+    "predicted_nonsung_seconds": 35.55603781018198,
+    "end_to_end_seconds": {
+      "count": 1011,
+      "p50": 0.015154900029301643,
+      "p95": 0.06131150005967356,
+      "max": 2.333399299988523
+    },
+    "queue_seconds": {
+      "count": 1011,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 2.3182158000033812
+    },
+    "real_time_factor": 0.0985459313015047
+  },
+  "control_evaluation_sha256": "bae17b38c92670f762600fbb384d28ffe76197e8b478b433630c3aaca96a8148",
+  "weight4_evaluation_sha256": "95a1775da686abf30fe0c608e3d2a3c1ee118704a6b7ea129cf9cd0a72ec0fa7",
+  "weight4_events_sha256": "afbce05c28c3c7a179666bdb0404e7897eb4f6bc8343f342f7c3d0296e90bce4",
+  "source_sha256": "d1b74424e72c64d3b1fab759c434455cfa1b44b612400b126e8b400686419bc0",
+  "limitations": "Same1000parent/AdamW/RNG/crops/LR; one coefficient changes. Individual seeds and one exposed song; service timing under concurrent work, not isolated speed. Conditional graph mass is not calibrated correctness."
+}

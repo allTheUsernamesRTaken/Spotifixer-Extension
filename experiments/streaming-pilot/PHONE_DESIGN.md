@@ -100,3 +100,26 @@ sampling/Torch RNGs; the3000update LR schedule and unweighted development select
 stay fixed. Unit-coefficient loss/all gradients equal the original implementation
 bit-for-bit, and coefficient4 changes blank gradients while preserving the
 activity-head gradient. This is a loss-balance experiment, not data scaling.
+
+The coefficient4 trial failed the intended test: same-parent2000update received
+coverage/precision5.94%/7.00%→5.28%/5.94%, more false gap display and blank-dominated
+sequence error. All logged crop/LR pairs, final sampling/Torch RNGs and optimizer
+step counters match. No further coefficient sweep follows.
+
+`phone_hmm_loss.py` instead optimizes a dense sequence objective. It sums complete
+paths through the39sounds and annotated silence with the existing runtime graph
+and training-only dwell probabilities. Dense posterior correction undoes class
+weights; no Bayes-prior division is used in this normalized training probability.
+Every supplied phone must be consumed, ending in the last phone or final silence.
+The actual boundaries remain latent; they are not exported or certified as gold.
+An empty human no-singing section supervises dense silence directly. This matches
+continuous frame CE more directly than a separate sparse CTC output, but is a
+testable design hypothesis, not a proven cause of the failed fit.
+
+Independent scalar path enumeration and finite-difference gradients pass, including
+identical adjacent sounds. Exact unreachable states stay at negative infinity
+without NaN derivatives or fake finite paths. Original source times and words
+remain unchanged. CPU four-example preflight takes5.46s with finite norm6.57.
+`train_phone_paths.py` begins from the original own overlay-selected3250 parent,
+retains the clean/overlaid human frame anchors and tests100GPU updates before
+extending. No new learned frontend, outside teacher or test annotations enter.

@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated2026-10-17T07:10Z. **Feature incomplete; paired sequence-loss balance fit running.**
+Updated2026-10-17T07:18Z. **Feature incomplete; dense-path objective pilot running.**
 Native Goal ACTIVE (confirmed06:20Z); previous chat remains paused.
 Start2d7b623; authority [AGENTS.md](../AGENTS.md).
 
@@ -14,6 +14,7 @@ Start2d7b623; authority [AGENTS.md](../AGENTS.md).
   [00:20 history](PROJECT_STATUS_20261017_0020.md),
   [02:02 history](PROJECT_STATUS_20261017_0202.md),
   [06:23 preserved checkpoint](PROJECT_STATUS_20261017_0623.md).
+  [07:16 preserved checkpoint](PROJECT_STATUS_20261017_0716.md).
   Historical commands are not current authority.
 
 Owner requested a reset wake-up while asleep. Native one-time thread heartbeat
@@ -22,7 +23,8 @@ after stated06:51reset. Current chat only, previous chat remains paused. It chec
 actual jobs/Goal/checkpoints before resuming, avoids duplicate work, preserves
 22:00deadline and disables itself after handling. Requires laptop awake/Codex
 running for local execution; cannot override account limits. At07:08Z account
-reported five-hour1%used/weekly92%used. No reset credit consumed/account change.
+reported five-hour1%used/weekly92%used. No reset credit consumed. The owner
+explicitly authorized this wake-up; no other account change was made.
 
 ## Data and supervision
 
@@ -150,9 +152,10 @@ plumbing, not learned quality. [Helper instructions](../experiments/streaming-pi
 
 ## Owned jobs and next action
 
-**Only heavy GPU job PID7492 / exec54402 / wrapper32372**, output
-experiments/streaming-pilot/results/nus-phone-mixture-sequence-weight4-v1.
-Continue own scratch overlay-selected3250 weights; separate new CTC blank.
+**Only heavy GPU job PID41472 / exec2373 / wrapper4500**, output
+experiments/streaming-pilot/results/nus-phone-mixture-path-scratch-v1.
+Completed sequence-stage history below (preserved, not current dense-path code):
+continued own scratch overlay-selected3250 weights with a separate CTC blank.
 Four-example accumulation: clean manual NUS frame CE, overlaid NUS CE and two
 actual human-author MUSDB phone-sequence CTC sections. Canonical pronunciations
 are not manually timed phones.1889accepted sections/73train songs,160fixed dev.
@@ -178,9 +181,30 @@ arm now continues from the same frozen1000state, unchanged activity/frame losses
 and unweighted dev selector. Unit coefficient exactly reproduces old loss/all
 parameter gradients;4xblank gradient, activity gradient unchanged. Actual initial
 candidate matches model/optimizer/both sample RNGs/Torch CPU+GPU RNGs and all
-dev metrics bit-for-bit. Control and arm both1000→2000 updates; current arm1625.
+dev metrics bit-for-bit. Control and arm both1000→2000 updates, completed.
 [Review/diagnosis](evidence/2026-10-17/phone-sequence-1000-review-v1.json),
 [paired starting-state verification](evidence/2026-10-17/phone-CTC-balance-start-v1.json).
+
+Coefficient4 did not help: final sequence PER96.68%→98.31%, blank99.45%→99.79%,
+received jam01 coverage5.941%→5.283%, precision7.000%→5.945%, missed38→39 and
+false gap display31.91s→35.56s. Dense clean sounds56.20%→56.55%does not rescue
+product quality. All8logged row/LR pairs and final RNG/optimizer step counters
+match. [Frozen paired result](evidence/2026-10-17/phone-CTC-balance-terminal-v1.json).
+Do not launch more coefficient/blank-bias trials on this evidence.
+
+Current pilot instead sums complete dense-phone/silence paths through the human
+author words, using the runtime topology and training-only NUS dwell statistics.
+No CTC sparse-peak head. Starts from own original overlay-selected3250 parent;
+same frame CE/mixture rows and weak activity, new objective/new AdamW moments.
+Canonical phones/latent paths are not manually timed mixture gold, and no path
+is exported as labels. Three independent tests pass: scalar complete-path
+enumeration, finite-difference gradients, unreachable-state NaN prevention,
+repeated phones and silence. CPU4example preflight5.46s, norm6.57, losses
+1.934/1.449/2.058/1.998. Initial GPU100update runtime/retention/quality review
+before extending. Initial full dev check completed40.998s; clean sounds56.39%
+exactly match the parent, mixture path loss1.79418. GPU275MiB total observed;
+not a training peak or isolated speed claim. Test payloads remain sealed.
+[Scoped dense-path preflight](evidence/2026-10-17/phone-dense-path-preflight-v1.json).
 
 Resume guard rejected tuple-vsJSON-list labels before more updates. Repaired in
 an explicit v2 fork; v1/source/receipts remain unchanged. Actual initial v2 saved
@@ -189,9 +213,9 @@ bit-for-bit. Strict guards still reject changed data/model/loss/schedule sources
 [Repair/state verification](evidence/2026-10-17/phone-sequence-resume-repair-v1.json).
 
 ~~~
-experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/continue_phone_sequence.py
---parent experiments/streaming-pilot/results/phone-sequence-1000-v1.source.pt
---parent-best experiments/streaming-pilot/results/phone-sequence-gradient-diagnosis-v1/checkpoint.pt
+experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_phone_paths.py
+--parent experiments/streaming-pilot/results/phone-background-terminal-v1/selected.pt
+--statistics experiments/streaming-pilot/results/nus48e-phone-statistics-v1.json
 --corpus experiments/streaming-pilot/results/nus48e-corpus-v1
 --audit experiments/streaming-pilot/results/nus48e-corpus-audit-v1/audit.json
 --backgrounds experiments/streaming-pilot/results/musdb-instrumental-train-v2
@@ -199,22 +223,22 @@ experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/stream
 --review docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json
 --train-rows experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2/train-phonetic-rows.json
 --dev-rows experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2/dev-phonetic-rows.json
---output experiments/streaming-pilot/results/nus-phone-mixture-sequence-weight4-v1
---ctc-weight 4 --eval-every 125 --stop-after 2000 --max-seconds 2400 --deadline 1792288800
+--output experiments/streaming-pilot/results/nus-phone-mixture-path-scratch-v1
+--steps 2000 --eval-every 100 --stop-after 100 --max-seconds 2400 --deadline 1792288800
 ~~~
 
 Do not edit sources listed in this run's contract while it lives. Same output/
 options restore optimizer/RNG. stop-request.json checkpoints; not a Goal pause.
 Background PID17600/exec94254 and v1PID17996/exec75228 exited0 before v2 launch.
 Control PID26904/exec74016 exited0 before arm launch. CPU probes/replays complete;
+Coefficient4 PID7492/exec54402 exited0 before dense-path launch.
 original failed restart exec25319 exited1 with no
 updates. Export snapshots checkpoints before reading/hashing, removes only the
 training blank, retains full stage provenance. Current export is still dense
 silence semantics, not CTC inference or calibrated correctness after joint loss.
 Old listening servers stopped;8794/8795/8796 assets/exports/progress preserved.
 
-Finish arm2000; freeze/export and compare received replay against the same-parent
-control before any further training. Preserve paired row/RNG/learning-rate checks.
+Measure dense-path100update runtime/retention and received replay before extending.
 Keep unchanged
 HMM/statistics/scoring as the first comparison and separate any tracker changes.
 No blind threshold/blank-bias trials or collecting thousands. Data scaling,
