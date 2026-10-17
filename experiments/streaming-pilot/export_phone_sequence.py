@@ -21,7 +21,8 @@ def dense_checkpoint(state,parent_hash):
     PhoneAcoustic().load_state_dict(weights,strict=True)
     base=contract['parent_contract']
     return {'model':weights,'step':state['step'],'contract':{**base,
-        'training_stage':'continued own scratch phone frames + actual-mixture author-word phone CTC',
+        'training_stage':'continued own scratch dense-phone model with joint sequence supervision',
+        'sequence_supervision':contract.get('sequence_labels','see original adaptation contract'),
         'adaptation_contract':contract,'adaptation_checkpoint_sha256':parent_hash,
         'dense_runtime_semantics':'same40dense outputs, silence0; separate training CTC blank removed; CE calibration after joint loss not guaranteed'}}
 

@@ -78,6 +78,16 @@ class PhoneSequenceContracts(unittest.TestCase):
             a,av=model(pcm);b,bv=dense(pcm)
         torch.testing.assert_close(a,b,atol=0,rtol=0);torch.testing.assert_close(av,bv,atol=0,rtol=0)
 
+    def test_export_does_not_mislabel_original_human_phone_sequences_as_canonical_words(self):
+        model=PhoneSequenceAcoustic()
+        labels='original human sung-phone intervals in source order; adjacent repeats retained'
+        contract={'architecture':'mel_phone_frame_ce_sequence','sequence_labels':labels,
+            'parent_contract':{'architecture':'mel_phone_frame_ce','initialization':'scratch'}}
+        output=dense_checkpoint({'model':model.state_dict(),'step':300,'contract':contract},'source')
+        self.assertEqual(output['contract']['sequence_supervision'],labels)
+        self.assertNotIn('author-word',output['contract']['training_stage'])
+        self.assertEqual(output['contract']['adaptation_contract'],contract)
+
     def test_empty_author_gap_ctc_uses_separate_blank_and_frame_normalization(self):
         pcm=np.random.default_rng(91).normal(0,.03,3280).astype(np.float32)
         class Corpus:
