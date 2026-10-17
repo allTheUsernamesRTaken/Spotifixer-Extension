@@ -101,6 +101,11 @@ interval sequences, retaining adjacent repeated sounds and excluding ambiguous
 sequence crops while keeping valid dense-frame supervision. It continues the own
 scratch-trained overlay parent; no external acoustic weights or canonical-word
 targets enter this stage. Source-target checks are not new listening certification.
+The shared-head300 pilot loses phone recall despite lower CTC loss. A single
+matched independent-sound-head control copies the same own parent sound rows and
+seeded blank, with unchanged data/loss/schedule. Treat head sharing as a tested
+hypothesis, not a proven cause; do not conflate this change with initialization
+or data scaling. Original shared-head trainer/checkpoints remain resumable.
 
 Implement a concrete streaming design: explain received-audio matching to
 supplied lyrics, silence/repeated sections, lost-position recovery and seeking.

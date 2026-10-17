@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T08:59:50.357677+00:00",
+  "source_sha256": "077f7ffb2a8669e45426720a0bde1810f980f401526b43c48eca6c633251a005",
+  "scope": "already exposed jam01regression, actual CPU received240ms clocks, no browser/capture overhead or independent test",
+  "exports": [
+    {
+      "name": "scratch-selected",
+      "step": 1900,
+      "full": {
+        "path": "experiments\\streaming-pilot\\results\\emformer-phone-scratch-v1\\best.pt",
+        "sha256": "2daf4b6c9e808454f3c4bc863aba3b050b75618e9acf4a137237417607667aae"
+      },
+      "inference": {
+        "path": "experiments\\streaming-pilot\\results\\phone-encoder-terminal-v1\\scratch-selected.pt",
+        "sha256": "bfe0be52a8bc99b74b36b2b1c0102cf93c9e4c3ce5b0d59d4ca1090ce71978c1"
+      },
+      "all_model_tensors_bit_exact": true
+    },
+    {
+      "name": "scratch-terminal",
+      "step": 2000,
+      "full": {
+        "path": "experiments\\streaming-pilot\\results\\emformer-phone-scratch-v1\\latest.pt",
+        "sha256": "b007651b9c37fc295b44623004eaadf4d380e836974c8df9c40f166d2d631bc5"
+      },
+      "inference": {
+        "path": "experiments\\streaming-pilot\\results\\phone-encoder-terminal-v1\\scratch-terminal.pt",
+        "sha256": "3f018669e5a4cbc52debfd056b922737091aada1869e78e3e50913f0e8b65636"
+      },
+      "all_model_tensors_bit_exact": true
+    },
+    {
+      "name": "pretrained-terminal",
+      "step": 2000,
+      "full": {
+        "path": "experiments\\streaming-pilot\\results\\emformer-phone-pretrained-v1\\latest.pt",
+        "sha256": "19f8356fce01db41500f2b34cb3548be2ee94b90f430d842c812124936a15b88"
+      },
+      "inference": {
+        "path": "experiments\\streaming-pilot\\results\\phone-encoder-terminal-v1\\pretrained-terminal.pt",
+        "sha256": "45dbbdece075bced688e99d353e7d1eeb2eee0121a053f4e19b3baff081ce08b"
+      },
+      "all_model_tensors_bit_exact": true
+    }
+  ],
+  "replays": [
+    {
+      "name": "phone-jam01-emformer-scratch-2000-v1",
+      "step": 2000,
+      "run": {
+        "path": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-2000-v1\\run.json",
+        "sha256": "e28f3736eabcbbd1bc1e8c748402c86f1a2b91fdaf17098624c4fa7edfda1907"
+      },
+      "events": {
+        "path": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-2000-v1\\events.jsonl",
+        "sha256": "f218b08af0db4335f889d8546e44db9a50d1c9f37ebcb93cff85e1371c2e4a37"
+      },
+      "evaluation": {
+        "path": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-2000-v1\\evaluation.json",
+        "sha256": "fbfb969cb198ced70a3c69eed7ba928a48a44abe0df5127a9f43cf8b142ba14d"
+      },
+      "readiness_seconds": 3.9935767000133637,
+      "warm_latest_acoustic_center_age_seconds": {
+        "p50": 0.25222035000800247,
+        "p95": 0.28513858499159284,
+        "max": 0.3582500000216555
+      },
+      "warm_queue_seconds": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "metrics": {
+        "correct_line_coverage": 0.05310298063108189,
+        "display_precision": 0.11737488128204235,
+        "sung_abstention_rate": 0.6935278685285793,
+        "unacquired_lines": 40,
+        "predicted_nonsung_seconds": 22.35769487454999,
+        "stable_acquisition_delay_seconds": {
+          "count": 2,
+          "p50": 3.794700335267862,
+          "p95": 5.404130179698967,
+          "max": 5.404130179698967
+        },
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.112630400020862,
+          "p95": 0.1779040000110399,
+          "max": 3.8274648000567684
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 3.7535767000133635
+        },
+        "real_time_factor": 0.4446418981526046,
+        "incorrect_jumps": 21
+      }
+    },
+    {
+      "name": "phone-jam01-emformer-scratch-selected-v1",
+      "step": 1900,
+      "run": {
+        "path": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-selected-v1\\run.json",
+        "sha256": "8749fdd4635cd05046278233819a447c6e290027d8fae041afcd3068e2d1d924"
+      },
+      "events": {
+        "path": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-selected-v1\\events.jsonl",
+        "sha256": "337a9d8261da74856edf1e5bc2055db22517cc58d627ae0587f1b3f968897688"
+      },
+      "evaluation": {
+        "path": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-selected-v1\\evaluation.json",
+        "sha256": "74d472d9b9794694d75da3f7ef844d9d370167be00a8972c01e45a96ebdc2626"
+      },
+      "readiness_seconds": 4.59567550002248,
+      "warm_latest_acoustic_center_age_seconds": {
+        "p50": 0.2548957000003469,
+        "p95": 0.29245553001791397,
+        "max": 0.3407796000142156
+      },
+      "warm_queue_seconds": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "metrics": {
+        "correct_line_coverage": 0.12673290150227398,
+        "display_precision": 0.1932200250622213,
+        "sung_abstention_rate": 0.569139427860554,
+        "unacquired_lines": 36,
+        "predicted_nonsung_seconds": 34.47313266733982,
+        "stable_acquisition_delay_seconds": {
+          "count": 6,
+          "p50": 1.2354144183947398,
+          "p95": 3.2109837818170774,
+          "max": 3.2109837818170774
+        },
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.09900849999394268,
+          "p95": 0.19248540000990033,
+          "max": 4.440438800016418
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 4.35567550002248
+        },
+        "real_time_factor": 0.4414394488304786,
+        "incorrect_jumps": 20
+      }
+    },
+    {
+      "name": "phone-jam01-emformer-pretrained-2000-v1",
+      "step": 2000,
+      "run": {
+        "path": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-pretrained-2000-v1\\run.json",
+        "sha256": "75c5ad9a0b9cf06659b8bee5b945dfe457d585671da675dde7903ddcc2aa5e94"
+      },
+      "events": {
+        "path": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-pretrained-2000-v1\\events.jsonl",
+        "sha256": "8a6a8bd82ede2adb25f2c6e222e8f896a34eaf2b9f16bdd7ecd2f81f5fb7a756"
+      },
+      "evaluation": {
+        "path": "experiments\\streaming-pilot\\results\\phone-jam01-emformer-pretrained-2000-v1\\evaluation.json",
+        "sha256": "ccbc69ced1181aba8a10a25100c8a0a20d4293b6edb356987e823e0c23aeff9d"
+      },
+      "readiness_seconds": 3.5598344999889378,
+      "warm_latest_acoustic_center_age_seconds": {
+        "p50": 0.2470115499995984,
+        "p95": 0.2827322099832415,
+        "max": 0.3303889000113145
+      },
+      "warm_queue_seconds": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "metrics": {
+        "correct_line_coverage": 0.0835365056371792,
+        "display_precision": 0.11147758046288316,
+        "sung_abstention_rate": 0.41387996756991413,
+        "unacquired_lines": 37,
+        "predicted_nonsung_seconds": 25.005859747650554,
+        "stable_acquisition_delay_seconds": {
+          "count": 5,
+          "p50": 0.6084502409148342,
+          "p95": 2.1969937907840915,
+          "max": 2.1969937907840915
+        },
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.08920560003025457,
+          "p95": 0.17835959998774342,
+          "max": 3.3468780000018885
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 3.3198344999889375
+        },
+        "real_time_factor": 0.40948101474305715,
+        "incorrect_jumps": 32
+      }
+    }
+  ],
+  "activity_diagnosis": {
+    "artifact": {
+      "path": "experiments\\streaming-pilot\\results\\phone-encoder-terminal-v1\\jam01-activity.json",
+      "sha256": "7e7102fb976606cffc1d925309ef1511cc82cfb5520f12e7e5a3865864d49d5e"
+    },
+    "models": [
+      {
+        "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-2000-v1",
+        "run_sha256": "e28f3736eabcbbd1bc1e8c748402c86f1a2b91fdaf17098624c4fa7edfda1907",
+        "emissions_sha256": "2a5f29032b0e26c1786350a2ba651bc7f66e637774453827927f87a068290dc9",
+        "stats": {
+          "reference_sung": {
+            "frames": 3831,
+            "voice_head_mean": 0.8517855405807495,
+            "voice_head_fraction_above_.6": 0.8971547898720961,
+            "dense_silence_mean": 0.14686326572557834,
+            "non_silence_argmax_fraction": 0.658574784651527
+          },
+          "reference_gap": {
+            "frames": 2229,
+            "voice_head_mean": 0.7032213807106018,
+            "voice_head_fraction_above_.6": 0.7115298340062809,
+            "dense_silence_mean": 0.3011118920598439,
+            "non_silence_argmax_fraction": 0.3974876626289816
+          }
+        }
+      },
+      {
+        "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\phone-jam01-emformer-scratch-selected-v1",
+        "run_sha256": "8749fdd4635cd05046278233819a447c6e290027d8fae041afcd3068e2d1d924",
+        "emissions_sha256": "c03b4c72f813d244eb709c54c92b3f5efd0dfcc7de6a74a8554fb0dea7dd4f85",
+        "stats": {
+          "reference_sung": {
+            "frames": 3831,
+            "voice_head_mean": 0.8886021971702576,
+            "voice_head_fraction_above_.6": 0.9498825371965545,
+            "dense_silence_mean": 0.11891157613982532,
+            "non_silence_argmax_fraction": 0.7199164708953276
+          },
+          "reference_gap": {
+            "frames": 2229,
+            "voice_head_mean": 0.7770729660987854,
+            "voice_head_fraction_above_.6": 0.8528488111260655,
+            "dense_silence_mean": 0.24001685254104974,
+            "non_silence_argmax_fraction": 0.48048452220726784
+          }
+        }
+      },
+      {
+        "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\phone-jam01-emformer-pretrained-2000-v1",
+        "run_sha256": "75c5ad9a0b9cf06659b8bee5b945dfe457d585671da675dde7903ddcc2aa5e94",
+        "emissions_sha256": "469eebaa607e84f7b4be78e202cdd6ad43c9f250e73048009661e43b24f7ba27",
+        "stats": {
+          "reference_sung": {
+            "frames": 3831,
+            "voice_head_mean": 0.8936095833778381,
+            "voice_head_fraction_above_.6": 0.912033411641869,
+            "dense_silence_mean": 0.1072790834963128,
+            "non_silence_argmax_fraction": 0.8084051161576612
+          },
+          "reference_gap": {
+            "frames": 2229,
+            "voice_head_mean": 0.5997216701507568,
+            "voice_head_fraction_above_.6": 0.5895020188425303,
+            "dense_silence_mean": 0.41189181814839343,
+            "non_silence_argmax_fraction": 0.32705248990578734
+          }
+        }
+      }
+    ]
+  },
+  "pretrained_selectivity": {
+    "artifact": {
+      "path": "experiments\\streaming-pilot\\results\\phone-selectivity-jam01-v1\\pretrained-terminal.json",
+      "sha256": "f2183f78ab68d577d8232a67ed0a8af5753e82fe3a88c94bed99dda3744b2af6"
+    },
+    "rows": [
+      {
+        "minimum_conditional_mass": 0.0,
+        "correct_line_coverage": 0.0835365056371792,
+        "display_precision": 0.11147758046288316,
+        "displayed_seconds": 114.79210880012599,
+        "sung_abstention_rate": 0.41387996756991413,
+        "unacquired_lines": 37,
+        "predicted_nonsung_seconds": 25.005859747650554,
+        "stable_acquisition_delay_seconds": {
+          "count": 5,
+          "p50": 0.6084502409148342,
+          "p95": 2.1969937907840915,
+          "max": 2.1969937907840915
+        }
+      },
+      {
+        "minimum_conditional_mass": 0.95,
+        "correct_line_coverage": 0.0835365056371792,
+        "display_precision": 0.11147758046288316,
+        "displayed_seconds": 114.79210880012599,
+        "sung_abstention_rate": 0.41387996756991413,
+        "unacquired_lines": 37,
+        "predicted_nonsung_seconds": 25.005859747650554,
+        "stable_acquisition_delay_seconds": {
+          "count": 5,
+          "p50": 0.6084502409148342,
+          "p95": 2.1969937907840915,
+          "max": 2.1969937907840915
+        }
+      },
+      {
+        "minimum_conditional_mass": 0.97,
+        "correct_line_coverage": 0.07984999541677101,
+        "display_precision": 0.11328892885377093,
+        "displayed_seconds": 107.97188630010459,
+        "sung_abstention_rate": 0.447111251747164,
+        "unacquired_lines": 37,
+        "predicted_nonsung_seconds": 23.276253831917373,
+        "stable_acquisition_delay_seconds": {
+          "count": 5,
+          "p50": 0.6084502409148342,
+          "p95": 2.1969937907840915,
+          "max": 2.1969937907840915
+        }
+      },
+      {
+        "minimum_conditional_mass": 0.99,
+        "correct_line_coverage": 0.07332083311964215,
+        "display_precision": 0.12946679674223294,
+        "displayed_seconds": 86.75454809987893,
+        "sung_abstention_rate": 0.5598124967998998,
+        "unacquired_lines": 39,
+        "predicted_nonsung_seconds": 19.323335028645236,
+        "stable_acquisition_delay_seconds": {
+          "count": 3,
+          "p50": 0.6084502409148342,
+          "p95": 3.819514090797803,
+          "max": 3.819514090797803
+        }
+      },
+      {
+        "minimum_conditional_mass": 0.995,
+        "correct_line_coverage": 0.07056525539258561,
+        "display_precision": 0.1500111560091463,
+        "displayed_seconds": 72.05939700017902,
+        "sung_abstention_rate": 0.630260836986136,
+        "unacquired_lines": 39,
+        "predicted_nonsung_seconds": 15.419987428767554,
+        "stable_acquisition_delay_seconds": {
+          "count": 3,
+          "p50": 0.6084502409148342,
+          "p95": 4.5068198908022055,
+          "max": 4.5068198908022055
+        }
+      },
+      {
+        "minimum_conditional_mass": 0.999,
+        "correct_line_coverage": 0.05600514420076268,
+        "display_precision": 0.18507953272745736,
+        "displayed_seconds": 46.354594800140305,
+        "sung_abstention_rate": 0.753660676913709,
+        "unacquired_lines": 39,
+        "predicted_nonsung_seconds": 8.61849538319671,
+        "stable_acquisition_delay_seconds": {
+          "count": 3,
+          "p50": 1.6594278459860448,
+          "p95": 4.5068198908022055,
+          "max": 4.5068198908022055
+        }
+      }
+    ]
+  },
+  "selection": "original clean development loss, scratch1900/pretrained2000; pretrained terminal and selected weights identical by same selected step",
+  "conclusion": "pretraining improves clean phonetic recognition in the matched control, but neither arm establishes useful highlighting; fixed stricter display filters also fail to reach the old baseline precision",
+  "limitations": "scratch received runs had concurrent local model work; pretrained received run had no other owned heavy job. These are observed availability clocks, not isolated throughput comparisons. Latest-frame age is not line acquisition latency; no thresholds or test annotations fitted."
+}

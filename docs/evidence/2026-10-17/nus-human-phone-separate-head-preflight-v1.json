@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T08:59:50.492737+00:00",
+  "meaning": "same-data/head-sharing implementation control only; no trained quality claim",
+  "shared_preflight": {
+    "path": "experiments\\streaming-pilot\\results\\nus-human-phone-ctc-preflight-v1\\run.json",
+    "sha256": "464fb3cb2e2734a055aa2bf3b165b700d9456f7303351ed9e89c11b7e5e4ff80"
+  },
+  "separate_preflight": {
+    "path": "experiments\\streaming-pilot\\results\\nus-human-phone-ctc-heads-preflight-v1\\run.json",
+    "sha256": "1d3c3194c4573d67d9bca1d39927b6e3f8a72af8f6d74c951f0bc6e66f9fc484"
+  },
+  "contract_differences": [
+    "architecture",
+    "initialization_scope",
+    "sequence_head",
+    "sources"
+  ],
+  "all_common_source_hashes_equal": true,
+  "first_four_losses_bit_equal": true,
+  "losses": [
+    2.5411434173583984,
+    2.038571834564209,
+    3.480633497238159,
+    2.043382406234741
+  ],
+  "gradient_norms": {
+    "shared": 6.440694808959961,
+    "separate": 6.401602745056152
+  },
+  "initialization": "all own scratch-lineage trunk/dense weights retained, new CTC sound rows copy own parent; same seeded blank and training-only prior, constructor RNG restored",
+  "tests": {
+    "passed": 23,
+    "command": "python -X utf8 -m unittest test_phone_separate_sequence test_phone_sequence test_nus_phone_ctc_loss test_phone_ctc_runtime test_phone_replay test_phone_sequence_errors"
+  },
+  "limits": "independent heads alter gradient geometry including clipping; same clip threshold/schedule and data do not guarantee a gain"
+}

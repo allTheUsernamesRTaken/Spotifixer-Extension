@@ -214,3 +214,17 @@ recent-phone hold may still abstain, and false voice activity remains a risk.
 No learned quality gain is established; keep initialization, supervision and this
 tracker effect separate. The older collapsed head still has no passing recent-
 phone evidence, so this display policy alone cannot repair that measured failure.
+
+The direct manual-phone shared-head300pilot also fails: sequence error77.37%→
+87.26%as emitted phones fall299→120of769references, despite CTC/frame loss halving.
+Its120greedy emission peaks are82.5%correct at the original human frame centers;
+that precision does not compensate for649deletions or zero received highlighting.
+Keep it frozen. `phone_separate_sequence.py` tests one specific mechanism:
+independent39sound projection initialized by copying the same own parent sound
+rows. Dense CE and CTC then share the causal trunk but have separate output
+gradients. The seeded blank, data, priors, loss coefficients, optimizer schedule,
+normalization and state behavior stay fixed. Constructor allocation restores RNG.
+Initial four losses match bit-for-bit; cached/future/gradient/export/runtime
+contracts pass. `train_nus_phone_ctc_heads.py` deliberately preserves the original
+shared trainer as a resumable comparison. Head sharing is a hypothesis, not an
+established cause of deletion collapse, and no gain is presumed.

@@ -34,10 +34,14 @@ def replay(args,dictionary=None):
     start=perf_counter();checkpoint=args.output/'checkpoint.pt';shutil.copyfile(args.checkpoint,checkpoint)
     state=torch.load(checkpoint,map_location='cpu',weights_only=False);contract=state['contract']
     if sequence_output:
-        if (contract['architecture']!='mel_phone_frame_ce_sequence'
+        if (contract['architecture'] not in ('mel_phone_frame_ce_sequence','mel_phone_frame_ce_independent_sequence')
                 or contract['sequence_output0']!='separate_learned_CTC_blank'):raise ValueError('Expected actual separately trained CTC head')
         base=contract['parent_contract']
         if contract['sources']['phone_sequence.py']!=sha256(HERE/'phone_sequence.py'):raise ValueError('Sequence source changed')
+        if contract['architecture']=='mel_phone_frame_ce_independent_sequence':
+            name='phone_separate_sequence.py'
+            if contract['sources'][name]!=sha256(HERE/name):raise ValueError('Independent sequence source changed')
+            names+=(name,);shutil.copyfile(HERE/name,source/name)
     else:
         if contract['architecture']!='mel_phone_frame_ce' or contract['output0_semantics']!='annotated_silence_NOT_CTC_blank':
             raise ValueError('Expected own dense human-phone model; sequence blank needs explicit --sequence-output')
@@ -55,7 +59,11 @@ def replay(args,dictionary=None):
     if sequence_output:
         from phone_ctc_runtime import PhoneCtcTracker,PhoneCtcAcoustic,PhoneCtcStream
         config=Config(prior_power=0.);tracker=PhoneCtcTracker(tokens,line_ids,len(lyrics),config,end_blank_line)
-        model=PhoneCtcAcoustic().to(args.device).eval();stream=PhoneCtcStream(model,args.device)
+        if contract['architecture']=='mel_phone_frame_ce_independent_sequence':
+            from phone_separate_sequence import SeparatePhoneCtcAcoustic
+            model=SeparatePhoneCtcAcoustic().to(args.device).eval()
+        else:model=PhoneCtcAcoustic().to(args.device).eval()
+        stream=PhoneCtcStream(model,args.device)
     else:
         config=Config();tracker=PhoneTracker(tokens,line_ids,len(lyrics),statistics,config)
         model=PhoneAcoustic().to(args.device).eval();stream=PhoneStream(model,args.device)

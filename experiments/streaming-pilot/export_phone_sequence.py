@@ -1,6 +1,6 @@
 """Export unchanged dense outputs for the existing received-phone runtime.
 
-The extra sequence blank is training-only. Preserve its whole training contract
+The separate sequence projections are removed. Preserve the whole training contract
 and checkpoint hash so this export cannot be mistaken for the original CE fit.
 """
 import argparse
@@ -14,9 +14,9 @@ from phone_model import PhoneAcoustic
 
 def dense_checkpoint(state,parent_hash):
     contract=state['contract']
-    if contract['architecture']!='mel_phone_frame_ce_sequence':raise ValueError('Expected own dual-objective phone checkpoint')
-    weights={name:value for name,value in state['model'].items() if not name.startswith('sequence_blank.')}
-    # Strict load proves only the sequence blank was removed; no acoustic
+    if contract['architecture'] not in ('mel_phone_frame_ce_sequence','mel_phone_frame_ce_independent_sequence'):raise ValueError('Expected own dual-objective phone checkpoint')
+    weights={name:value for name,value in state['model'].items() if not name.startswith(('sequence_blank.','sequence_sounds.'))}
+    # Strict load proves only the sequence projections were removed; no acoustic
     # reinitialization, extra normalization, output remapping or score tuning.
     PhoneAcoustic().load_state_dict(weights,strict=True)
     base=contract['parent_contract']
@@ -24,7 +24,7 @@ def dense_checkpoint(state,parent_hash):
         'training_stage':'continued own scratch dense-phone model with joint sequence supervision',
         'sequence_supervision':contract.get('sequence_labels','see original adaptation contract'),
         'adaptation_contract':contract,'adaptation_checkpoint_sha256':parent_hash,
-        'dense_runtime_semantics':'same40dense outputs, silence0; separate training CTC blank removed; CE calibration after joint loss not guaranteed'}}
+        'dense_runtime_semantics':'same40dense outputs, silence0; separate CTC projections removed; CE calibration after joint loss not guaranteed'}}
 
 
 def export(checkpoint,output):
@@ -41,7 +41,7 @@ def export(checkpoint,output):
     result=dense_checkpoint(state,sha256(snapshot))
     torch.save(result,output)
     receipt={'source':str(checkpoint.resolve()),'source_snapshot':str(snapshot.resolve()),'source_sha256':sha256(snapshot),'export_sha256':sha256(output),
-        'step':state['step'],'operation':'Remove separate training-only CTC blank head; preserve all dense model tensors bit-for-bit',
+        'step':state['step'],'operation':'Remove separate CTC projections only; preserve all dense model tensors bit-for-bit',
         'limitation':result['contract']['dense_runtime_semantics']}
     atomic_json(output.with_suffix('.json'),receipt);return receipt
 

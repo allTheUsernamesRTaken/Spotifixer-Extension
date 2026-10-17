@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T08:59:50.477708+00:00",
+  "frozen_run": {
+    "path": "experiments\\streaming-pilot\\results\\phone-human-ctc-300-v1\\run.json",
+    "sha256": "01963eda12f45ae528dc5a743477630757b6cdfa1ddf323c9b3f2c544e90064b"
+  },
+  "step": 300,
+  "elapsed_seconds": 151.60342719999608,
+  "peak_gpu_bytes": 69261824,
+  "initial_validation": {
+    "loss": 1.8017030044435118,
+    "dense_loss": 1.3617426368206822,
+    "CTC_per_frame": 0.43996036762282964,
+    "voiced_phone_accuracy": 0.5639459418187371,
+    "original_human_phone_error_rate": 0.7737321196358907,
+    "sequence_reference_phones": 769,
+    "sequence_reference_errors": 595,
+    "sequence_crops": 63,
+    "sequence_rejections": {
+      "tiny_partial_edge_phone": 18,
+      "overlapping_source_phone_intervals": 3,
+      "unannotated_source_tail": 1,
+      "unknown_or_ambiguous_frame_centers": 3
+    },
+    "mean_blank_fraction": 0.7989772568372163
+  },
+  "terminal_validation": {
+    "loss": 1.6333249430216832,
+    "dense_loss": 1.4134319560750475,
+    "CTC_per_frame": 0.21989298694663578,
+    "voiced_phone_accuracy": 0.547529968695121,
+    "original_human_phone_error_rate": 0.8725617685305592,
+    "sequence_reference_phones": 769,
+    "sequence_reference_errors": 671,
+    "sequence_crops": 63,
+    "sequence_rejections": {
+      "tiny_partial_edge_phone": 18,
+      "overlapping_source_phone_intervals": 3,
+      "unannotated_source_tail": 1,
+      "unknown_or_ambiguous_frame_centers": 3
+    },
+    "mean_blank_fraction": 0.9302272573113441
+  },
+  "initial_sequence_diagnosis": {
+    "artifact": {
+      "path": "experiments\\streaming-pilot\\results\\phone-human-ctc-300-v1\\initial-sequence-diagnosis.json",
+      "sha256": "9014ccf8b96632eaf68da43bb70dbfe1fde10f28d363fa6d62a2c2b8c680ba43"
+    },
+    "counts": {
+      "errors": 595,
+      "substitutions": 121,
+      "deletions": 472,
+      "insertions": 2,
+      "reference_phones": 769,
+      "emitted_phones": 299
+    },
+    "greedy_peak_correctness_at_original_frame_center": {
+      "known_peaks": 299,
+      "correct_peaks": 205,
+      "accuracy": 0.68561872909699,
+      "meaning": "first frame of each greedy nonblank run, compared with original dense phone center; CTC does not promise manual boundary alignment"
+    }
+  },
+  "terminal_sequence_diagnosis": {
+    "artifact": {
+      "path": "experiments\\streaming-pilot\\results\\phone-human-ctc-300-v1\\sequence-diagnosis.json",
+      "sha256": "c09b63827a8e37d66b5b6bcab19b888c8752eef561baa8fe3009e208d6b24d33"
+    },
+    "counts": {
+      "errors": 671,
+      "substitutions": 22,
+      "deletions": 649,
+      "insertions": 0,
+      "reference_phones": 769,
+      "emitted_phones": 120
+    },
+    "greedy_peak_correctness_at_original_frame_center": {
+      "known_peaks": 120,
+      "correct_peaks": 99,
+      "accuracy": 0.825,
+      "meaning": "first frame of each greedy nonblank run, compared with original dense phone center; CTC does not promise manual boundary alignment"
+    }
+  },
+  "actual_received": {
+    "run": {
+      "path": "experiments\\streaming-pilot\\results\\phone-jam01-human-ctc-300-v1\\run.json",
+      "sha256": "91723ce74be9d5ae173c6d4622e6270d596b13a01a1a5336f83efe43f69dfbe2"
+    },
+    "events": {
+      "path": "experiments\\streaming-pilot\\results\\phone-jam01-human-ctc-300-v1\\events.jsonl",
+      "sha256": "1424d224adc2853d4ddbb20f093295b3b40923223e768d6c9730be3e4f2f7d29"
+    },
+    "evaluation": {
+      "path": "experiments\\streaming-pilot\\results\\phone-jam01-human-ctc-300-v1\\evaluation.json",
+      "sha256": "8294c20431c218f95ece96f01891ec387bef563d101a05bbb025eff69aa348a1"
+    },
+    "gates_passing_events": {
+      "line_mass": 480,
+      "recent_phone": 0,
+      "recent_voice": 979,
+      "distinct_occurrence": 1011
+    },
+    "mean_raw_blank": 0.9327433109283447,
+    "maximum_raw_sound_probability": 0.650259792804718,
+    "metrics": {
+      "correct_line_coverage": 0.0,
+      "display_precision": null,
+      "sung_abstention_rate": 1.0,
+      "unacquired_lines": 42,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 0.014616900007240474,
+        "p95": 0.061773299996275455,
+        "max": 2.0771343000431077
+      },
+      "queue_seconds": {
+        "count": 1011,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 2.060608700024895
+      },
+      "real_time_factor": 0.09579189009586102
+    }
+  },
+  "decision": "hold shared-head300; loss alone failed. Test one same-data independent-sound-head control initialized to same own parent predictions; no bias/threshold change or new teacher labels",
+  "limits": "NUS singer-disjoint/composition-overlapping clean development diagnosis and exposed real-mixture regression; head-sharing is a hypothesis, not an established cause"
+}
