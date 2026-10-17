@@ -24,15 +24,19 @@ class PhoneCtcStream(IncrementalStream):
 
 
 class PhoneCtcGraph:
-    def __init__(self,tokens,line_ids,line_count,search=False,local_line=None):
+    def __init__(self,tokens,line_ids,line_count,search=False,local_line=None,end_blank_line='gap'):
         if (not tokens or len(tokens)!=len(line_ids) or min(tokens)<=0 or max(tokens)>=40
                 or min(line_ids)<0 or max(line_ids)>=line_count):raise ValueError('Invalid supplied CTC phones')
+        if end_blank_line not in ('gap','previous_line'):raise ValueError('Unknown CTC end-blank display policy')
         self.labels=np.zeros(2*len(tokens)+1,dtype=np.int64);self.labels[1::2]=tokens
         self.lines=np.r_[-1,np.repeat(line_ids,2)]
-        # An internal blank is part of its lyric line; a line-end blank is a
-        # gap. Sparse CTC peaks therefore need not become a one-frame display.
-        for index in range(len(tokens)):
-            if index+1==len(tokens) or line_ids[index+1]!=line_ids[index]:self.lines[2*index+2]=-1
+        # Preserve the original gap policy as an explicit baseline. CTC blank
+        # means no new label, not acoustic silence. The alternative retains the
+        # previous line during its trailing blanks; unchanged voice/recent-phone
+        # gates still decide whether there is enough evidence to display it.
+        if end_blank_line=='gap':
+            for index in range(len(tokens)):
+                if index+1==len(tokens) or line_ids[index+1]!=line_ids[index]:self.lines[2*index+2]=-1
         self.skip=np.zeros(len(self.labels),dtype=bool);self.skip[3::2]=np.asarray(tokens[1:])!=np.asarray(tokens[:-1])
         self.mass=np.full(len(self.labels),-np.inf);self.line_count=line_count;self.score=0.;self.count=0
         if search or local_line is not None:
@@ -53,8 +57,10 @@ class PhoneCtcGraph:
 
 
 class PhoneCtcTracker(PhoneTracker):
-    def __init__(self,tokens,line_ids,line_count,config=Config(prior_power=0.)):
+    def __init__(self,tokens,line_ids,line_count,config=Config(prior_power=0.),end_blank_line='gap'):
         if config.prior_power!=0:raise ValueError('CTC scores require identity emissions, no training-prior correction')
+        if end_blank_line not in ('gap','previous_line'):raise ValueError('Unknown CTC end-blank display policy')
+        self.end_blank_line=end_blank_line
         self.tokens=list(tokens);self.line_ids=list(line_ids);self.line_count=line_count;self.config=config
         signatures=[tuple(token for token,line in zip(tokens,line_ids) if line==index) for index in range(line_count)]
         self.duplicates={index for index,signature in enumerate(signatures) if signatures.count(signature)>1}
@@ -64,7 +70,7 @@ class PhoneCtcTracker(PhoneTracker):
         self.weights=np.ones(40);self.prior=np.full(40,1/40);self.reset()
 
     def graph(self,search=False,local_line=None):
-        return PhoneCtcGraph(self.tokens,self.line_ids,self.line_count,search,local_line)
+        return PhoneCtcGraph(self.tokens,self.line_ids,self.line_count,search,local_line,self.end_blank_line)
 
     def accept(self,log_probs,voice,times,endpoint):
         result=super().accept(log_probs,voice,times,endpoint)

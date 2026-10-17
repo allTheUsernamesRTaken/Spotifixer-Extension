@@ -35,6 +35,22 @@ class PhoneCtcRuntimeContracts(unittest.TestCase):
         self.assertIsNone(value['line_index']);self.assertFalse(tracker.localized)
         self.assertNotIn('rolling_match_log_ratio',value)
 
+    def test_trailing_blank_identity_does_not_change_ctc_paths_or_replace_voice_gating(self):
+        gap=PhoneCtcGraph([1,2],[0,1],2)
+        held=PhoneCtcGraph([1,2],[0,1],2,end_blank_line='previous_line')
+        self.assertEqual(held.lines.tolist(),[-1,0,0,1,1])
+        lp=torch.tensor(np.random.default_rng(19).normal(size=(8,40)),dtype=torch.float64).log_softmax(-1).numpy()
+        for row in lp:gap.step(row);held.step(row)
+        np.testing.assert_array_equal(gap.mass,held.mass);self.assertEqual(gap.score,held.score)
+        def observations(labels):
+            values=np.full((len(labels),40),-20.);values[np.arange(len(labels)),labels]=0.
+            return values-np.logaddexp.reduce(values,axis=1,keepdims=True)
+        tracker=PhoneCtcTracker([1],[0],1,end_blank_line='previous_line')
+        result=tracker.accept(observations([1]+[0]*24),np.ones(25),np.arange(25)*.02+.0125,.5)
+        self.assertEqual(result['line_index'],0)  # Trailing blank during a sung tail.
+        result=tracker.accept(observations([0]*30),np.zeros(30),np.arange(25,55)*.02+.0125,1.1)
+        self.assertIsNone(result['line_index']);self.assertFalse(result['display_gates']['recent_voice'])
+
     def test_real_sequence_blank_is_used_and_packet_reset_future_contracts_hold(self):
         model=PhoneCtcAcoustic(seed=3).eval()
         with torch.no_grad():model.sequence_blank.weight.zero_();model.sequence_blank.bias.fill_(40.);model.ctc.bias[0]=-40.

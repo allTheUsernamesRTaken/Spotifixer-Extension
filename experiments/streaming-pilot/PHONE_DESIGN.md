@@ -202,3 +202,15 @@ gradient tests pass. This is implementation evidence, not listening certificatio
 or quality. After the full-encoder pair, review a bounded300update pilot against
 manual-phone error, dense accuracy and the unchanged received runtime before
 extending. NUS singer-held-out development still overlaps compositions.
+
+CTC display has an explicit separate control: `--ctc-end-blank-line previous_line`
+retains the preceding line through trailing blanks; `gap` preserves the original
+baseline. CTC blank denotes no emitted label, not acoustic silence ([Graves et
+al.,2006,§3.1/Fig.1](https://www.cs.toronto.edu/~graves/icml_2006.pdf)). Voice and
+recent-phone gates remain unchanged. This changes only blank-state line identity,
+not paths, recurrence, emissions or confidence thresholds. Exact path/mass equality
+and a synthetic sung-tail→silence test pass. Long tails beyond the existing
+recent-phone hold may still abstain, and false voice activity remains a risk.
+No learned quality gain is established; keep initialization, supervision and this
+tracker effect separate. The older collapsed head still has no passing recent-
+phone evidence, so this display policy alone cannot repair that measured failure.

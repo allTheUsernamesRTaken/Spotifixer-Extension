@@ -207,6 +207,12 @@ train_nus_phone_ctc.py, steps2000/eval100/stop-after300/max-seconds1200/deadline
 1792288800, original NUS/audit/708train-backgrounds and parent selected.pt from
 results/phone-background-terminal-v1. Review before extending. No independence or
 first-listen quality claim. [Source/preflight receipt](evidence/2026-10-17/nus-direct-human-phone-CTC-preflight-v1.json).
+CTC replay now exposes a separate previous-line trailing-blank policy. Blank is
+no emitted label, not silence; original gap policy stays default/frozen. CTC paths
+are bit-exact between policies, unchanged voice/phone gates govern display. Six
+CTC/replay tests pass, including sung tail→silence and reset/future contracts.
+Not a measured quality improvement; the old collapsed head's failing phone gate
+already prevents this policy from rescuing it. Test separately on the new pilot.
 
 The real-mixture CTC control and4xcoefficient continuation completed2000updates.
 The4xarm worsened coverage/precision5.94/7.00%→5.28/5.94%, with more false gaps;

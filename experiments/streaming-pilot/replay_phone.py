@@ -26,6 +26,8 @@ def replay(args,dictionary=None):
     torch.set_num_threads(4);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     args.output.mkdir(parents=True,exist_ok=False);source=args.output/'source';source.mkdir()
     sequence_output=getattr(args,'sequence_output',False)
+    end_blank_line=getattr(args,'ctc_end_blank_line','gap')
+    if not sequence_output and end_blank_line!='gap':raise ValueError('CTC display policy requires actual sequence output')
     names=('replay_phone.py','phone_alignment.py','phone_model.py','nus48e.py','mel_model.py','incremental_model.py','model.py')
     if sequence_output:names+=('phone_ctc_runtime.py','phone_sequence.py')
     for name in names:shutil.copyfile(HERE/name,source/name)
@@ -52,7 +54,7 @@ def replay(args,dictionary=None):
     atomic_json(args.output/'pronunciations.json',pronunciation)
     if sequence_output:
         from phone_ctc_runtime import PhoneCtcTracker,PhoneCtcAcoustic,PhoneCtcStream
-        config=Config(prior_power=0.);tracker=PhoneCtcTracker(tokens,line_ids,len(lyrics),config)
+        config=Config(prior_power=0.);tracker=PhoneCtcTracker(tokens,line_ids,len(lyrics),config,end_blank_line)
         model=PhoneCtcAcoustic().to(args.device).eval();stream=PhoneCtcStream(model,args.device)
     else:
         config=Config();tracker=PhoneTracker(tokens,line_ids,len(lyrics),statistics,config)
@@ -76,6 +78,7 @@ def replay(args,dictionary=None):
     if sequence_output:
         run.update(architecture='mel_phone_sequence_ctc',mode='received actual phone-CTC head replay; not live browser',
             semantics='sequence0real learned CTC blank, adjacent repeats require blank; internal blanks retain line; dense silence output never consumed; identity emissions, no CE/prior/dwell correction',
+            ctc_end_blank_line=end_blank_line,
             statistics_role='original human training-source provenance only; no dwell/class-weight/prior correction applied')
         atomic_json(args.output/'run.json',run)
     previous=readiness;received=0;sequence=0;observations=[];limit=round(args.max_seconds*16000) if args.max_seconds else None
@@ -114,6 +117,8 @@ if __name__=='__main__':
     for name in ('audio','lyrics','checkpoint','statistics','output'):parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--device',choices=['cpu','cuda'],default='cpu');parser.add_argument('--save-emissions',action='store_true')
     parser.add_argument('--sequence-output',action='store_true',help='Actual separately learned CTC blank/phone head, never dense silence-as-blank')
+    parser.add_argument('--ctc-end-blank-line',choices=('gap','previous_line'),default='gap',
+        help='Original gap baseline or retain previous line through trailing blanks under unchanged voice/phone gates')
     parser.add_argument('--max-seconds',type=float);parser.add_argument('--deadline',type=float,required=True);args=parser.parse_args()
     if args.max_seconds is not None and (not np.isfinite(args.max_seconds) or args.max_seconds<=0):parser.error('Invalid replay limit')
     if args.device=='cuda':
