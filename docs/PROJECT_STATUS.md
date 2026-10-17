@@ -115,7 +115,7 @@ tails/GRU state; this changes training behavior, not an equivalent optimization.
 - Full pretrained Emformer fit running: same160dev section identities,1,888eligible
   training crops (one removed),50train artists. Different capacity/context/grid/
   prefix gradients and encoderLR from scratch; not a pure initialization ablation.
-  At400devCER94.82%, not useful. AdamW encoder2e-5/heads1e-3,100update warmup,
+  At500devCER89.06%, not useful. AdamW encoder2e-5/heads1e-3,100update warmup,
   microbatch4, CTC+.1weakactivity, best dev-loss and extra best-CER diagnostics.
 - Frozen scratch replay5000:0%coverage, all42lines missed/100%sung abstention.
   Terminal7180replay:0%coverage/0%display precision,1.208sincorrect display,
