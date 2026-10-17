@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T10:20:48.547407+00:00",
+  "meaning": "bounded real-mixture100review and explicitly oracle local phone-position diagnosis",
+  "fit": {
+    "status": "checkpointed_budget_stop",
+    "step": 100,
+    "elapsed_seconds": 194.26206599999568,
+    "peak_gpu_bytes": 85476864,
+    "latest_sha256": "269ed681d0f47bf547d49fe27615f6ddf7877394a580bebd9b7f2d83802a8291"
+  },
+  "fit_run_sha256": "01976e32532906b698dac81e3eaa3416c23f348ad205204547887db7c39139f9",
+  "development": [
+    {
+      "step": 0,
+      "validation": {
+        "loss": 2.045526541023124,
+        "NUS_loss": 1.9828541680154474,
+        "voiced_phone_accuracy": 0.5517294036802322,
+        "onset_average_precision": 0.5607409652247709,
+        "mixture_loss": 2.1081989140307997,
+        "mixture_path_NLL": 1.6130571568122831,
+        "weak_negative_voice_false_rate": 0.38984986013586803,
+        "dense_silence_on_weak_positive": 0.1039396088651175
+      }
+    },
+    {
+      "step": 100,
+      "validation": {
+        "loss": 1.72902720982357,
+        "NUS_loss": 1.9966385325586253,
+        "voiced_phone_accuracy": 0.5392838054516301,
+        "onset_average_precision": 0.5642986631776366,
+        "mixture_loss": 1.4614158870885148,
+        "mixture_path_NLL": 1.0370476279727883,
+        "weak_negative_voice_false_rate": 0.1870183250556602,
+        "dense_silence_on_weak_positive": 0.2600565473398685
+      }
+    }
+  ],
+  "received_metrics": {
+    "correct_line_coverage": 0.032688388407552046,
+    "display_precision": 0.06508951056668062,
+    "unacquired_lines": 41,
+    "sung_abstention_rate": 0.5554151401286365,
+    "predicted_nonsung_seconds": 8.826944554105282,
+    "real_time_factor": 0.1390025243067925,
+    "queue_seconds": {
+      "count": 1011,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 2.5024636000068856
+    }
+  },
+  "received_run_sha256": "e4dbb32b8ed6870963f1fc6fc5efe2db0b687a6ac267f2c7bc8385bc17a878ef",
+  "received_events_sha256": "5f0be595bd586714f248a053434f424c4e913e2136d0618aa48023df78022c01",
+  "evaluation_sha256": "df52a7aaeda143d7a1570e9ed1968b6c4f98acba0e13f5ff8fc1048477ca2b86",
+  "oracle_diagnosis_sha256": "f293fed27b679254221d205c721aff9380bf98c8716472404341e506a30e2578",
+  "oracle_query_hash": "1c7675e7dec801066c8eee109a5dacb6042434771a7834677b30181025a313ec",
+  "oracle_crops": 59,
+  "oracle_aggregate": {
+    "model_emissions_model_transitions": {
+      "sung_frames": 9272,
+      "correct_occurrence_frames": 7654,
+      "phone_occurrence_accuracy": 0.8254961173425367,
+      "gap_frames": 2528,
+      "gap_phone_false_rate": 0.024129746835443038,
+      "mean_absolute_phone_position_error": 0.3918248490077653
+    },
+    "model_emissions_oracle_transitions": {
+      "sung_frames": 9272,
+      "correct_occurrence_frames": 8793,
+      "phone_occurrence_accuracy": 0.9483390854184642,
+      "gap_frames": 2528,
+      "gap_phone_false_rate": 0.0,
+      "mean_absolute_phone_position_error": 0.13125539257981017
+    },
+    "oracle_emissions_model_transitions": {
+      "sung_frames": 9272,
+      "correct_occurrence_frames": 9237,
+      "phone_occurrence_accuracy": 0.9962251941328731,
+      "gap_frames": 2528,
+      "gap_phone_false_rate": 0.0,
+      "mean_absolute_phone_position_error": 0.0037748058671268334
+    },
+    "oracle_emissions_oracle_transitions": {
+      "sung_frames": 9272,
+      "correct_occurrence_frames": 9272,
+      "phone_occurrence_accuracy": 1.0,
+      "gap_frames": 2528,
+      "gap_phone_false_rate": 0.0,
+      "mean_absolute_phone_position_error": 0.0
+    }
+  },
+  "limits": "human sequence and exact crop scope are oracle inputs; graphs reset each4s, no recovery/display gates; source-safe subset/compositions overlap; oracle probabilities fixed.9999, no fitted thresholds; prior-corrected argmax is a likelihood diagnostic, not a calibrated classifier",
+  "decision": "no useful received improvement at100; false gap display reduces but dense silence rises on weak sung positives; diagnose accompaniment before extending or changing objective"
+}
