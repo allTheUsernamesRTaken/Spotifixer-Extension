@@ -6,6 +6,7 @@ padding. This harness accepts no references or stems; score frozen logs later.
 import argparse
 from dataclasses import asdict
 import json
+import os
 from pathlib import Path
 import shutil
 from time import perf_counter,time
@@ -17,6 +18,22 @@ from model import PACKET
 from phone_alignment import PhoneTracker,Config,pronounce
 from emformer_phone import EmformerPhoneAcoustic,EmformerPhoneStream
 from recovery import append_event,process_lock,utc_now
+
+
+def materialize_checkpoint(origin,target,mode='copy'):
+    if target.exists():raise FileExistsError('Preserve existing replay checkpoint')
+    if mode=='copy':
+        shutil.copyfile(origin,target);return {'mode':'copy'}
+    if mode!='hardlink':raise ValueError('Unknown checkpoint materialization')
+    receipt_path=origin.with_suffix('.json')
+    if not receipt_path.exists():raise ValueError('Hardlink requires a frozen inference export receipt')
+    receipt=json.loads(receipt_path.read_text());digest=sha256(origin)
+    if (receipt.get('output_sha256')!=digest or receipt.get('output_bytes')!=origin.stat().st_size
+            or receipt.get('operation')!='inference-only export, unchanged model tensors and full training contract; source resumable state retained'):
+        raise ValueError('Hardlink export receipt/source differs')
+    os.link(origin,target)
+    return {'mode':'hardlink','export_receipt_sha256':sha256(receipt_path),'frozen_export_sha256':digest,
+        'meaning':'same immutable inference-export file, no repeated255MB copy; resumable training source separate and retained'}
 
 
 def native_statistics(original,contract):
@@ -38,8 +55,11 @@ def replay(args,dictionary=None):
     args.output.mkdir(parents=True,exist_ok=False);source=args.output/'source';source.mkdir()
     names=('replay_emformer_phone.py','emformer_phone.py','emformer_model.py','phone_alignment.py','nus48e.py','model.py','data.py')
     for name in names:shutil.copyfile(HERE/name,source/name)
-    started=perf_counter();checkpoint=args.output/'checkpoint.pt';shutil.copyfile(args.checkpoint,checkpoint)
+    started=perf_counter();checkpoint=args.output/'checkpoint.pt'
+    materialization=materialize_checkpoint(args.checkpoint,checkpoint,getattr(args,'checkpoint_materialization','copy'))
     state=torch.load(checkpoint,map_location='cpu',weights_only=False);contract=state['contract']
+    if materialization['mode']=='hardlink' and ('optimizer' in state or not state.get('source_checkpoint_sha256')):
+        raise ValueError('Hardlink only frozen inference-only exports, never mutable training checkpoints')
     if (contract['architecture']!='emformer_dense_phone' or contract['native_frame_seconds']!=.04
             or contract['output0_semantics']!='human_silence_NOT_CTC_blank'):raise ValueError('Expected native dense-phone encoder checkpoint')
     for name in ('emformer_phone.py','emformer_model.py','nus48e.py','phone_alignment.py','model.py','data.py'):
@@ -62,6 +82,7 @@ def replay(args,dictionary=None):
         duration=handle.getnframes()/16000
     run={'schema':1,'status':'running','started_at':utc_now(),'mode':'received native dense-phone full-encoder replay; not live browser',
         'architecture':'emformer_dense_phone','checkpoint_source':str(args.checkpoint.resolve()),'checkpoint_sha256':sha256(checkpoint),
+        'checkpoint_materialization':materialization,
         'checkpoint_step':step,'training_contract':contract,'device':args.device,
         'audio':str(args.audio.resolve()),'audio_sha256':sha256(args.audio),'audio_info':{'duration_seconds':duration},
         'lyrics':str(args.lyrics.resolve()),'lyrics_sha256':sha256(args.lyrics),'readiness_seconds':readiness,
@@ -91,6 +112,8 @@ def replay(args,dictionary=None):
                 'available_at':available_start+service,'latest_acoustic_time':float(times[-1]) if len(times) else None,**prediction}
             append_event(args.output/'events.jsonl',event);previous=event['available_at'];sequence+=1
             if args.save_emissions:observations.append((log_probs.numpy(),voice.numpy(),times.numpy()))
+    if materialization['mode']=='hardlink' and sha256(checkpoint)!=materialization['frozen_export_sha256']:
+        raise ValueError('Immutable inference export changed during replay')
     run.update(status=('partial_smoke' if args.max_seconds and received/16000<duration else 'complete') if run['status']=='running' else run['status'],
         finished_at=utc_now(),received_seconds=received/16000,events=sequence,events_sha256=sha256(args.output/'events.jsonl'),
         peak_gpu_bytes=torch.cuda.max_memory_allocated() if args.device=='cuda' else None)
@@ -108,6 +131,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('audio','lyrics','checkpoint','statistics','output'):parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--device',choices=('cpu','cuda'),default='cpu');parser.add_argument('--save-emissions',action='store_true')
+    parser.add_argument('--checkpoint-materialization',choices=('copy','hardlink'),default='copy',help='Hardlink only frozen receipt-verified inference exports on the same filesystem')
     parser.add_argument('--max-seconds',type=float);parser.add_argument('--deadline',type=float,required=True);args=parser.parse_args()
     if args.max_seconds is not None and (not np.isfinite(args.max_seconds) or args.max_seconds<=0):parser.error('Invalid replay limit')
     if args.device=='cuda':

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T10:36:38.732510+00:00",
+  "meaning": "matched1000update accompaniment-strength control; no natural-mixture quality gain presumed",
+  "contracts_differ_only_profiles_and_declared_trainer_provenance": true,
+  "original_acoustic_sources_unchanged": true,
+  "reconstructed_initial_model_bit_equal_to_frozen_original": true,
+  "all_logged_crop_records_equal": true,
+  "final_four_RNG_states_equal": {
+    "sampling": true,
+    "augmentation": true,
+    "torch": true,
+    "cuda": true
+  },
+  "optimizer_groups_and_final_LRs_equal": true,
+  "original": {
+    "checkpoint_sha256": "78f2dad2d29a16c778cccdd17712684b6f72e396fe8cd965609035d8f749b9ad",
+    "elapsed_seconds": 375.4336084999959,
+    "validation": {
+      "loss": 1.9828541680154474,
+      "voiced_phone_accuracy": 0.5517294036802322,
+      "onset_average_precision": 0.5607409652247709,
+      "onset_positive_fraction": 0.06113164628945124,
+      "onset_grid_counts_at_point5": {
+        "true_positive": 281,
+        "false_positive": 106,
+        "false_negative": 794,
+        "known_frames": 17585
+      },
+      "onset_grid_precision_at_point5": 0.7260981912144703,
+      "onset_grid_recall_at_point5": 0.26139534883720933
+    }
+  },
+  "hard": {
+    "checkpoint_sha256": "652999fe9b9702ba34f939eb84f2364b2b4f9d7685eff1291f51c7ca23845d89",
+    "elapsed_seconds": 487.8317246999941,
+    "validation": {
+      "loss": 2.00415437922559,
+      "voiced_phone_accuracy": 0.5508131633198442,
+      "onset_average_precision": 0.5485595919839981,
+      "onset_positive_fraction": 0.06113164628945124,
+      "onset_grid_counts_at_point5": {
+        "true_positive": 261,
+        "false_positive": 96,
+        "false_negative": 814,
+        "known_frames": 17585
+      },
+      "onset_grid_precision_at_point5": 0.7310924369747899,
+      "onset_grid_recall_at_point5": 0.2427906976744186
+    }
+  },
+  "limits": "same seeded trajectory/crops/labels/loss/schedule, different augmentation amplitudes; wall times include different concurrent local diagnostic load;1000review of2000schedule is not convergence; no data-size comparison"
+}

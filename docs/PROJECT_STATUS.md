@@ -1,17 +1,17 @@
 # Spotifixer current work period
 
-Updated2026-10-17T10:30Z. **Feature incomplete; native Goal ACTIVE, verified10:09Z.**
+Updated2026-10-17T10:56Z. **Feature incomplete; native Goal ACTIVE, verified10:55Z.**
 Owner continued after a reset; earlier usageLimited controller state did not
 prevent the new authorized turn. Do not end an active build because of that
 historical flag. Previous chat stays paused. Start2d7b623; latest implementation
-checkpoint lineage includes5528136; actual repository HEAD is authoritative.
+checkpoint lineage includes4134762; actual repository HEAD is authoritative.
 Authority: [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
   Preserve a resumable checkpoint then; unfinished is not success.
 - One agent/one heavy GPU job. Scratch primary, pretrained control required.
   Preserve code/audio/weights/receipts. Large assets ignored. Old storage caps
-  removed; C had6.12GB free at10:27Z. Preserve5GiB operating headroom.
+  removed; C had6.20GB free at10:56Z. Preserve5GiB operating headroom.
 - Local laptop sufficient for current fits. No paid run, upload, push or rollout.
   First paid cloud run needs an approved maximum charge and total ceiling.
 
@@ -32,16 +32,33 @@ results/phone-encoder-pair-completion-v1. Serial fit minimum observed free
 space6.727GB; this does not establish the cause of the earlier transient drop.
 Keep large CPU evaluations separate from a full-encoder GPU fit.
 
-**One GPU job: matched harder-accompaniment onset fit PID43924 / exec49975**,
-output experiments/streaming-pilot/results/nus-phone-onset-hard-v1. Explicit
-trainer fork train_phone_onsets_profile.py preserves original source/trainer.
-Same own dense3250parent/fresh seeded onset head, NUS labels/audit/backgrounds,
-crops/RNG/loss/optimizer/2000schedule as original onset1000. Only training overlay
-profile changes clean/+5/0/-5 to clean/0/-5/-10dB relative to crop RMS floor.
-steps2000/eval100/stop1000/max1200s/deadline1792288800. Verified500clean phone
-55.73%/onset AP.5144; intermediate loss is not a quality result. Original-profile
-preflight reproduces all four losses, gradient norm and records bit-for-bit;
-harder-profile preflight finite norm5.60. No new GPU job until this one stops.
+**No GPU job. One serial CPU encoder batch: exec8638, runner PID26636**, output
+experiments/streaming-pilot/results/full-encoder-five-regression-v1. Scratch
+selected1900all5completed; pretrained selected/terminal2000first song completed,
+remainder running. Both full fits previously used2000updates and the same dev
+selector. run_encoder_regressions.py uses receipt-verified immutable inference
+exports via NTFS hardlinks; avoids ten255MBcopies while retaining original full
+optimizer checkpoints. Actual new replay records materialization/startup cost.
+Three file/receipt guards and two actual native replay tests pass. No model,
+tracker, emission, grid or threshold change. Deadline1792288800remains enforced.
+Inspect batch.json and actual processes before resuming; do not duplicate it.
+
+**CSD source-only acquisition: exec84706**, output results/csd-audit-sample-v1.
+Three pinned recording/label pairs, first en011a(108.75s) saved; remainder in
+progress. Source/prepared audio, labels and hashes retained. No CSD training.
+Inspector results/csd-format-inventory-v1read183261archive bytes,100English WAVs/
+1.474GB in1.851GBZIP.50compositions/two keys/one singer. Only three example WAVs
+selected for physical/source audit, estimated original+prepared headroom checked.
+Do not download full ZIP/English corpus into the remaining storage without a new
+estimate. CC BY-NC-SA4.0; human notes/syllables/phone sequences, no phone times.
+
+Onset harder fit43924/exec49975stopped1000for review in487.83s/69.3MB, fixed2000
+schedule not complete. Same own dense3250parent/fresh onset seed, labels/crops/
+loss/optimizer; only clean/+5/0/-5→clean/0/-5/-10training strengths. Reconstructed
+initial weights bit-equal; all logged crops/final four RNG states/optimizer groups
+match. Clean phone55.08%vs55.17%, onset AP.5486vs.5607original. Wall times include
+different local diagnostic loads, not an isolated augmentation-speed result.
+[Training control](evidence/2026-10-17/onset-hard-profile-1000-training-control-v1.json).
 
 Real-mixture onset pilot23372/exec9620stopped100,194.26s/85.5MB, preserved at
 results/onset-mixture-scratch-v1; frozen full/inference copies onset-mixture-100-v1.
@@ -84,10 +101,31 @@ within recording/recovery/display gates, excluded source events masked. Unknown
 frames not counted as gaps. Three diagnostic packet/oracle sanity tests pass.
 [Frozen diagnosis and source archive](evidence/2026-10-17/onset-accompaniment-oracle-diagnosis-v1.json).
 
-Next: freeze harder1000and compare to original1000on matched synthetic diagnosis
-and all five exposed received regressions with unchanged tracker/display gates.
-Inspect actual availability/abstention/gaps/drift and fixed selectivity, not just
-clean AP. No confidence/blank-bias sweep. No data-scaling result claimed yet.
+Both onset1000five-song batches completed (exec40211); raw coverage/precision:
+
+| Exposed regression | Original overlay | Harder overlay |
+| --- | ---: | ---: |
+| jam01 |4.92% /7.51%|3.80% /5.85%|
+| jam02 |32.32% /53.52%|37.14% /58.53%|
+| eval01 |11.05% /20.37%|12.86% /24.64%|
+| eval05 |51.33% /73.65%|57.75% /66.52%|
+| fresh08 |20.20% /32.09%|7.57% /13.32%|
+
+Harder accompaniment is not an overall winner; more coverage can cost precision.
+All six fixed confidence-filter points reported without choosing a deployment
+threshold. Both remain below the strongest archived baseline and fail useful
+coverage/precision. Replay RTF.132–.182, P95queue0; startup2.67–5.41s included.
+[Frozen five-song review](evidence/2026-10-17/onset-profile-five-received-v1.json).
+
+Next: finish paired full-encoder broader review, then run bounded20vs73real-word
+data-size counter from the same onset1000parent. train_onset_scaling.py is prepared,
+not run: preserves original trainer, consumes original full-pool draw to maintain
+NUS RNG trajectory; subset draws uniformly from its frozen pool with independent
+seed+181. Unselected recordings never enter training forward passes. First verify
+73mode reproduces the original four-example preflight exactly, then100updates
+on20songs; original73song100fit is frozen. All draw metadata will be logged.
+No data-scaling result claimed yet. Independently audit CSD source pairs as they
+arrive; keep author syllable times distinct from human phone boundaries.
 
 ## Data and source authority
 

@@ -22,6 +22,18 @@ has50English compositions in two keys from one singer, manually refined syllable
 onsets/offsets but explicitly no phonetic alignment. It is a possible small
 syllable supplement, not200independent songs or a replacement for diverse mixtures.
 
+Oct17 10:56Z CSD format inspection: official public
+[v1.1record](https://zenodo.org/records/4916302) has a1.851GBZIP; checked central
+directory contains100English WAVs totaling1.474GB.183261ranged bytes suffice for
+the index and three fixed-hash label examples. CSV has start/end/pitch/syllable;
+paired text gives human phonetic sequences. Three source/prepared recording pairs
+are being acquired for physical/source checks, not training. Preserve original
+times and recordings; do not reinterpret syllable boundaries as phone starts.
+The [separate refined-note release](https://github.com/seyong92/CSD_reannotation)
+specifically defines vowel onset, excluding voiced-consonant onset, so it cannot
+silently replace sung-word/phone-start gold. Remaining local storage supports a
+small sample, not the whole source plus extracted/prepared audio.
+
 | Source | Verified facts | Fit for this project |
 | --- | --- | --- |
 | [Archived UltraStar collection](https://github.com/razzertronic/usdx-songs) | Downloaded pinned `e278c5851844b88734eaab0dcb34a3218a77e5f1`, latest commit April 16, 2021. 748 chart files;465 explicitly `English`,281 raw English artist strings.21 additional charts say `Englisch`, not included in465. Note text, start beats, durations, BPM and GAP are supplied. | Largest concrete candidate pool found. Community karaoke provenance, independent of Whisper/GPT/MulJam. **Not proof that every chart is manually authored or accurately timed.**405/465 English files lack a creator tag; none has an explicit YouTube ID. Exact recording pairing is unresolved. |

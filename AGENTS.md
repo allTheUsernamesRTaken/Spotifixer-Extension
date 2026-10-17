@@ -121,11 +121,17 @@ guarantee identical startup/backlog. Do not infer model quality from loss alone.
 The real-mixture onset-path100pilot is held after degraded phone matching despite
 fewer gap false positives. Crossed oracle diagnostics distinguish acoustic from
 transition errors: oracle phone queries/times are diagnostic inputs, never actual
-first-listen quality. The current single augmentation control keeps original
+first-listen quality. The evaluated augmentation control keeps original
 own dense3250parent/fresh onset initialization, labels/crops/RNG/model/loss and
 schedule; only accompaniment strengths change to clean/0/-5/-10dB. Preserve the
-original clean/+5/0/-5fit. Judge at matched1000updates and received regressions;
-training/profile changes do not constitute the still-unfinished data-size study.
+original clean/+5/0/-5fit. Its matched1000five-song review is mixed, not an overall
+win. Training/profile changes do not constitute the still-unfinished data-size
+study. A bounded20vs73counter must preserve the NUS anchor/noise trajectory while
+changing only real-mixture pool membership; unused full-pool metadata draws for
+RNG coupling are not training examples. Record actual exposure and repetitions.
+CSD source pairs are being inspected as a small possible supplement. Its human
+note/syllable times and phonetic sequences are not individual phone intervals;
+one singer/two keys must not be counted as independent artist/song diversity.
 
 Implement a concrete streaming design: explain received-audio matching to
 supplied lyrics, silence/repeated sections, lost-position recovery and seeking.

@@ -1,0 +1,2468 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T10:43:07.751438+00:00",
+  "meaning": "matched1000update accompaniment-strength comparison on five exposed received regressions",
+  "source_sha256": "59b01fba78d02a7cd2e7b0992faff84dd8ffab925902e17afd672e92a0120079",
+  "input_manifest_sha256": "477bd40c017c044e6257e48846c8ebbe0a96d75341699de8d3284223798ebaba",
+  "batch_sha256": {
+    "original": "fb87ae2984f6075126d8aa6f97566c167cd0981f6e9f1400300577361a596998",
+    "hard": "942ad2621af8c5056cd1420d176d9c317d90a187e7ec468465522b9f247646a4"
+  },
+  "training_control_sha256": "24f21c88f53b1bb9a11a2499ddf3b0b883a699fbe1b533e09f7c11b3280676aa",
+  "baseline_receipt_sha256": "0707e287ba11adad8574497d401c7e84de9447fa683f8ce1efb49645d98548ae",
+  "songs": [
+    {
+      "id": "jam01",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "original",
+          "run_sha256": "bb610ab9764687763557759f71ffb045feca3eca20def29b68c935161422b149",
+          "events_sha256": "2950b5b3e0f4189b632127045124e828409b735207450408cdf94652034901ff",
+          "evaluation_sha256": "26de351a250ac4731701c4de2cb0dc4b71da8365a1e51dd441ed2b0cdf0de0c4",
+          "readiness_seconds": 3.7118522999808192,
+          "metrics": {
+            "correct_line_coverage": 0.04924178383843747,
+            "display_precision": 0.07509915373822203,
+            "unacquired_lines": 40,
+            "sung_abstention_rate": 0.4650131330150414,
+            "predicted_nonsung_seconds": 18.490248658740143,
+            "incorrect_jumps": 53,
+            "backward_jumps": [
+              {
+                "from": 14,
+                "to": 11,
+                "available_at": 33.14075289998902
+              },
+              {
+                "from": 17,
+                "to": 15,
+                "available_at": 36.0177832999907
+              },
+              {
+                "from": 18,
+                "to": 16,
+                "available_at": 37.21639089998207
+              },
+              {
+                "from": 19,
+                "to": 2,
+                "available_at": 37.76279419998871
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "available_at": 41.53737429999048
+              },
+              {
+                "from": 7,
+                "to": 3,
+                "available_at": 49.93706730001024
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "available_at": 51.378187999987276
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "available_at": 52.57699709999957
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "available_at": 53.77581419998547
+              },
+              {
+                "from": 20,
+                "to": 6,
+                "available_at": 56.65642040000297
+              },
+              {
+                "from": 32,
+                "to": 3,
+                "available_at": 64.57554339998984
+              },
+              {
+                "from": 34,
+                "to": 4,
+                "available_at": 68.41717499998632
+              },
+              {
+                "from": 10,
+                "to": 6,
+                "available_at": 69.85567000002251
+              },
+              {
+                "from": 9,
+                "to": 7,
+                "available_at": 73.9371638999891
+              },
+              {
+                "from": 20,
+                "to": 7,
+                "available_at": 85.77888289996889
+              },
+              {
+                "from": 33,
+                "to": 30,
+                "available_at": 90.57935299996869
+              },
+              {
+                "from": 33,
+                "to": 30,
+                "available_at": 91.2154840000032
+              },
+              {
+                "from": 34,
+                "to": 33,
+                "available_at": 102.25386710003134
+              },
+              {
+                "from": 34,
+                "to": 7,
+                "available_at": 103.76471429999918
+              },
+              {
+                "from": 32,
+                "to": 6,
+                "available_at": 107.05701519999188
+              },
+              {
+                "from": 14,
+                "to": 7,
+                "available_at": 125.53991869998164
+              },
+              {
+                "from": 16,
+                "to": 15,
+                "available_at": 128.93421750000095
+              },
+              {
+                "from": 18,
+                "to": 16,
+                "available_at": 131.37700899999007
+              },
+              {
+                "from": 20,
+                "to": 7,
+                "available_at": 133.76533409997472
+              },
+              {
+                "from": 32,
+                "to": 30,
+                "available_at": 137.54013039999293
+              },
+              {
+                "from": 31,
+                "to": 7,
+                "available_at": 138.5928263999999
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 139.44972259999253
+              },
+              {
+                "from": 9,
+                "to": 6,
+                "available_at": 159.13928149999003
+              },
+              {
+                "from": 6,
+                "to": 5,
+                "available_at": 170.65990899999508
+              },
+              {
+                "from": 9,
+                "to": 3,
+                "available_at": 173.3954343999806
+              },
+              {
+                "from": 9,
+                "to": 6,
+                "available_at": 177.6206563999818
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 180.57048389998496
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 183.85836559997173
+              }
+            ],
+            "real_time_factor": 0.13673978630258796,
+            "end_to_end_seconds": {
+              "count": 1011,
+              "p50": 0.01830530000734143,
+              "p95": 0.10385519999545068,
+              "max": 3.494039199975086
+            },
+            "queue_seconds": {
+              "count": 1011,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 3.471852299980819
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 2,
+              "p50": 0.04902596385533542,
+              "p95": 0.09805192771067084,
+              "max": 0.09805192771067084
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\original\\jam01",
+            "input_sha256": {
+              "run": "bb610ab9764687763557759f71ffb045feca3eca20def29b68c935161422b149",
+              "events": "2950b5b3e0f4189b632127045124e828409b735207450408cdf94652034901ff"
+            },
+            "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.04924178383843747,
+                "display_precision": 0.07509915373822203,
+                "displayed_seconds": 100.4435370999516,
+                "sung_abstention_rate": 0.4650131330150414,
+                "unacquired_lines": 40,
+                "predicted_nonsung_seconds": 18.490248658740143,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.04902596385533542,
+                  "p95": 0.09805192771067084,
+                  "max": 0.09805192771067084
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.04924178383843747,
+                "display_precision": 0.07509915373822203,
+                "displayed_seconds": 100.4435370999516,
+                "sung_abstention_rate": 0.4650131330150414,
+                "unacquired_lines": 40,
+                "predicted_nonsung_seconds": 18.490248658740143,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.04902596385533542,
+                  "p95": 0.09805192771067084,
+                  "max": 0.09805192771067084
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.04494673662959293,
+                "display_precision": 0.07456697851809181,
+                "displayed_seconds": 92.3368134999844,
+                "sung_abstention_rate": 0.5059914255251096,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 16.660886304727374,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.032427847774193774,
+                "display_precision": 0.06862647647498087,
+                "displayed_seconds": 72.38518490010966,
+                "sung_abstention_rate": 0.6009091987553895,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 11.249471919040685,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.028778692435143985,
+                "display_precision": 0.06956317424512547,
+                "displayed_seconds": 63.374556100226265,
+                "sung_abstention_rate": 0.6474199984473175,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 9.363715182402066,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.022073709630053152,
+                "display_precision": 0.07755703258567198,
+                "displayed_seconds": 43.59908799997531,
+                "sung_abstention_rate": 0.7614215716677579,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 7.051860470532329,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "hard",
+          "run_sha256": "5e782734bb3b6f1979a915520a15d98643befa903cd3653fd174b8760c854c55",
+          "events_sha256": "817ed9bf63a39205c42919329f3f83ff89aa1d89fc7950ff074a9d66d473f0ae",
+          "evaluation_sha256": "25873ebb85560d067e61a7a879380f6d70abb0ca3a54644cac239d7235905d21",
+          "readiness_seconds": 3.1938060000247788,
+          "metrics": {
+            "correct_line_coverage": 0.03796817693221406,
+            "display_precision": 0.058497438384467804,
+            "unacquired_lines": 40,
+            "sung_abstention_rate": 0.44463817504630504,
+            "predicted_nonsung_seconds": 14.352940751068651,
+            "incorrect_jumps": 44,
+            "backward_jumps": [
+              {
+                "from": 9,
+                "to": 7,
+                "available_at": 30.581317699998618
+              },
+              {
+                "from": 15,
+                "to": 9,
+                "available_at": 36.2556778000237
+              },
+              {
+                "from": 9,
+                "to": 2,
+                "available_at": 37.46923929999815
+              },
+              {
+                "from": 39,
+                "to": 3,
+                "available_at": 41.056293299995595
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "available_at": 41.36700930001214
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 51.13797240000451
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 52.33562079999712
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 53.535591299976225
+              },
+              {
+                "from": 8,
+                "to": 6,
+                "available_at": 56.65563959999476
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 58.818339800008104
+              },
+              {
+                "from": 14,
+                "to": 7,
+                "available_at": 78.58123879997991
+              },
+              {
+                "from": 20,
+                "to": 7,
+                "available_at": 85.7216521000152
+              },
+              {
+                "from": 34,
+                "to": 30,
+                "available_at": 91.21755409999169
+              },
+              {
+                "from": 32,
+                "to": 6,
+                "available_at": 100.81631120001548
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 102.56967280000798
+              },
+              {
+                "from": 20,
+                "to": 7,
+                "available_at": 105.61674389999243
+              },
+              {
+                "from": 32,
+                "to": 30,
+                "available_at": 106.81403429999482
+              },
+              {
+                "from": 30,
+                "to": 7,
+                "available_at": 112.58238350000698
+              },
+              {
+                "from": 34,
+                "to": 9,
+                "available_at": 115.94079819998471
+              },
+              {
+                "from": 36,
+                "to": 35,
+                "available_at": 121.93810260000639
+              },
+              {
+                "from": 36,
+                "to": 7,
+                "available_at": 125.54396260001114
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 126.02145289999316
+              },
+              {
+                "from": 20,
+                "to": 19,
+                "available_at": 133.45911040002596
+              },
+              {
+                "from": 20,
+                "to": 7,
+                "available_at": 134.9662943000102
+              },
+              {
+                "from": 32,
+                "to": 30,
+                "available_at": 137.53786009999342
+              },
+              {
+                "from": 30,
+                "to": 7,
+                "available_at": 138.57519610001006
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 139.4589062000136
+              },
+              {
+                "from": 9,
+                "to": 5,
+                "available_at": 156.7394582999975
+              },
+              {
+                "from": 6,
+                "to": 3,
+                "available_at": 171.38044189997834
+              },
+              {
+                "from": 11,
+                "to": 4,
+                "available_at": 180.01537290003034
+              },
+              {
+                "from": 5,
+                "to": 4,
+                "available_at": 184.16622559998186
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 192.738457499973
+              },
+              {
+                "from": 14,
+                "to": 13,
+                "available_at": 202.81853219998885
+              },
+              {
+                "from": 40,
+                "to": 20,
+                "available_at": 210.9777718999912
+              },
+              {
+                "from": 22,
+                "to": 20,
+                "available_at": 222.55719599996925
+              }
+            ],
+            "real_time_factor": 0.13560884276723903,
+            "end_to_end_seconds": {
+              "count": 1011,
+              "p50": 0.017932399990968406,
+              "p95": 0.10228759999154136,
+              "max": 2.9752110000024548
+            },
+            "queue_seconds": {
+              "count": 1011,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 2.9538060000247786
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 2,
+              "p50": 0.40687997045607105,
+              "p95": 0.8137599409121421,
+              "max": 0.8137599409121421
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\hard\\jam01",
+            "input_sha256": {
+              "run": "5e782734bb3b6f1979a915520a15d98643befa903cd3653fd174b8760c854c55",
+              "events": "817ed9bf63a39205c42919329f3f83ff89aa1d89fc7950ff074a9d66d473f0ae"
+            },
+            "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.03796817693221406,
+                "display_precision": 0.058497438384467804,
+                "displayed_seconds": 99.42741759976367,
+                "sung_abstention_rate": 0.44463817504630504,
+                "unacquired_lines": 40,
+                "predicted_nonsung_seconds": 14.352940751068651,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.40687997045607105,
+                  "p95": 0.8137599409121421,
+                  "max": 0.8137599409121421
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.03796817693221406,
+                "display_precision": 0.058497438384467804,
+                "displayed_seconds": 99.42741759976367,
+                "sung_abstention_rate": 0.44463817504630504,
+                "unacquired_lines": 40,
+                "predicted_nonsung_seconds": 14.352940751068651,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.40687997045607105,
+                  "p95": 0.8137599409121421,
+                  "max": 0.8137599409121421
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.03796817693221406,
+                "display_precision": 0.06452696084820535,
+                "displayed_seconds": 90.13672979967549,
+                "sung_abstention_rate": 0.4883175337995488,
+                "unacquired_lines": 40,
+                "predicted_nonsung_seconds": 11.75338372023799,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.40687997045607105,
+                  "p95": 0.8137599409121421,
+                  "max": 0.8137599409121421
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.035231768878690436,
+                "display_precision": 0.07632487861349789,
+                "displayed_seconds": 70.71175069969377,
+                "sung_abstention_rate": 0.5820057511000843,
+                "unacquired_lines": 41,
+                "predicted_nonsung_seconds": 6.6802662635993,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.8137599409121421,
+                  "p95": 0.8137599409121421,
+                  "max": 0.8137599409121421
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.03210680717142895,
+                "display_precision": 0.08350568723875385,
+                "displayed_seconds": 58.89851279990513,
+                "sung_abstention_rate": 0.6457098968117695,
+                "unacquired_lines": 41,
+                "predicted_nonsung_seconds": 4.625705726927089,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.8137599409121421,
+                  "p95": 0.8137599409121421,
+                  "max": 0.8137599409121421
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.022384226526168487,
+                "display_precision": 0.09488775552731182,
+                "displayed_seconds": 36.137256799683634,
+                "sung_abstention_rate": 0.7782882362773248,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 2.1737910690660356,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jam02",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "original",
+          "run_sha256": "6ae9ca9aaf24ad952d6afaa79d412d77dbbe7be6b2838c83c2d36950606d9723",
+          "events_sha256": "57769a4e0366e6facdcb5448aec22a4fd7607bff1a3309de9e8a6db1cc8dfac9",
+          "evaluation_sha256": "6e0a5357b1119f4c41ff91e87b9d2aef09ab6bf2065b09a6a8adc0c2d32ef398",
+          "readiness_seconds": 4.077150800003437,
+          "metrics": {
+            "correct_line_coverage": 0.32322792533963957,
+            "display_precision": 0.5352029687489226,
+            "unacquired_lines": 57,
+            "sung_abstention_rate": 0.4636611951031225,
+            "predicted_nonsung_seconds": 9.683451224993968,
+            "incorrect_jumps": 20,
+            "backward_jumps": [
+              {
+                "from": 4,
+                "to": 1,
+                "available_at": 11.061684599982108
+              },
+              {
+                "from": 4,
+                "to": 2,
+                "available_at": 18.742800099977757
+              },
+              {
+                "from": 11,
+                "to": 8,
+                "available_at": 34.2463265999814
+              },
+              {
+                "from": 13,
+                "to": 10,
+                "available_at": 39.38115859999321
+              },
+              {
+                "from": 15,
+                "to": 14,
+                "available_at": 47.4091443000373
+              },
+              {
+                "from": 17,
+                "to": 15,
+                "available_at": 51.860597100025046
+              },
+              {
+                "from": 71,
+                "to": 8,
+                "available_at": 82.57905220001936
+              },
+              {
+                "from": 42,
+                "to": 29,
+                "available_at": 87.14297529997305
+              },
+              {
+                "from": 42,
+                "to": 29,
+                "available_at": 88.2500224999804
+              },
+              {
+                "from": 43,
+                "to": 30,
+                "available_at": 90.98064289999543
+              },
+              {
+                "from": 46,
+                "to": 2,
+                "available_at": 105.01828400001511
+              },
+              {
+                "from": 56,
+                "to": 32,
+                "available_at": 112.22929679999477
+              },
+              {
+                "from": 58,
+                "to": 57,
+                "available_at": 168.62819020000867
+              }
+            ],
+            "real_time_factor": 0.17989514685081384,
+            "end_to_end_seconds": {
+              "count": 903,
+              "p50": 0.021225200005574152,
+              "p95": 0.14819020000868477,
+              "max": 3.8575908999971578
+            },
+            "queue_seconds": {
+              "count": 903,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 3.837150800003437
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 15,
+              "p50": 0.44051808189377795,
+              "p95": 0.9769972018993656,
+              "max": 0.9769972018993656
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\original\\jam02",
+            "input_sha256": {
+              "run": "6ae9ca9aaf24ad952d6afaa79d412d77dbbe7be6b2838c83c2d36950606d9723",
+              "events": "57769a4e0366e6facdcb5448aec22a4fd7607bff1a3309de9e8a6db1cc8dfac9"
+            },
+            "reference_sha256": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.32322792533963957,
+                "display_precision": 0.5352029687489226,
+                "displayed_seconds": 86.51608010014284,
+                "sung_abstention_rate": 0.4636611951031225,
+                "unacquired_lines": 57,
+                "predicted_nonsung_seconds": 9.683451224993968,
+                "stable_acquisition_delay_seconds": {
+                  "count": 15,
+                  "p50": 0.44051808189377795,
+                  "p95": 0.9769972018993656,
+                  "max": 0.9769972018993656
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.32322792533963957,
+                "display_precision": 0.5352029687489226,
+                "displayed_seconds": 86.51608010014284,
+                "sung_abstention_rate": 0.4636611951031225,
+                "unacquired_lines": 57,
+                "predicted_nonsung_seconds": 9.683451224993968,
+                "stable_acquisition_delay_seconds": {
+                  "count": 15,
+                  "p50": 0.44051808189377795,
+                  "p95": 0.9769972018993656,
+                  "max": 0.9769972018993656
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.29501997669890073,
+                "display_precision": 0.5421094680379069,
+                "displayed_seconds": 77.95983390030796,
+                "sung_abstention_rate": 0.519588569527522,
+                "unacquired_lines": 60,
+                "predicted_nonsung_seconds": 9.139019877783022,
+                "stable_acquisition_delay_seconds": {
+                  "count": 12,
+                  "p50": 0.4512417744483095,
+                  "p95": 0.9769972018993656,
+                  "max": 0.9769972018993656
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.23009661266970713,
+                "display_precision": 0.5357461330912847,
+                "displayed_seconds": 61.52585439996907,
+                "sung_abstention_rate": 0.620321936680754,
+                "unacquired_lines": 66,
+                "predicted_nonsung_seconds": 7.1354887119003525,
+                "stable_acquisition_delay_seconds": {
+                  "count": 6,
+                  "p50": 0.4783152457352884,
+                  "p95": 1.8409701826810476,
+                  "max": 1.8409701826810476
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.19697788506246647,
+                "display_precision": 0.5483432015833692,
+                "displayed_seconds": 51.46020120001515,
+                "sung_abstention_rate": 0.6827622769873566,
+                "unacquired_lines": 69,
+                "predicted_nonsung_seconds": 6.014658168471572,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 0.30470961559041143,
+                  "p95": 1.8409701826810476,
+                  "max": 1.8409701826810476
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.118592283598034,
+                "display_precision": 0.5148495538781199,
+                "displayed_seconds": 32.997615999868124,
+                "sung_abstention_rate": 0.7951385339734947,
+                "unacquired_lines": 72,
+                "predicted_nonsung_seconds": 3.6504107513876267,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "hard",
+          "run_sha256": "151160a8edcbba2b963f7600280f67926b1de3d299ec5b13fb379a0bcb63e108",
+          "events_sha256": "d934fad6aed06d4f7e77e16d27d5a5c4aeda146e71e4cf8cbb32a292b153e05a",
+          "evaluation_sha256": "fa8ec9c21c7ea3206f450b4a526434dcf203b02c289646d2208e34f73e13989d",
+          "readiness_seconds": 2.6708027999848127,
+          "metrics": {
+            "correct_line_coverage": 0.3713936588324134,
+            "display_precision": 0.5853476885416358,
+            "unacquired_lines": 57,
+            "sung_abstention_rate": 0.436602640970067,
+            "predicted_nonsung_seconds": 10.304710561765871,
+            "incorrect_jumps": 8,
+            "backward_jumps": [
+              {
+                "from": 3,
+                "to": 2,
+                "available_at": 18.60051569999312
+              },
+              {
+                "from": 28,
+                "to": 27,
+                "available_at": 85.45752159997704
+              },
+              {
+                "from": 31,
+                "to": 29,
+                "available_at": 89.77662479998777
+              },
+              {
+                "from": 48,
+                "to": 38,
+                "available_at": 112.81708009999129
+              },
+              {
+                "from": 59,
+                "to": 57,
+                "available_at": 172.20224629998674
+              },
+              {
+                "from": 59,
+                "to": 57,
+                "available_at": 174.61964239999767
+              }
+            ],
+            "real_time_factor": 0.16574418583792713,
+            "end_to_end_seconds": {
+              "count": 903,
+              "p50": 0.018655799998668954,
+              "p95": 0.1353774000017438,
+              "max": 2.4481781000120098
+            },
+            "queue_seconds": {
+              "count": 903,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 2.4308027999848125
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 15,
+              "p50": 0.4403488818859742,
+              "p95": 1.0552068670486392,
+              "max": 1.0552068670486392
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\hard\\jam02",
+            "input_sha256": {
+              "run": "151160a8edcbba2b963f7600280f67926b1de3d299ec5b13fb379a0bcb63e108",
+              "events": "d934fad6aed06d4f7e77e16d27d5a5c4aeda146e71e4cf8cbb32a292b153e05a"
+            },
+            "reference_sha256": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.3713936588324134,
+                "display_precision": 0.5853476885416358,
+                "displayed_seconds": 90.89229089966285,
+                "sung_abstention_rate": 0.436602640970067,
+                "unacquired_lines": 57,
+                "predicted_nonsung_seconds": 10.304710561765871,
+                "stable_acquisition_delay_seconds": {
+                  "count": 15,
+                  "p50": 0.4403488818859742,
+                  "p95": 1.0552068670486392,
+                  "max": 1.0552068670486392
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.3713936588324134,
+                "display_precision": 0.5853476885416358,
+                "displayed_seconds": 90.89229089966285,
+                "sung_abstention_rate": 0.436602640970067,
+                "unacquired_lines": 57,
+                "predicted_nonsung_seconds": 10.304710561765871,
+                "stable_acquisition_delay_seconds": {
+                  "count": 15,
+                  "p50": 0.4403488818859742,
+                  "p95": 1.0552068670486392,
+                  "max": 1.0552068670486392
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.33578161912859456,
+                "display_precision": 0.5852203740538282,
+                "displayed_seconds": 82.19472649944143,
+                "sung_abstention_rate": 0.4884965068463996,
+                "unacquired_lines": 61,
+                "predicted_nonsung_seconds": 9.041145158763433,
+                "stable_acquisition_delay_seconds": {
+                  "count": 11,
+                  "p50": 0.3521958924233495,
+                  "p95": 1.0552068670486392,
+                  "max": 1.0552068670486392
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.2568310845620438,
+                "display_precision": 0.5749656791731708,
+                "displayed_seconds": 63.990003999801154,
+                "sung_abstention_rate": 0.5993614460391963,
+                "unacquired_lines": 65,
+                "predicted_nonsung_seconds": 6.6505145728130355,
+                "stable_acquisition_delay_seconds": {
+                  "count": 7,
+                  "p50": 0.47732456312525073,
+                  "p95": 1.8395297826852754,
+                  "max": 1.8395297826852754
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.2075477766435002,
+                "display_precision": 0.5877024964437838,
+                "displayed_seconds": 50.5902729998203,
+                "sung_abstention_rate": 0.6781751038092801,
+                "unacquired_lines": 68,
+                "predicted_nonsung_seconds": 4.5411479142789,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.4147602277743001,
+                  "p95": 1.8395297826852754,
+                  "max": 1.8395297826852754
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.12421820291717767,
+                "display_precision": 0.5778869151989836,
+                "displayed_seconds": 30.792776799874904,
+                "sung_abstention_rate": 0.805914487903871,
+                "unacquired_lines": 72,
+                "predicted_nonsung_seconds": 3.042817467903866,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval01",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "original",
+          "run_sha256": "2620df5434ab2fa1e74c09fad114ef115966f19279f08439218711965bde57df",
+          "events_sha256": "bd44bb118c80518d4791901b3c585787418e0cd2b8b4fe1b6868d8630be58b3c",
+          "evaluation_sha256": "15f67b0162847eb546448d196a1b7489b63ff25e5636cb2bb98bf480fa4ad1e4",
+          "readiness_seconds": 3.1688574999861885,
+          "metrics": {
+            "correct_line_coverage": 0.11045363584495478,
+            "display_precision": 0.20371439614076578,
+            "unacquired_lines": 34,
+            "sung_abstention_rate": 0.5432555677845101,
+            "predicted_nonsung_seconds": 10.65605864322507,
+            "incorrect_jumps": 22,
+            "backward_jumps": [
+              {
+                "from": 2,
+                "to": 1,
+                "available_at": 16.58055540002766
+              },
+              {
+                "from": 4,
+                "to": 3,
+                "available_at": 28.81727439998649
+              },
+              {
+                "from": 6,
+                "to": 3,
+                "available_at": 32.658336799985264
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 52.33545370000531
+              },
+              {
+                "from": 8,
+                "to": 7,
+                "available_at": 54.567905399996086
+              },
+              {
+                "from": 15,
+                "to": 14,
+                "available_at": 74.97881440000026
+              },
+              {
+                "from": 14,
+                "to": 13,
+                "available_at": 75.61509539998369
+              },
+              {
+                "from": 15,
+                "to": 14,
+                "available_at": 80.96881650003604
+              },
+              {
+                "from": 17,
+                "to": 16,
+                "available_at": 90.25510239997878
+              },
+              {
+                "from": 36,
+                "to": 6,
+                "available_at": 96.5800337000005
+              },
+              {
+                "from": 16,
+                "to": 4,
+                "available_at": 97.45908480000566
+              },
+              {
+                "from": 8,
+                "to": 7,
+                "available_at": 98.97171979999518
+              },
+              {
+                "from": 36,
+                "to": 5,
+                "available_at": 99.85636919999146
+              },
+              {
+                "from": 15,
+                "to": 8,
+                "available_at": 102.73592179998988
+              },
+              {
+                "from": 9,
+                "to": 5,
+                "available_at": 104.41668930001325
+              },
+              {
+                "from": 6,
+                "to": 5,
+                "available_at": 109.45552479999373
+              },
+              {
+                "from": 8,
+                "to": 7,
+                "available_at": 115.93706310000736
+              },
+              {
+                "from": 15,
+                "to": 13,
+                "available_at": 126.97548030000412
+              },
+              {
+                "from": 20,
+                "to": 14,
+                "available_at": 154.57802889999817
+              },
+              {
+                "from": 18,
+                "to": 17,
+                "available_at": 161.34237860000692
+              },
+              {
+                "from": 18,
+                "to": 17,
+                "available_at": 162.01684340002248
+              },
+              {
+                "from": 18,
+                "to": 17,
+                "available_at": 163.45619610001216
+              },
+              {
+                "from": 36,
+                "to": 24,
+                "available_at": 186.97906489999966
+              },
+              {
+                "from": 36,
+                "to": 34,
+                "available_at": 192.7367225000041
+              },
+              {
+                "from": 36,
+                "to": 35,
+                "available_at": 201.37705170000788
+              },
+              {
+                "from": 36,
+                "to": 28,
+                "available_at": 204.97604599997518
+              }
+            ],
+            "real_time_factor": 0.1321408987805476,
+            "end_to_end_seconds": {
+              "count": 925,
+              "p50": 0.017324799991911277,
+              "p95": 0.09712130000116304,
+              "max": 2.9490510999946853
+            },
+            "queue_seconds": {
+              "count": 925,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 2.9288574999861883
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 3,
+              "p50": 1.8309472749160918,
+              "p95": 2.7606389683879513,
+              "max": 2.7606389683879513
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\original\\eval01",
+            "input_sha256": {
+              "run": "2620df5434ab2fa1e74c09fad114ef115966f19279f08439218711965bde57df",
+              "events": "bd44bb118c80518d4791901b3c585787418e0cd2b8b4fe1b6868d8630be58b3c"
+            },
+            "reference_sha256": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.11045363584495478,
+                "display_precision": 0.20371439614076578,
+                "displayed_seconds": 67.61176299979702,
+                "sung_abstention_rate": 0.5432555677845101,
+                "unacquired_lines": 34,
+                "predicted_nonsung_seconds": 10.65605864322507,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 1.8309472749160918,
+                  "p95": 2.7606389683879513,
+                  "max": 2.7606389683879513
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.11045363584495478,
+                "display_precision": 0.20371439614076578,
+                "displayed_seconds": 67.61176299979702,
+                "sung_abstention_rate": 0.5432555677845101,
+                "unacquired_lines": 34,
+                "predicted_nonsung_seconds": 10.65605864322507,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 1.8309472749160918,
+                  "p95": 2.7606389683879513,
+                  "max": 2.7606389683879513
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.09923942667149102,
+                "display_precision": 0.21344433056490794,
+                "displayed_seconds": 57.97804779966273,
+                "sung_abstention_rate": 0.6008923051363825,
+                "unacquired_lines": 34,
+                "predicted_nonsung_seconds": 8.209603409823867,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 1.8309472749160918,
+                  "p95": 2.7606389683879513,
+                  "max": 2.7606389683879513
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.07200047268531733,
+                "display_precision": 0.21425944784899043,
+                "displayed_seconds": 41.9043714998897,
+                "sung_abstention_rate": 0.7014728734095692,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 4.67825210960525,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 2.7606389683879513,
+                  "p95": 2.7606389683879513,
+                  "max": 2.7606389683879513
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.05526209610641011,
+                "display_precision": 0.21148119752955521,
+                "displayed_seconds": 32.58513749963726,
+                "sung_abstention_rate": 0.7644778820158026,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 3.215697665912497,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.03417594641937626,
+                "display_precision": 0.24249921500253668,
+                "displayed_seconds": 17.57414389971181,
+                "sung_abstention_rate": 0.8678471067481502,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 1.0947725335233116,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "hard",
+          "run_sha256": "0f84d19b03863d43f95a501a756f9420ab5dea911690b46a14c61a43095a493a",
+          "events_sha256": "752062e1c65da2f29a75f047f146bce35ed677da70dc525044b6fcabbe7850ee",
+          "evaluation_sha256": "db42cef291c74ffaecb4b9450339799a2ffaed44797829fd9819438d154b894f",
+          "readiness_seconds": 2.7408539000025485,
+          "metrics": {
+            "correct_line_coverage": 0.12863817470011896,
+            "display_precision": 0.24642315482193933,
+            "unacquired_lines": 31,
+            "sung_abstention_rate": 0.568517733808587,
+            "predicted_nonsung_seconds": 11.290172597232338,
+            "incorrect_jumps": 21,
+            "backward_jumps": [
+              {
+                "from": 4,
+                "to": 3,
+                "available_at": 28.81986470000702
+              },
+              {
+                "from": 6,
+                "to": 3,
+                "available_at": 32.65770470000338
+              },
+              {
+                "from": 8,
+                "to": 6,
+                "available_at": 52.18238779999781
+              },
+              {
+                "from": 8,
+                "to": 7,
+                "available_at": 54.018641700036824
+              },
+              {
+                "from": 36,
+                "to": 4,
+                "available_at": 57.38285829998436
+              },
+              {
+                "from": 36,
+                "to": 4,
+                "available_at": 61.21805319997948
+              },
+              {
+                "from": 26,
+                "to": 6,
+                "available_at": 64.81738619999378
+              },
+              {
+                "from": 6,
+                "to": 5,
+                "available_at": 68.98412639999412
+              },
+              {
+                "from": 14,
+                "to": 13,
+                "available_at": 84.73643089999561
+              },
+              {
+                "from": 17,
+                "to": 16,
+                "available_at": 90.25580979998107
+              },
+              {
+                "from": 17,
+                "to": 14,
+                "available_at": 90.97600520001374
+              },
+              {
+                "from": 15,
+                "to": 14,
+                "available_at": 93.13654340000824
+              },
+              {
+                "from": 18,
+                "to": 17,
+                "available_at": 101.05483569998528
+              },
+              {
+                "from": 20,
+                "to": 6,
+                "available_at": 106.16986499998718
+              },
+              {
+                "from": 8,
+                "to": 7,
+                "available_at": 116.17661739998962
+              },
+              {
+                "from": 15,
+                "to": 14,
+                "available_at": 129.85503419998335
+              },
+              {
+                "from": 18,
+                "to": 15,
+                "available_at": 156.01587380003184
+              },
+              {
+                "from": 36,
+                "to": 34,
+                "available_at": 192.73756710000336
+              }
+            ],
+            "real_time_factor": 0.13193982840838506,
+            "end_to_end_seconds": {
+              "count": 925,
+              "p50": 0.017028799979016185,
+              "p95": 0.09920019999844953,
+              "max": 2.5211107999982776
+            },
+            "queue_seconds": {
+              "count": 925,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 2.5008539000025483
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 6,
+              "p50": 0.8899186198467426,
+              "p95": 2.7601145684403434,
+              "max": 2.7601145684403434
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\hard\\eval01",
+            "input_sha256": {
+              "run": "0f84d19b03863d43f95a501a756f9420ab5dea911690b46a14c61a43095a493a",
+              "events": "752062e1c65da2f29a75f047f146bce35ed677da70dc525044b6fcabbe7850ee"
+            },
+            "reference_sha256": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.12863817470011896,
+                "display_precision": 0.24642315482193933,
+                "displayed_seconds": 65.0957029002427,
+                "sung_abstention_rate": 0.568517733808587,
+                "unacquired_lines": 31,
+                "predicted_nonsung_seconds": 11.290172597232338,
+                "stable_acquisition_delay_seconds": {
+                  "count": 6,
+                  "p50": 0.8899186198467426,
+                  "p95": 2.7601145684403434,
+                  "max": 2.7601145684403434
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.12863817470011896,
+                "display_precision": 0.24642315482193933,
+                "displayed_seconds": 65.0957029002427,
+                "sung_abstention_rate": 0.568517733808587,
+                "unacquired_lines": 31,
+                "predicted_nonsung_seconds": 11.290172597232338,
+                "stable_acquisition_delay_seconds": {
+                  "count": 6,
+                  "p50": 0.8899186198467426,
+                  "p95": 2.7601145684403434,
+                  "max": 2.7601145684403434
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.12035426356382041,
+                "display_precision": 0.263118067962443,
+                "displayed_seconds": 57.03937700041105,
+                "sung_abstention_rate": 0.6167396604945307,
+                "unacquired_lines": 32,
+                "predicted_nonsung_seconds": 9.24708650090879,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 1.464625150386766,
+                  "p95": 2.7601145684403434,
+                  "max": 2.7601145684403434
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.09270278777533043,
+                "display_precision": 0.31469437752595764,
+                "displayed_seconds": 36.73396230009615,
+                "sung_abstention_rate": 0.7281196755154218,
+                "unacquired_lines": 35,
+                "predicted_nonsung_seconds": 2.8306800934579357,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 1.529484593429828,
+                  "p95": 2.7601145684403434,
+                  "max": 2.7601145684403434
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.07415142085618116,
+                "display_precision": 0.32934496156360815,
+                "displayed_seconds": 28.075818000054007,
+                "sung_abstention_rate": 0.7912520267430022,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 2.04509488387205,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 2.7601145684403434,
+                  "p95": 2.7601145684403434,
+                  "max": 2.7601145684403434
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.042900273872165544,
+                "display_precision": 0.3699573382928305,
+                "displayed_seconds": 14.460136200026643,
+                "sung_abstention_rate": 0.8861820237218071,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 0.26711588028331334,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval05",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "original",
+          "run_sha256": "2caa1221aa02173acf19de70d27c409837be4413da6a625b8a1aa27b4319477f",
+          "events_sha256": "17431f593ad72d39ff47e9166f9b7eda0cff437714189f0011f4a11adb744a68",
+          "evaluation_sha256": "937329f59b5dc0a2fbb3c268ec709e6cf361916ccd52ae22dfaaf7dd5e2e1565",
+          "readiness_seconds": 5.411097600008361,
+          "metrics": {
+            "correct_line_coverage": 0.5133051130508945,
+            "display_precision": 0.7365157325299523,
+            "unacquired_lines": 49,
+            "sung_abstention_rate": 0.3911597323133222,
+            "predicted_nonsung_seconds": 11.52314942271281,
+            "incorrect_jumps": 9,
+            "backward_jumps": [
+              {
+                "from": 26,
+                "to": 25,
+                "available_at": 27.37972489999025
+              },
+              {
+                "from": 28,
+                "to": 26,
+                "available_at": 31.78502649997943
+              },
+              {
+                "from": 45,
+                "to": 10,
+                "available_at": 39.050712799998
+              },
+              {
+                "from": 17,
+                "to": 16,
+                "available_at": 47.54038850003737
+              },
+              {
+                "from": 32,
+                "to": 31,
+                "available_at": 77.37321690004435
+              }
+            ],
+            "real_time_factor": 0.14280035788584253,
+            "end_to_end_seconds": {
+              "count": 804,
+              "p50": 0.015499250017455779,
+              "p95": 0.16809890000149608,
+              "max": 5.18790400001104
+            },
+            "queue_seconds": {
+              "count": 804,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 5.171097600008361
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 33,
+              "p50": 0.2143648539118317,
+              "p95": 1.2452770112848839,
+              "max": 1.2582094829195114
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\original\\eval05",
+            "input_sha256": {
+              "run": "2caa1221aa02173acf19de70d27c409837be4413da6a625b8a1aa27b4319477f",
+              "events": "17431f593ad72d39ff47e9166f9b7eda0cff437714189f0011f4a11adb744a68"
+            },
+            "reference_sha256": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.5133051130508945,
+                "display_precision": 0.7365157325299523,
+                "displayed_seconds": 91.16006679983808,
+                "sung_abstention_rate": 0.3911597323133222,
+                "unacquired_lines": 49,
+                "predicted_nonsung_seconds": 11.52314942271281,
+                "stable_acquisition_delay_seconds": {
+                  "count": 33,
+                  "p50": 0.2143648539118317,
+                  "p95": 1.2452770112848839,
+                  "max": 1.2582094829195114
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.5133051130508945,
+                "display_precision": 0.7365157325299523,
+                "displayed_seconds": 91.16006679983808,
+                "sung_abstention_rate": 0.3911597323133222,
+                "unacquired_lines": 49,
+                "predicted_nonsung_seconds": 11.52314942271281,
+                "stable_acquisition_delay_seconds": {
+                  "count": 33,
+                  "p50": 0.2143648539118317,
+                  "p95": 1.2452770112848839,
+                  "max": 1.2582094829195114
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.4999273512622397,
+                "display_precision": 0.7572938188930989,
+                "displayed_seconds": 86.34825359983715,
+                "sung_abstention_rate": 0.41697184904162754,
+                "unacquired_lines": 52,
+                "predicted_nonsung_seconds": 10.087586967478027,
+                "stable_acquisition_delay_seconds": {
+                  "count": 30,
+                  "p50": 0.19485331144225881,
+                  "p95": 1.2452770112848839,
+                  "max": 1.2582094829195114
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.46867816634169607,
+                "display_precision": 0.8064231721615073,
+                "displayed_seconds": 76.01911269993748,
+                "sung_abstention_rate": 0.46836692375560135,
+                "unacquired_lines": 56,
+                "predicted_nonsung_seconds": 6.480973363841603,
+                "stable_acquisition_delay_seconds": {
+                  "count": 26,
+                  "p50": 0.2071392492459836,
+                  "p95": 1.2452770112848839,
+                  "max": 1.2582094829195114
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.44379061660865443,
+                "display_precision": 0.8126412339504796,
+                "displayed_seconds": 71.43159259996253,
+                "sung_abstention_rate": 0.49865788241787223,
+                "unacquired_lines": 62,
+                "predicted_nonsung_seconds": 5.855541023644381,
+                "stable_acquisition_delay_seconds": {
+                  "count": 20,
+                  "p50": 0.25481830299535346,
+                  "p95": 1.089628149103234,
+                  "max": 1.2452770112848839
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.36762752397079723,
+                "display_precision": 0.8353170242404555,
+                "displayed_seconds": 57.566226100211416,
+                "sung_abstention_rate": 0.5904077657021791,
+                "unacquired_lines": 72,
+                "predicted_nonsung_seconds": 3.9911512369404463,
+                "stable_acquisition_delay_seconds": {
+                  "count": 10,
+                  "p50": 0.2071392492459836,
+                  "p95": 1.2452770112848839,
+                  "max": 1.2452770112848839
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "hard",
+          "run_sha256": "81fc45c34e9dafeea0b1f1a61bd45650591628be11391e84efbc60245a727302",
+          "events_sha256": "7ad26093b59fb19212e4ac7ee6e5e38f4e83bf93ae691260ee9fd86a876050e3",
+          "evaluation_sha256": "df2fab86e6fa034955e8d68ce4d1c65785c4361f85892d11e80d32a9e9235ca3",
+          "readiness_seconds": 5.24520420000772,
+          "metrics": {
+            "correct_line_coverage": 0.5774596881600488,
+            "display_precision": 0.6651729062122876,
+            "unacquired_lines": 43,
+            "sung_abstention_rate": 0.2561886225912424,
+            "predicted_nonsung_seconds": 16.261616562044694,
+            "incorrect_jumps": 11,
+            "backward_jumps": [
+              {
+                "from": 11,
+                "to": 10,
+                "available_at": 30.97876830001129
+              },
+              {
+                "from": 13,
+                "to": 11,
+                "available_at": 31.941961000020385
+              },
+              {
+                "from": 15,
+                "to": 12,
+                "available_at": 35.43219580003759
+              },
+              {
+                "from": 27,
+                "to": 25,
+                "available_at": 39.62237829999649
+              },
+              {
+                "from": 25,
+                "to": 10,
+                "available_at": 39.861890600008195
+              },
+              {
+                "from": 17,
+                "to": 16,
+                "available_at": 47.53801289999276
+              },
+              {
+                "from": 32,
+                "to": 31,
+                "available_at": 77.43421159999096
+              },
+              {
+                "from": 32,
+                "to": 31,
+                "available_at": 78.26180849999422
+              },
+              {
+                "from": 62,
+                "to": 46,
+                "available_at": 147.03474510003696
+              },
+              {
+                "from": 72,
+                "to": 10,
+                "available_at": 155.78266429999144
+              }
+            ],
+            "real_time_factor": 0.182093878631417,
+            "end_to_end_seconds": {
+              "count": 804,
+              "p50": 0.01925110000593122,
+              "p95": 0.1572592999727931,
+              "max": 5.021951400025282
+            },
+            "queue_seconds": {
+              "count": 804,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 5.00520420000772
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 39,
+              "p50": 0.2507195369351223,
+              "p95": 1.2544104113020467,
+              "max": 1.2605596828871342
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\hard\\eval05",
+            "input_sha256": {
+              "run": "81fc45c34e9dafeea0b1f1a61bd45650591628be11391e84efbc60245a727302",
+              "events": "7ad26093b59fb19212e4ac7ee6e5e38f4e83bf93ae691260ee9fd86a876050e3"
+            },
+            "reference_sha256": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.5774596881600488,
+                "display_precision": 0.6651729062122876,
+                "displayed_seconds": 113.55289039965244,
+                "sung_abstention_rate": 0.2561886225912424,
+                "unacquired_lines": 43,
+                "predicted_nonsung_seconds": 16.261616562044694,
+                "stable_acquisition_delay_seconds": {
+                  "count": 39,
+                  "p50": 0.2507195369351223,
+                  "p95": 1.2544104113020467,
+                  "max": 1.2605596828871342
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.5774596881600488,
+                "display_precision": 0.6651729062122876,
+                "displayed_seconds": 113.55289039965244,
+                "sung_abstention_rate": 0.2561886225912424,
+                "unacquired_lines": 43,
+                "predicted_nonsung_seconds": 16.261616562044694,
+                "stable_acquisition_delay_seconds": {
+                  "count": 39,
+                  "p50": 0.2507195369351223,
+                  "p95": 1.2544104113020467,
+                  "max": 1.2605596828871342
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.5668415828252025,
+                "display_precision": 0.6783386829865472,
+                "displayed_seconds": 109.3015172996418,
+                "sung_abstention_rate": 0.2787389201171358,
+                "unacquired_lines": 46,
+                "predicted_nonsung_seconds": 14.959844985143782,
+                "stable_acquisition_delay_seconds": {
+                  "count": 36,
+                  "p50": 0.32963794709884553,
+                  "p95": 1.2544104113020467,
+                  "max": 1.2605596828871342
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.5243423588608618,
+                "display_precision": 0.7363585303299605,
+                "displayed_seconds": 93.14009869979571,
+                "sung_abstention_rate": 0.36299018908889097,
+                "unacquired_lines": 53,
+                "predicted_nonsung_seconds": 9.818576828885785,
+                "stable_acquisition_delay_seconds": {
+                  "count": 29,
+                  "p50": 0.33239984878551354,
+                  "p95": 1.2544104113020467,
+                  "max": 1.2605596828871342
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.4970291320509958,
+                "display_precision": 0.7573882628016682,
+                "displayed_seconds": 85.83696359986082,
+                "sung_abstention_rate": 0.4090014333437504,
+                "unacquired_lines": 61,
+                "predicted_nonsung_seconds": 8.533758603860083,
+                "stable_acquisition_delay_seconds": {
+                  "count": 21,
+                  "p50": 0.33364092790344557,
+                  "p95": 1.2544104113020467,
+                  "max": 1.2605596828871342
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.4123862212947696,
+                "display_precision": 0.8244839075968536,
+                "displayed_seconds": 65.42338869981337,
+                "sung_abstention_rate": 0.5409708312539647,
+                "unacquired_lines": 73,
+                "predicted_nonsung_seconds": 5.381913250080409,
+                "stable_acquisition_delay_seconds": {
+                  "count": 9,
+                  "p50": 0.3465013423722283,
+                  "p95": 1.2544104113020467,
+                  "max": 1.2544104113020467
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fresh08",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "original",
+          "run_sha256": "95baa729c5e09df9fa4fd2ff25c6a5017db8f12b17fa28499a4c66de34b75399",
+          "events_sha256": "e35cc8749ccb69d957ae6e35766a4ce33a08c70b4e0cc57f6314499db122c151",
+          "evaluation_sha256": "b6cbf36333a6f92427108aea38bfc112c80adffd6eced08f54215270d0c89d88",
+          "readiness_seconds": 5.332312400016235,
+          "metrics": {
+            "correct_line_coverage": 0.20198668363172184,
+            "display_precision": 0.32090677193302497,
+            "unacquired_lines": 36,
+            "sung_abstention_rate": 0.43954842192079024,
+            "predicted_nonsung_seconds": 14.151174407918106,
+            "incorrect_jumps": 24,
+            "backward_jumps": [
+              {
+                "from": 1,
+                "to": 0,
+                "available_at": 11.392814199994318
+              },
+              {
+                "from": 16,
+                "to": 15,
+                "available_at": 56.18082550001796
+              },
+              {
+                "from": 15,
+                "to": 14,
+                "available_at": 56.420740200037834
+              },
+              {
+                "from": 15,
+                "to": 0,
+                "available_at": 58.17473979999893
+              },
+              {
+                "from": 6,
+                "to": 5,
+                "available_at": 73.78051530000056
+              },
+              {
+                "from": 21,
+                "to": 19,
+                "available_at": 84.01283299998613
+              },
+              {
+                "from": 24,
+                "to": 12,
+                "available_at": 89.77550569999381
+              },
+              {
+                "from": 14,
+                "to": 12,
+                "available_at": 97.93886559999548
+              },
+              {
+                "from": 21,
+                "to": 20,
+                "available_at": 122.9740716000041
+              },
+              {
+                "from": 24,
+                "to": 12,
+                "available_at": 137.3696621000138
+              },
+              {
+                "from": 40,
+                "to": 29,
+                "available_at": 144.25557099999628
+              },
+              {
+                "from": 38,
+                "to": 24,
+                "available_at": 169.21775810000253
+              },
+              {
+                "from": 40,
+                "to": 29,
+                "available_at": 176.6554029999976
+              },
+              {
+                "from": 29,
+                "to": 27,
+                "available_at": 178.33831820001825
+              },
+              {
+                "from": 45,
+                "to": 28,
+                "available_at": 183.6199813999934
+              },
+              {
+                "from": 30,
+                "to": 29,
+                "available_at": 187.77202810001444
+              },
+              {
+                "from": 29,
+                "to": 4,
+                "available_at": 191.53733800003423
+              },
+              {
+                "from": 5,
+                "to": 4,
+                "available_at": 193.7725763999985
+              },
+              {
+                "from": 29,
+                "to": 13,
+                "available_at": 213.38083170000698
+              },
+              {
+                "from": 17,
+                "to": 4,
+                "available_at": 222.58705650004092
+              }
+            ],
+            "real_time_factor": 0.1494583438322525,
+            "end_to_end_seconds": {
+              "count": 964,
+              "p50": 0.019256100014899857,
+              "p95": 0.12251399998785928,
+              "max": 5.111743300067028
+            },
+            "queue_seconds": {
+              "count": 964,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 5.092312400016235
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 10,
+              "p50": 0.2538092539426131,
+              "p95": 2.1991114926964457,
+              "max": 2.1991114926964457
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\original\\fresh08",
+            "input_sha256": {
+              "run": "95baa729c5e09df9fa4fd2ff25c6a5017db8f12b17fa28499a4c66de34b75399",
+              "events": "e35cc8749ccb69d957ae6e35766a4ce33a08c70b4e0cc57f6314499db122c151"
+            },
+            "reference_sha256": "f9c324aea325d1e806441af38435e3e551017c1c50ccbaf84ee375b451ad5dcc",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.20198668363172184,
+                "display_precision": 0.32090677193302497,
+                "displayed_seconds": 86.08684920042865,
+                "sung_abstention_rate": 0.43954842192079024,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 14.151174407918106,
+                "stable_acquisition_delay_seconds": {
+                  "count": 10,
+                  "p50": 0.2538092539426131,
+                  "p95": 2.1991114926964457,
+                  "max": 2.1991114926964457
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.20198668363172184,
+                "display_precision": 0.32090677193302497,
+                "displayed_seconds": 86.08684920042865,
+                "sung_abstention_rate": 0.43954842192079024,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 14.151174407918106,
+                "stable_acquisition_delay_seconds": {
+                  "count": 10,
+                  "p50": 0.2538092539426131,
+                  "p95": 2.1991114926964457,
+                  "max": 2.1991114926964457
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.19008209345953728,
+                "display_precision": 0.3278061268708685,
+                "displayed_seconds": 79.30801790042423,
+                "sung_abstention_rate": 0.47231203462514115,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 11.853444179554408,
+                "stable_acquisition_delay_seconds": {
+                  "count": 10,
+                  "p50": 0.2538092539426131,
+                  "p95": 2.1991114926964457,
+                  "max": 2.1991114926964457
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.16545195932221468,
+                "display_precision": 0.34739621333643766,
+                "displayed_seconds": 65.13880550037715,
+                "sung_abstention_rate": 0.5431836509568689,
+                "unacquired_lines": 38,
+                "predicted_nonsung_seconds": 7.136760819194636,
+                "stable_acquisition_delay_seconds": {
+                  "count": 8,
+                  "p50": 0.25653713264472344,
+                  "p95": 2.1991114926964457,
+                  "max": 2.1991114926964457
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.1577162448981949,
+                "display_precision": 0.37010804208762443,
+                "displayed_seconds": 58.28286100045311,
+                "sung_abstention_rate": 0.5885115554135605,
+                "unacquired_lines": 39,
+                "predicted_nonsung_seconds": 5.759848819219091,
+                "stable_acquisition_delay_seconds": {
+                  "count": 7,
+                  "p50": 0.25881648809658486,
+                  "p95": 2.1991114926964457,
+                  "max": 2.1991114926964457
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.11186966579859792,
+                "display_precision": 0.4161734691599698,
+                "displayed_seconds": 36.76468980017352,
+                "sung_abstention_rate": 0.7243011014328719,
+                "unacquired_lines": 43,
+                "predicted_nonsung_seconds": 2.380835276050652,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 1.9645872306880463,
+                  "p95": 2.1991114926964457,
+                  "max": 2.1991114926964457
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "hard",
+          "run_sha256": "b72d99a09f0b11f2a185fcecde2b1325e163d456b07c8dfd58fd6b0ccf7dc6ec",
+          "events_sha256": "a5e43e2f8d5b9348d6a2f52df94c310ad0bd828ccfb44ec5cf39df5bb040801f",
+          "evaluation_sha256": "4c9a4a2dc007ee9ecd91714e427200261a0af93806ba63defc70a77a0b8c66b3",
+          "readiness_seconds": 5.135011799982749,
+          "metrics": {
+            "correct_line_coverage": 0.07571549370529741,
+            "display_precision": 0.13321324251345998,
+            "unacquired_lines": 42,
+            "sung_abstention_rate": 0.454896958112538,
+            "predicted_nonsung_seconds": 9.722307397498026,
+            "incorrect_jumps": 22,
+            "backward_jumps": [
+              {
+                "from": 16,
+                "to": 14,
+                "available_at": 58.81676359999692
+              },
+              {
+                "from": 14,
+                "to": 11,
+                "available_at": 59.36024509999086
+              },
+              {
+                "from": 11,
+                "to": 8,
+                "available_at": 61.771856400016695
+              },
+              {
+                "from": 8,
+                "to": 7,
+                "available_at": 62.1938150000025
+              },
+              {
+                "from": 16,
+                "to": 4,
+                "available_at": 80.97787579998374
+              },
+              {
+                "from": 14,
+                "to": 4,
+                "available_at": 106.17297689999221
+              },
+              {
+                "from": 5,
+                "to": 4,
+                "available_at": 106.81580950003699
+              },
+              {
+                "from": 15,
+                "to": 14,
+                "available_at": 129.1377393000049
+              },
+              {
+                "from": 17,
+                "to": 16,
+                "available_at": 138.25568179999595
+              },
+              {
+                "from": 32,
+                "to": 31,
+                "available_at": 181.93723860000492
+              },
+              {
+                "from": 34,
+                "to": 29,
+                "available_at": 185.53715920001153
+              },
+              {
+                "from": 33,
+                "to": 4,
+                "available_at": 188.92737320003914
+              },
+              {
+                "from": 5,
+                "to": 4,
+                "available_at": 191.53900299999398
+              },
+              {
+                "from": 10,
+                "to": 7,
+                "available_at": 204.01846700001624
+              },
+              {
+                "from": 17,
+                "to": 4,
+                "available_at": 218.9737178999884
+              }
+            ],
+            "real_time_factor": 0.13367822166101737,
+            "end_to_end_seconds": {
+              "count": 964,
+              "p50": 0.017483249990618788,
+              "p95": 0.10186450002947822,
+              "max": 4.914206699982751
+            },
+            "queue_seconds": {
+              "count": 964,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 4.895011799982749
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 4,
+              "p50": 0.29380860019129074,
+              "p95": 1.9338260121829336,
+              "max": 1.9338260121829336
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-profile-five-regression-v1\\hard\\fresh08",
+            "input_sha256": {
+              "run": "b72d99a09f0b11f2a185fcecde2b1325e163d456b07c8dfd58fd6b0ccf7dc6ec",
+              "events": "a5e43e2f8d5b9348d6a2f52df94c310ad0bd828ccfb44ec5cf39df5bb040801f"
+            },
+            "reference_sha256": "f9c324aea325d1e806441af38435e3e551017c1c50ccbaf84ee375b451ad5dcc",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.07571549370529741,
+                "display_precision": 0.13321324251345998,
+                "displayed_seconds": 77.73745440027086,
+                "sung_abstention_rate": 0.454896958112538,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 9.722307397498026,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.29380860019129074,
+                  "p95": 1.9338260121829336,
+                  "max": 1.9338260121829336
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.07571549370529741,
+                "display_precision": 0.13321324251345998,
+                "displayed_seconds": 77.73745440027086,
+                "sung_abstention_rate": 0.454896958112538,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 9.722307397498026,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.29380860019129074,
+                  "p95": 1.9338260121829336,
+                  "max": 1.9338260121829336
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.07338467223949986,
+                "display_precision": 0.14290954476633316,
+                "displayed_seconds": 70.23233040011947,
+                "sung_abstention_rate": 0.4926404793539152,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 7.379389867323875,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.29380860019129074,
+                  "p95": 1.9338260121829336,
+                  "max": 1.9338260121829336
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.06400522395565258,
+                "display_precision": 0.15126946353548865,
+                "displayed_seconds": 57.87048350018565,
+                "sung_abstention_rate": 0.5629119231750208,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 4.628615014114606,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 1.1213705599361603,
+                  "p95": 2.1978910927169437,
+                  "max": 2.1978910927169437
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.06024804398637976,
+                "display_precision": 0.1719265622301758,
+                "displayed_seconds": 47.92839970015577,
+                "sung_abstention_rate": 0.6218086735898591,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 2.1644652884025906,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 1.1213705599361603,
+                  "p95": 2.1978910927169437,
+                  "max": 2.1978910927169437
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.03965512513601361,
+                "display_precision": 0.17057510380851856,
+                "displayed_seconds": 31.796303700041115,
+                "sung_abstention_rate": 0.7345217665458653,
+                "unacquired_lines": 44,
+                "predicted_nonsung_seconds": 0.7948252774838789,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 1.4517885501828545,
+                  "p95": 2.438134192676287,
+                  "max": 2.438134192676287
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "older_baseline": [
+    {
+      "id": "jam01",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\jam01-fulllex-weighted-forward-v10",
+      "run_sha256": "ea8b9b2cdf4527359d52c59fe9842478481a72ac202efbabe4a4ddc00a836545",
+      "events_sha256": "5aa88cedf8398c8a7bc7d1abb359662c331c336820b030d36cd012a7cb8a9673",
+      "metrics": {
+        "correct_line_coverage": 0.5309843861866586,
+        "display_precision": 0.5550793052873045,
+        "displayed_seconds": 146.53790499977595,
+        "predicted_nonsung_seconds": 44.26471502226954,
+        "nonsung_prediction_rate": 0.49530035684880847,
+        "unacquired_lines": 13,
+        "sung_abstention_rate": 0.33236585714467265,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.0037690000026486814,
+          "p95": 0.03361210000002757,
+          "max": 0.042439799988642335
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.06138798735945135
+      },
+      "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624"
+    },
+    {
+      "id": "jam02",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\jam02-fulllex-weighted-forward-v10",
+      "run_sha256": "d599ca4e6a4a610fb93d76016b26982c4eb2388d0da4b5a74c751d7714160ce7",
+      "events_sha256": "c7c6431606e76d10835dc9e6ed1212b8ff2bec31603325d2c25dcde4d5718a4b",
+      "metrics": {
+        "correct_line_coverage": 0.6908251966825049,
+        "display_precision": 0.6598595423644075,
+        "displayed_seconds": 149.9764747000009,
+        "predicted_nonsung_seconds": 37.002802086115096,
+        "nonsung_prediction_rate": 0.49820351961045806,
+        "unacquired_lines": 18,
+        "sung_abstention_rate": 0.20912853267990444,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.0038232999941101298,
+          "p95": 0.03438620000088122,
+          "max": 0.04232900000351947
+        },
+        "queue_seconds": {
+          "count": 903,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.060959043134010286
+      },
+      "reference_sha256": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555"
+    },
+    {
+      "id": "eval01",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\eval01-fulllex-weighted-forward-v10",
+      "run_sha256": "7d12682f0d0eb84038a35a938e19a379c461c1ab9506d465d7426f563013b209",
+      "events_sha256": "3105bf673e466922daed214e017448469dab6f59b194a152b9431c2056679bf9",
+      "metrics": {
+        "correct_line_coverage": 0.8092501950827157,
+        "display_precision": 0.6803559695979736,
+        "displayed_seconds": 148.32370940001454,
+        "predicted_nonsung_seconds": 44.37685741332368,
+        "nonsung_prediction_rate": 0.4561804572685856,
+        "unacquired_lines": 0,
+        "sung_abstention_rate": 0.16641982699366928,
+        "end_to_end_seconds": {
+          "count": 925,
+          "p50": 0.0038016999897081405,
+          "p95": 0.03349649999290705,
+          "max": 0.03944809999666177
+        },
+        "queue_seconds": {
+          "count": 925,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.05931677747249986
+      },
+      "reference_sha256": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908"
+    },
+    {
+      "id": "eval05",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\eval05-fulllex-weighted-forward-v10",
+      "run_sha256": "2fb7d043f0bf3aa66b31ad098efeadab515f7f76812e25363eb45875247ff139",
+      "events_sha256": "dee3e291044d22f44e89edca46fbe333623d280a815bb7ad7bc5c8b893097519",
+      "metrics": {
+        "correct_line_coverage": 0.6805922608514731,
+        "display_precision": 0.5926499377573807,
+        "displayed_seconds": 150.21034230000276,
+        "predicted_nonsung_seconds": 35.39538756324433,
+        "nonsung_prediction_rate": 0.5709025789408985,
+        "unacquired_lines": 45,
+        "sung_abstention_rate": 0.12221655384615791,
+        "end_to_end_seconds": {
+          "count": 804,
+          "p50": 0.0036360500016598962,
+          "p95": 0.031005199998617172,
+          "max": 0.0493362999841338
+        },
+        "queue_seconds": {
+          "count": 804,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.053870907675566536
+      },
+      "reference_sha256": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7"
+    },
+    {
+      "id": "fresh08",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\fresh08-fulllex-weighted-forward-v10",
+      "run_sha256": "1d3e6fc4e810776dc4666ff20188b6c17518a5f1052f5707a444d7ed531c0e2a",
+      "events_sha256": "b352733d60b077fcfa48031d21e0b7e39135b02b04df10ac90b08259b26ea4b7",
+      "metrics": {
+        "correct_line_coverage": 0.7310318606013309,
+        "display_precision": 0.589062590693679,
+        "displayed_seconds": 169.73359828989507,
+        "predicted_nonsung_seconds": 56.41045315272404,
+        "nonsung_prediction_rate": 0.5572415541475051,
+        "unacquired_lines": 7,
+        "sung_abstention_rate": 0.13985460908006256,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.0035652499936986715,
+          "p95": 0.03378889999294188,
+          "max": 0.04695519998495001
+        },
+        "queue_seconds": {
+          "count": 964,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.05677201022485421
+      },
+      "reference_sha256": "f9c324aea325d1e806441af38435e3e551017c1c50ccbaf84ee375b451ad5dcc"
+    }
+  ],
+  "limits": "all references previously exposed; no threshold or checkpoint selected using these scores; six frozen confidence filters only remove existing displays with original clocks, filter cost unmeasured; compare precision/coverage jointly; baseline acoustic model/grid/PCM preparation/startup differ, no pure model-architecture performance claim; training changes augmentation only, not data size"
+}

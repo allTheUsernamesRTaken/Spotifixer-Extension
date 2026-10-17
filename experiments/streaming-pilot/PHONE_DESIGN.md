@@ -298,3 +298,18 @@ gradient norm and crop records reproduce the frozen original bit-for-bit; hard
 mode gradients are finite. Same own dense parent/fresh onset seed, human labels,
 sampling, model and2000schedule; compare fixed1000review points. A stronger
 synthetic overlay is not natural-mixture ground truth or a completed scaling study.
+
+The matched1000control preserves initial tensors, all logged crops, final four
+RNG states and optimizer groups. Broader received coverage/precision is mixed:
+jam01 worsens; jam02/eval01improve; eval05coverage51.33→57.75%but precision73.65→
+66.52%; fresh08coverage20.20→7.57%. No overall winner or deployment threshold.
+All predefined confidence-filter results remain available in the five-song receipt.
+
+`train_onset_scaling.py` prepares a20vs73data-size counter for the failed human-
+word mixture stage, not another architecture. It retains full source-row guards,
+original onset1000parent, NUS anchors/loss/schedule and fixed development set.
+To keep NUS sampling identical, every arm consumes the original full-pool random
+draw; a subset arm discards its value and draws uniformly from its allowed rows
+using a separate RNG. No unselected audio/target enters training. All realized
+draws are logged; equal updates do not imply equal target/prefix exposure. First
+verify full73mode preflight parity. No scaling outcome exists yet.
