@@ -92,5 +92,18 @@ class EmformerContracts(unittest.TestCase):
         self.assertEqual(result['generation'],2)
         self.assertIsNone(result['timings'])
 
+    def test_parallel_cached_equivalence_beyond_training_prime_and_cache_fill(self):
+        # Earlier tests ended near the left-cache horizon. Exercise80blocks
+        # (12.8s), beyond the eight-second training prime, without resetting.
+        features=torch.randn(1,16*80+4,80)
+        with torch.inference_mode():
+            parallel,_=self.model.encoder(features,torch.tensor([features.shape[1]]))
+            state=None;outputs=[]
+            for left in range(0,16*80,16):
+                values,_,state=self.model.encoder.infer(features[:,left:left+20],torch.tensor([20]),state)
+                outputs.append(values)
+                self.assertLess(sum(t.numel() for layer in state for t in layer),700000)
+        torch.testing.assert_close(torch.cat(outputs,dim=1),parallel,atol=3e-5,rtol=3e-5)
+
 
 if __name__=='__main__':unittest.main()

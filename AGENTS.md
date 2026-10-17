@@ -73,6 +73,14 @@ requirement for this private project; still record source access/usage terms.
 Do not label an entire repository or any non-ASR caption track human-authored
 without provenance, or call global timing checks word-by-word manual validation.
 
+Exact co-packaged studio vocal stems may support declared training augmentation
+and weak activity targets. They are original recordings, distinct from model
+teachers. Preserve source hashes/sample clocks and a full-mixture control;
+actual first-listen evaluation receives mixtures. Clean-vocal diagnostics are
+oracle inputs and must be labeled separately. Repeated vocalization-only source
+sections can be acoustically ambiguous even when correctly transcribed; do not
+interpret coarse section identity scores as exact sung-line highlighting gold.
+
 Implement a concrete streaming design: explain received-audio matching to
 supplied lyrics, silence/repeated sections, lost-position recovery and seeking.
 Train a useful baseline and compare pretrained versus scratch initialization

@@ -1,238 +1,154 @@
 # Spotifixer current work period
 
-Updated 2026-10-17T01:48Z. **Feature incomplete; scratch continuation running; pretrained pilot complete.**
-Starting checkpoint: `2d7b623`. This chat's native Goal is ACTIVE; the previous
-chat remains paused. Current authority is [AGENTS.md](../AGENTS.md).
+Updated 2026-10-17T02:02Z. **Feature incomplete. Scratch optimization running;
+paired studio-input curriculum prepared.** Native Goal ACTIVE in this chat;
+previous chat remains paused. Starting checkpoint: 2d7b623. Authority: [AGENTS.md](../AGENTS.md).
 
-- Deadline: **October 17, 2026, 22:00 Toronto = October 18 02:00Z
-  (1792288800)**. Preserve a resumable checkpoint then; unfinished is not success.
-- One agent and one heavy GPU job. Old storage caps removed. No paid run, external
-  upload, push or rollout authorized. Cloud needs an approved concrete maximum
-  charge and total ceiling before its first paid run. **Laptop sufficient now.**
-- Scratch is primary; pretrained comparison remains required. Fresh learned
-  weights allow fixed signal processing and documented initial biases. Prior
-  poor model results do not establish that scratch must win.
-- Historical closure/evidence: [closed SOFA period](PROJECT_STATUS_20261016_SOFA_CLOSED.md)
-  and [detailed pilot checkpoint](PROJECT_STATUS_20261017_0020.md).
-  Those are historical records, not current experiment commands.
+- Deadline: **October 17, 2026, 22:00 Toronto = October 18 02:00Z,
+  epoch1792288800**. Preserve resumable work then; unfinished is not success.
+- One agent / one heavy GPU job. No paid run, upload, push or public rollout.
+  First paid cloud run needs an approved maximum charge and total spending
+  ceiling. Laptop sufficient; prior storage caps removed, about16.3GiB free at01:54Z.
+- Scratch is primary. Full pretrained encoder is a comparison; neither must win.
+  All learned primary weights began fresh; fixed spectral processing is explicit.
+- Preserved history: [closed SOFA period](PROJECT_STATUS_20261016_SOFA_CLOSED.md),
+  [00:20 checkpoint](PROJECT_STATUS_20261017_0020.md),
+  [02:02 archive](PROJECT_STATUS_20261017_0202.md).
+  Historical next actions are not current authority.
 
-## Current data
+## Data
 
-Human-origin MUSDB18 coarse sections are primary while the owner requests DALI
-access. Source annotations have author-transcribed words and 3–12s sections;
-they **do not provide exact sung-line starts/ends**. The original studio vocal
-stem supplies an optional, explicitly weak energy/activity target; mixtures are
-the inference input. No teacher generates these words.
+Human-author MUSDB18 sections are primary while the owner requests DALI access:
+**74 training songs / 50 artists; 16 dev songs / 10 artists**, 4.643h training
+music / **2.480h transcribed vocal sections**, 1,254 text +635 gap crops.
+Coarse3–12s sections are not exact sung-line starts/ends. Ambiguous competing
+text rejected. Original studio-vocal energy is an optional weak activity target.
+No acoustic teacher generated these words; real inference receives mixtures.
 
-- Frozen corpus: `experiments/streaming-pilot/results/musdb-corpus-v1`.
-  **74 train songs / 50 artists**, 16 development songs / 10 artists;
-  4.643h whole training music, **2.480h transcribed vocal sections**,
-  1,254 text + 635 gap crops. Ambiguous/competing text and overlapping gaps rejected.
-- Artist split fixed before reading labels. Official test audio payloads stay
-  zipped/unopened; no test lyric/word references downloaded. Normalized aliases
-  excluded; unknown aliases remain a limitation.
-- Owner approved all **12 prepared checks across six recordings**, reporting no
-  issues. Fixed artist-name hashing and representative words/gap sections;
-  neither the first 12 entries nor uniform random segment sampling. Actual chat
-  report: [receipt](evidence/2026-10-16/musdb-owner-spotcheck-v1.json), bound to
-  unchanged source hashes. No fabricated per-field verdicts, exact boundaries or
-  whole-corpus certification. Do not request this review/export again.
-- Public audio archive MD5 verified; archive SHA256
-  `2765dd51fed264bbe2dac5c382f7120b7cf1932698fc67d100aa0f3811479152`.
-  Corpus manifest SHA256
-  `3eac357f6681b57adc53a3dddad1356654033454f6ba057e5d16a4382f7a9b7e`.
-  Source/audio/weights/results ignored; about 22.9GiB free at 00:19Z.
-- Original MulJam 200-song weak pilot is preserved, with wrong-word/language
-  examples quarantined after owner review; not main supervision. Three inspected
-  linked metal karaoke songs remain regression data. Four exact paired English
-  UltraStar songs are a tiny supplement; two mismatched packages rejected and
-  Jonathan Coulton reserved before payload reads.
-- DALI restricted v2 access pending owner action; no files acquired. See
-  [source provenance and scale estimates](research/HUMAN_TIMED_SOURCES.md) and
-  [request wording](research/DALI_ACCESS_REQUEST.md). Do not collect thousands
-  before the pilot establishes useful learning/data scaling.
+Owner reported all12 checks across six recordings good, zero issues. Fixed
+artist-name hashing and representative words/gap selection; not first12 or
+uniform segment sampling. [Scoped report](evidence/2026-10-16/musdb-owner-spotcheck-v1.json)
+binds actual source hashes; no inferred per-field verdicts, exact boundaries or
+whole-corpus certification. Do not ask for this review/export again.
 
-## Models and evidence
+Artist split fixed before labels. Official test audio remains zipped/unopened;
+no test lyric/word references downloaded. Normalized aliases excluded; unknown
+aliases remain a risk. Corpus: experiments/streaming-pilot/results/musdb-corpus-v1;
+manifest SHA256 3eac357f6681b57adc53a3dddad1356654033454f6ba057e5d16a4382f7a9b7e.
+Original public archive MD5 verified; sources/weights/results ignored.
 
-Original recomputed-window `model.py`, weights and receipts remain unchanged.
-Incremental raw-wave CNN/GRU uses per-frame normalization and bounded cached
-tails/GRU state; this changes training behavior, not an equivalent optimization.
+MulJam200 weak pilot preserved/quarantined after wrong-word/language findings.
+Three inspected metal charts stay regression; four exact English UltraStar pairs
+are a tiny supplement, two mismatches rejected, Jonathan Coulton reserved.
+DALI v2 access pending owner request; no files acquired. [Source provenance](research/HUMAN_TIMED_SOURCES.md).
+Existing five inspected songs are regression, not untouched test data.
 
-- Raw scratch v1 stopped after saved 1000: empty dev text, near-identical real/
-  silent predictions (~1.5e-8), saturated recurrent activations and weak CNN
-  gradients. Targeted blank-initialization v2 stopped after 500: same failure.
-  Their `external-stop.json` files are terminal authority; original run metadata
-  still says running. [Diagnosis](evidence/2026-10-16/ctc-learning-diagnosis-v1.json).
-- Matched **500-update CNN-pretrained control complete**, same data/loss/
-  architecture/optimizer/seed/exposure as scratch v2. Dev CER 100%; slightly more
-  audio dependence, still empty text. Only speech CNN kernels transfer; this
-  is **not full pretrained-encoder fine-tuning or a convergence-limit result**.
-  [Receipt](evidence/2026-10-16/cnn-initialization-control-v1.json).
-- Current scratch candidate: `mel_model.py`, **2,068,766 parameters**. Fixed
-  Hann/rFFT/80 mel bands + energy, four residual causal convolutions, three
-  unidirectional 256-unit GRUs, character CTC and activity heads. All learned
-  weights fresh. Same 20ms frame grid / 25ms analysis window, cached state.
-  Architecture AND capacity differ from raw CNN; not an initialization ablation.
-- Four exposed training-section capacity probe: CER 100%→46.43% after 200 CPU
-  updates. **Memorization only**, not generalization. Random-weight runtime on
-  30.72s: acoustic P95 CPU 5.94ms / GPU 3.41ms, zero warm backlog, 9,128 cached
-  float32 elements. Capture/tracker/transport and endurance excluded.
-  [Receipt](evidence/2026-10-16/mel-scratch-runtime-v1.json).
-- Full spectral fit: dev greedy CER 100% through 2250, **93.71% at 2500**.
-  89.77% at4000and99.58% at4250; early learning remains poor and oscillates.
-  At1750, fixed eight-text controls gave train/
-  dev correct-text CTC 3.20/3.72; oracle original-vocal inputs 3.14/3.11,
-  reset-mixture 3.16/3.89. No large history-reset benefit. Audio/target reversal
-  interaction is weak (train .004 / dev .038); diagnostic, not accuracy.
-  **Terminal time-limit checkpoint7180**, exec45864 exited0/PID30820 gone.
-  Last evaluated7000devCER87.72%; best observed6500CER85.56%. Saved optimizer,
-  RNG, source and weights. Elapsed3905.84s exceeded its3600s requested cap; old
-  trainer does not distinguish the time/storage/deadline guard in metadata.
-  Do not claim exact cap enforcement, useful convergence or feature success.
-- First complete jam01 received replay, frozen **1500 checkpoint**, complete:
-  **0% coverage, 100% sung abstention, all 42 lines missed**, precision undefined
-  because nothing displayed. CPU service P95 104.7ms, zero backlog, RTF .344.
-  Concurrent GPU fit/CPU diagnosis; not an isolated speed comparison. Output:
-  `results/mel-jam01-replay-v1`; references read only after predictions frozen.
-  Do not relax display thresholds to hide acoustic failure.
-  [Frozen result and controls](evidence/2026-10-16/mel-firstlisten-failure-v1.json).
-- Secondary full pretrained encoder prepared: **63,636,510-parameter Emformer**
-  with fresh character CTC/activity heads. Official speech weights/statistics
-  downloaded (307.1MB), hashed and ignored. Encoder uses cached160ms main blocks,
-  40ms right blocks,40ms output frames; centered spectrum waits for12.5ms real
-  right samples, no chunk-end reflection or final future padding. CPU acoustic
-  P95 **130.8ms**, zero warm queue on30.72s/240ms packets;615,980 cached elements.
-  Concurrent with primary GPU training; excludes tracker/capture/transport.
-  Parallel/cached, train/eval, official-spectrum, future/chunk/seek/gradient
-  contracts pass. Real train-section CPU CTC/activity forward/backward is finite;
-  Initial contract receipt predates fine-tuning.73train songs/1,888crops
-  and16dev/463crops eligible: one source-train tail lacks real right context;
-  one development transcript exceeds available40ms CTC frames. Do not hide this
-  data difference. [Receipt](evidence/2026-10-16/emformer-streaming-contract-v1.json).
-- Serial GPU training probe COMPLETE: six updates on one duplicated real crop,
-  microbatch4, median.560/.598s per optimizer step,1,499,388,928Bpeak allocation.
-  Memory/throughput only; **full fit starts from official weights, not this probe**.
-- Full pretrained Emformer pilot complete: same160dev section identities,1,888eligible
-  training crops (one removed),50train artists. Different capacity/context/grid/
-  prefix gradients and encoderLR from scratch; not a pure initialization ablation.
-  Terminal2,000updates in1,550.24s; best devCER69.56% at1,900, last70.41%.
-  PeakGPU1,761,412,608B. Not useful highlighting. AdamW encoder2e-5/heads1e-3,100update warmup,
-  microbatch4, CTC+.1weakactivity, best dev-loss and extra best-CER diagnostics.
-- Frozen scratch replay5000:0%coverage, all42lines missed/100%sung abstention.
-  Terminal7180replay:0%coverage/0%display precision,1.208sincorrect display,
-  99.50%sung abstention, all42lines missed. CPU serviceP95 .1058s, no queue.
-  [Integration, replays and fit receipts](evidence/2026-10-16/live-stream-integration-v1.json).
-- Tracker repair: confident wrong local paths previously prevented reacquisition.
-  Periodic same-window local/global comparison and partial-line seek priors now
-  recover in a perfect-character synthetic control (old0/new1 recovery at4.08s).
-  Same-weight real-song pairs still have0%coverage (scratch7180/pretrained600).
-  New pretrained1200received replay reaches only **0.397%coverage/17.66%all-display
-  precision**,98.69%sung abstention, all42lines unacquired. Best local position
-  never passes line4; greedy observations are97.66%blank frames and fragments.
-  Display gates unchanged; conditional mass is not calibrated correctness.
-  CPU serviceP95 .1749s, cold maximum queue2.017s, warm P95queue0.
-  Optional received-emission snapshots permit diagnosis without repeated model
-  inference. Default retracking preserves all1011line-index decisions; reused
-  acoustic costs plus freshly timed tracking are explicitly simulated availability.
-  **29focused CPU tests pass**. [Repair and paired receipts](evidence/2026-10-16/tracker-recovery-and-continuation-v1.json).
-- `continue_mel.py` runs an own-scratch7180 continuation, preserving original
-  sources/outputs, all data/objective/priming, AdamW moments and RNG. Only the LR
-  policy changes: frontend1e-4/head2e-4, cosine to one tenth over3000additional
-  updates;2400s/deadline/storage/stop guards. Real CPU preflight confirms unchanged
-  1889train/160dev rows and optimizer moments. Initial unchanged-parent devCER
-  **88.15%**, mean loss2.17078. GPU is owned only by this continuation.
-  Fixed16text/16gap per split CPU parent diagnosis complete: trainingCER89.49%,
-  dev85.33%; real/reversed textCTC3.085/3.012(train),2.944/3.066(dev), versus
-  silence6.021/5.396. It distinguishes sound from silence but weakly learns words;
-  this is not simply overfitting held-out artists. Output`results/mel-learning-terminal-v1`.
-- Strongest older NUS weighted-forward v10: five exposed-regression coverages
-  53.10/69.08/80.93/68.06/73.10%; all-display precision
-  55.51/65.99/68.04/59.26/58.91%. Still fails gates; 35.4–56.4s false gap display.
-  [Frozen rescore](evidence/2026-10-16/weighted-forward-all-display-v1.json).
-  Historical runtimes are not fresh measurements; no old predictions modified.
+## Models and actual results
 
-## Implementation and verification
+Raw CNN/GRU scratch attempts and matched500-update CNN-kernel initialization
+control remain frozen failures, not convergence-limit findings. Original
+recomputed-window model/receipts unchanged. See archived checkpoints.
 
-Received replay snapshots checkpoints, supports CPU and exact final partial
-packets, and defaults causal model release delay to zero. Five prepared regression
-audio/plain-text inputs use independent received-block resampling; no reference
-payloads entered preparation. PCM16 rounding differs by up to one LSB from the
-archived float NUS input; declared in `results/regression-input-v1/manifest.json`.
+Primary scratch: **2,068,766-parameter spectral CNN/three uni-GRU**, fixed80mel
+bands +energy, per-frame normalization, cached state,20ms frames/25ms window.
+Original main fit stopped at7180 with optimizer/RNG/source saved. Terminal
+fixed16text/16gap controls: train CER89.49%, dev85.33%; weak real/reversed lexical
+difference. Parent160-section dev CER88.15% at the continuation's initial evaluation.
 
-Experimental `stream_session.py` maps cached acoustic/tracker state to the song
-clock. Explicit seeks, pause/resume, dropped packets and clock discontinuities
-reset both states and clear display; repeated text reacquires with a global prior,
-not timestamp guesses. Duplicate/old packets reject before mutation. Predictions
-expire after two missed 240ms packets; processing errors clear state. Four tests
-with the real spectral model pass (including injected display/error states for
-lifecycle checks). Now connected to an **explicit experimental** local CPU helper
-and extension checkbox; default completed-recording cache remains separate.
-Existing42 focused tests passed; eight session/encoder tests passed together,
-plus two new supervision tests. The same session boundary supports either model.
+Secondary: **63,636,510-parameter official speech Emformer encoder**, fresh
+character CTC/activity heads,40ms frames,160ms blocks +40ms right context plus
+12.5ms real spectral lookahead. Full pilot completed2000 updates in1550.24s,
+peak1.76GBGPU. Same160 dev identities; one fewer train crop and73 eligible songs.
+Architecture/capacity/context/prefix gradients/LRs differ from small scratch;
+**not a pure initialization ablation**.
 
-Controlled Chromium test passed actual tabCapture→240msPCM→authenticated loopback
-HTTP→CPU model/tracker→background/content. Pause, seek/resume, metadata track
-change and stop clear state; captured audio/actual responses/source snapshots/
-screenshots persist at`results/live-capture-e2e-v4`.13packets,0nonabstaining
-predictions. Metadata change reuses the same exposed CSD fixture audio; **not
-Spotify catalog playback or highlighting accuracy**. Injected-envelope tests
-separately verify visible nonempty rendering/expiry. v1test used wrong CDP scope
-and failed before capture; preserved. v2/v3/v4passed after harness correction.
-Full extension suite93passed/3opt-in skipped(96total); explicit capture test
-separately passed. Python HTTP/model tests4passed; existing cache helper12passed;
-replay contracts3passed. Model-source replacement during loading is now tested.
-Popup screenshot visually inspected; plaintext/experimental/cache modes distinct.
+| Frozen model / selector | Dev CER | jam01 correct coverage | All-display precision |
+| --- | ---: | ---: | ---: |
+| Scratch7180, repaired tracker |88.15%|0%|0%|
+| Emformer800, original mean-loss selector |84.47%|0.405%|19.06%|
+| Emformer1900, separately reported best CER |69.56%|0.516%|4.48%|
 
-No useful quality promotion or public rollout. Existing completed-recording cache
-and provider timestamps remain separately usable. Local instructions:
-[STREAMING_HELPER.md](../experiments/streaming-pilot/STREAMING_HELPER.md).
-Model design and limits: [DESIGN.md](../experiments/streaming-pilot/DESIGN.md).
+All three fail to stably acquire any of42 lines. Predictions freeze before
+exposed references enter scoring. Lower CER does not establish highlighting.
+Best-CER replay CPU serviceP95 .204s, warm P95 queue0, cold maximum queue2.112s;
+concurrent training/CPU work, excludes capture/transport, not isolated runtime.
+Full pretrained fixed16-text controls: train/dev CER62.13/69.83%;
+real versus reversed textCTC2.10/3.48 and2.85/3.80. It learns some acoustic order
+but still fails the product task. [Terminal/launch receipt](evidence/2026-10-16/emformer-terminal-and-scratch-continuation-v1.json),
+[selection/context evidence](evidence/2026-10-16/stream-context-and-curriculum-preflight-v1.json).
+
+Older strongest NUS weighted-forward v10 has five exposed-regression coverages
+53.10/69.08/80.93/68.06/73.10%, all-display precision55.51/65.99/68.04/59.26/58.91%,
+35.4–56.4s false gap display. Still fails gates; runtimes historical.
+[Frozen rescore](evidence/2026-10-16/weighted-forward-all-display-v1.json).
+No acceptance gates or display thresholds relaxed.
+
+## Tracker, context and integration
+
+Periodic same-window local/global recovery and partial-line priors repair a
+confident wrong-path failure: perfect-character control old0/new1 recovery at4.08s.
+Same-weight learned-model pairs still fail. Exact saved received emissions allow
+tracker diagnosis; default retracking preserves all1011 line decisions, with
+reused acoustic costs and newly timed tracking explicitly simulated.
+[Repair receipt](evidence/2026-10-16/tracker-recovery-and-continuation-v1.json).
+
+Long cached/parallel encoder test now covers80 blocks/12.8s with bounded state.
+Frozen whole-song versus8s-primed windows gave100% greedy-frame agreement on22
+Moss sections; does not support a cache mismatch there. Moss has only three
+repeated ah-pattern texts,50letters over174s, so it is an ambiguous lexical
+tracking diagnostic. Preserve it. A second dev song yields9.19% coarse-section
+coverage /25.85% section-time precision. **These are not sung-line gold or feature
+acceptance scores.** Coarse section boundaries include pauses/multiple lines.
+
+Opt-in experimental CPU helper connects actual tabCapture→240msPCM→authenticated
+loopback→cached model/tracker→extension rendering. Pause/seek/track change/reset,
+old-response rejection and480ms expiry tested. Provider timestamps and completed-
+recording cache remain separate. Controlled Chromium fixture:13 real model packets,
+all abstained; not Spotify catalog accuracy. Nonempty display/expiry tests inject
+envelopes separately. Full extension suite93passed/3opt-in skipped; explicit capture
+test passed. Python29 focused tests passed, plus latest10 encoder/curriculum/parent
+tests (including long context). [Integration receipt](evidence/2026-10-16/live-stream-integration-v1.json).
+[Local helper instructions](../experiments/streaming-pilot/STREAMING_HELPER.md).
 
 ## Owned jobs and next actions
 
-Only live heavy GPU job: **PID35004 / exec79851** (wrapper11556), output
-`experiments/streaming-pilot/results/musdb-mel-continuation-v1`.
+**Only heavy GPU job: PID35004 / exec79851, wrapper11556.**
+Output: experiments/streaming-pilot/results/musdb-mel-continuation-v1.
+Same own7180 parent, data, objective, AdamW moments and RNG; only declared LR
+schedule changed to frontend1e-4/head2e-4 cosine to one tenth. Latest snapshot:
+**2000 additional updates, devCER82.12%**.
 Command (separate option/value tokens):
 
-```
+~~~
 experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/continue_mel.py
 --parent experiments/streaming-pilot/results/musdb-mel-scratch-pilot-v1/latest.pt
 --review docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json
 --output experiments/streaming-pilot/results/musdb-mel-continuation-v1
 --steps 3000 --eval-every 250 --max-seconds 2400 --deadline 1792288800
-```
+~~~
 
-Resume requires exact frozen source/data/options, optimizer and RNG. Preserve
-the source list in its run contract, including `continue_mel.py` and `train.py`.
-Cooperative stop: write `stop-request.json` inside this output; it saves latest
-state and terminal reason. This does not pause the Goal. Old scratch training,
-pretrained exec98079/PID33476 and GPU probe exec6172 are terminal; exit0 verified.
+Do not edit sources in its contract, including continue_mel.py/train.py/model/data.
+Cooperative stop: stop-request.json inside output saves state/reason, not a Goal pause.
+Pretrained exec98079/PID33476 verified terminal exit0. All CPU replays/diagnoses
+and curriculum CPU preflight complete; no other training job queued or live.
 
-CPU best-CER1900 replay **exec75499/PID40264**, output
-`results/emformer-jam01-replay-bestcer-v1`, receives plain lyrics/packets only.
-Score exposed jam01 references only after its log completes. CPU learning probe
-**exec9935**,`results/emformer-learning-bestcer-v1`, compares fixed16text sections
-per split to silence/reversal (no updates or test inputs). Parent scratch CPU
-diagnosis exec54569 and all preceding paired replays are complete. Experimental
-browser helper stopped and capture released. About18.5GiB free at01:47Z.
+Next serial experiment is train_mel_curriculum.py in a fresh
+results/musdb-mel-studio-curriculum-v1 output, **after verifying this control exits**.
+Start again from the same7180 parent, same rows/RNG/loss/LRs and3000-update budget;
+only training PCM differs: original-vocal/mixture interpolation at background
+gains0/.25/.5/1, all four ramp to full mixtures by1500. Same gain over prefix/target;
+validation/inference always real mixtures. Exact studio source hashes/clocks,
+bit-exact full-mixture control and one real CPU optimizer update checked; no
+saved warmstart and no GPU curriculum run yet. Default max2400s/deadline guards.
+Run with the same parent/review/deadline/options above, plus --ramp-updates 1500
+as separate option/value tokens. Preserve the current trainer unchanged.
 
-Continue scratch optimization, comparing unchanged parent and later dev curves,
-then actual first-listen precision/coverage. Do not mistake lower CTC for success.
-Dev mean-loss selection favors early empty models; report that selection and
-the separately declared best-CER checkpoint, not a silent selector change.
-No display threshold sweep justified by weak words/position. Diagnose before
-extending; no blind architecture/blank-bias variations. Scaling at nested25/50/74
-songs and useful converged scratch/full-pretrained comparisons remain unfinished.
-The full encoder has40ms frames, real right context, more capacity and prefix
-gradients; the matched CNN-only initialization control remains separate. No
-initialization-only conclusion across different architectures. No paid run needed.
+Evaluate actual first-listen output before extending. Keep data-input, acoustic
+and tracker changes distinct. Diagnose remaining failures before scaling;
+nested25/50/74 and roughly200-song expansion remain unfinished. No more blind
+blank-bias/display-threshold trials. A useful converged comparison, untouched
+artist-held-out evaluation and real Spotify highlighting quality remain outstanding.
 
-Capture/session/prediction/highlighting now has explicit experimental mode and
-stale-generation guards. Further quality verification must cover repeats,
-silence and confidence fallback. Preserve first-listen, intentional playback delay
-and completed-recording cache as separate modes. Coarse MUSDB sections do not
-supply sung-line gold; current scoring uses exposed reviewed regression references.
-
-Listening servers remain on 8794 (exec29359/PID10508, wrapper21556), 8795
-(exec30536/PID37768, wrapper24024) and 8796 (exec6349). New source audit:
-[http://127.0.0.1:8796/](http://127.0.0.1:8796/). Preserve exports and progress.
+Listening servers preserved:8794 exec29359/PID10508 (wrapper21556),
+8795 exec30536/PID37768 (wrapper24024),8796 exec6349/PID7004 (wrapper37740).
+Owner source review complete; preserve exports/progress. Previous chat stays paused.

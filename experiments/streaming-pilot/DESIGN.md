@@ -319,3 +319,20 @@ learning rates with cosine decay. Original architecture, objective, no-grad
 history priming and data remain unchanged. This is own-scratch lineage, not a
 speech-pretrained initialization or a data-scaling experiment. The original
 trainer and its source hashes remain resumable.
+
+The next paired data-input experiment uses exact original studio vocals already
+co-packaged with MUSDB mixtures. Training PCM is a convex interpolation of the
+vocal stem and original mixture; background gains0/.25/.5/1 cover each four-example
+update and ramp to1 over1500updates. The remaining1500updates and every dev/live
+input use full mixtures. Prefix and supervised section share the same scalar;
+sample clocks and human text do not change. Parent7180 weights, AdamW moments,
+example RNG, objective, architecture and LR schedule match the no-curriculum
+control. This tests a training-input hypothesis, not data quantity or initialization.
+No separation network or acoustic teacher generates its sources/labels.
+
+New encoder contract coverage extends to80cached blocks/12.8s, beyond priming
+and cache fill. On a frozen full-song dev replay,22Moss sections have identical
+greedy frames to original8s-primed windows; small probability differences do not
+support a cache mismatch there. That song contains only repeated ah-patterns,
+so its section identities are intrinsically weak lexical evidence. Coarse author
+section scores must remain separate from sung-line accuracy and acceptance.

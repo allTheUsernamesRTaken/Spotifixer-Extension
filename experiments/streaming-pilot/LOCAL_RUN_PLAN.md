@@ -1,15 +1,23 @@
 # First manual-data scratch fit
 
-Current at2026-10-17T01:48Z: original scratch fit checkpointed7180; it remains
+Current at2026-10-17T02:02Z: original scratch fit checkpointed7180; it remains
 immutable and underfit. Full pretrained Emformer completed2000updates in1550s,
 peak1.76GB; best devCER69.56%, last70.41%. This is not useful highlighting.
 The only GPU job is now`continue_mel.py`, output`results/musdb-mel-continuation-v1`:
 same scratch7180 model/data/AdamW/RNG, changed frontend1e-4/head2e-4 cosine to
 one tenth,3000additionalupdates/eval250/2400s cap. Initial devCER88.15%.
-CPU frozen pretrained1900 replay and train/dev learning controls continue;
-do not overlap GPU jobs or modify sources in the active contract. Same-weight
-tracker repair pairs still yield0%coverage; a later1200pretrained replay reaches
-only.397%coverage/17.66%precision. No paid compute needed.
+CPU replays/controls complete: best-CER1900 gives0.516%jam01
+coverage/4.48%all-display precision; mean-loss800 gives0.405%/19.06%. Both
+miss all42stable acquisitions. No paid compute needed; never overlap GPU jobs
+or change the active contract's sources. Source/context checks and a paired studio
+input curriculum are ready in`train_mel_curriculum.py`, with exact source clocks,
+bit-exact mixture endpoint and real CPU optimizer preflight. Start from SAME7180
+parent as the LR control, same data/optimizer/RNG/LRs, after that GPU job exits;
+training accompaniment gains0/.25/.5/1 ramp to1 over1500of3000updates.
+Validation/inference stay real mixtures. No new data, pretrained features or AI
+transcripts. Long cached/parallel encoder contract now covers12.8s/80blocks.
+See current PROJECT_STATUS.md for job ownership and exact commands; older details
+below are preserved history, not restart authority.
 
 The experimental capture/helper/extension path is implemented and controlled
 Chromium real tabCapture passed, with actual model abstention recorded. Existing
