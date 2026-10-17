@@ -1,0 +1,637 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T18:00:27.733129+00:00",
+  "source_sha256": "d6fd50dbe77f65c2417915ca655d18f7e559ca7d11a28772a37fa24a5d28ef35",
+  "receipt_sha256": {
+    "encoder": "a5671be8194ad8348dedae5df7196552b1dbb2fb45dd33dbdc7c57bfc9779c64",
+    "onset": "7d96abc23da42c315f6ff712304a671452e440d59db6a262550c1a7a0ccdf0b9",
+    "scaling": "8f0e2917875301fc86206370ccee5158fe494e47cc4929685ec4367af908f837",
+    "baseline": "0bff577415a596d4ce13d680501fa88b2bf7d0b404ddb28f7b65f2cbd68bf598"
+  },
+  "rows": [
+    {
+      "song": "jam01",
+      "family": "older NUS",
+      "raw": {
+        "correct_line_coverage": 0.5309843861866586,
+        "display_precision": 0.5550793052873045,
+        "unacquired_lines": 13
+      },
+      "precision_frontier": {
+        "0.8": {
+          "minimum_conditional_mass": 0.99,
+          "correct_line_coverage": 0.3658993025710454,
+          "display_precision": 0.930534136688846,
+          "displayed_seconds": 60.235502200021244,
+          "sung_abstention_rate": 0.6094741105777627,
+          "unacquired_lines": 20,
+          "predicted_nonsung_seconds": 0.4118264527040907,
+          "stable_acquisition_delay_seconds": {
+            "count": 22,
+            "p50": 0.8144985086006962,
+            "p95": 1.496756239606654,
+            "max": 2.020776733376948
+          }
+        },
+        "0.9": {
+          "minimum_conditional_mass": 0.99,
+          "correct_line_coverage": 0.3658993025710454,
+          "display_precision": 0.930534136688846,
+          "displayed_seconds": 60.235502200021244,
+          "sung_abstention_rate": 0.6094741105777627,
+          "unacquired_lines": 20,
+          "predicted_nonsung_seconds": 0.4118264527040907,
+          "stable_acquisition_delay_seconds": {
+            "count": 22,
+            "p50": 0.8144985086006962,
+            "p95": 1.496756239606654,
+            "max": 2.020776733376948
+          }
+        }
+      }
+    },
+    {
+      "song": "jam02",
+      "family": "older NUS",
+      "raw": {
+        "correct_line_coverage": 0.6908251966825049,
+        "display_precision": 0.6598595423644075,
+        "unacquired_lines": 18
+      },
+      "precision_frontier": {
+        "0.8": {
+          "minimum_conditional_mass": 0.99,
+          "correct_line_coverage": 0.5384893377543067,
+          "display_precision": 0.8286512495186852,
+          "displayed_seconds": 93.09187809986645,
+          "sung_abstention_rate": 0.42084786819229053,
+          "unacquired_lines": 28,
+          "predicted_nonsung_seconds": 10.191659227559654,
+          "stable_acquisition_delay_seconds": {
+            "count": 44,
+            "p50": 0.5999109148550144,
+            "p95": 0.909693964510538,
+            "max": 1.1164078567958207
+          }
+        },
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval01",
+      "family": "older NUS",
+      "raw": {
+        "correct_line_coverage": 0.8092501950827157,
+        "display_precision": 0.6803559695979736,
+        "unacquired_lines": 0
+      },
+      "precision_frontier": {
+        "0.8": {
+          "minimum_conditional_mass": 0.97,
+          "correct_line_coverage": 0.6674827842843488,
+          "display_precision": 0.8671319838701963,
+          "displayed_seconds": 95.98841680015914,
+          "sung_abstention_rate": 0.3106422754664001,
+          "unacquired_lines": 4,
+          "predicted_nonsung_seconds": 10.026001092087942,
+          "stable_acquisition_delay_seconds": {
+            "count": 33,
+            "p50": 0.5121338504017885,
+            "p95": 1.1576087193082003,
+            "max": 1.2590678704067528
+          }
+        },
+        "0.9": {
+          "minimum_conditional_mass": 0.99,
+          "correct_line_coverage": 0.5729422556544257,
+          "display_precision": 0.9104654762022606,
+          "displayed_seconds": 78.47138830007006,
+          "sung_abstention_rate": 0.4165389371740025,
+          "unacquired_lines": 4,
+          "predicted_nonsung_seconds": 5.714210644513358,
+          "stable_acquisition_delay_seconds": {
+            "count": 33,
+            "p50": 0.7466110943142894,
+            "p95": 1.2590678704067528,
+            "max": 1.8218721649817695
+          }
+        }
+      }
+    },
+    {
+      "song": "eval05",
+      "family": "older NUS",
+      "raw": {
+        "correct_line_coverage": 0.6805922608514731,
+        "display_precision": 0.5926499377573807,
+        "unacquired_lines": 45
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "fresh08",
+      "family": "older NUS",
+      "raw": {
+        "correct_line_coverage": 0.7310318606013309,
+        "display_precision": 0.589062590693679,
+        "unacquired_lines": 7
+      },
+      "precision_frontier": {
+        "0.8": {
+          "minimum_conditional_mass": 0.999,
+          "correct_line_coverage": 0.48464299705610236,
+          "display_precision": 0.8371441942604353,
+          "displayed_seconds": 79.17984150009868,
+          "sung_abstention_rate": 0.47544549076497206,
+          "unacquired_lines": 14,
+          "predicted_nonsung_seconds": 7.436172855312847,
+          "stable_acquisition_delay_seconds": {
+            "count": 32,
+            "p50": 0.7905924594950022,
+            "p95": 1.5259157233985405,
+            "max": 2.450612861105867
+          }
+        },
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam01",
+      "family": "encoder/scratch-selected",
+      "raw": {
+        "correct_line_coverage": 0.12449068928006492,
+        "display_precision": 0.1892015147173135,
+        "unacquired_lines": 36
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam01",
+      "family": "encoder/pretrained-selected",
+      "raw": {
+        "correct_line_coverage": 0.08434766071612307,
+        "display_precision": 0.11191236846975676,
+        "unacquired_lines": 37
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam02",
+      "family": "encoder/scratch-selected",
+      "raw": {
+        "correct_line_coverage": 0.11616830411585619,
+        "display_precision": 0.18495613242212497,
+        "unacquired_lines": 68
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam02",
+      "family": "encoder/pretrained-selected",
+      "raw": {
+        "correct_line_coverage": 0.24242924344103514,
+        "display_precision": 0.3325744887933838,
+        "unacquired_lines": 56
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval01",
+      "family": "encoder/scratch-selected",
+      "raw": {
+        "correct_line_coverage": 0.22671030019496025,
+        "display_precision": 0.39456550135982726,
+        "unacquired_lines": 26
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval01",
+      "family": "encoder/pretrained-selected",
+      "raw": {
+        "correct_line_coverage": 0.4764283080677245,
+        "display_precision": 0.6291036075986511,
+        "unacquired_lines": 14
+      },
+      "precision_frontier": {
+        "0.8": {
+          "minimum_conditional_mass": 0.999,
+          "correct_line_coverage": 0.31672584790331876,
+          "display_precision": 0.8050408354213964,
+          "displayed_seconds": 49.06022800007255,
+          "sung_abstention_rate": 0.6455068946371402,
+          "unacquired_lines": 26,
+          "predicted_nonsung_seconds": 4.855191044166272,
+          "stable_acquisition_delay_seconds": {
+            "count": 11,
+            "p50": 1.290250821610016,
+            "p95": 2.6422961683709616,
+            "max": 2.6422961683709616
+          }
+        },
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval05",
+      "family": "encoder/scratch-selected",
+      "raw": {
+        "correct_line_coverage": 0.3238770268838623,
+        "display_precision": 0.4195376747352288,
+        "unacquired_lines": 63
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval05",
+      "family": "encoder/pretrained-selected",
+      "raw": {
+        "correct_line_coverage": 0.3000467113635803,
+        "display_precision": 0.5628660750585432,
+        "unacquired_lines": 66
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "fresh08",
+      "family": "encoder/scratch-selected",
+      "raw": {
+        "correct_line_coverage": 0.015384081940281442,
+        "display_precision": 0.02846740958347784,
+        "unacquired_lines": 45
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "fresh08",
+      "family": "encoder/pretrained-selected",
+      "raw": {
+        "correct_line_coverage": 0.265452518261325,
+        "display_precision": 0.3692601448051406,
+        "unacquired_lines": 31
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam01",
+      "family": "onset/original",
+      "raw": {
+        "correct_line_coverage": 0.04924178383843747,
+        "display_precision": 0.07509915373822203,
+        "unacquired_lines": 40
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam01",
+      "family": "onset/hard",
+      "raw": {
+        "correct_line_coverage": 0.03796817693221406,
+        "display_precision": 0.058497438384467804,
+        "unacquired_lines": 40
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam02",
+      "family": "onset/original",
+      "raw": {
+        "correct_line_coverage": 0.32322792533963957,
+        "display_precision": 0.5352029687489226,
+        "unacquired_lines": 57
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam02",
+      "family": "onset/hard",
+      "raw": {
+        "correct_line_coverage": 0.3713936588324134,
+        "display_precision": 0.5853476885416358,
+        "unacquired_lines": 57
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval01",
+      "family": "onset/original",
+      "raw": {
+        "correct_line_coverage": 0.11045363584495478,
+        "display_precision": 0.20371439614076578,
+        "unacquired_lines": 34
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval01",
+      "family": "onset/hard",
+      "raw": {
+        "correct_line_coverage": 0.12863817470011896,
+        "display_precision": 0.24642315482193933,
+        "unacquired_lines": 31
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval05",
+      "family": "onset/original",
+      "raw": {
+        "correct_line_coverage": 0.5133051130508945,
+        "display_precision": 0.7365157325299523,
+        "unacquired_lines": 49
+      },
+      "precision_frontier": {
+        "0.8": {
+          "minimum_conditional_mass": 0.99,
+          "correct_line_coverage": 0.46867816634169607,
+          "display_precision": 0.8064231721615073,
+          "displayed_seconds": 76.01911269993748,
+          "sung_abstention_rate": 0.46836692375560135,
+          "unacquired_lines": 56,
+          "predicted_nonsung_seconds": 6.480973363841603,
+          "stable_acquisition_delay_seconds": {
+            "count": 26,
+            "p50": 0.2071392492459836,
+            "p95": 1.2452770112848839,
+            "max": 1.2582094829195114
+          }
+        },
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval05",
+      "family": "onset/hard",
+      "raw": {
+        "correct_line_coverage": 0.5774596881600488,
+        "display_precision": 0.6651729062122876,
+        "unacquired_lines": 43
+      },
+      "precision_frontier": {
+        "0.8": {
+          "minimum_conditional_mass": 0.999,
+          "correct_line_coverage": 0.4123862212947696,
+          "display_precision": 0.8244839075968536,
+          "displayed_seconds": 65.42338869981337,
+          "sung_abstention_rate": 0.5409708312539647,
+          "unacquired_lines": 73,
+          "predicted_nonsung_seconds": 5.381913250080409,
+          "stable_acquisition_delay_seconds": {
+            "count": 9,
+            "p50": 0.3465013423722283,
+            "p95": 1.2544104113020467,
+            "max": 1.2544104113020467
+          }
+        },
+        "0.9": null
+      }
+    },
+    {
+      "song": "fresh08",
+      "family": "onset/original",
+      "raw": {
+        "correct_line_coverage": 0.20198668363172184,
+        "display_precision": 0.32090677193302497,
+        "unacquired_lines": 36
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "fresh08",
+      "family": "onset/hard",
+      "raw": {
+        "correct_line_coverage": 0.07571549370529741,
+        "display_precision": 0.13321324251345998,
+        "unacquired_lines": 42
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam01",
+      "family": "scaling/20",
+      "raw": {
+        "correct_line_coverage": 0.05092701471958169,
+        "display_precision": 0.2698325536665368,
+        "unacquired_lines": 41
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam01",
+      "family": "scaling/73",
+      "raw": {
+        "correct_line_coverage": 0.033099145874378476,
+        "display_precision": 0.06590451184273631,
+        "unacquired_lines": 41
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam02",
+      "family": "scaling/20",
+      "raw": {
+        "correct_line_coverage": 0.09897365215726402,
+        "display_precision": 0.37182175264495704,
+        "unacquired_lines": 69
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "jam02",
+      "family": "scaling/73",
+      "raw": {
+        "correct_line_coverage": 0.18548310414295813,
+        "display_precision": 0.46808145383295674,
+        "unacquired_lines": 67
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval01",
+      "family": "scaling/20",
+      "raw": {
+        "correct_line_coverage": 0.038129149028389285,
+        "display_precision": 0.40894549235429595,
+        "unacquired_lines": 36
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval01",
+      "family": "scaling/73",
+      "raw": {
+        "correct_line_coverage": 0.07218436788484714,
+        "display_precision": 0.296151761249608,
+        "unacquired_lines": 35
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval05",
+      "family": "scaling/20",
+      "raw": {
+        "correct_line_coverage": 0.6092080511900425,
+        "display_precision": 0.732277193935082,
+        "unacquired_lines": 47
+      },
+      "precision_frontier": {
+        "0.8": {
+          "minimum_conditional_mass": 0.999,
+          "correct_line_coverage": 0.3662481430385075,
+          "display_precision": 0.8166080965039532,
+          "displayed_seconds": 58.66415539975487,
+          "sung_abstention_rate": 0.579346391544453,
+          "unacquired_lines": 80,
+          "predicted_nonsung_seconds": 3.642241707601393,
+          "stable_acquisition_delay_seconds": {
+            "count": 2,
+            "p50": 0.26529970094408384,
+            "p95": 0.3160487479876508,
+            "max": 0.3160487479876508
+          }
+        },
+        "0.9": null
+      }
+    },
+    {
+      "song": "eval05",
+      "family": "scaling/73",
+      "raw": {
+        "correct_line_coverage": 0.5573673205285659,
+        "display_precision": 0.6928906360700889,
+        "unacquired_lines": 47
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    },
+    {
+      "song": "fresh08",
+      "family": "scaling/20",
+      "raw": {
+        "correct_line_coverage": 0.1723060362975779,
+        "display_precision": 0.8340660671174873,
+        "unacquired_lines": 42
+      },
+      "precision_frontier": {
+        "0.8": {
+          "minimum_conditional_mass": 0.0,
+          "correct_line_coverage": 0.1723060362975779,
+          "display_precision": 0.8340660671174873,
+          "displayed_seconds": 28.254849299927088,
+          "sung_abstention_rate": 0.8032550026871332,
+          "unacquired_lines": 42,
+          "predicted_nonsung_seconds": 1.3459053365663127,
+          "stable_acquisition_delay_seconds": {
+            "count": 4,
+            "p50": 1.8570452663175097,
+            "p95": 2.4295784926924426,
+            "max": 2.4295784926924426
+          }
+        },
+        "0.9": {
+          "minimum_conditional_mass": 0.99,
+          "correct_line_coverage": 0.13352409327552633,
+          "display_precision": 0.93279414896111,
+          "displayed_seconds": 19.57793040004797,
+          "sung_abstention_rate": 0.85914596622521,
+          "unacquired_lines": 43,
+          "predicted_nonsung_seconds": 0.31323064337834694,
+          "stable_acquisition_delay_seconds": {
+            "count": 3,
+            "p50": 1.9359922307064679,
+            "p95": 2.4295784926924426,
+            "max": 2.4295784926924426
+          }
+        }
+      }
+    },
+    {
+      "song": "fresh08",
+      "family": "scaling/73",
+      "raw": {
+        "correct_line_coverage": 0.1500133292039362,
+        "display_precision": 0.3114562011209331,
+        "unacquired_lines": 42
+      },
+      "precision_frontier": {
+        "0.8": null,
+        "0.9": null
+      }
+    }
+  ],
+  "limits": "previously exposed five-song regressions; descriptive precision-constrained maximum among six frozen filters, no deployment choice or interpolation; source models/grids/PCM/startup differ; actual prediction clocks retained, filter cost unmeasured; not a pure architecture, data-scaling or initialization control"
+}

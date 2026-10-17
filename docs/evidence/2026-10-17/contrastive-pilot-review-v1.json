@@ -1,0 +1,421 @@
+{
+  "schema": 1,
+  "inputs": {
+    "original_training": {
+      "path": "experiments\\streaming-pilot\\results\\contrastive-mixture-v1\\run.json",
+      "sha256": "0d7564fc6616ee331ef1a8c31a4c10752b3e3e81a06c2809e2671e7b3ca28240"
+    },
+    "paired_training": {
+      "path": "experiments\\streaming-pilot\\results\\contrastive-paired-mixture-v1\\run.json",
+      "sha256": "d341334d55caecc7968ac0e91d8f0ef9a99bffcb8c4fe6ce4f8c2bdf4dcdd8d6"
+    },
+    "two_section_sanity": {
+      "path": "experiments\\streaming-pilot\\results\\contrastive-pair-sanity-v1\\run.json",
+      "sha256": "30938f50933d310f693cb034739fa25ce3b6b71f2ee7f1b759b74a664d25866d"
+    },
+    "original_common_probe": {
+      "path": "experiments\\streaming-pilot\\results\\contrastive-mixture-v1-common-dev-500-v1.json",
+      "sha256": "ed34b8a8e45b585f213c8b7c46de312e5451adfbd81397cc19103b5e15fa7b53"
+    },
+    "paired_common_probe": {
+      "path": "experiments\\streaming-pilot\\results\\contrastive-paired-mixture-v1-common-dev-500-v1.json",
+      "sha256": "a9f29c397362f593709b9b0955f25211781f309b79cdfdd3d24f3a7dd4326047"
+    }
+  },
+  "training": {
+    "original_training": {
+      "status": "checkpointed_budget_stop",
+      "step": 500,
+      "parameters": 553442,
+      "train_songs": 73,
+      "eligible_train_songs": null,
+      "elapsed_seconds": 101.15124099998502,
+      "peak_gpu_bytes": 114914816,
+      "latest_sha256": "2720faf2b928aa9e62b25a273276f0713057120eb9e5421db12c72a228a73ac2",
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "loss": 0.6324560324428603,
+            "positive_peak_mean": 0.09093853289739708,
+            "negative_peak_mean": 0.09144284005083847,
+            "within_section_pair_auc": 0.5123286091146015,
+            "same_center_context_auc": 0.5116401551683541,
+            "positive_query_count": 1110,
+            "sections_with_hard_queries": 42,
+            "weak_sung_frames": 10999,
+            "weak_gap_frames": 7190,
+            "weak_gap_voice_false_rate": 0.0002781641168289291,
+            "weak_sung_voice_miss_rate": 1.0
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "loss": 0.43180872313678265,
+            "positive_peak_mean": 0.45302591157389116,
+            "negative_peak_mean": 0.4402999840749544,
+            "within_section_pair_auc": 0.6154488921165466,
+            "same_center_context_auc": 0.6093175925186822,
+            "positive_query_count": 1110,
+            "sections_with_hard_queries": 42,
+            "weak_sung_frames": 10999,
+            "weak_gap_frames": 7190,
+            "weak_gap_voice_false_rate": 0.5735744089012518,
+            "weak_sung_voice_miss_rate": 0.12837530684607693
+          },
+          "gradient_norm": 0.3740716576576233,
+          "elapsed_seconds": 29.75809489999665
+        },
+        {
+          "step": 200,
+          "validation": {
+            "loss": 0.4398844209499657,
+            "positive_peak_mean": 0.4314630225166544,
+            "negative_peak_mean": 0.42609715685102856,
+            "within_section_pair_auc": 0.592895657533691,
+            "same_center_context_auc": 0.6094235474858627,
+            "positive_query_count": 1110,
+            "sections_with_hard_queries": 42,
+            "weak_sung_frames": 10999,
+            "weak_gap_frames": 7190,
+            "weak_gap_voice_false_rate": 0.8346314325452017,
+            "weak_sung_voice_miss_rate": 0.0022729339030820982
+          },
+          "gradient_norm": 0.3063540756702423,
+          "elapsed_seconds": 48.29151539999293
+        },
+        {
+          "step": 300,
+          "validation": {
+            "loss": 0.43748986441642046,
+            "positive_peak_mean": 0.46114024670274406,
+            "negative_peak_mean": 0.4573313429427799,
+            "within_section_pair_auc": 0.6210496219850722,
+            "same_center_context_auc": 0.6037797053027875,
+            "positive_query_count": 1110,
+            "sections_with_hard_queries": 42,
+            "weak_sung_frames": 10999,
+            "weak_gap_frames": 7190,
+            "weak_gap_voice_false_rate": 0.8037552155771905,
+            "weak_sung_voice_miss_rate": 0.0019092644785889627
+          },
+          "gradient_norm": 0.30233705043792725,
+          "elapsed_seconds": 65.0301455000008
+        },
+        {
+          "step": 400,
+          "validation": {
+            "loss": 0.42062604636885226,
+            "positive_peak_mean": 0.4137305831318503,
+            "negative_peak_mean": 0.398727244733891,
+            "within_section_pair_auc": 0.630203657916614,
+            "same_center_context_auc": 0.6286334994208216,
+            "positive_query_count": 1110,
+            "sections_with_hard_queries": 42,
+            "weak_sung_frames": 10999,
+            "weak_gap_frames": 7190,
+            "weak_gap_voice_false_rate": 0.7892906815020863,
+            "weak_sung_voice_miss_rate": 0.005091371942903901
+          },
+          "gradient_norm": 0.3118114471435547,
+          "elapsed_seconds": 82.93979030000628
+        },
+        {
+          "step": 500,
+          "validation": {
+            "loss": 0.4187749765114859,
+            "positive_peak_mean": 0.38373210971151384,
+            "negative_peak_mean": 0.37109781431900046,
+            "within_section_pair_auc": 0.5954149883417856,
+            "same_center_context_auc": 0.6120715402170094,
+            "positive_query_count": 1110,
+            "sections_with_hard_queries": 42,
+            "weak_sung_frames": 10999,
+            "weak_gap_frames": 7190,
+            "weak_gap_voice_false_rate": 0.7952712100139082,
+            "weak_sung_voice_miss_rate": 0.0037276116010546414
+          },
+          "gradient_norm": 0.38479045033454895,
+          "elapsed_seconds": 101.02736000000732
+        }
+      ]
+    },
+    "paired_training": {
+      "status": "checkpointed_budget_stop",
+      "step": 500,
+      "parameters": 553442,
+      "train_songs": null,
+      "eligible_train_songs": 72,
+      "elapsed_seconds": 42.102880099992035,
+      "peak_gpu_bytes": 266814976,
+      "latest_sha256": "9e015bb0087a5a203fe8f7134facee5c94e91ce1144ff8c429af0e9ba6b88ca3",
+      "history": [
+        {
+          "step": 0,
+          "validation": {
+            "loss": 0.9174532095591227,
+            "paired_query_audio_accuracy": 0.5088592115789652,
+            "pairs": 48,
+            "songs": 14,
+            "weak_gap_voice_false_rate": 0.00018975332068311195,
+            "weak_gap_frames": 10540
+          }
+        },
+        {
+          "step": 100,
+          "validation": {
+            "loss": 0.5608538774152597,
+            "paired_query_audio_accuracy": 0.5118579044938087,
+            "pairs": 48,
+            "songs": 14,
+            "weak_gap_voice_false_rate": 0.0,
+            "weak_gap_frames": 10540
+          },
+          "elapsed_seconds": 10.51979439999559
+        },
+        {
+          "step": 200,
+          "validation": {
+            "loss": 0.5648889678219954,
+            "paired_query_audio_accuracy": 0.5043674924721321,
+            "pairs": 48,
+            "songs": 14,
+            "weak_gap_voice_false_rate": 0.06195445920303605,
+            "weak_gap_frames": 10540
+          },
+          "elapsed_seconds": 18.562174299993785
+        },
+        {
+          "step": 300,
+          "validation": {
+            "loss": 0.5585078075528145,
+            "paired_query_audio_accuracy": 0.49811322055757046,
+            "pairs": 48,
+            "songs": 14,
+            "weak_gap_voice_false_rate": 0.0,
+            "weak_gap_frames": 10540
+          },
+          "elapsed_seconds": 26.537211499991827
+        },
+        {
+          "step": 400,
+          "validation": {
+            "loss": 0.5637698844075203,
+            "paired_query_audio_accuracy": 0.5131847423811754,
+            "pairs": 48,
+            "songs": 14,
+            "weak_gap_voice_false_rate": 0.15417457305502846,
+            "weak_gap_frames": 10540
+          },
+          "elapsed_seconds": 34.364084499975434
+        },
+        {
+          "step": 500,
+          "validation": {
+            "loss": 0.5604397455851237,
+            "paired_query_audio_accuracy": 0.5022593749066194,
+            "pairs": 48,
+            "songs": 14,
+            "weak_gap_voice_false_rate": 0.027988614800759013,
+            "weak_gap_frames": 10540
+          },
+          "elapsed_seconds": 42.03703399997903
+        }
+      ]
+    }
+  },
+  "probes": {
+    "original_common_probe": [
+      {
+        "split": "train",
+        "initialization": "fresh",
+        "sections": 32,
+        "songs": 32,
+        "uniform_chance_top1": 0.06572318433578991,
+        "matching": {
+          "top1": 0.0625,
+          "rank": 9.53125,
+          "reciprocal_rank": 0.18589047919422336,
+          "margin": -0.03692604636307806
+        },
+        "wrong_audio": {
+          "top1": 0.0625,
+          "rank": 9.28125,
+          "reciprocal_rank": 0.19567056207681208,
+          "margin": -0.03563466784544289
+        }
+      },
+      {
+        "split": "train",
+        "initialization": "trained",
+        "sections": 32,
+        "songs": 32,
+        "uniform_chance_top1": 0.06572318433578991,
+        "matching": {
+          "top1": 0.09375,
+          "rank": 8.96875,
+          "reciprocal_rank": 0.25525352835215365,
+          "margin": -0.1543960440903902
+        },
+        "wrong_audio": {
+          "top1": 0.09375,
+          "rank": 8.84375,
+          "reciprocal_rank": 0.2557190027088924,
+          "margin": -0.15604822896420956
+        }
+      },
+      {
+        "split": "valid",
+        "initialization": "fresh",
+        "sections": 32,
+        "songs": 15,
+        "uniform_chance_top1": 0.06321732173270486,
+        "matching": {
+          "top1": 0.09375,
+          "rank": 8.25,
+          "reciprocal_rank": 0.24053551569152382,
+          "margin": -0.029731767950579524
+        },
+        "wrong_audio": {
+          "top1": 0.09375,
+          "rank": 8.53125,
+          "reciprocal_rank": 0.23908677805252881,
+          "margin": -0.029677181504666805
+        }
+      },
+      {
+        "split": "valid",
+        "initialization": "trained",
+        "sections": 32,
+        "songs": 15,
+        "uniform_chance_top1": 0.06321732173270486,
+        "matching": {
+          "top1": 0.0,
+          "rank": 9.6875,
+          "reciprocal_rank": 0.17684380082477907,
+          "margin": -0.09673156403005123
+        },
+        "wrong_audio": {
+          "top1": 0.0,
+          "rank": 9.6875,
+          "reciprocal_rank": 0.1767434671306954,
+          "margin": -0.09762462321668863
+        }
+      }
+    ],
+    "paired_common_probe": [
+      {
+        "split": "train",
+        "initialization": "fresh",
+        "sections": 32,
+        "songs": 32,
+        "uniform_chance_top1": 0.06572318433578991,
+        "matching": {
+          "top1": 0.0625,
+          "rank": 9.53125,
+          "reciprocal_rank": 0.18589047919422336,
+          "margin": -0.03692604636307806
+        },
+        "wrong_audio": {
+          "top1": 0.0625,
+          "rank": 9.28125,
+          "reciprocal_rank": 0.19567056207681208,
+          "margin": -0.03563466784544289
+        }
+      },
+      {
+        "split": "train",
+        "initialization": "trained",
+        "sections": 32,
+        "songs": 32,
+        "uniform_chance_top1": 0.06572318433578991,
+        "matching": {
+          "top1": 0.0,
+          "rank": 8.90625,
+          "reciprocal_rank": 0.1655533542663477,
+          "margin": -0.006773276254534721
+        },
+        "wrong_audio": {
+          "top1": 0.0,
+          "rank": 8.40625,
+          "reciprocal_rank": 0.17339494843606684,
+          "margin": -0.007453318685293198
+        }
+      },
+      {
+        "split": "valid",
+        "initialization": "fresh",
+        "sections": 32,
+        "songs": 15,
+        "uniform_chance_top1": 0.06321732173270486,
+        "matching": {
+          "top1": 0.09375,
+          "rank": 8.25,
+          "reciprocal_rank": 0.24053551569152382,
+          "margin": -0.029731767950579524
+        },
+        "wrong_audio": {
+          "top1": 0.09375,
+          "rank": 8.53125,
+          "reciprocal_rank": 0.23908677805252881,
+          "margin": -0.029677181504666805
+        }
+      },
+      {
+        "split": "valid",
+        "initialization": "trained",
+        "sections": 32,
+        "songs": 15,
+        "uniform_chance_top1": 0.06321732173270486,
+        "matching": {
+          "top1": 0.03125,
+          "rank": 8.53125,
+          "reciprocal_rank": 0.20466455964593538,
+          "margin": -0.004173019900918007
+        },
+        "wrong_audio": {
+          "top1": 0.0,
+          "rank": 9.8125,
+          "reciprocal_rank": 0.17021164277114353,
+          "margin": -0.005240912549197674
+        }
+      }
+    ]
+  },
+  "sanity": {
+    "stop_reason": "engineering_fit",
+    "exclusive_queries": [
+      31,
+      24
+    ],
+    "history": [
+      {
+        "step": 0,
+        "loss": 0.907031774520874,
+        "query_audio_accuracy": 0.5221773982048035,
+        "elapsed_seconds": 0.5384108999860473
+      },
+      {
+        "step": 25,
+        "loss": 0.46466630697250366,
+        "query_audio_accuracy": 0.8568547964096069,
+        "elapsed_seconds": 1.8564272999938112
+      },
+      {
+        "step": 50,
+        "loss": 0.16661565005779266,
+        "query_audio_accuracy": 0.9516128897666931,
+        "elapsed_seconds": 2.9951024999900255
+      },
+      {
+        "step": 75,
+        "loss": 0.028524309396743774,
+        "query_audio_accuracy": 1.0,
+        "elapsed_seconds": 4.113098699977854
+      }
+    ]
+  },
+  "decision": "Hold both weak-section contrastive pilots. No decoder or further fit from these receipts. Two-section memorization does not establish lyric recognition. Investigate stronger original-recording supervision rather than another contrastive coefficient/architecture sweep.",
+  "limits": "500updates/single seed, different supervision/sampling/exposure; no convergence or data scaling claim; common oracle-boundary probes use identical full development candidates, already exposed data; not actual first-listen highlighting; source originals/checkpoints preserved."
+}

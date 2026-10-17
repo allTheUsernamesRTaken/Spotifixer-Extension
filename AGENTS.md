@@ -17,8 +17,11 @@ Existing architectures, fixed signal processing and standard libraries are fine.
 Keep a fine-tuned pretrained comparison baseline on comparable data and measured
 streaming conditions; neither initialization must win. Separate architecture,
 normalization/state changes and initialization effects in conclusions.
-Current scratch candidate uses cached CNN/GRU state and per-frame normalization;
-preserve the original recomputed-window baseline and frozen runtime evidence.
+The archived scratch phone candidate uses cached CNN/GRU state and per-frame
+normalization; preserve its original recomputed-window baseline and runtime
+evidence. Candidate state and decisions live in PROJECT_STATUS.md rather than
+being mandated by this file. New architectures/objectives must earn further
+work through held-out discrimination and actual highlighting, not lower loss.
 The extension now has an opt-in experimental first-listen path alongside the
 completed-recording cache. Controlled tab-capture plumbing is verified; current
 models have not established useful highlighting quality. Do not equate those.
@@ -129,9 +132,17 @@ win. Training/profile changes do not constitute the still-unfinished data-size
 study. A bounded20vs73counter must preserve the NUS anchor/noise trajectory while
 changing only real-mixture pool membership; unused full-pool metadata draws for
 RNG coupling are not training examples. Record actual exposure and repetitions.
-CSD source pairs are being inspected as a small possible supplement. Its human
+CSD source pairs have passed limited physical/source checks as a possible
+supplement, without new listening certification. Its human
 note/syllable times and phonetic sequences are not individual phone intervals;
 one singer/two keys must not be counted as independent artist/song diversity.
+
+The phone/onset investigations above are historical evidence and preservation
+contracts, not instructions to continue their variants. The completed five-song
+reviews show isolated precision/coverage gains but no dependable replacement for
+the older NUS baseline. The short20vs73counter does not justify scaling that
+objective or establish a scaling law. Do not resume dwell/coefficient/confidence/
+augmentation sweeps without a new diagnosis that changes the decision.
 
 Implement a concrete streaming design: explain received-audio matching to
 supplied lyrics, silence/repeated sections, lost-position recovery and seeking.
@@ -163,6 +174,25 @@ consequential tradeoff the context cannot resolve. Continue independent work
 while waiting. Browser sign-in/permissions may require the user; controlled
 playback and saved recordings allow most work to proceed.
 
+Optimize useful experimental decisions and verified progress per unit of model
+usage. Automate repetitive scoring, extraction, monitoring, comparisons and
+report assembly with simple reusable scripts. Prefer targeted reads and compact
+summaries; do not build another orchestration framework. Before a substantive
+experiment state the uncertainty, the decision its outcomes change and its
+stopping point. Interpret existing results before adding variants. Periodically
+reassess the overall approach against the strongest baseline and actual received
+highlighting; change direction when warranted, including reconsidering whether
+the current family has received too much attention.
+
+Match rigor to the claim: preserve provenance, leakage checks, streaming causality,
+honest evaluation and reproducibility. Reserve exact RNG parity and elaborate
+controls for claims or repairs that need them. A few lower-cost subagents are
+authorized for bounded routine tasks when savings exceed coordination overhead.
+The Sol supervisor retains architecture, loss/label semantics, experimental
+decisions and interpretation. Assign disjoint edits or read-only work; retain
+one heavy GPU job. This supersedes the earlier one-agent restriction for these
+delegations, without authorizing unrelated chats or changes to the previous chat.
+
 ## Product and evidence
 
 The tested Spotify capture path supplies rendered audio received so far, not the
@@ -190,7 +220,8 @@ deployment when warranted; actual public rollout can await final approval.
 Read [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for current evidence and
 pointers. Preserve dirty/untracked work and frozen benchmark receipts. Keep audio,
 weights and large outputs ignored. Reuse the local Python/GPU setup first; isolate
-incompatible dependencies. Use one agent and one heavy GPU job at a time. The old
+incompatible dependencies. Use one heavy GPU job at a time; bounded lower-cost
+delegation follows the ownership rules above. The old
 5 GiB download and 15 GiB output caps are removed. Inspect storage and estimate
 requirements before acquisition; preserve existing assets and leave operating
 headroom.

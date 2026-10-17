@@ -1,0 +1,1778 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T17:59:50.299367+00:00",
+  "meaning": "descriptive matched step-100 received replay comparison on five previously exposed regressions",
+  "source_sha256": "cd7ff60b04ed84e74e1a942628cdd70fe17cf46e9396e17d8c7b4b59802e04f1",
+  "input_manifest_sha256": "477bd40c017c044e6257e48846c8ebbe0a96d75341699de8d3284223798ebaba",
+  "training_run_sha256": {
+    "20": "1a255a07acc6d03c78b5e0b3a032df7e8db2e9d4305945daad3f0526e116f26c",
+    "73": "01976e32532906b698dac81e3eaa3416c23f348ad205204547887db7c39139f9"
+  },
+  "training_latest_sha256": {
+    "20": "80e41383962af3d76dcc8991d24294dbddd49a1d90cc181c5be0cc88e73bfdeb",
+    "73": "269ed681d0f47bf547d49fe27615f6ddf7877394a580bebd9b7f2d83802a8291"
+  },
+  "batch_sha256": {
+    "20": "476ae242c7011e1087592e8d2b6e51f6a0fe7673c25713b44c8493d22a624912",
+    "73": "c1ef336db3b5cc3c28e166cd91f287c385e4156295d8084161a90c2ddbc6c84f"
+  },
+  "batch_runner_source_sha256": {
+    "20": "47b5305246e763b98397bfaf4d26ed7c9974f9fe75729d93b85645ba72a044cd",
+    "73": "47b5305246e763b98397bfaf4d26ed7c9974f9fe75729d93b85645ba72a044cd"
+  },
+  "batch_contracts": {
+    "20": {
+      "checkpoint_sha256": "90e1b3ce2b22b9fa3c3faa6fff2672db65ec46c7b4c3c22dd92d51e1d1a2d532",
+      "inputs_sha256": "477bd40c017c044e6257e48846c8ebbe0a96d75341699de8d3284223798ebaba",
+      "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+      "source_sha256": "47b5305246e763b98397bfaf4d26ed7c9974f9fe75729d93b85645ba72a044cd",
+      "runtime_source_sha256": {
+        "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+        "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f",
+        "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+        "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+        "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+        "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+        "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+        "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+        "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+        "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a"
+      },
+      "evaluation_source_sha256": "8ce1da5d5a0182fb3a7d6cfc7a2e9bae6b4b593e1e0efc13631b9569a717a80a",
+      "song_ids": [
+        "jam01",
+        "jam02",
+        "eval01",
+        "eval05",
+        "fresh08"
+      ],
+      "device": "cpu",
+      "mode": "learned onset HMM, unchanged display/recovery configuration"
+    },
+    "73": {
+      "checkpoint_sha256": "d1671fcb4319c9b517b319f8fc27127bfbd82d165e314bb306eb4d41ddebf6c4",
+      "inputs_sha256": "477bd40c017c044e6257e48846c8ebbe0a96d75341699de8d3284223798ebaba",
+      "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+      "source_sha256": "47b5305246e763b98397bfaf4d26ed7c9974f9fe75729d93b85645ba72a044cd",
+      "runtime_source_sha256": {
+        "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+        "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f",
+        "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+        "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+        "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+        "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+        "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+        "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+        "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+        "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a"
+      },
+      "evaluation_source_sha256": "8ce1da5d5a0182fb3a7d6cfc7a2e9bae6b4b593e1e0efc13631b9569a717a80a",
+      "song_ids": [
+        "jam01",
+        "jam02",
+        "eval01",
+        "eval05",
+        "fresh08"
+      ],
+      "device": "cpu",
+      "mode": "learned onset HMM, unchanged display/recovery configuration"
+    }
+  },
+  "draw_exposure": {
+    "20": {
+      "ledger_available": true,
+      "steps": 100,
+      "musdb_example_draws": 200,
+      "distinct_songs": 20,
+      "distinct_song_line_rows": 164,
+      "sampled_frames": 72500
+    },
+    "73": {
+      "ledger_available": false,
+      "exposure": "unavailable; run metadata has no full draw ledger"
+    }
+  },
+  "songs": [
+    {
+      "id": "jam01",
+      "same_audio_lyrics_statistics_runtime": true,
+      "arms": [
+        {
+          "arm": "20",
+          "run_sha256": "9ac1722da680199760ba7b7d1de9d329ed07dff2b0a52ed5ea0dd76c31a63a67",
+          "events_sha256": "4c11f054ea3c8b88fa0558f21fafa64e8254f606e0baf5d3433c3613da5622e0",
+          "evaluation_sha256": "394fd456a33e6f4cac2e7ccee3ef9e27cf85abbd9ff7e4d9fc871d3f260785b4",
+          "checkpoint_sha256": "90e1b3ce2b22b9fa3c3faa6fff2672db65ec46c7b4c3c22dd92d51e1d1a2d532",
+          "readiness_seconds": 3.5881646999914665,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "4802001946485bf49413b9ba1003550bb9a892f454c0882e41b88f48a9b6cd60",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.05092701471958169,
+            "display_precision": 0.2698325536665368,
+            "unacquired_lines": 41,
+            "sung_abstention_rate": 0.8387136697092903,
+            "predicted_nonsung_seconds": 4.2048876702101925,
+            "real_time_factor": 0.11578367326447843,
+            "end_to_end_seconds": {
+              "count": 1011,
+              "p50": 0.017943299986654893,
+              "p95": 0.09734899998875335,
+              "max": 3.4352603000204542
+            },
+            "queue_seconds": {
+              "count": 1011,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 3.3481646999914663
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 1,
+              "p50": 0.9062542383082928,
+              "p95": 0.9062542383082928,
+              "max": 0.9062542383082928
+            },
+            "first_prediction_available_at": 3.811789699975634,
+            "incorrect_jumps_count": 8,
+            "backward_jumps_count": 10
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\20\\jam01",
+            "input_sha256": {
+              "run": "9ac1722da680199760ba7b7d1de9d329ed07dff2b0a52ed5ea0dd76c31a63a67",
+              "events": "4c11f054ea3c8b88fa0558f21fafa64e8254f606e0baf5d3433c3613da5622e0"
+            },
+            "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.05092701471958169,
+                "display_precision": 0.2698325536665368,
+                "displayed_seconds": 28.911933700016093,
+                "sung_abstention_rate": 0.8387136697092903,
+                "unacquired_lines": 41,
+                "predicted_nonsung_seconds": 4.2048876702101925,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.9062542383082928,
+                  "p95": 0.9062542383082928,
+                  "max": 0.9062542383082928
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.05092701471958169,
+                "display_precision": 0.2698325536665368,
+                "displayed_seconds": 28.911933700016093,
+                "sung_abstention_rate": 0.8387136697092903,
+                "unacquired_lines": 41,
+                "predicted_nonsung_seconds": 4.2048876702101925,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.9062542383082928,
+                  "p95": 0.9062542383082928,
+                  "max": 0.9062542383082928
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.04794405221776194,
+                "display_precision": 0.2763052374235604,
+                "displayed_seconds": 26.580851200016795,
+                "sung_abstention_rate": 0.8526887028090623,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 4.014605233314635,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.03816835882141188,
+                "display_precision": 0.29381597304221374,
+                "displayed_seconds": 19.899920800080203,
+                "sung_abstention_rate": 0.8910804303032787,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 3.214806710169279,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.026487375099533143,
+                "display_precision": 0.2811163542369118,
+                "displayed_seconds": 14.433646800157163,
+                "sung_abstention_rate": 0.920284462373646,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 2.222224704589152,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.007949043374813704,
+                "display_precision": 0.16393615411060267,
+                "displayed_seconds": 7.427854500088216,
+                "sung_abstention_rate": 0.9584049048844179,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 1.0560068191193324,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "73",
+          "run_sha256": "8466f196b1527e18e5a9e8de3d85a6cd0740419f38907adda842f1646263ad1f",
+          "events_sha256": "8bdd4607337ce359a68694bd3d527ce75c6f5d6a8aaaa55142798bf418146ed8",
+          "evaluation_sha256": "732383de91268e9e98b9ff750361c39373873022250c267f574051e03777775d",
+          "checkpoint_sha256": "d1671fcb4319c9b517b319f8fc27127bfbd82d165e314bb306eb4d41ddebf6c4",
+          "readiness_seconds": 3.2813218999945093,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "4802001946485bf49413b9ba1003550bb9a892f454c0882e41b88f48a9b6cd60",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.033099145874378476,
+            "display_precision": 0.06590451184273631,
+            "unacquired_lines": 41,
+            "sung_abstention_rate": 0.5550275320724957,
+            "predicted_nonsung_seconds": 8.770957654188967,
+            "real_time_factor": 0.10941740472699327,
+            "end_to_end_seconds": {
+              "count": 1011,
+              "p50": 0.017355999996652827,
+              "p95": 0.09526239999104291,
+              "max": 3.062551900007529
+            },
+            "queue_seconds": {
+              "count": 1011,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 3.041321899994509
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 1,
+              "p50": 0.8310141408903391,
+              "p95": 0.8310141408903391,
+              "max": 0.8310141408903391
+            },
+            "first_prediction_available_at": 3.5009565999207553,
+            "incorrect_jumps_count": 28,
+            "backward_jumps_count": 22
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\73\\jam01",
+            "input_sha256": {
+              "run": "8466f196b1527e18e5a9e8de3d85a6cd0740419f38907adda842f1646263ad1f",
+              "events": "8bdd4607337ce359a68694bd3d527ce75c6f5d6a8aaaa55142798bf418146ed8"
+            },
+            "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.033099145874378476,
+                "display_precision": 0.06590451184273631,
+                "displayed_seconds": 76.93516740008123,
+                "sung_abstention_rate": 0.5550275320724957,
+                "unacquired_lines": 41,
+                "predicted_nonsung_seconds": 8.770957654188967,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.8310141408903391,
+                  "p95": 0.8310141408903391,
+                  "max": 0.8310141408903391
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.033099145874378476,
+                "display_precision": 0.06590451184273631,
+                "displayed_seconds": 76.93516740008123,
+                "sung_abstention_rate": 0.5550275320724957,
+                "unacquired_lines": 41,
+                "predicted_nonsung_seconds": 8.770957654188967,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.8310141408903391,
+                  "p95": 0.8310141408903391,
+                  "max": 0.8310141408903391
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.031080723051722728,
+                "display_precision": 0.07114047277287712,
+                "displayed_seconds": 66.92642550036419,
+                "sung_abstention_rate": 0.6101981782210253,
+                "unacquired_lines": 41,
+                "predicted_nonsung_seconds": 7.213667848576483,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.8310141408903391,
+                  "p95": 0.8310141408903391,
+                  "max": 0.8310141408903391
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.02951551677934921,
+                "display_precision": 0.07961333597878176,
+                "displayed_seconds": 56.792087600445235,
+                "sung_abstention_rate": 0.6696912645703346,
+                "unacquired_lines": 41,
+                "predicted_nonsung_seconds": 6.192925752084852,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.8310141408903391,
+                  "p95": 0.8310141408903391,
+                  "max": 0.8310141408903391
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.025903109222109928,
+                "display_precision": 0.08340855775336961,
+                "displayed_seconds": 47.573439200467966,
+                "sung_abstention_rate": 0.7211609550341413,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 4.858789381967968,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.01903994834362858,
+                "display_precision": 0.09398020658939879,
+                "displayed_seconds": 31.035063200454335,
+                "sung_abstention_rate": 0.8135761428601322,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 2.4772628518033066,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jam02",
+      "same_audio_lyrics_statistics_runtime": true,
+      "arms": [
+        {
+          "arm": "20",
+          "run_sha256": "309c09b406fa1115b57d1dd087d70aa4a8f933463fc8101223eecea6ba25244d",
+          "events_sha256": "ccf01eb6cd61db1c672eaa6927df95cfd6727af55a00f94ec4d25f1f6544287f",
+          "evaluation_sha256": "5f7c406ba52fe92711488891cbed5c18d88160c5366868512a8e437aa544eeb7",
+          "checkpoint_sha256": "90e1b3ce2b22b9fa3c3faa6fff2672db65ec46c7b4c3c22dd92d51e1d1a2d532",
+          "readiness_seconds": 2.599877300002845,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "cc53a9a1f4fc1808b7a74a2cc3cbb5af8cacd1590763b6872606517cc97cbff5",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.09897365215726402,
+            "display_precision": 0.37182175264495704,
+            "unacquired_lines": 69,
+            "sung_abstention_rate": 0.7499420422536974,
+            "predicted_nonsung_seconds": 2.353791886269816,
+            "real_time_factor": 0.16073524239014023,
+            "end_to_end_seconds": {
+              "count": 903,
+              "p50": 0.020270599983632565,
+              "p95": 0.15051529998891056,
+              "max": 2.3923825000145005
+            },
+            "queue_seconds": {
+              "count": 903,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 2.359877300002845
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 3,
+              "p50": 0.4183263516906095,
+              "p95": 1.839673182700352,
+              "max": 1.839673182700352
+            },
+            "first_prediction_available_at": 8.65789440002176,
+            "incorrect_jumps_count": 8,
+            "backward_jumps_count": 8
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\20\\jam02",
+            "input_sha256": {
+              "run": "309c09b406fa1115b57d1dd087d70aa4a8f933463fc8101223eecea6ba25244d",
+              "events": "ccf01eb6cd61db1c672eaa6927df95cfd6727af55a00f94ec4d25f1f6544287f"
+            },
+            "reference_sha256": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.09897365215726402,
+                "display_precision": 0.37182175264495704,
+                "displayed_seconds": 38.13214850002322,
+                "sung_abstention_rate": 0.7499420422536974,
+                "unacquired_lines": 69,
+                "predicted_nonsung_seconds": 2.353791886269816,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 0.4183263516906095,
+                  "p95": 1.839673182700352,
+                  "max": 1.839673182700352
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.09897365215726402,
+                "display_precision": 0.37182175264495704,
+                "displayed_seconds": 38.13214850002322,
+                "sung_abstention_rate": 0.7499420422536974,
+                "unacquired_lines": 69,
+                "predicted_nonsung_seconds": 2.353791886269816,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 0.4183263516906095,
+                  "p95": 1.839673182700352,
+                  "max": 1.839673182700352
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.08885785061098488,
+                "display_precision": 0.3698266603289666,
+                "displayed_seconds": 34.41946070008913,
+                "sung_abstention_rate": 0.7725511289130987,
+                "unacquired_lines": 69,
+                "predicted_nonsung_seconds": 1.8799440670487666,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 0.6581532517404156,
+                  "p95": 1.839673182700352,
+                  "max": 1.839673182700352
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.07897995312793142,
+                "display_precision": 0.401385101310598,
+                "displayed_seconds": 28.187859400129014,
+                "sung_abstention_rate": 0.8144590268408463,
+                "unacquired_lines": 70,
+                "predicted_nonsung_seconds": 1.6083902255796172,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.3290766258702078,
+                  "p95": 0.6581532517404156,
+                  "max": 0.6581532517404156
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.06795332955204414,
+                "display_precision": 0.4405849573727947,
+                "displayed_seconds": 22.094671500130886,
+                "sung_abstention_rate": 0.8551059589352106,
+                "unacquired_lines": 70,
+                "predicted_nonsung_seconds": 1.3380341251939356,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.3290766258702078,
+                  "p95": 0.6581532517404156,
+                  "max": 0.6581532517404156
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.04081354321078247,
+                "display_precision": 0.48769451000598807,
+                "displayed_seconds": 11.988446400170252,
+                "sung_abstention_rate": 0.921779242032481,
+                "unacquired_lines": 72,
+                "predicted_nonsung_seconds": 0.7830172714560817,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "73",
+          "run_sha256": "0e5a2d86231a245b422eafd9652b0bba60bc3c806837a9a220eba1424467b1c8",
+          "events_sha256": "7b4d2716bb72bd09b3c65edc68222b6e8d26ee32265acf8af3e483a07ea821eb",
+          "evaluation_sha256": "00797dc0ca7d4e5e453619750cf9ef008f9e90042101976d97729182000b2643",
+          "checkpoint_sha256": "d1671fcb4319c9b517b319f8fc27127bfbd82d165e314bb306eb4d41ddebf6c4",
+          "readiness_seconds": 2.424496999999974,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "cc53a9a1f4fc1808b7a74a2cc3cbb5af8cacd1590763b6872606517cc97cbff5",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.18548310414295813,
+            "display_precision": 0.46808145383295674,
+            "unacquired_lines": 67,
+            "sung_abstention_rate": 0.6314483289666283,
+            "predicted_nonsung_seconds": 4.090969583480925,
+            "real_time_factor": 0.12732226209997266,
+            "end_to_end_seconds": {
+              "count": 903,
+              "p50": 0.01702929998282343,
+              "p95": 0.13212849997216836,
+              "max": 2.202718699981924
+            },
+            "queue_seconds": {
+              "count": 903,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 2.1844969999999737
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 5,
+              "p50": 0.15191768269781392,
+              "p95": 0.4949324374028805,
+              "max": 0.4949324374028805
+            },
+            "first_prediction_available_at": 8.654413500000956,
+            "incorrect_jumps_count": 7,
+            "backward_jumps_count": 10
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\73\\jam02",
+            "input_sha256": {
+              "run": "0e5a2d86231a245b422eafd9652b0bba60bc3c806837a9a220eba1424467b1c8",
+              "events": "7b4d2716bb72bd09b3c65edc68222b6e8d26ee32265acf8af3e483a07ea821eb"
+            },
+            "reference_sha256": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.18548310414295813,
+                "display_precision": 0.46808145383295674,
+                "displayed_seconds": 56.766143999823825,
+                "sung_abstention_rate": 0.6314483289666283,
+                "unacquired_lines": 67,
+                "predicted_nonsung_seconds": 4.090969583480925,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 0.15191768269781392,
+                  "p95": 0.4949324374028805,
+                  "max": 0.4949324374028805
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.18548310414295813,
+                "display_precision": 0.46808145383295674,
+                "displayed_seconds": 56.766143999823825,
+                "sung_abstention_rate": 0.6314483289666283,
+                "unacquired_lines": 67,
+                "predicted_nonsung_seconds": 4.090969583480925,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 0.15191768269781392,
+                  "p95": 0.4949324374028805,
+                  "max": 0.4949324374028805
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.17457491242815357,
+                "display_precision": 0.4768359469429022,
+                "displayed_seconds": 52.44683899984811,
+                "sung_abstention_rate": 0.6580457986208633,
+                "unacquired_lines": 68,
+                "predicted_nonsung_seconds": 3.581856007850872,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.1919335172013774,
+                  "p95": 0.4949324374028805,
+                  "max": 0.4949324374028805
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.12668573137411748,
+                "display_precision": 0.4726141315554048,
+                "displayed_seconds": 38.39966829981186,
+                "sung_abstention_rate": 0.7465458631767844,
+                "unacquired_lines": 69,
+                "predicted_nonsung_seconds": 2.136366266961673,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 0.4088084517142647,
+                  "p95": 1.5913363826952889,
+                  "max": 1.5913363826952889
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.1039684256624611,
+                "display_precision": 0.4483638707866923,
+                "displayed_seconds": 33.218294499776064,
+                "sung_abstention_rate": 0.7813705636909295,
+                "unacquired_lines": 70,
+                "predicted_nonsung_seconds": 1.9437668495774858,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.20440422585713236,
+                  "p95": 0.4088084517142647,
+                  "max": 0.4088084517142647
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.059293038809832145,
+                "display_precision": 0.4654847402258607,
+                "displayed_seconds": 18.24755719992801,
+                "sung_abstention_rate": 0.8743974472657294,
+                "unacquired_lines": 72,
+                "predicted_nonsung_seconds": 0.29949400812069626,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval01",
+      "same_audio_lyrics_statistics_runtime": true,
+      "arms": [
+        {
+          "arm": "20",
+          "run_sha256": "8b8c0ddcb133d46625d1d17e59603f2148b1a0ea898bb1357f25a6e6961def5d",
+          "events_sha256": "3d01f0d2aef3cba50e1b9a058d2052643d81248560e1a50052f3ffc2550d1b5d",
+          "evaluation_sha256": "839ebe8481fcc435721c78d47c7a126e4652640104c24f56df50b64f3d28d722",
+          "checkpoint_sha256": "90e1b3ce2b22b9fa3c3faa6fff2672db65ec46c7b4c3c22dd92d51e1d1a2d532",
+          "readiness_seconds": 3.147988600016106,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "1a6cd4a399630ba2282034865a5c875a762b5550e05cffa15697f2a716e7f402",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.038129149028389285,
+            "display_precision": 0.40894549235429595,
+            "unacquired_lines": 36,
+            "sung_abstention_rate": 0.9070556470130408,
+            "predicted_nonsung_seconds": 0.03658379033727144,
+            "real_time_factor": 0.11608601463710308,
+            "end_to_end_seconds": {
+              "count": 925,
+              "p50": 0.018351499980781227,
+              "p95": 0.1024154000042472,
+              "max": 2.93973139998503
+            },
+            "queue_seconds": {
+              "count": 925,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 2.9079886000161057
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 1,
+              "p50": 0.7230866510120233,
+              "p95": 0.7230866510120233,
+              "max": 0.7230866510120233
+            },
+            "first_prediction_available_at": 13.9411707999988,
+            "incorrect_jumps_count": 3,
+            "backward_jumps_count": 4
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\20\\eval01",
+            "input_sha256": {
+              "run": "8b8c0ddcb133d46625d1d17e59603f2148b1a0ea898bb1357f25a6e6961def5d",
+              "events": "3d01f0d2aef3cba50e1b9a058d2052643d81248560e1a50052f3ffc2550d1b5d"
+            },
+            "reference_sha256": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.038129149028389285,
+                "display_precision": 0.40894549235429595,
+                "displayed_seconds": 11.626678199721495,
+                "sung_abstention_rate": 0.9070556470130408,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 0.03658379033727144,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.7230866510120233,
+                  "p95": 0.7230866510120233,
+                  "max": 0.7230866510120233
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.038129149028389285,
+                "display_precision": 0.40894549235429595,
+                "displayed_seconds": 11.626678199721495,
+                "sung_abstention_rate": 0.9070556470130408,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 0.03658379033727144,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.7230866510120233,
+                  "p95": 0.7230866510120233,
+                  "max": 0.7230866510120233
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.038129149028389285,
+                "display_precision": 0.4557454481818935,
+                "displayed_seconds": 10.432748499843308,
+                "sung_abstention_rate": 0.9166301180697426,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 0.03658379033727144,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.7230866510120233,
+                  "p95": 0.7230866510120233,
+                  "max": 0.7230866510120233
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.023441139449255594,
+                "display_precision": 0.47962149422211603,
+                "displayed_seconds": 6.094583699867334,
+                "sung_abstention_rate": 0.9511260347964834,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 3.515909483553514e-05,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.019601927395798267,
+                "display_precision": 0.45586767597411976,
+                "displayed_seconds": 5.361964599909253,
+                "sung_abstention_rate": 0.9570011213856279,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 3.515909483553514e-05,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.011557012489254894,
+                "display_precision": 0.5423938912516901,
+                "displayed_seconds": 2.6570196000544826,
+                "sung_abstention_rate": 0.978692583608225,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 0.0,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "73",
+          "run_sha256": "9a047f52fbec84a290fe7e2683b0c4f4e6cb2867034bfbd2ff67eedfc77326fc",
+          "events_sha256": "ade92d4bfb0b7cc0f2b30ab9a4f733e81490d846adbf93a5ab4c8fe910d71767",
+          "evaluation_sha256": "53bd31c99aa1852cf2d1017e38489c0be02fdfa01b414ea07262798a58e0bc8c",
+          "checkpoint_sha256": "d1671fcb4319c9b517b319f8fc27127bfbd82d165e314bb306eb4d41ddebf6c4",
+          "readiness_seconds": 3.048961699998472,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "1a6cd4a399630ba2282034865a5c875a762b5550e05cffa15697f2a716e7f402",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.07218436788484714,
+            "display_precision": 0.296151761249608,
+            "unacquired_lines": 35,
+            "sung_abstention_rate": 0.7696566224608836,
+            "predicted_nonsung_seconds": 1.670691399889705,
+            "real_time_factor": 0.1416505224597102,
+            "end_to_end_seconds": {
+              "count": 925,
+              "p50": 0.020368299999972805,
+              "p95": 0.11775789997773245,
+              "max": 2.835349599967012
+            },
+            "queue_seconds": {
+              "count": 925,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 2.8089616999984717
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 2,
+              "p50": 1.7368637097167356,
+              "p95": 2.7521766684459124,
+              "max": 2.7521766684459124
+            },
+            "first_prediction_available_at": 13.941203999989666,
+            "incorrect_jumps_count": 10,
+            "backward_jumps_count": 9
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\73\\eval01",
+            "input_sha256": {
+              "run": "9a047f52fbec84a290fe7e2683b0c4f4e6cb2867034bfbd2ff67eedfc77326fc",
+              "events": "ade92d4bfb0b7cc0f2b30ab9a4f733e81490d846adbf93a5ab4c8fe910d71767"
+            },
+            "reference_sha256": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.07218436788484714,
+                "display_precision": 0.296151761249608,
+                "displayed_seconds": 30.39434600028666,
+                "sung_abstention_rate": 0.7696566224608836,
+                "unacquired_lines": 35,
+                "predicted_nonsung_seconds": 1.670691399889705,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 1.7368637097167356,
+                  "p95": 2.7521766684459124,
+                  "max": 2.7521766684459124
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.07218436788484714,
+                "display_precision": 0.296151761249608,
+                "displayed_seconds": 30.39434600028666,
+                "sung_abstention_rate": 0.7696566224608836,
+                "unacquired_lines": 35,
+                "predicted_nonsung_seconds": 1.670691399889705,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 1.7368637097167356,
+                  "p95": 2.7521766684459124,
+                  "max": 2.7521766684459124
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.0629019995429683,
+                "display_precision": 0.29933154275450685,
+                "displayed_seconds": 26.20450330021788,
+                "sung_abstention_rate": 0.8026634452653933,
+                "unacquired_lines": 35,
+                "predicted_nonsung_seconds": 1.5967759203994376,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 1.7368637097167356,
+                  "p95": 2.7521766684459124,
+                  "max": 2.7521766684459124
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.0526391644767317,
+                "display_precision": 0.38483926353302494,
+                "displayed_seconds": 17.056643700209662,
+                "sung_abstention_rate": 0.8693777437969038,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 0.7681416803712757,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.7215507509875589,
+                  "p95": 0.7215507509875589,
+                  "max": 0.7215507509875589
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.04093111182805179,
+                "display_precision": 0.397754933202301,
+                "displayed_seconds": 12.832224000020641,
+                "sung_abstention_rate": 0.9012679401518432,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 0.520406680321134,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.02966496467854932,
+                "display_precision": 0.484283696251337,
+                "displayed_seconds": 7.638497700087045,
+                "sung_abstention_rate": 0.938744655440241,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 0.0,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval05",
+      "same_audio_lyrics_statistics_runtime": true,
+      "arms": [
+        {
+          "arm": "20",
+          "run_sha256": "8a9b2a3d692f8e3f1fa3675fe1d63cd887fe88a48359338ff83e160634903d00",
+          "events_sha256": "7005e61e11506c5af735770993cd4e6c2b600cb344eba83d518085d864b96e94",
+          "evaluation_sha256": "bbdaf4bdc8125509795c8a6edf972eed986016c9ce421aeb9f1e32f735f5ce7d",
+          "checkpoint_sha256": "90e1b3ce2b22b9fa3c3faa6fff2672db65ec46c7b4c3c22dd92d51e1d1a2d532",
+          "readiness_seconds": 5.627721799974097,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "c30a33fbee191a3809cd957d74a922c9793aec2ca52495c12d8a0c2cda58d85c",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.6092080511900425,
+            "display_precision": 0.732277193935082,
+            "unacquired_lines": 47,
+            "sung_abstention_rate": 0.26670656453504915,
+            "predicted_nonsung_seconds": 12.902598412617827,
+            "real_time_factor": 0.19019625518657943,
+            "end_to_end_seconds": {
+              "count": 804,
+              "p50": 0.021295550002832897,
+              "p95": 0.1958188000426162,
+              "max": 5.420878099995898
+            },
+            "queue_seconds": {
+              "count": 804,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 5.387721799974097
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 35,
+              "p50": 0.3022650758178287,
+              "p95": 0.7896718085049201,
+              "max": 1.243877011305699
+            },
+            "first_prediction_available_at": 19.237784999993163,
+            "incorrect_jumps_count": 4,
+            "backward_jumps_count": 8
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\20\\eval05",
+            "input_sha256": {
+              "run": "8a9b2a3d692f8e3f1fa3675fe1d63cd887fe88a48359338ff83e160634903d00",
+              "events": "7005e61e11506c5af735770993cd4e6c2b600cb344eba83d518085d864b96e94"
+            },
+            "reference_sha256": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.6092080511900425,
+                "display_precision": 0.732277193935082,
+                "displayed_seconds": 108.81811489971571,
+                "sung_abstention_rate": 0.26670656453504915,
+                "unacquired_lines": 47,
+                "predicted_nonsung_seconds": 12.902598412617827,
+                "stable_acquisition_delay_seconds": {
+                  "count": 35,
+                  "p50": 0.3022650758178287,
+                  "p95": 0.7896718085049201,
+                  "max": 1.243877011305699
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.6092080511900425,
+                "display_precision": 0.732277193935082,
+                "displayed_seconds": 108.81811489971571,
+                "sung_abstention_rate": 0.26670656453504915,
+                "unacquired_lines": 47,
+                "predicted_nonsung_seconds": 12.902598412617827,
+                "stable_acquisition_delay_seconds": {
+                  "count": 35,
+                  "p50": 0.3022650758178287,
+                  "p95": 0.7896718085049201,
+                  "max": 1.243877011305699
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.5876263756450977,
+                "display_precision": 0.7507579939488824,
+                "displayed_seconds": 102.37935479957945,
+                "sung_abstention_rate": 0.30294022757103534,
+                "unacquired_lines": 50,
+                "predicted_nonsung_seconds": 11.20323776191546,
+                "stable_acquisition_delay_seconds": {
+                  "count": 32,
+                  "p50": 0.3042611518540568,
+                  "p95": 0.8258105302856649,
+                  "max": 1.243877011305699
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.5113852432655531,
+                "display_precision": 0.771787659768743,
+                "displayed_seconds": 86.66853069924503,
+                "sung_abstention_rate": 0.39800222125825624,
+                "unacquired_lines": 65,
+                "predicted_nonsung_seconds": 7.926617735727341,
+                "stable_acquisition_delay_seconds": {
+                  "count": 17,
+                  "p50": 0.31680964539202705,
+                  "p95": 1.243877011305699,
+                  "max": 1.243877011305699
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.46377206228635354,
+                "display_precision": 0.7949398534845689,
+                "displayed_seconds": 76.30998799929377,
+                "sung_abstention_rate": 0.4616227627935748,
+                "unacquired_lines": 70,
+                "predicted_nonsung_seconds": 5.889705648328604,
+                "stable_acquisition_delay_seconds": {
+                  "count": 12,
+                  "p50": 0.39203871895038844,
+                  "p95": 1.5146682806160072,
+                  "max": 1.5146682806160072
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.3662481430385075,
+                "display_precision": 0.8166080965039532,
+                "displayed_seconds": 58.66415539975487,
+                "sung_abstention_rate": 0.579346391544453,
+                "unacquired_lines": 80,
+                "predicted_nonsung_seconds": 3.642241707601393,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.26529970094408384,
+                  "p95": 0.3160487479876508,
+                  "max": 0.3160487479876508
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "73",
+          "run_sha256": "adeb6f6b826852c71e3a35411bb99e02c54741c14cf6f20ec161393c7c01d7c5",
+          "events_sha256": "6b7b4e16ea35b763c4e4d0b061f76a8cdc0528bcf4d2601d1a6a12e424fa78c0",
+          "evaluation_sha256": "4dda3da56a836eaf7ed6c2b20f64bd0b54ed5e539a74ca6f9bea9a9132b82dfb",
+          "checkpoint_sha256": "d1671fcb4319c9b517b319f8fc27127bfbd82d165e314bb306eb4d41ddebf6c4",
+          "readiness_seconds": 6.443344100000104,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "c30a33fbee191a3809cd957d74a922c9793aec2ca52495c12d8a0c2cda58d85c",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.5573673205285659,
+            "display_precision": 0.6928906360700889,
+            "unacquired_lines": 47,
+            "sung_abstention_rate": 0.2894056674372014,
+            "predicted_nonsung_seconds": 12.271025528458729,
+            "real_time_factor": 0.18500272666106674,
+            "end_to_end_seconds": {
+              "count": 804,
+              "p50": 0.021135049988515675,
+              "p95": 0.1896333000040613,
+              "max": 6.225350499987835
+            },
+            "queue_seconds": {
+              "count": 804,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 6.203344100000104
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 35,
+              "p50": 0.24042553689903912,
+              "p95": 0.7830375084832326,
+              "max": 1.2554660112781448
+            },
+            "first_prediction_available_at": 19.21897890001419,
+            "incorrect_jumps_count": 11,
+            "backward_jumps_count": 9
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\73\\eval05",
+            "input_sha256": {
+              "run": "adeb6f6b826852c71e3a35411bb99e02c54741c14cf6f20ec161393c7c01d7c5",
+              "events": "6b7b4e16ea35b763c4e4d0b061f76a8cdc0528bcf4d2601d1a6a12e424fa78c0"
+            },
+            "reference_sha256": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.5573673205285659,
+                "display_precision": 0.6928906360700889,
+                "displayed_seconds": 105.2174766000545,
+                "sung_abstention_rate": 0.2894056674372014,
+                "unacquired_lines": 47,
+                "predicted_nonsung_seconds": 12.271025528458729,
+                "stable_acquisition_delay_seconds": {
+                  "count": 35,
+                  "p50": 0.24042553689903912,
+                  "p95": 0.7830375084832326,
+                  "max": 1.2554660112781448
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.5573673205285659,
+                "display_precision": 0.6928906360700889,
+                "displayed_seconds": 105.2174766000545,
+                "sung_abstention_rate": 0.2894056674372014,
+                "unacquired_lines": 47,
+                "predicted_nonsung_seconds": 12.271025528458729,
+                "stable_acquisition_delay_seconds": {
+                  "count": 35,
+                  "p50": 0.24042553689903912,
+                  "p95": 0.7830375084832326,
+                  "max": 1.2554660112781448
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.5461233965929125,
+                "display_precision": 0.6949255601859571,
+                "displayed_seconds": 102.79300670009093,
+                "sung_abstention_rate": 0.30298684333635084,
+                "unacquired_lines": 50,
+                "predicted_nonsung_seconds": 11.62298705126262,
+                "stable_acquisition_delay_seconds": {
+                  "count": 32,
+                  "p50": 0.290978639990648,
+                  "p95": 0.7830375084832326,
+                  "max": 1.2554660112781448
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.4918984248248347,
+                "display_precision": 0.7329979167117114,
+                "displayed_seconds": 87.77761249988208,
+                "sung_abstention_rate": 0.3923269668659392,
+                "unacquired_lines": 59,
+                "predicted_nonsung_seconds": 8.293370572394327,
+                "stable_acquisition_delay_seconds": {
+                  "count": 23,
+                  "p50": 0.30640505210296,
+                  "p95": 0.4528403218329444,
+                  "max": 1.2554660112781448
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.4680936946043385,
+                "display_precision": 0.7538142755393147,
+                "displayed_seconds": 81.22308969991491,
+                "sung_abstention_rate": 0.4311164695479796,
+                "unacquired_lines": 65,
+                "predicted_nonsung_seconds": 6.812553609799814,
+                "stable_acquisition_delay_seconds": {
+                  "count": 17,
+                  "p50": 0.21131564461296648,
+                  "p95": 1.2554660112781448,
+                  "max": 1.2554660112781448
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.38949192571185715,
+                "display_precision": 0.7995896638206479,
+                "displayed_seconds": 63.715098699738526,
+                "sung_abstention_rate": 0.5456228727489852,
+                "unacquired_lines": 73,
+                "predicted_nonsung_seconds": 4.282114941236074,
+                "stable_acquisition_delay_seconds": {
+                  "count": 9,
+                  "p50": 0.3176325479984996,
+                  "p95": 1.2554660112781448,
+                  "max": 1.2554660112781448
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fresh08",
+      "same_audio_lyrics_statistics_runtime": true,
+      "arms": [
+        {
+          "arm": "20",
+          "run_sha256": "a1190090ca3bba49e80544871e5fa394f0a44afbe8f293b688adbf6dfae80d69",
+          "events_sha256": "c30b11af1c03413acd42ad415ed7dcce0b1a7cfd687ee74bc3b8728041bcb95f",
+          "evaluation_sha256": "d8ed1a004072482ae3b20060a0ff4aeff98ec718908b4c7b5269ddcfb61643cf",
+          "checkpoint_sha256": "90e1b3ce2b22b9fa3c3faa6fff2672db65ec46c7b4c3c22dd92d51e1d1a2d532",
+          "readiness_seconds": 5.314731999998912,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "536689f8346bad8d2760ed48386bf12af12daf48fa4f768a0712c6c9b149e5d7",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.1723060362975779,
+            "display_precision": 0.8340660671174873,
+            "unacquired_lines": 42,
+            "sung_abstention_rate": 0.8032550026871332,
+            "predicted_nonsung_seconds": 1.3459053365663127,
+            "real_time_factor": 0.13145389631140608,
+            "end_to_end_seconds": {
+              "count": 964,
+              "p50": 0.018329400016227737,
+              "p95": 0.11904200000572018,
+              "max": 5.092150900008855
+            },
+            "queue_seconds": {
+              "count": 964,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 5.074731999998912
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 4,
+              "p50": 1.8570452663175097,
+              "p95": 2.4295784926924426,
+              "max": 2.4295784926924426
+            },
+            "first_prediction_available_at": 11.387075299980351,
+            "incorrect_jumps_count": 1,
+            "backward_jumps_count": 2
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\20\\fresh08",
+            "input_sha256": {
+              "run": "a1190090ca3bba49e80544871e5fa394f0a44afbe8f293b688adbf6dfae80d69",
+              "events": "c30b11af1c03413acd42ad415ed7dcce0b1a7cfd687ee74bc3b8728041bcb95f"
+            },
+            "reference_sha256": "f9c324aea325d1e806441af38435e3e551017c1c50ccbaf84ee375b451ad5dcc",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.1723060362975779,
+                "display_precision": 0.8340660671174873,
+                "displayed_seconds": 28.254849299927088,
+                "sung_abstention_rate": 0.8032550026871332,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 1.3459053365663127,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 1.8570452663175097,
+                  "p95": 2.4295784926924426,
+                  "max": 2.4295784926924426
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.1723060362975779,
+                "display_precision": 0.8340660671174873,
+                "displayed_seconds": 28.254849299927088,
+                "sung_abstention_rate": 0.8032550026871332,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 1.3459053365663127,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 1.8570452663175097,
+                  "p95": 2.4295784926924426,
+                  "max": 2.4295784926924426
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.1648363789279799,
+                "display_precision": 0.8578244281626345,
+                "displayed_seconds": 26.281346499983986,
+                "sung_abstention_rate": 0.8165933593471842,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 1.196698436548278,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 1.8570452663175097,
+                  "p95": 2.4295784926924426,
+                  "max": 2.4295784926924426
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.13352409327552633,
+                "display_precision": 0.93279414896111,
+                "displayed_seconds": 19.57793040004797,
+                "sung_abstention_rate": 0.85914596622521,
+                "unacquired_lines": 43,
+                "predicted_nonsung_seconds": 0.31323064337834694,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 1.9359922307064679,
+                  "p95": 2.4295784926924426,
+                  "max": 2.4295784926924426
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.10222093898373857,
+                "display_precision": 0.9303321845271866,
+                "displayed_seconds": 15.027778200042746,
+                "sung_abstention_rate": 0.892182896552692,
+                "unacquired_lines": 45,
+                "predicted_nonsung_seconds": 0.28156134787099063,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 1.9359922307064679,
+                  "p95": 1.9359922307064679,
+                  "max": 1.9359922307064679
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.058247379401113915,
+                "display_precision": 0.9368497064131085,
+                "displayed_seconds": 8.503533400192424,
+                "sung_abstention_rate": 0.9378263354277773,
+                "unacquired_lines": 45,
+                "predicted_nonsung_seconds": 0.0,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 2.4150438306735253,
+                  "p95": 2.4150438306735253,
+                  "max": 2.4150438306735253
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "73",
+          "run_sha256": "347cf7072ea8bfae3750c40ca892725d2ce1bd6db978ed2f41edbd016fd3efd3",
+          "events_sha256": "1ddc16555272ef2e98f8b5ac05b37a369e9f4a1a246d785d07ccd529279157f0",
+          "evaluation_sha256": "6887aeb594e9245f7100e3d273a38c1a9ab8760f7f00790beda59d8225734c27",
+          "checkpoint_sha256": "d1671fcb4319c9b517b319f8fc27127bfbd82d165e314bb306eb4d41ddebf6c4",
+          "readiness_seconds": 5.213809900014894,
+          "runtime": {
+            "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+            "pronunciation_sha256": "536689f8346bad8d2760ed48386bf12af12daf48fa4f768a0712c6c9b149e5d7",
+            "source_sha256": {
+              "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+              "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+              "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+              "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+              "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+              "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+              "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+              "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+              "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+              "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+            },
+            "tracker_config": {
+              "line_mass": 0.95,
+              "voice_probability": 0.6,
+              "phone_probability": 0.2,
+              "voice_hold": 0.48,
+              "recovery_seconds": 4.0,
+              "recovery_interval": 1.0,
+              "recovery_margin": 0.5,
+              "prior_power": 1.0
+            },
+            "device": "cpu"
+          },
+          "metrics": {
+            "correct_line_coverage": 0.1500133292039362,
+            "display_precision": 0.3114562011209331,
+            "unacquired_lines": 42,
+            "sung_abstention_rate": 0.5110595412945835,
+            "predicted_nonsung_seconds": 3.353913257467875,
+            "real_time_factor": 0.1229676688956996,
+            "end_to_end_seconds": {
+              "count": 964,
+              "p50": 0.018409600015729666,
+              "p95": 0.10703359998296946,
+              "max": 4.989718700022204
+            },
+            "queue_seconds": {
+              "count": 964,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 4.973809900014894
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 4,
+              "p50": 0.35060343265678284,
+              "p95": 1.5163462076956051,
+              "max": 1.5163462076956051
+            },
+            "first_prediction_available_at": 10.814645599992947,
+            "incorrect_jumps_count": 14,
+            "backward_jumps_count": 18
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\onset-scaling-five-regression-v1\\73\\fresh08",
+            "input_sha256": {
+              "run": "347cf7072ea8bfae3750c40ca892725d2ce1bd6db978ed2f41edbd016fd3efd3",
+              "events": "1ddc16555272ef2e98f8b5ac05b37a369e9f4a1a246d785d07ccd529279157f0"
+            },
+            "reference_sha256": "f9c324aea325d1e806441af38435e3e551017c1c50ccbaf84ee375b451ad5dcc",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.1500133292039362,
+                "display_precision": 0.3114562011209331,
+                "displayed_seconds": 65.8757879997523,
+                "sung_abstention_rate": 0.5110595412945835,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 3.353913257467875,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.35060343265678284,
+                  "p95": 1.5163462076956051,
+                  "max": 1.5163462076956051
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.1500133292039362,
+                "display_precision": 0.3114562011209331,
+                "displayed_seconds": 65.8757879997523,
+                "sung_abstention_rate": 0.5110595412945835,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 3.353913257467875,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.35060343265678284,
+                  "p95": 1.5163462076956051,
+                  "max": 1.5163462076956051
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.1394951391158803,
+                "display_precision": 0.32577975578986873,
+                "displayed_seconds": 58.563623099647344,
+                "sung_abstention_rate": 0.5597876364825481,
+                "unacquired_lines": 42,
+                "predicted_nonsung_seconds": 2.7063223021282248,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.35060343265678284,
+                  "p95": 1.5163462076956051,
+                  "max": 1.5163462076956051
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.10899488274243475,
+                "display_precision": 0.3045656315643066,
+                "displayed_seconds": 48.94610869945379,
+                "sung_abstention_rate": 0.6324805588063916,
+                "unacquired_lines": 44,
+                "predicted_nonsung_seconds": 2.586656271837878,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 1.1078875978956546,
+                  "p95": 1.5163462076956051,
+                  "max": 1.5163462076956051
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.09296779526258267,
+                "display_precision": 0.31141877202358653,
+                "displayed_seconds": 40.83012409944907,
+                "sung_abstention_rate": 0.6959821293784657,
+                "unacquired_lines": 45,
+                "predicted_nonsung_seconds": 2.174717257636493,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 1.5163462076956051,
+                  "p95": 1.5163462076956051,
+                  "max": 1.5163462076956051
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.06604826914996584,
+                "display_precision": 0.3797771112953816,
+                "displayed_seconds": 23.78622979949121,
+                "sung_abstention_rate": 0.823328785375543,
+                "unacquired_lines": 46,
+                "predicted_nonsung_seconds": 0.5148966276871079,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "limits": "five previously exposed regressions; all scores descriptive; six fixed confidence filters preserve original prediction clocks and add unmeasured filter cost; 73-song row exposure unavailable; no threshold or checkpoint selected; no causal runtime, convergence, quality, or scaling claim"
+}

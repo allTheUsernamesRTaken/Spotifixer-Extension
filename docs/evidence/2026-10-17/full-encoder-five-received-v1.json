@@ -1,0 +1,2098 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T11:13:55.208796+00:00",
+  "meaning": "paired full-encoder initialization comparison, same2000update training budget/dev selector, five exposed received regressions",
+  "source_sha256": "2a42198bbb2aac1f66823f392a20bbad8587a7f0017dbc749b7b730449b044ef",
+  "input_manifest_sha256": "477bd40c017c044e6257e48846c8ebbe0a96d75341699de8d3284223798ebaba",
+  "batch_sha256": {
+    "scratch-selected": "810e893a20f1001f0391f04ae834a284a4af2f042a46e8a7a831d71b41ef5de0",
+    "pretrained-selected": "38deb3ffe560b9a466f7f40cc6791e6c3a86b3b5a5c8cb6e9525f0c513f9b445"
+  },
+  "training_control_sha256": "5cedf155d3fa7b46f4557fffd887a7944289de87663c9b9222f53d47168822d8",
+  "baseline_receipt_sha256": "0707e287ba11adad8574497d401c7e84de9447fa683f8ce1efb49645d98548ae",
+  "songs": [
+    {
+      "id": "jam01",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "scratch-selected",
+          "run_sha256": "9fbea42358e1cf14c0214aa5e6d9d4be23ce0f21be01cbe44fa40a0ae1a94a8f",
+          "events_sha256": "ca179743f4bedea8b53e02e00ff8bbd54bae283f86cf8f581c8128367f0043fc",
+          "evaluation_sha256": "4950623e3c9c6322de77622ff375ffc06ebd99992c35bd70f5642da3ec8a4ccb",
+          "readiness_seconds": 3.774525899993023,
+          "metrics": {
+            "correct_line_coverage": 0.12449068928006492,
+            "display_precision": 0.1892015147173135,
+            "unacquired_lines": 36,
+            "sung_abstention_rate": 0.5671402639473705,
+            "predicted_nonsung_seconds": 34.48550539100375,
+            "incorrect_jumps": 22,
+            "backward_jumps": [
+              {
+                "from": 8,
+                "to": 6,
+                "available_at": 38.28906360000488
+              },
+              {
+                "from": 8,
+                "to": 7,
+                "available_at": 40.228448399995685
+              },
+              {
+                "from": 9,
+                "to": 6,
+                "available_at": 43.775518999994965
+              },
+              {
+                "from": 6,
+                "to": 3,
+                "available_at": 44.70311870002537
+              },
+              {
+                "from": 13,
+                "to": 12,
+                "available_at": 88.61228189998889
+              },
+              {
+                "from": 14,
+                "to": 6,
+                "available_at": 92.5576078000071
+              },
+              {
+                "from": 31,
+                "to": 30,
+                "available_at": 137.56778640001315
+              },
+              {
+                "from": 30,
+                "to": 20,
+                "available_at": 139.72586359998212
+              },
+              {
+                "from": 30,
+                "to": 20,
+                "available_at": 181.8072481000051
+              },
+              {
+                "from": 23,
+                "to": 22,
+                "available_at": 197.65483250001446
+              },
+              {
+                "from": 31,
+                "to": 6,
+                "available_at": 216.08121740000206
+              }
+            ],
+            "real_time_factor": 0.415091825607244,
+            "end_to_end_seconds": {
+              "count": 1011,
+              "p50": 0.09179269999731332,
+              "p95": 0.17290109998430125,
+              "max": 3.5915290999889837
+            },
+            "queue_seconds": {
+              "count": 1011,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 3.5345258999930227
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 6,
+              "p50": 1.1921423184131896,
+              "p95": 3.2068188817975454,
+              "max": 3.2068188817975454
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\scratch-selected\\jam01",
+            "input_sha256": {
+              "run": "9fbea42358e1cf14c0214aa5e6d9d4be23ce0f21be01cbe44fa40a0ae1a94a8f",
+              "events": "ca179743f4bedea8b53e02e00ff8bbd54bae283f86cf8f581c8128367f0043fc"
+            },
+            "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.12449068928006492,
+                "display_precision": 0.1892015147173135,
+                "displayed_seconds": 100.79419630005587,
+                "sung_abstention_rate": 0.5671402639473705,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 34.48550539100375,
+                "stable_acquisition_delay_seconds": {
+                  "count": 6,
+                  "p50": 1.1921423184131896,
+                  "p95": 3.2068188817975454,
+                  "max": 3.2068188817975454
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.12449068928006492,
+                "display_precision": 0.1892015147173135,
+                "displayed_seconds": 100.79419630005587,
+                "sung_abstention_rate": 0.5671402639473705,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 34.48550539100375,
+                "stable_acquisition_delay_seconds": {
+                  "count": 6,
+                  "p50": 1.1921423184131896,
+                  "p95": 3.2068188817975454,
+                  "max": 3.2068188817975454
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.10997754537393478,
+                "display_precision": 0.18478793185901662,
+                "displayed_seconds": 91.1703624000841,
+                "sung_abstention_rate": 0.6132652497049367,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 31.927441691037416,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 0.7171537908010066,
+                  "p95": 2.1495491459876703,
+                  "max": 2.1495491459876703
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.08766108671602447,
+                "display_precision": 0.1916628908425349,
+                "displayed_seconds": 70.0635404999332,
+                "sung_abstention_rate": 0.7099022746599863,
+                "unacquired_lines": 38,
+                "predicted_nonsung_seconds": 25.624201839311652,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 1.6993280128361086,
+                  "p95": 4.579635090795989,
+                  "max": 4.579635090795989
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.06620728095056161,
+                "display_precision": 0.18107478930724955,
+                "displayed_seconds": 56.01070350008551,
+                "sung_abstention_rate": 0.7722278939407528,
+                "unacquired_lines": 39,
+                "predicted_nonsung_seconds": 21.118869216496424,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 1.7450185796848245,
+                  "p95": 4.579635090795989,
+                  "max": 4.579635090795989
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.029900374565275233,
+                "display_precision": 0.16237909952753216,
+                "displayed_seconds": 28.20783559996744,
+                "sung_abstention_rate": 0.8895614587148961,
+                "unacquired_lines": 40,
+                "predicted_nonsung_seconds": 11.290034084628154,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 3.3955009352586387,
+                  "p95": 4.579635090795989,
+                  "max": 4.579635090795989
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "pretrained-selected",
+          "run_sha256": "4be76cb9ac5498e7643bfea999edbac0bfbc55320dd6d191c9b4c627468c327d",
+          "events_sha256": "43001c9dab79bfd58a1302c1d71718ce1ce003e6d753adf908462890381c21ce",
+          "evaluation_sha256": "8056fe82cf95e90e8c4da61f72db9e99724b4449ebbfc9149c430af747791556",
+          "readiness_seconds": 3.5196441000152845,
+          "metrics": {
+            "correct_line_coverage": 0.08434766071612307,
+            "display_precision": 0.11191236846975676,
+            "unacquired_lines": 37,
+            "sung_abstention_rate": 0.40972775613127815,
+            "predicted_nonsung_seconds": 25.03413925277556,
+            "incorrect_jumps": 32,
+            "backward_jumps": [
+              {
+                "from": 39,
+                "to": 2,
+                "available_at": 41.10441210000776
+              },
+              {
+                "from": 24,
+                "to": 19,
+                "available_at": 78.05970460001845
+              },
+              {
+                "from": 26,
+                "to": 18,
+                "available_at": 79.02400469999061
+              },
+              {
+                "from": 27,
+                "to": 19,
+                "available_at": 81.90317770000897
+              },
+              {
+                "from": 31,
+                "to": 30,
+                "available_at": 86.7049235000019
+              },
+              {
+                "from": 31,
+                "to": 30,
+                "available_at": 91.49659100000048
+              },
+              {
+                "from": 31,
+                "to": 20,
+                "available_at": 98.44088779998711
+              },
+              {
+                "from": 40,
+                "to": 30,
+                "available_at": 100.6645926999941
+              },
+              {
+                "from": 30,
+                "to": 20,
+                "available_at": 104.19667889998178
+              },
+              {
+                "from": 31,
+                "to": 20,
+                "available_at": 104.96437500000582
+              },
+              {
+                "from": 20,
+                "to": 6,
+                "available_at": 105.42633009997313
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "available_at": 107.35868160001817
+              },
+              {
+                "from": 40,
+                "to": 7,
+                "available_at": 115.50868860000395
+              },
+              {
+                "from": 31,
+                "to": 9,
+                "available_at": 118.8759279000049
+              },
+              {
+                "from": 31,
+                "to": 30,
+                "available_at": 126.28289219997008
+              },
+              {
+                "from": 34,
+                "to": 30,
+                "available_at": 131.81896930000744
+              },
+              {
+                "from": 31,
+                "to": 30,
+                "available_at": 135.8783879999863
+              },
+              {
+                "from": 31,
+                "to": 30,
+                "available_at": 137.59280439999887
+              },
+              {
+                "from": 31,
+                "to": 20,
+                "available_at": 139.72386330000126
+              },
+              {
+                "from": 32,
+                "to": 4,
+                "available_at": 160.154964200001
+              },
+              {
+                "from": 8,
+                "to": 1,
+                "available_at": 193.76491279999726
+              },
+              {
+                "from": 35,
+                "to": 18,
+                "available_at": 197.78934789998107
+              },
+              {
+                "from": 19,
+                "to": 18,
+                "available_at": 207.39510809998262
+              },
+              {
+                "from": 31,
+                "to": 30,
+                "available_at": 214.59150929999538
+              },
+              {
+                "from": 32,
+                "to": 31,
+                "available_at": 217.9580665999837
+              },
+              {
+                "from": 33,
+                "to": 22,
+                "available_at": 221.79981809999094
+              }
+            ],
+            "real_time_factor": 0.24769261444038512,
+            "end_to_end_seconds": {
+              "count": 1011,
+              "p50": 0.059388099994976074,
+              "p95": 0.1158597000176087,
+              "max": 3.3173950000107286
+            },
+            "queue_seconds": {
+              "count": 1011,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 3.2796441000152843
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 5,
+              "p50": 0.5511627409077562,
+              "p95": 2.125925490791616,
+              "max": 2.125925490791616
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\pretrained-selected\\jam01",
+            "input_sha256": {
+              "run": "4be76cb9ac5498e7643bfea999edbac0bfbc55320dd6d191c9b4c627468c327d",
+              "events": "43001c9dab79bfd58a1302c1d71718ce1ce003e6d753adf908462890381c21ce"
+            },
+            "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.08434766071612307,
+                "display_precision": 0.11191236846975676,
+                "displayed_seconds": 115.45645509996915,
+                "sung_abstention_rate": 0.40972775613127815,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 25.03413925277556,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 0.5511627409077562,
+                  "p95": 2.125925490791616,
+                  "max": 2.125925490791616
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.08434766071612307,
+                "display_precision": 0.11191236846975676,
+                "displayed_seconds": 115.45645509996915,
+                "sung_abstention_rate": 0.40972775613127815,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 25.03413925277556,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 0.5511627409077562,
+                  "p95": 2.125925490791616,
+                  "max": 2.125925490791616
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.08096889823692269,
+                "display_precision": 0.11415697295202214,
+                "displayed_seconds": 108.65233130020779,
+                "sung_abstention_rate": 0.44291715729092945,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 23.314216083502693,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 0.5511627409077562,
+                  "p95": 2.125925490791616,
+                  "max": 2.125925490791616
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.0737405247369535,
+                "display_precision": 0.1302518376937752,
+                "displayed_seconds": 86.72526349984784,
+                "sung_abstention_rate": 0.5580165782775613,
+                "unacquired_lines": 39,
+                "predicted_nonsung_seconds": 19.018938201079305,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 0.5511627409077562,
+                  "p95": 3.7763099908101694,
+                  "max": 3.7763099908101694
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.07068498906997372,
+                "display_precision": 0.14993706455997774,
+                "displayed_seconds": 72.21733450004817,
+                "sung_abstention_rate": 0.6264506395825162,
+                "unacquired_lines": 39,
+                "predicted_nonsung_seconds": 14.99425040107941,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 0.5511627409077562,
+                  "p95": 4.5279046908155465,
+                  "max": 4.5279046908155465
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.056615165343758246,
+                "display_precision": 0.1891153753936692,
+                "displayed_seconds": 45.85948830023624,
+                "sung_abstention_rate": 0.7537366486648879,
+                "unacquired_lines": 39,
+                "predicted_nonsung_seconds": 8.135026804187468,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 1.6338391460494108,
+                  "p95": 4.5279046908155465,
+                  "max": 4.5279046908155465
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jam02",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "scratch-selected",
+          "run_sha256": "0b4977d1b6030742a5737b9b0652ceb4eae4ee1d3d389d66569c0c0eafc40136",
+          "events_sha256": "646e0d3c3f96d86fe54bc590706d447f277926fe81212cb6f4fe93f7a0910737",
+          "evaluation_sha256": "f294c2d2fe7525cd7763a42b59e3a77900cebd429cf3cf30f57e861d2585d2b7",
+          "readiness_seconds": 5.028164699993795,
+          "metrics": {
+            "correct_line_coverage": 0.11616830411585619,
+            "display_precision": 0.18495613242212497,
+            "unacquired_lines": 68,
+            "sung_abstention_rate": 0.4732969798352725,
+            "predicted_nonsung_seconds": 14.811203884379704,
+            "incorrect_jumps": 7,
+            "backward_jumps": [
+              {
+                "from": 3,
+                "to": 2,
+                "available_at": 18.792314499993807
+              },
+              {
+                "from": 14,
+                "to": 13,
+                "available_at": 62.00517690000008
+              },
+              {
+                "from": 17,
+                "to": 16,
+                "available_at": 80.07785249997862
+              },
+              {
+                "from": 21,
+                "to": 15,
+                "available_at": 91.11451510000275
+              },
+              {
+                "from": 34,
+                "to": 33,
+                "available_at": 101.6691182000027
+              },
+              {
+                "from": 46,
+                "to": 45,
+                "available_at": 110.47321729999967
+              },
+              {
+                "from": 47,
+                "to": 38,
+                "available_at": 112.27481489996542
+              },
+              {
+                "from": 41,
+                "to": 40,
+                "available_at": 119.00151250000344
+              },
+              {
+                "from": 41,
+                "to": 40,
+                "available_at": 126.66983849999495
+              },
+              {
+                "from": 45,
+                "to": 44,
+                "available_at": 149.66117619997706
+              },
+              {
+                "from": 46,
+                "to": 45,
+                "available_at": 154.44942189996829
+              },
+              {
+                "from": 51,
+                "to": 49,
+                "available_at": 176.09820980001123
+              }
+            ],
+            "real_time_factor": 0.4896725583898398,
+            "end_to_end_seconds": {
+              "count": 903,
+              "p50": 0.12131309998221695,
+              "p95": 0.2124059999769088,
+              "max": 4.867245699997293
+            },
+            "queue_seconds": {
+              "count": 903,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 4.788164699993795
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 4,
+              "p50": 0.4752572300399347,
+              "p95": 1.4119092827188382,
+              "max": 1.4119092827188382
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\scratch-selected\\jam02",
+            "input_sha256": {
+              "run": "0b4977d1b6030742a5737b9b0652ceb4eae4ee1d3d389d66569c0c0eafc40136",
+              "events": "646e0d3c3f96d86fe54bc590706d447f277926fe81212cb6f4fe93f7a0910737"
+            },
+            "reference_sha256": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.11616830411585619,
+                "display_precision": 0.18495613242212497,
+                "displayed_seconds": 89.97573169998938,
+                "sung_abstention_rate": 0.4732969798352725,
+                "unacquired_lines": 68,
+                "predicted_nonsung_seconds": 14.811203884379704,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.4752572300399347,
+                  "p95": 1.4119092827188382,
+                  "max": 1.4119092827188382
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.11616830411585619,
+                "display_precision": 0.18495613242212497,
+                "displayed_seconds": 89.97573169998938,
+                "sung_abstention_rate": 0.4732969798352725,
+                "unacquired_lines": 68,
+                "predicted_nonsung_seconds": 14.811203884379704,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.4752572300399347,
+                  "p95": 1.4119092827188382,
+                  "max": 1.4119092827188382
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.10624332030796009,
+                "display_precision": 0.23654541972045537,
+                "displayed_seconds": 64.34185309998459,
+                "sung_abstention_rate": 0.6221410376050572,
+                "unacquired_lines": 68,
+                "predicted_nonsung_seconds": 10.393034474658908,
+                "stable_acquisition_delay_seconds": {
+                  "count": 4,
+                  "p50": 0.4752572300399347,
+                  "p95": 1.4119092827188382,
+                  "max": 1.4119092827188382
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.0779637462750625,
+                "display_precision": 0.2744945501711369,
+                "displayed_seconds": 40.68791599998825,
+                "sung_abstention_rate": 0.7616691090165028,
+                "unacquired_lines": 70,
+                "predicted_nonsung_seconds": 6.710305544045756,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.2294403461994161,
+                  "p95": 0.4588806923988322,
+                  "max": 0.4588806923988322
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.06532269835727274,
+                "display_precision": 0.29440200579000037,
+                "displayed_seconds": 31.785556899944716,
+                "sung_abstention_rate": 0.8106208941958871,
+                "unacquired_lines": 70,
+                "predicted_nonsung_seconds": 4.820480888879477,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.2294403461994161,
+                  "p95": 0.4588806923988322,
+                  "max": 0.4588806923988322
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.03180335368559383,
+                "display_precision": 0.3216568303961925,
+                "displayed_seconds": 14.164022699946072,
+                "sung_abstention_rate": 0.914847849832882,
+                "unacquired_lines": 72,
+                "predicted_nonsung_seconds": 2.0652595075675038,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "pretrained-selected",
+          "run_sha256": "02fb66bc2315ee234564ba336bf727e1d776660b522e059e26226c48ad5527f0",
+          "events_sha256": "017c71949ab855566ba8ef1d97072cf9c638691b6b6b56a69a426b09a6baa68e",
+          "evaluation_sha256": "ff452cc8a271cc54781d798af399dead22446f0c12a42214e4278a73accabd8b",
+          "readiness_seconds": 3.2503644000098575,
+          "metrics": {
+            "correct_line_coverage": 0.24242924344103514,
+            "display_precision": 0.3325744887933838,
+            "unacquired_lines": 56,
+            "sung_abstention_rate": 0.3873572444859719,
+            "predicted_nonsung_seconds": 17.097835071052447,
+            "incorrect_jumps": 16,
+            "backward_jumps": [
+              {
+                "from": 1,
+                "to": 0,
+                "available_at": 10.38946239998797
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "available_at": 18.752151199993676
+              },
+              {
+                "from": 18,
+                "to": 14,
+                "available_at": 57.16001430000062
+              },
+              {
+                "from": 18,
+                "to": 16,
+                "available_at": 61.95936190000968
+              },
+              {
+                "from": 25,
+                "to": 24,
+                "available_at": 85.34809279999463
+              },
+              {
+                "from": 40,
+                "to": 33,
+                "available_at": 98.45887609999627
+              },
+              {
+                "from": 41,
+                "to": 34,
+                "available_at": 100.70079230002244
+              },
+              {
+                "from": 42,
+                "to": 41,
+                "available_at": 125.17957030000166
+              },
+              {
+                "from": 46,
+                "to": 42,
+                "available_at": 130.00668929997832
+              },
+              {
+                "from": 53,
+                "to": 52,
+                "available_at": 154.4798621000303
+              },
+              {
+                "from": 54,
+                "to": 53,
+                "available_at": 164.2628902999824
+              },
+              {
+                "from": 56,
+                "to": 54,
+                "available_at": 172.24018360003365
+              },
+              {
+                "from": 55,
+                "to": 40,
+                "available_at": 174.726988400002
+              },
+              {
+                "from": 41,
+                "to": 40,
+                "available_at": 179.51918100001174
+              },
+              {
+                "from": 42,
+                "to": 41,
+                "available_at": 187.82947669999675
+              },
+              {
+                "from": 67,
+                "to": 42,
+                "available_at": 192.61061859997105
+              }
+            ],
+            "real_time_factor": 0.43319838332371996,
+            "end_to_end_seconds": {
+              "count": 903,
+              "p50": 0.08950870000990108,
+              "p95": 0.2123995999863837,
+              "max": 3.0518079000082796
+            },
+            "queue_seconds": {
+              "count": 903,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 3.0103644000098573
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 16,
+              "p50": 0.46684598596211657,
+              "p95": 2.550193235295186,
+              "max": 2.550193235295186
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\pretrained-selected\\jam02",
+            "input_sha256": {
+              "run": "02fb66bc2315ee234564ba336bf727e1d776660b522e059e26226c48ad5527f0",
+              "events": "017c71949ab855566ba8ef1d97072cf9c638691b6b6b56a69a426b09a6baa68e"
+            },
+            "reference_sha256": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.24242924344103514,
+                "display_precision": 0.3325744887933838,
+                "displayed_seconds": 104.42453429984299,
+                "sung_abstention_rate": 0.3873572444859719,
+                "unacquired_lines": 56,
+                "predicted_nonsung_seconds": 17.097835071052447,
+                "stable_acquisition_delay_seconds": {
+                  "count": 16,
+                  "p50": 0.46684598596211657,
+                  "p95": 2.550193235295186,
+                  "max": 2.550193235295186
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.24242924344103514,
+                "display_precision": 0.3325744887933838,
+                "displayed_seconds": 104.42453429984299,
+                "sung_abstention_rate": 0.3873572444859719,
+                "unacquired_lines": 56,
+                "predicted_nonsung_seconds": 17.097835071052447,
+                "stable_acquisition_delay_seconds": {
+                  "count": 16,
+                  "p50": 0.46684598596211657,
+                  "p95": 2.550193235295186,
+                  "max": 2.550193235295186
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.23498206987179746,
+                "display_precision": 0.34199143816191513,
+                "displayed_seconds": 98.42965539974183,
+                "sung_abstention_rate": 0.4194541549807461,
+                "unacquired_lines": 57,
+                "predicted_nonsung_seconds": 15.700963977897173,
+                "stable_acquisition_delay_seconds": {
+                  "count": 15,
+                  "p50": 0.46187318271519473,
+                  "p95": 2.550193235295186,
+                  "max": 2.550193235295186
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.20719299246095293,
+                "display_precision": 0.3749830590825353,
+                "displayed_seconds": 79.15345719980442,
+                "sung_abstention_rate": 0.5299511256132333,
+                "unacquired_lines": 62,
+                "predicted_nonsung_seconds": 12.149675442458493,
+                "stable_acquisition_delay_seconds": {
+                  "count": 10,
+                  "p50": 0.4879772693053184,
+                  "p95": 1.547402583694696,
+                  "max": 1.547402583694696
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.19428482125857816,
+                "display_precision": 0.3992930721603369,
+                "displayed_seconds": 69.70333699973655,
+                "sung_abstention_rate": 0.5828330026341361,
+                "unacquired_lines": 62,
+                "predicted_nonsung_seconds": 10.063827182626197,
+                "stable_acquisition_delay_seconds": {
+                  "count": 10,
+                  "p50": 0.4879772693053184,
+                  "p95": 1.547402583694696,
+                  "max": 1.547402583694696
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.15318183739219665,
+                "display_precision": 0.46581451770275156,
+                "displayed_seconds": 47.10865750012699,
+                "sung_abstention_rate": 0.7171769218382852,
+                "unacquired_lines": 67,
+                "predicted_nonsung_seconds": 6.714438889999149,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 0.5968055892051467,
+                  "p95": 1.2158864827142537,
+                  "max": 1.2158864827142537
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval01",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "scratch-selected",
+          "run_sha256": "af002d387095ba4bc812b80b36bd2b30ba98e0f217e3b3e861b8e2d5e7dacd83",
+          "events_sha256": "666a8fa1fe36fdef6f642227724e806309a59a72aa0d2aa80d8b342bea647c37",
+          "evaluation_sha256": "9a3cc376288c6261228f8c15621569f66152348ccec4b1fd935a325a861f5a5c",
+          "readiness_seconds": 4.546484999998938,
+          "metrics": {
+            "correct_line_coverage": 0.22671030019496025,
+            "display_precision": 0.39456550135982726,
+            "unacquired_lines": 26,
+            "sung_abstention_rate": 0.582306350142835,
+            "predicted_nonsung_seconds": 19.56388580239884,
+            "incorrect_jumps": 5,
+            "backward_jumps": [
+              {
+                "from": 17,
+                "to": 16,
+                "available_at": 93.9860835999751
+              },
+              {
+                "from": 26,
+                "to": 25,
+                "available_at": 129.18985410000198
+              },
+              {
+                "from": 28,
+                "to": 27,
+                "available_at": 155.11541160003165
+              },
+              {
+                "from": 36,
+                "to": 34,
+                "available_at": 186.79035890003317
+              }
+            ],
+            "real_time_factor": 0.5068585894570118,
+            "end_to_end_seconds": {
+              "count": 925,
+              "p50": 0.12346629999228753,
+              "p95": 0.22602869998081587,
+              "max": 4.385407900020946
+            },
+            "queue_seconds": {
+              "count": 925,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 4.306484999998938
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 11,
+              "p50": 1.1305867176756692,
+              "p95": 2.5686656683681974,
+              "max": 2.5686656683681974
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\scratch-selected\\eval01",
+            "input_sha256": {
+              "run": "af002d387095ba4bc812b80b36bd2b30ba98e0f217e3b3e861b8e2d5e7dacd83",
+              "events": "666a8fa1fe36fdef6f642227724e806309a59a72aa0d2aa80d8b342bea647c37"
+            },
+            "reference_sha256": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.22671030019496025,
+                "display_precision": 0.39456550135982726,
+                "displayed_seconds": 71.64998550039832,
+                "sung_abstention_rate": 0.582306350142835,
+                "unacquired_lines": 26,
+                "predicted_nonsung_seconds": 19.56388580239884,
+                "stable_acquisition_delay_seconds": {
+                  "count": 11,
+                  "p50": 1.1305867176756692,
+                  "p95": 2.5686656683681974,
+                  "max": 2.5686656683681974
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.22671030019496025,
+                "display_precision": 0.39456550135982726,
+                "displayed_seconds": 71.64998550039832,
+                "sung_abstention_rate": 0.582306350142835,
+                "unacquired_lines": 26,
+                "predicted_nonsung_seconds": 19.56388580239884,
+                "stable_acquisition_delay_seconds": {
+                  "count": 11,
+                  "p50": 1.1305867176756692,
+                  "p95": 2.5686656683681974,
+                  "max": 2.5686656683681974
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.2077854329188624,
+                "display_precision": 0.4032779548810124,
+                "displayed_seconds": 64.25021430043154,
+                "sung_abstention_rate": 0.6219864983399236,
+                "unacquired_lines": 27,
+                "predicted_nonsung_seconds": 17.112200731420874,
+                "stable_acquisition_delay_seconds": {
+                  "count": 10,
+                  "p50": 1.130409279632449,
+                  "p95": 2.646512595376951,
+                  "max": 2.646512595376951
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.16116312439365474,
+                "display_precision": 0.46000778387819935,
+                "displayed_seconds": 43.68823130020286,
+                "sung_abstention_rate": 0.7250317842848566,
+                "unacquired_lines": 28,
+                "predicted_nonsung_seconds": 9.399891263389843,
+                "stable_acquisition_delay_seconds": {
+                  "count": 9,
+                  "p50": 1.1364262649805568,
+                  "p95": 2.646512595376951,
+                  "max": 2.646512595376951
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.14354045565831897,
+                "display_precision": 0.5115251080450903,
+                "displayed_seconds": 34.9922066002746,
+                "sung_abstention_rate": 0.7760577775469625,
+                "unacquired_lines": 32,
+                "predicted_nonsung_seconds": 7.066771465531172,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 1.2840383943090288,
+                  "p95": 2.7737991683917187,
+                  "max": 2.7737991683917187
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.07858458552242033,
+                "display_precision": 0.6089718702382211,
+                "displayed_seconds": 16.091780499936963,
+                "sung_abstention_rate": 0.8793654584550065,
+                "unacquired_lines": 36,
+                "predicted_nonsung_seconds": 1.04873936181178,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 2.7737991683917187,
+                  "p95": 2.7737991683917187,
+                  "max": 2.7737991683917187
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "pretrained-selected",
+          "run_sha256": "2fc4e2ad1a63012b96d522e12513cca2d07a5d83ee67641f18d1e6e6e980e4af",
+          "events_sha256": "6322caddaa660729090ae592a2bf4812fb6965e58a4a3bb368b153611d5e759b",
+          "evaluation_sha256": "81be770248ab5e7da630421bbe88d7d76e69d18968d7a5055fee04bca4fc9873",
+          "readiness_seconds": 5.066439099988202,
+          "metrics": {
+            "correct_line_coverage": 0.4764283080677245,
+            "display_precision": 0.6291036075986511,
+            "unacquired_lines": 14,
+            "sung_abstention_rate": 0.38429158567644733,
+            "predicted_nonsung_seconds": 17.65798425324325,
+            "incorrect_jumps": 5,
+            "backward_jumps": [
+              {
+                "from": 36,
+                "to": 15,
+                "available_at": 85.76243559999392
+              },
+              {
+                "from": 36,
+                "to": 15,
+                "available_at": 86.83207639998058
+              },
+              {
+                "from": 35,
+                "to": 34,
+                "available_at": 176.55637899999275
+              },
+              {
+                "from": 36,
+                "to": 35,
+                "available_at": 178.1712827999855
+              },
+              {
+                "from": 36,
+                "to": 34,
+                "available_at": 187.54950969997793
+              }
+            ],
+            "real_time_factor": 0.5091872384018511,
+            "end_to_end_seconds": {
+              "count": 925,
+              "p50": 0.13061590000870638,
+              "p95": 0.26571809998131357,
+              "max": 4.929448699976783
+            },
+            "queue_seconds": {
+              "count": 925,
+              "p50": 0.0,
+              "p95": 0.026700700012733947,
+              "max": 4.826439099988201
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 23,
+              "p50": 0.7070222953977279,
+              "p95": 1.7119496748724288,
+              "max": 2.6921304160805732
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\pretrained-selected\\eval01",
+            "input_sha256": {
+              "run": "2fc4e2ad1a63012b96d522e12513cca2d07a5d83ee67641f18d1e6e6e980e4af",
+              "events": "6322caddaa660729090ae592a2bf4812fb6965e58a4a3bb368b153611d5e759b"
+            },
+            "reference_sha256": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.4764283080677245,
+                "display_precision": 0.6291036075986511,
+                "displayed_seconds": 94.43638360003817,
+                "sung_abstention_rate": 0.38429158567644733,
+                "unacquired_lines": 14,
+                "predicted_nonsung_seconds": 17.65798425324325,
+                "stable_acquisition_delay_seconds": {
+                  "count": 23,
+                  "p50": 0.7070222953977279,
+                  "p95": 1.7119496748724288,
+                  "max": 2.6921304160805732
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.4764283080677245,
+                "display_precision": 0.6291036075986511,
+                "displayed_seconds": 94.43638360003817,
+                "sung_abstention_rate": 0.38429158567644733,
+                "unacquired_lines": 14,
+                "predicted_nonsung_seconds": 17.65798425324325,
+                "stable_acquisition_delay_seconds": {
+                  "count": 23,
+                  "p50": 0.7070222953977279,
+                  "p95": 1.7119496748724288,
+                  "max": 2.6921304160805732
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.4658166458229418,
+                "display_precision": 0.6512387527139935,
+                "displayed_seconds": 89.19463510012947,
+                "sung_abstention_rate": 0.4105923571808998,
+                "unacquired_lines": 14,
+                "predicted_nonsung_seconds": 15.695923168222656,
+                "stable_acquisition_delay_seconds": {
+                  "count": 23,
+                  "p50": 0.8413668216083039,
+                  "p95": 2.168447168408761,
+                  "max": 2.6921304160805732
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.42285379066172807,
+                "display_precision": 0.6996894291391182,
+                "displayed_seconds": 75.36138660022527,
+                "sung_abstention_rate": 0.48745086605671206,
+                "unacquired_lines": 17,
+                "predicted_nonsung_seconds": 11.446875810265656,
+                "stable_acquisition_delay_seconds": {
+                  "count": 20,
+                  "p50": 0.8295337704589869,
+                  "p95": 1.7119496748724288,
+                  "max": 2.6422961683709616
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.40607800263689126,
+                "display_precision": 0.7290773117000303,
+                "displayed_seconds": 69.45441310038214,
+                "sung_abstention_rate": 0.52169569278775,
+                "unacquired_lines": 17,
+                "predicted_nonsung_seconds": 9.810207736093961,
+                "stable_acquisition_delay_seconds": {
+                  "count": 20,
+                  "p50": 0.8295337704589869,
+                  "p95": 1.8056628783705833,
+                  "max": 2.6422961683709616
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.31672584790331876,
+                "display_precision": 0.8050408354213964,
+                "displayed_seconds": 49.06022800007255,
+                "sung_abstention_rate": 0.6455068946371402,
+                "unacquired_lines": 26,
+                "predicted_nonsung_seconds": 4.855191044166272,
+                "stable_acquisition_delay_seconds": {
+                  "count": 11,
+                  "p50": 1.290250821610016,
+                  "p95": 2.6422961683709616,
+                  "max": 2.6422961683709616
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eval05",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "scratch-selected",
+          "run_sha256": "95360eaba0a133efef35db47bb8f242be85c4331a982b7084deffdb081fc3627",
+          "events_sha256": "958cda1f7df0997641b54dcd22fa33ee023083c13fb8ab46a8d565c2b2cb0e1d",
+          "evaluation_sha256": "0172241cbe893ce3bb9a548b7dce0c5eee012cc792d6cfc05af44a7f8e306dff",
+          "readiness_seconds": 7.5843443000048865,
+          "metrics": {
+            "correct_line_coverage": 0.3238770268838623,
+            "display_precision": 0.4195376747352288,
+            "unacquired_lines": 63,
+            "sung_abstention_rate": 0.36114806396643195,
+            "predicted_nonsung_seconds": 17.41401151656897,
+            "incorrect_jumps": 7,
+            "backward_jumps": [
+              {
+                "from": 50,
+                "to": 46,
+                "available_at": 24.604723700020696
+              },
+              {
+                "from": 46,
+                "to": 24,
+                "available_at": 26.776161800008268
+              },
+              {
+                "from": 28,
+                "to": 11,
+                "available_at": 42.15742080000928
+              },
+              {
+                "from": 34,
+                "to": 33,
+                "available_at": 81.98950699999463
+              },
+              {
+                "from": 72,
+                "to": 25,
+                "available_at": 157.92980250000954
+              },
+              {
+                "from": 26,
+                "to": 25,
+                "available_at": 166.93892449997367
+              },
+              {
+                "from": 26,
+                "to": 25,
+                "available_at": 171.75557790000457
+              }
+            ],
+            "real_time_factor": 0.5338403905607341,
+            "end_to_end_seconds": {
+              "count": 804,
+              "p50": 0.13708850003604311,
+              "p95": 2.4832894001412207,
+              "max": 7.432473900049226
+            },
+            "queue_seconds": {
+              "count": 804,
+              "p50": 0.0,
+              "p95": 2.347133900151821,
+              "max": 7.344344300004886
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 19,
+              "p50": 0.48281007179927826,
+              "p95": 0.9171688490976635,
+              "max": 0.9171688490976635
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\scratch-selected\\eval05",
+            "input_sha256": {
+              "run": "95360eaba0a133efef35db47bb8f242be85c4331a982b7084deffdb081fc3627",
+              "events": "958cda1f7df0997641b54dcd22fa33ee023083c13fb8ab46a8d565c2b2cb0e1d"
+            },
+            "reference_sha256": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.3238770268838623,
+                "display_precision": 0.4195376747352288,
+                "displayed_seconds": 100.97648520023104,
+                "sung_abstention_rate": 0.36114806396643195,
+                "unacquired_lines": 63,
+                "predicted_nonsung_seconds": 17.41401151656897,
+                "stable_acquisition_delay_seconds": {
+                  "count": 19,
+                  "p50": 0.48281007179927826,
+                  "p95": 0.9171688490976635,
+                  "max": 0.9171688490976635
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.3238770268838623,
+                "display_precision": 0.4195376747352288,
+                "displayed_seconds": 100.97648520023104,
+                "sung_abstention_rate": 0.36114806396643195,
+                "unacquired_lines": 63,
+                "predicted_nonsung_seconds": 17.41401151656897,
+                "stable_acquisition_delay_seconds": {
+                  "count": 19,
+                  "p50": 0.48281007179927826,
+                  "p95": 0.9171688490976635,
+                  "max": 0.9171688490976635
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.28959719594946,
+                "display_precision": 0.419947501711691,
+                "displayed_seconds": 90.20080699996909,
+                "sung_abstention_rate": 0.43270985709312026,
+                "unacquired_lines": 69,
+                "predicted_nonsung_seconds": 15.99868759813291,
+                "stable_acquisition_delay_seconds": {
+                  "count": 13,
+                  "p50": 0.5769240823145907,
+                  "p95": 0.8949477084916566,
+                  "max": 0.8949477084916566
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.22228594655407483,
+                "display_precision": 0.4511992364263235,
+                "displayed_seconds": 64.43988000004327,
+                "sung_abstention_rate": 0.5982740772476645,
+                "unacquired_lines": 77,
+                "predicted_nonsung_seconds": 11.893726572916421,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 0.5005409631017699,
+                  "p95": 0.9549314217962319,
+                  "max": 0.9549314217962319
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.1664639245446383,
+                "display_precision": 0.4848233027380804,
+                "displayed_seconds": 44.910482000185965,
+                "sung_abstention_rate": 0.7174163897366969,
+                "unacquired_lines": 80,
+                "predicted_nonsung_seconds": 7.948262487054933,
+                "stable_acquisition_delay_seconds": {
+                  "count": 2,
+                  "p50": 0.6308184238002639,
+                  "p95": 0.7788267758012495,
+                  "max": 0.7788267758012495
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.09404477634426611,
+                "display_precision": 0.5110740792649482,
+                "displayed_seconds": 24.069213299992267,
+                "sung_abstention_rate": 0.8457960244095848,
+                "unacquired_lines": 82,
+                "predicted_nonsung_seconds": 3.899178702941178,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "pretrained-selected",
+          "run_sha256": "59508e9c9cd1b2c9ebabc2f4960151ba389339ba67af1c1a2be9553e3a468d01",
+          "events_sha256": "3cefc5c618481d0e492dc9b78d437f502fc110de8ea0563c16ba2cb81a6933cc",
+          "evaluation_sha256": "793cb07b845fb1953287dee7824a0bc16fe16ebb284efa20b73a16fe6b6d8e5f",
+          "readiness_seconds": 8.29261399997631,
+          "metrics": {
+            "correct_line_coverage": 0.3000467113635803,
+            "display_precision": 0.5628660750585432,
+            "unacquired_lines": 66,
+            "sung_abstention_rate": 0.5377094725942511,
+            "predicted_nonsung_seconds": 9.257954567803473,
+            "incorrect_jumps": 6,
+            "backward_jumps": [
+              {
+                "from": 72,
+                "to": 25,
+                "available_at": 31.10767789997859
+              },
+              {
+                "from": 25,
+                "to": 10,
+                "available_at": 40.31805210003047
+              },
+              {
+                "from": 29,
+                "to": 28,
+                "available_at": 70.75442940002773
+              },
+              {
+                "from": 32,
+                "to": 24,
+                "available_at": 83.45064419997041
+              },
+              {
+                "from": 45,
+                "to": 44,
+                "available_at": 100.18034560001804
+              },
+              {
+                "from": 56,
+                "to": 15,
+                "available_at": 123.43332470003166
+              }
+            ],
+            "real_time_factor": 0.5279021830911119,
+            "end_to_end_seconds": {
+              "count": 804,
+              "p50": 0.13537099999201985,
+              "p95": 3.4056538999103942,
+              "max": 8.135116299983347
+            },
+            "queue_seconds": {
+              "count": 804,
+              "p50": 0.0,
+              "p95": 3.2754299999179786,
+              "max": 8.05261399997631
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 16,
+              "p50": 0.4244512947883834,
+              "p95": 0.9726395805865309,
+              "max": 0.9726395805865309
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\pretrained-selected\\eval05",
+            "input_sha256": {
+              "run": "59508e9c9cd1b2c9ebabc2f4960151ba389339ba67af1c1a2be9553e3a468d01",
+              "events": "3cefc5c618481d0e492dc9b78d437f502fc110de8ea0563c16ba2cb81a6933cc"
+            },
+            "reference_sha256": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.3000467113635803,
+                "display_precision": 0.5628660750585432,
+                "displayed_seconds": 69.7260189997462,
+                "sung_abstention_rate": 0.5377094725942511,
+                "unacquired_lines": 66,
+                "predicted_nonsung_seconds": 9.257954567803473,
+                "stable_acquisition_delay_seconds": {
+                  "count": 16,
+                  "p50": 0.4244512947883834,
+                  "p95": 0.9726395805865309,
+                  "max": 0.9726395805865309
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.3000467113635803,
+                "display_precision": 0.5628660750585432,
+                "displayed_seconds": 69.7260189997462,
+                "sung_abstention_rate": 0.5377094725942511,
+                "unacquired_lines": 66,
+                "predicted_nonsung_seconds": 9.257954567803473,
+                "stable_acquisition_delay_seconds": {
+                  "count": 16,
+                  "p50": 0.4244512947883834,
+                  "p95": 0.9726395805865309,
+                  "max": 0.9726395805865309
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.2907535466493078,
+                "display_precision": 0.5675922392373779,
+                "displayed_seconds": 67.00383259978722,
+                "sung_abstention_rate": 0.5566795358429756,
+                "unacquired_lines": 68,
+                "predicted_nonsung_seconds": 9.017071458307804,
+                "stable_acquisition_delay_seconds": {
+                  "count": 14,
+                  "p50": 0.459945491538555,
+                  "p95": 0.9726395805865309,
+                  "max": 0.9726395805865309
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.2599039313690149,
+                "display_precision": 0.5745563487638153,
+                "displayed_seconds": 59.16859999976235,
+                "sung_abstention_rate": 0.610431169267964,
+                "unacquired_lines": 74,
+                "predicted_nonsung_seconds": 8.212606396402176,
+                "stable_acquisition_delay_seconds": {
+                  "count": 8,
+                  "p50": 0.40014779572645764,
+                  "p95": 0.7936250718129614,
+                  "max": 0.7936250718129614
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.23837268900136402,
+                "display_precision": 0.5762075225751311,
+                "displayed_seconds": 54.111384299843316,
+                "sung_abstention_rate": 0.6439835936005733,
+                "unacquired_lines": 75,
+                "predicted_nonsung_seconds": 7.544081435567659,
+                "stable_acquisition_delay_seconds": {
+                  "count": 7,
+                  "p50": 0.41431994238724457,
+                  "p95": 0.7936250718129614,
+                  "max": 0.7936250718129614
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.16529960323342027,
+                "display_precision": 0.6095281311571893,
+                "displayed_seconds": 35.47228209975991,
+                "sung_abstention_rate": 0.7729784813376139,
+                "unacquired_lines": 79,
+                "predicted_nonsung_seconds": 5.777639869147908,
+                "stable_acquisition_delay_seconds": {
+                  "count": 3,
+                  "p50": 0.41431994238724457,
+                  "p95": 0.7936250718129614,
+                  "max": 0.7936250718129614
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fresh08",
+      "same_input_runtime_config": true,
+      "arms": [
+        {
+          "arm": "scratch-selected",
+          "run_sha256": "f1d75cccc011cd6549b81e10db18d141cbf8169488146a7c7ec4377e71f344d6",
+          "events_sha256": "5f967c37e3002251f11b4fee1ca7f725055e89c4e88d34bb67d0fa6faae5e0ff",
+          "evaluation_sha256": "0c2e44ec5213c8b266df881681c3f6cb2ccd174d8e84f5e0bc1c517ec71d7088",
+          "readiness_seconds": 7.658176500000991,
+          "metrics": {
+            "correct_line_coverage": 0.015384081940281442,
+            "display_precision": 0.02846740958347784,
+            "unacquired_lines": 45,
+            "sung_abstention_rate": 0.5794796943038064,
+            "predicted_nonsung_seconds": 16.397436974071503,
+            "incorrect_jumps": 16,
+            "backward_jumps": [
+              {
+                "from": 8,
+                "to": 4,
+                "available_at": 55.58086079999106
+              },
+              {
+                "from": 13,
+                "to": 12,
+                "available_at": 68.60058400000563
+              },
+              {
+                "from": 19,
+                "to": 15,
+                "available_at": 86.35115820003207
+              },
+              {
+                "from": 23,
+                "to": 15,
+                "available_at": 105.66495939998421
+              },
+              {
+                "from": 15,
+                "to": 4,
+                "available_at": 114.691118599982
+              },
+              {
+                "from": 5,
+                "to": 4,
+                "available_at": 120.87092529999674
+              },
+              {
+                "from": 45,
+                "to": 16,
+                "available_at": 194.33851920000976
+              },
+              {
+                "from": 44,
+                "to": 43,
+                "available_at": 202.6280532999977
+              },
+              {
+                "from": 45,
+                "to": 40,
+                "available_at": 211.10505819999614
+              }
+            ],
+            "real_time_factor": 0.562483084039911,
+            "end_to_end_seconds": {
+              "count": 964,
+              "p50": 0.139068149990635,
+              "p95": 1.9564272999507377,
+              "max": 7.50712320000981
+            },
+            "queue_seconds": {
+              "count": 964,
+              "p50": 0.0,
+              "p95": 1.7964442999602763,
+              "max": 7.418176500000991
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 1,
+              "p50": 0.7670601488193824,
+              "p95": 0.7670601488193824,
+              "max": 0.7670601488193824
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\scratch-selected\\fresh08",
+            "input_sha256": {
+              "run": "f1d75cccc011cd6549b81e10db18d141cbf8169488146a7c7ec4377e71f344d6",
+              "events": "5f967c37e3002251f11b4fee1ca7f725055e89c4e88d34bb67d0fa6faae5e0ff"
+            },
+            "reference_sha256": "f9c324aea325d1e806441af38435e3e551017c1c50ccbaf84ee375b451ad5dcc",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.015384081940281442,
+                "display_precision": 0.02846740958347784,
+                "displayed_seconds": 73.91227849982448,
+                "sung_abstention_rate": 0.5794796943038064,
+                "unacquired_lines": 45,
+                "predicted_nonsung_seconds": 16.397436974071503,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.7670601488193824,
+                  "p95": 0.7670601488193824,
+                  "max": 0.7670601488193824
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.015384081940281442,
+                "display_precision": 0.02846740958347784,
+                "displayed_seconds": 73.91227849982448,
+                "sung_abstention_rate": 0.5794796943038064,
+                "unacquired_lines": 45,
+                "predicted_nonsung_seconds": 16.397436974071503,
+                "stable_acquisition_delay_seconds": {
+                  "count": 1,
+                  "p50": 0.7670601488193824,
+                  "p95": 0.7670601488193824,
+                  "max": 0.7670601488193824
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.013050215231241937,
+                "display_precision": 0.027443790651513006,
+                "displayed_seconds": 65.0379033998622,
+                "sung_abstention_rate": 0.624720166228935,
+                "unacquired_lines": 46,
+                "predicted_nonsung_seconds": 13.710631268686516,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.011635744510591961,
+                "display_precision": 0.03914741058094643,
+                "displayed_seconds": 40.65220359985838,
+                "sung_abstention_rate": 0.7693761782086739,
+                "unacquired_lines": 46,
+                "predicted_nonsung_seconds": 9.109630309772243,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.010334509422536659,
+                "display_precision": 0.04352060982994929,
+                "displayed_seconds": 32.47789319989394,
+                "sung_abstention_rate": 0.8065322633689268,
+                "unacquired_lines": 46,
+                "predicted_nonsung_seconds": 6.017182356786126,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.0010204236326922505,
+                "display_precision": 0.0077809758947144855,
+                "displayed_seconds": 17.936569899708346,
+                "sung_abstention_rate": 0.8901743161372184,
+                "unacquired_lines": 46,
+                "predicted_nonsung_seconds": 2.9156381699840352,
+                "stable_acquisition_delay_seconds": {
+                  "count": 0,
+                  "p50": null,
+                  "p95": null,
+                  "max": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "arm": "pretrained-selected",
+          "run_sha256": "c39cfc354dadb9de3fb7efbe5048d57cc86eca29de8a0d54ee0d7e751e09e7d1",
+          "events_sha256": "dab3a8f4a67e1e1849ef2bd0b4189f3dba1f5a801d25812aa0173cc26e347650",
+          "evaluation_sha256": "ba3b66bf6aee669037cb89e86ebdddc8a61f230c7842b221881c0a4240c1af4e",
+          "readiness_seconds": 7.030063900019741,
+          "metrics": {
+            "correct_line_coverage": 0.265452518261325,
+            "display_precision": 0.3692601448051406,
+            "unacquired_lines": 31,
+            "sung_abstention_rate": 0.3504174679801784,
+            "predicted_nonsung_seconds": 14.435580435116051,
+            "incorrect_jumps": 13,
+            "backward_jumps": [
+              {
+                "from": 5,
+                "to": 4,
+                "available_at": 55.72042510000523
+              },
+              {
+                "from": 6,
+                "to": 0,
+                "available_at": 57.048082399992275
+              },
+              {
+                "from": 14,
+                "to": 4,
+                "available_at": 107.51281889999635
+              },
+              {
+                "from": 16,
+                "to": 14,
+                "available_at": 114.67345339998836
+              },
+              {
+                "from": 15,
+                "to": 6,
+                "available_at": 116.52199479999254
+              },
+              {
+                "from": 10,
+                "to": 4,
+                "available_at": 130.16450350005297
+              },
+              {
+                "from": 45,
+                "to": 28,
+                "available_at": 153.53444880004042
+              },
+              {
+                "from": 28,
+                "to": 4,
+                "available_at": 167.46643849997898
+              },
+              {
+                "from": 6,
+                "to": 5,
+                "available_at": 179.55863319998141
+              },
+              {
+                "from": 40,
+                "to": 4,
+                "available_at": 210.6992515999777
+              },
+              {
+                "from": 7,
+                "to": 4,
+                "available_at": 220.2818763999804
+              }
+            ],
+            "real_time_factor": 0.5369620653532321,
+            "end_to_end_seconds": {
+              "count": 964,
+              "p50": 0.13213625000207685,
+              "p95": 1.0997947999078317,
+              "max": 6.87220050000702
+            },
+            "queue_seconds": {
+              "count": 964,
+              "p50": 0.0,
+              "p95": 0.9275350998889191,
+              "max": 6.7900639000197405
+            },
+            "stable_acquisition_delay_seconds": {
+              "count": 15,
+              "p50": 0.6016785898111152,
+              "p95": 2.517551377190273,
+              "max": 2.517551377190273
+            }
+          },
+          "fixed_selectivity": {
+            "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\full-encoder-five-regression-v1\\pretrained-selected\\fresh08",
+            "input_sha256": {
+              "run": "c39cfc354dadb9de3fb7efbe5048d57cc86eca29de8a0d54ee0d7e751e09e7d1",
+              "events": "dab3a8f4a67e1e1849ef2bd0b4189f3dba1f5a801d25812aa0173cc26e347650"
+            },
+            "reference_sha256": "f9c324aea325d1e806441af38435e3e551017c1c50ccbaf84ee375b451ad5dcc",
+            "confidence_field": "conditional_line_mass",
+            "rows": [
+              {
+                "minimum_conditional_mass": 0.0,
+                "correct_line_coverage": 0.265452518261325,
+                "display_precision": 0.3692601448051406,
+                "displayed_seconds": 98.32124520010663,
+                "sung_abstention_rate": 0.3504174679801784,
+                "unacquired_lines": 31,
+                "predicted_nonsung_seconds": 14.435580435116051,
+                "stable_acquisition_delay_seconds": {
+                  "count": 15,
+                  "p50": 0.6016785898111152,
+                  "p95": 2.517551377190273,
+                  "max": 2.517551377190273
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.95,
+                "correct_line_coverage": 0.265452518261325,
+                "display_precision": 0.3692601448051406,
+                "displayed_seconds": 98.32124520010663,
+                "sung_abstention_rate": 0.3504174679801784,
+                "unacquired_lines": 31,
+                "predicted_nonsung_seconds": 14.435580435116051,
+                "stable_acquisition_delay_seconds": {
+                  "count": 15,
+                  "p50": 0.6016785898111152,
+                  "p95": 2.517551377190273,
+                  "max": 2.517551377190273
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.97,
+                "correct_line_coverage": 0.256147639124597,
+                "display_precision": 0.3888301818982529,
+                "displayed_seconds": 90.09970000017786,
+                "sung_abstention_rate": 0.39710842175256494,
+                "unacquired_lines": 31,
+                "predicted_nonsung_seconds": 11.860935695424978,
+                "stable_acquisition_delay_seconds": {
+                  "count": 15,
+                  "p50": 0.6283808215270028,
+                  "p95": 2.517551377190273,
+                  "max": 2.517551377190273
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.99,
+                "correct_line_coverage": 0.23449510301539175,
+                "display_precision": 0.44143666499293827,
+                "displayed_seconds": 72.65379959993987,
+                "sung_abstention_rate": 0.5005895571253209,
+                "unacquired_lines": 32,
+                "predicted_nonsung_seconds": 8.464294657589374,
+                "stable_acquisition_delay_seconds": {
+                  "count": 14,
+                  "p50": 0.7935620712458515,
+                  "p95": 2.517551377190273,
+                  "max": 2.517551377190273
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.995,
+                "correct_line_coverage": 0.20450702336513985,
+                "display_precision": 0.47447683782123745,
+                "displayed_seconds": 58.95032000006406,
+                "sung_abstention_rate": 0.5866731965775326,
+                "unacquired_lines": 37,
+                "predicted_nonsung_seconds": 6.534531603594097,
+                "stable_acquisition_delay_seconds": {
+                  "count": 9,
+                  "p50": 0.9444185122043791,
+                  "p95": 2.517551377190273,
+                  "max": 2.517551377190273
+                }
+              },
+              {
+                "minimum_conditional_mass": 0.999,
+                "correct_line_coverage": 0.14471635727754623,
+                "display_precision": 0.533100363113171,
+                "displayed_seconds": 37.128003800198265,
+                "sung_abstention_rate": 0.7277715122027129,
+                "unacquired_lines": 41,
+                "predicted_nonsung_seconds": 2.678824351361243,
+                "stable_acquisition_delay_seconds": {
+                  "count": 5,
+                  "p50": 2.3668984926803915,
+                  "p95": 2.627301454402854,
+                  "max": 2.627301454402854
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "older_baseline": [
+    {
+      "id": "jam01",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\jam01-fulllex-weighted-forward-v10",
+      "run_sha256": "ea8b9b2cdf4527359d52c59fe9842478481a72ac202efbabe4a4ddc00a836545",
+      "events_sha256": "5aa88cedf8398c8a7bc7d1abb359662c331c336820b030d36cd012a7cb8a9673",
+      "metrics": {
+        "correct_line_coverage": 0.5309843861866586,
+        "display_precision": 0.5550793052873045,
+        "displayed_seconds": 146.53790499977595,
+        "predicted_nonsung_seconds": 44.26471502226954,
+        "nonsung_prediction_rate": 0.49530035684880847,
+        "unacquired_lines": 13,
+        "sung_abstention_rate": 0.33236585714467265,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.0037690000026486814,
+          "p95": 0.03361210000002757,
+          "max": 0.042439799988642335
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.06138798735945135
+      },
+      "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624"
+    },
+    {
+      "id": "jam02",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\jam02-fulllex-weighted-forward-v10",
+      "run_sha256": "d599ca4e6a4a610fb93d76016b26982c4eb2388d0da4b5a74c751d7714160ce7",
+      "events_sha256": "c7c6431606e76d10835dc9e6ed1212b8ff2bec31603325d2c25dcde4d5718a4b",
+      "metrics": {
+        "correct_line_coverage": 0.6908251966825049,
+        "display_precision": 0.6598595423644075,
+        "displayed_seconds": 149.9764747000009,
+        "predicted_nonsung_seconds": 37.002802086115096,
+        "nonsung_prediction_rate": 0.49820351961045806,
+        "unacquired_lines": 18,
+        "sung_abstention_rate": 0.20912853267990444,
+        "end_to_end_seconds": {
+          "count": 903,
+          "p50": 0.0038232999941101298,
+          "p95": 0.03438620000088122,
+          "max": 0.04232900000351947
+        },
+        "queue_seconds": {
+          "count": 903,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.060959043134010286
+      },
+      "reference_sha256": "03945c834ccef4ef57d9c20bb2aca5e63f770b4f3a582af739012789fa00e555"
+    },
+    {
+      "id": "eval01",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\eval01-fulllex-weighted-forward-v10",
+      "run_sha256": "7d12682f0d0eb84038a35a938e19a379c461c1ab9506d465d7426f563013b209",
+      "events_sha256": "3105bf673e466922daed214e017448469dab6f59b194a152b9431c2056679bf9",
+      "metrics": {
+        "correct_line_coverage": 0.8092501950827157,
+        "display_precision": 0.6803559695979736,
+        "displayed_seconds": 148.32370940001454,
+        "predicted_nonsung_seconds": 44.37685741332368,
+        "nonsung_prediction_rate": 0.4561804572685856,
+        "unacquired_lines": 0,
+        "sung_abstention_rate": 0.16641982699366928,
+        "end_to_end_seconds": {
+          "count": 925,
+          "p50": 0.0038016999897081405,
+          "p95": 0.03349649999290705,
+          "max": 0.03944809999666177
+        },
+        "queue_seconds": {
+          "count": 925,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.05931677747249986
+      },
+      "reference_sha256": "89c82566f8de268a54f76bded43cc0bf94bbd36d70370f294fc231cf4a18f908"
+    },
+    {
+      "id": "eval05",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\eval05-fulllex-weighted-forward-v10",
+      "run_sha256": "2fb7d043f0bf3aa66b31ad098efeadab515f7f76812e25363eb45875247ff139",
+      "events_sha256": "dee3e291044d22f44e89edca46fbe333623d280a815bb7ad7bc5c8b893097519",
+      "metrics": {
+        "correct_line_coverage": 0.6805922608514731,
+        "display_precision": 0.5926499377573807,
+        "displayed_seconds": 150.21034230000276,
+        "predicted_nonsung_seconds": 35.39538756324433,
+        "nonsung_prediction_rate": 0.5709025789408985,
+        "unacquired_lines": 45,
+        "sung_abstention_rate": 0.12221655384615791,
+        "end_to_end_seconds": {
+          "count": 804,
+          "p50": 0.0036360500016598962,
+          "p95": 0.031005199998617172,
+          "max": 0.0493362999841338
+        },
+        "queue_seconds": {
+          "count": 804,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.053870907675566536
+      },
+      "reference_sha256": "fa3d77d06d840c9a5e3504588f78be49904791a1668a8f5ee4110e089fe501b7"
+    },
+    {
+      "id": "fresh08",
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\online-nus\\results\\fresh08-fulllex-weighted-forward-v10",
+      "run_sha256": "1d3e6fc4e810776dc4666ff20188b6c17518a5f1052f5707a444d7ed531c0e2a",
+      "events_sha256": "b352733d60b077fcfa48031d21e0b7e39135b02b04df10ac90b08259b26ea4b7",
+      "metrics": {
+        "correct_line_coverage": 0.7310318606013309,
+        "display_precision": 0.589062590693679,
+        "displayed_seconds": 169.73359828989507,
+        "predicted_nonsung_seconds": 56.41045315272404,
+        "nonsung_prediction_rate": 0.5572415541475051,
+        "unacquired_lines": 7,
+        "sung_abstention_rate": 0.13985460908006256,
+        "end_to_end_seconds": {
+          "count": 964,
+          "p50": 0.0035652499936986715,
+          "p95": 0.03378889999294188,
+          "max": 0.04695519998495001
+        },
+        "queue_seconds": {
+          "count": 964,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.05677201022485421
+      },
+      "reference_sha256": "f9c324aea325d1e806441af38435e3e551017c1c50ccbaf84ee375b451ad5dcc"
+    }
+  ],
+  "limits": "all references previously exposed; scratch selected1900/pretrained selected2000by identical fixed development-loss criterion after both2000update fits; no threshold/checkpoint selected here; six fixed confidence filters retain original availability clocks, filter cost unmeasured; model readiness excludes Python module imports/browser/capture; concurrent local load and tracker decisions affect measured runtime, not a causal speed claim; older baseline model/grid/PCM preparation/startup differ; neither initialization presumed best and no convergence/data-size claim"
+}
