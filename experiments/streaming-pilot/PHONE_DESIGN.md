@@ -257,9 +257,13 @@ to be judged from frozen received replays; no quality improvement is presumed.
 
 The actual300tracking-only comparison has bit-equal dense/activity/onset/time
 arrays: learned coverage3.85%/precision4.66%, fixed4.38%/4.77%. Both fail despite
-advancing beyond the categorical stall. The source onset fit therefore continues
-to1000under the unchanged2000schedule; its700clean AP.544and recall26.05%are
-diagnostic progress only, with phone accuracy52.14%showing a retention tradeoff.
+advancing beyond the categorical stall. The source onset fit reached1000under
+the unchanged2000schedule: clean AP.5607, point.5precision72.61%/recall26.14%,
+dense phone55.17%. Actual learned1000coverage4.95%/precision7.50%,40missed, versus
+3.29%/3.83%fixed with identical raw acoustic/onset/time arrays. Both fail. An
+earlier identical learned replay had24.95s startup/RTF1.250/P95queue81.82s and
+0coverage; preserve it alongside the repeat (2.20s/RTF.116/P95queue0), without
+asserting the unestablished slowdown cause.
 
 `phone_onset_path_loss.py` prepares real-mixture human-word supervision through
 the same normalized dynamic transition topology. Words become canonical phones;
@@ -269,4 +273,10 @@ its declared Bayes frame-prior correction. No latent times are saved as labels.
 Empty-text gaps are dense silence mathematically; any training use must respect
 coarse source boundaries and weak original-stem activity masks. Independent
 runtime path equality, repeated-phone finite-difference gradients and gap output
-semantics pass. This is preparation, not a trained mixture improvement.
+semantics pass. `train_onset_mixtures.py` now tests that loss with two timed NUS
+anchors and two real-mixture sections per update. NUS retains original dense,
+voice and onset labels; mixtures add weak voice and dense sound-occupancy BCE.
+Empty-text gaps supervise only original-stem-screened interior frames. Four
+focused checks cover masked gap gradients, no invented onset negatives, finite
+all-head text gradients and train→no_grad-validation JIT parity. Actual four-
+example CPU preflight is finite; no trained mixture improvement is presumed.

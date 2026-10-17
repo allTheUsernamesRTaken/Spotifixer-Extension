@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T10:14:14.667641+00:00",
+  "meaning": "same-checkpoint received tracking control on already exposed regression",
+  "equal_shared_model_input_source_config": true,
+  "all_acoustic_onset_and_frame_arrays_bit_equal": {
+    "log_probs": true,
+    "voice": true,
+    "times": true,
+    "onset_probability": true,
+    "packet_frame_ends": true
+  },
+  "arms": [
+    {
+      "directory": "experiments\\streaming-pilot\\results\\phone-jam01-onset-hmm-learned-1000-v2",
+      "run_sha256": "2ef7f943ace66ca0baa01bcee1385e9a24969cf65cac04c07e1d996c529406a7",
+      "events_sha256": "c75b12256454c5458de611932f37a9f218891a5d85c06daa712fa356665f9633",
+      "evaluation_sha256": "8334a0ae8240a55b0c2ecffc99f06fb1a2a52295e33b8ce9880d728c56ee3097",
+      "checkpoint_sha256": "85329a9de320605fbdf343a4d55da645d7f94979156d6e295e6fff198e652ebd",
+      "readiness_seconds": 2.1993109000031836,
+      "maximum_best_line": 39,
+      "recovery_changes": 13,
+      "metrics": {
+        "correct_line_coverage": 0.04954257148069522,
+        "display_precision": 0.07502837974616008,
+        "sung_abstention_rate": 0.4650583873686283,
+        "unacquired_lines": 40,
+        "predicted_nonsung_seconds": 19.2060553588408,
+        "stable_acquisition_delay_seconds": {
+          "count": 2,
+          "p50": 0.050723663845808176,
+          "p95": 0.10144732769161635,
+          "max": 0.10144732769161635
+        },
+        "incorrect_jumps": 53,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.016313000000081956,
+          "p95": 0.09041459998115897,
+          "max": 1.9769364000146743
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 1.9593109000031836
+        },
+        "real_time_factor": 0.11629724505136586
+      }
+    },
+    {
+      "directory": "experiments\\streaming-pilot\\results\\phone-jam01-onset-hmm-fixed-1000-v1",
+      "run_sha256": "46f054774fc1c63f3b3887cc28816a61c99268bc8316b0a987997c8387eebd18",
+      "events_sha256": "caae3efb1fe3fd1ff66ff759c8a38b2e7277e2ccb85f31189ba572d53f38124b",
+      "evaluation_sha256": "889412c26113f140011e41915b59c44ada3b6dc9ad2bb2c737f8ccfee2390959",
+      "checkpoint_sha256": "85329a9de320605fbdf343a4d55da645d7f94979156d6e295e6fff198e652ebd",
+      "readiness_seconds": 2.556536399992183,
+      "maximum_best_line": 41,
+      "recovery_changes": 16,
+      "metrics": {
+        "correct_line_coverage": 0.03288883722743891,
+        "display_precision": 0.038337111207367824,
+        "sung_abstention_rate": 0.35918308391058934,
+        "unacquired_lines": 40,
+        "predicted_nonsung_seconds": 33.25213043368791,
+        "stable_acquisition_delay_seconds": {
+          "count": 2,
+          "p50": 1.100148386844534,
+          "p95": 2.0995146459985463,
+          "max": 2.0995146459985463
+        },
+        "incorrect_jumps": 51,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.015809100004844368,
+          "p95": 0.0626734999823384,
+          "max": 2.3321131000027524
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 2.3165363999921826
+        },
+        "real_time_factor": 0.099561935225528
+      }
+    }
+  ],
+  "source_sha256": "5619b175673fe085337e3ac8baf742006315e2de6262d36f47f4337b7bb4ad68",
+  "limits": "actual availability includes measured startup/queue; runtime load is not controlled by model identity; no reference-based tuning or untouched-test claim",
+  "preserved_slow_actual_replay": {
+    "directory": "experiments\\streaming-pilot\\results\\phone-jam01-onset-hmm-learned-1000-v1",
+    "run_sha256": "5e97fa05a48c29cf0b9160802ccb9db11eefc301a4c0bd5412d12ecfae5f9f21",
+    "events_sha256": "982eb1a5e5070a2300fe392b17ab9a24dc4c0556dbc9d7c0a11b6951780f3766",
+    "evaluation_sha256": "9153cfbf93475d5af8fb8510a8e7ac19c8395563d3fa2542efbdc8bda66b8117",
+    "checkpoint_sha256": "85329a9de320605fbdf343a4d55da645d7f94979156d6e295e6fff198e652ebd",
+    "readiness_seconds": 24.947652300004847,
+    "maximum_best_line": 39,
+    "recovery_changes": 13,
+    "metrics": {
+      "correct_line_coverage": 0.0,
+      "display_precision": 0.0,
+      "sung_abstention_rate": 0.5500874602116412,
+      "unacquired_lines": 42,
+      "predicted_nonsung_seconds": 22.1008109087253,
+      "stable_acquisition_delay_seconds": {
+        "count": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "incorrect_jumps": 55,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 58.67243979939259,
+        "p95": 82.12905739997979,
+        "max": 85.8026401999162
+      },
+      "queue_seconds": {
+        "count": 1011,
+        "p50": 58.388641299380694,
+        "p95": 81.82013670000364,
+        "max": 85.56264019991622
+      },
+      "real_time_factor": 1.2498042007144037
+    },
+    "acoustic_arrays_bit_equal_to_repeated_arm": {
+      "log_probs": true,
+      "voice": true,
+      "times": true,
+      "onset_probability": true,
+      "packet_frame_ends": true
+    }
+  },
+  "runtime_note": "Slow replay retained, repeat prompted by observed backlog/startup anomaly; cause unestablished. Both measured availability outcomes reported."
+}

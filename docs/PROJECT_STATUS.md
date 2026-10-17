@@ -1,17 +1,17 @@
 # Spotifixer current work period
 
-Updated2026-10-17T09:54Z. **Feature incomplete; native Goal ACTIVE, verified09:31Z.**
+Updated2026-10-17T10:14Z. **Feature incomplete; native Goal ACTIVE, verified10:09Z.**
 Owner continued after a reset; earlier usageLimited controller state did not
 prevent the new authorized turn. Do not end an active build because of that
 historical flag. Previous chat stays paused. Start2d7b623; latest implementation
-checkpoint lineage includes e94ac39; actual repository HEAD is authoritative.
+checkpoint lineage includes e55f7d6; actual repository HEAD is authoritative.
 Authority: [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
   Preserve a resumable checkpoint then; unfinished is not success.
 - One agent/one heavy GPU job. Scratch primary, pretrained control required.
   Preserve code/audio/weights/receipts. Large assets ignored. Old storage caps
-  removed; C had7.53GB free before the latest255MB inference export.
+  removed; C had6.35GB free at10:14Z. Preserve5GiB operating headroom.
 - Local laptop sufficient for current fits. No paid run, upload, push or rollout.
   First paid cloud run needs an approved maximum charge and total ceiling.
 
@@ -19,7 +19,7 @@ Authority: [AGENTS.md](../AGENTS.md).
 Detailed history: [00:20](PROJECT_STATUS_20261017_0020.md),
 [02:02](PROJECT_STATUS_20261017_0202.md), [06:23](PROJECT_STATUS_20261017_0623.md),
 [07:16](PROJECT_STATUS_20261017_0716.md), [07:33](PROJECT_STATUS_20261017_0733.md),
-[08:45](PROJECT_STATUS_20261017_0845.md).
+[08:45](PROJECT_STATUS_20261017_0845.md), [10:14](PROJECT_STATUS_20261017_1014.md).
 Historical future commands are not current authority.
 
 ## Current owned work
@@ -32,21 +32,30 @@ results/phone-encoder-pair-completion-v1. Serial fit minimum observed free
 space6.727GB; this does not establish the cause of the earlier transient drop.
 Keep large CPU evaluations separate from a full-encoder GPU fit.
 
-**One GPU job: onset continuation PID41936 / exec60711**, same original output
-results/nus-phone-onset-scratch-v1. Exact300optimizer/RNG restored, steps2000/
-eval100/stop-after1000/max1200cumulative/deadline1792288800. Latest verified700:
-onset AP.5443, point.5precision72.73%/recall26.05%, dense voiced-phone52.14%.
-Both CPU learned/fixed HMM replays68544/59009completed and scored. Their raw
-dense/activity/onset/time arrays are bit-equal; configs/inputs/source hashes match.
-Learned3.85%coverage/4.66%precision,42missed; fixed4.38%/4.77%,40missed. Both fail.
-[Frozen tracking-only comparison](evidence/2026-10-17/learned-onset-hmm-300-control-v1.json).
-Original onset pilot PID17912 / exec94415completed
-its300review checkpoint in116.67s. Output results/nus-phone-onset-scratch-v1;
-same original own overlay3250parent, NUS/audit/708backgrounds, new onset source
-audit, steps2000/eval100/stop300/max1200/deadline1792288800. It is not a completed
-2000update fit. Frozen300and reconstructed initialization at phone-onset-300-v1;
-original optimizer/RNG state remains resumable. Both categorical received replays
-exec21157/80509completed/scored; no duplicate model job needed.
+**One GPU job: real-mixture onset pilot PID23372 / exec9620**, output
+experiments/streaming-pilot/results/onset-mixture-scratch-v1. Trainer
+train_onset_mixtures.py: original onset1000parent, unchanged human-source rows,
+two NUS timed-anchor/two mixture examples per update, same cached model. New
+dynamic complete-path objective +weak voice/dense activity anchors. Fresh AdamW,
+2000schedule/eval100/stop100/max2400s/deadline1792288800; no other GPU job.
+CPU4example preflight5.64s, finite gradient norm5.52; four supervision/resume-mode
+tests pass. Empty gaps supervise only stem-screened interior frames, not edges.
+Initial held-out dev: clean phone55.17%, onset AP.5607, weak-gap voice false38.98%.
+This stage changes data/objective; it is not a pure initialization comparison.
+
+Original onset fit stopped1000for review,375.43s/69.3MB peakGPU; fixed2000schedule
+not complete. Original full resumable checkpoint retained. Frozen1000export at
+results/phone-onset-1000-v1/inference.pt preserves all model tensors/contracts
+bit-for-bit, removing only optimizer/RNG payload. Frozen300/initial remain.
+Clean onset AP.0396→.5607, point.5precision72.61%/recall26.14%; dense phone55.17%.
+Actual1000learned replay repeated after an unestablished runtime anomaly:
+initial cold24.95s/RTF1.250/P95queue81.82s/0coverage retained; repeated cold2.20s/
+RTF.116/P95queue0 gives4.95%coverage/7.50%precision,40missed. Fixed matched arm
+3.29%/3.83%,40missed,RTF.100. Raw acoustic/onset/time arrays bit-equal across all
+three, source/config/model hashes equal. No useful highlighting established.
+[Frozen1000control and slow replay](evidence/2026-10-17/learned-onset-hmm-1000-control-v1.json).
+The300control remains3.85%/4.66%learned versus4.38%/4.77%fixed, both failed.
+[Frozen300control](evidence/2026-10-17/learned-onset-hmm-300-control-v1.json).
 
 Independent-head control PID20776 / exec27708also stopped300, both its actual
 replay and shared300yield0coverage/all42missed. Matched final sampling/noise/Torch
@@ -55,18 +64,11 @@ Both encoder synthetic-overlay jobs48026/95420completed, exact4input chains matc
 [Head-control result](evidence/2026-10-17/nus-human-phone-head-sharing-300-v1.json),
 [encoder robustness](evidence/2026-10-17/full-encoder-phone-2000-robustness-v1.json).
 
-Dense acoustic HMM matching with learned onset/voice transition guidance is
-implemented and compared against fixed-duration matching on the same300checkpoint.
-The categorical event graph reached only line1of42despite915expected event mass
-versus616supplied phones. More loss reduction alone will not fix that decoder.
-Keep frozen categorical controls; no confidence/blank-bias sweep. Dense evidence
-must remain active during no-onset frames/held notes. Then assess whether to
-source onset fit reaches1000under its unchanged2000step schedule. Prepare a
-bounded real-mixture human-word path stage retaining original timed NUS anchors;
-source lyric/timing quality and weak studio-activity targets remain distinct.
-phone_onset_path_loss.py already matches runtime topology under normalized
-training emissions and passes finite-difference/repeat/gap tests. Its latent
-paths are not new phone-time gold. No mixture fit or scaling result claimed yet.
+Next: review100mixture updates against frozen1000parent; inspect retained manual
+phones/onsets, weak gap false positives, actual received highlighting and runtime.
+Continue only on informative evidence; no confidence/blank-bias sweep. The
+categorical graph stall remains archived. Dynamic latent paths are not phone-time
+gold. No mixture improvement or data-scaling result claimed yet.
 
 ## Data and source authority
 

@@ -111,6 +111,13 @@ Its initial categorical event tracker stalls despite improved boundary ranking.
 Preserve that evidence; investigate dense acoustic matching with learned onset
 transition guidance, and keep model, tracker, initialization and data effects
 distinct. No loss/target-representation result proves useful highlighting.
+The onset1000checkpoint improves clean boundary ranking but still fails useful
+received highlighting. The current bounded real-mixture continuation retains
+original NUS dense/onset anchors and learns complete latent canonical-phone paths
+from human-author words. Original studio activity is a weak target; empty gaps
+supervise only screened interior frames, never coarse section edges. Preserve
+the slow received replay as well as its measured repeat; identical inputs do not
+guarantee identical startup/backlog. Do not infer model quality from loss alone.
 
 Implement a concrete streaming design: explain received-audio matching to
 supplied lyrics, silence/repeated sections, lost-position recovery and seeking.
