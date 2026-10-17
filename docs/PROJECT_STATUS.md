@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated 2026-10-17T01:43Z. **Feature incomplete; pretrained fit running; scratch continuation prepared.**
+Updated 2026-10-17T01:48Z. **Feature incomplete; scratch continuation running; pretrained pilot complete.**
 Starting checkpoint: `2d7b623`. This chat's native Goal is ACTIVE; the previous
 chat remains paused. Current authority is [AGENTS.md](../AGENTS.md).
 
@@ -112,10 +112,11 @@ tails/GRU state; this changes training behavior, not an equivalent optimization.
 - Serial GPU training probe COMPLETE: six updates on one duplicated real crop,
   microbatch4, median.560/.598s per optimizer step,1,499,388,928Bpeak allocation.
   Memory/throughput only; **full fit starts from official weights, not this probe**.
-- Full pretrained Emformer fit running: same160dev section identities,1,888eligible
+- Full pretrained Emformer pilot complete: same160dev section identities,1,888eligible
   training crops (one removed),50train artists. Different capacity/context/grid/
   prefix gradients and encoderLR from scratch; not a pure initialization ablation.
-  At1700devCER71.91%, not useful. AdamW encoder2e-5/heads1e-3,100update warmup,
+  Terminal2,000updates in1,550.24s; best devCER69.56% at1,900, last70.41%.
+  PeakGPU1,761,412,608B. Not useful highlighting. AdamW encoder2e-5/heads1e-3,100update warmup,
   microbatch4, CTC+.1weakactivity, best dev-loss and extra best-CER diagnostics.
 - Frozen scratch replay5000:0%coverage, all42lines missed/100%sung abstention.
   Terminal7180replay:0%coverage/0%display precision,1.208sincorrect display,
@@ -134,11 +135,16 @@ tails/GRU state; this changes training behavior, not an equivalent optimization.
   inference. Default retracking preserves all1011line-index decisions; reused
   acoustic costs plus freshly timed tracking are explicitly simulated availability.
   **29focused CPU tests pass**. [Repair and paired receipts](evidence/2026-10-16/tracker-recovery-and-continuation-v1.json).
-- `continue_mel.py` prepares an own-scratch7180 continuation, preserving original
+- `continue_mel.py` runs an own-scratch7180 continuation, preserving original
   sources/outputs, all data/objective/priming, AdamW moments and RNG. Only the LR
   policy changes: frontend1e-4/head2e-4, cosine to one tenth over3000additional
   updates;2400s/deadline/storage/stop guards. Real CPU preflight confirms unchanged
-  1889train/160dev rows and optimizer moments; **not yet running on GPU**.
+  1889train/160dev rows and optimizer moments. Initial unchanged-parent devCER
+  **88.15%**, mean loss2.17078. GPU is owned only by this continuation.
+  Fixed16text/16gap per split CPU parent diagnosis complete: trainingCER89.49%,
+  dev85.33%; real/reversed textCTC3.085/3.012(train),2.944/3.066(dev), versus
+  silence6.021/5.396. It distinguishes sound from silence but weakly learns words;
+  this is not simply overfitting held-out artists. Output`results/mel-learning-terminal-v1`.
 - Strongest older NUS weighted-forward v10: five exposed-regression coverages
   53.10/69.08/80.93/68.06/73.10%; all-display precision
   55.51/65.99/68.04/59.26/58.91%. Still fails gates; 35.4–56.4s false gap display.
@@ -184,53 +190,42 @@ Model design and limits: [DESIGN.md](../experiments/streaming-pilot/DESIGN.md).
 
 ## Owned jobs and next actions
 
-Only live heavy GPU job: **PID33476 / exec98079** (wrapper32924), output
-`experiments/streaming-pilot/results/musdb-emformer-pretrained-v1`.
+Only live heavy GPU job: **PID35004 / exec79851** (wrapper11556), output
+`experiments/streaming-pilot/results/musdb-mel-continuation-v1`.
 Command (separate option/value tokens):
 
 ```
-experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_emformer.py
+experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/continue_mel.py
+--parent experiments/streaming-pilot/results/musdb-mel-scratch-pilot-v1/latest.pt
 --review docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json
---output experiments/streaming-pilot/results/musdb-emformer-pretrained-v1
---initialization pretrained --mode pilot --steps 2000 --eval-every 100
---microbatch 4 --max-seconds 3600 --warmup 100 --deadline 1792288800
+--output experiments/streaming-pilot/results/musdb-mel-continuation-v1
+--steps 3000 --eval-every 250 --max-seconds 2400 --deadline 1792288800
 ```
 
-Full official speech encoder, fresh CTC/activity heads; no probe warmstart.
-Resume requires exact frozen source/data/options, optimizer and RNG. Do not edit
-`train_emformer.py`,`emformer_model.py`,`emformer_supervision.py` or its other hashed
-training sources during this attempt. Cooperative stop: write `stop-request.json` in its output;
-trainer saves latest state and terminal status. This does not pause the Goal.
-CPU diagnosis/replay exec94694/8502/63994 completed. CPU Emformer runtime exec42953
-and asset acquisition exec60011 complete. No other heavy GPU job. Detailed outputs
-remain ignored; existing sources and receipts preserved. Old scratch job and
-GPU runtime probe exec6172/PID34056 exited0; no scratch training currently live.
-CPU replay exec40977 complete; controlled-browser helper stopped/capture released.
+Resume requires exact frozen source/data/options, optimizer and RNG. Preserve
+the source list in its run contract, including `continue_mel.py` and `train.py`.
+Cooperative stop: write `stop-request.json` inside this output; it saves latest
+state and terminal reason. This does not pause the Goal. Old scratch training,
+pretrained exec98079/PID33476 and GPU probe exec6172 are terminal; exit0 verified.
 
-Continue the bounded pretrained comparison through2000and inspect terminal state.
-Freeze weights before replay. Dev loss checkpoint selection can favor empty
-early models, so report both loss selection and later decoding rather than silently
-changing selection. Diagnose before extending; no more blind blank-bias variations.
-If learning improves, evaluate actual availability/precision/coverage, then choose
-a converged pretrained comparison and nested25/50/74-song scales.
-If not, diagnose acoustic/text/SNR/optimization failures before collecting more.
-A full pretrained encoder remains a distinct secondary baseline. A scratch
-Conformer is an eligible challenger, not a requirement or presumed fix.
-The bounded full Emformer trainer is now integrated and running. GPU probe fits
-locally; no paid compute needed. Its40ms output and actual lookahead are declared
-in replay metadata; partial3.1415sCPU replay processed14packets. Model size,
-context and full-prefix gradients differ from the small scratch path; report
-these differences. The matched CNN-only initialization control remains separate.
-Scratch remains primary. After the pretrained job is verified terminal, launch
-`continue_mel.py` with parent`results/musdb-mel-scratch-pilot-v1/latest.pt`, the
-existing owner review, fresh output`results/musdb-mel-continuation-v1`,
-`--steps 3000 --eval-every 250 --max-seconds 2400 --deadline 1792288800`.
-Never overlap heavy GPU jobs. A fixed16text/16gap per split CPU diagnosis of the
-scratch7180parent is running (exec54569,`results/mel-learning-terminal-v1`),
-providing a paired learning control for the continuation. Inspect source/data
-hashes and loss/CER before extending. Keep old trainer/checkpoints resumable.
-No lexical/display threshold sweep justified by the latest failure: recognition
-and position are poor. Scaling and useful converged model comparisons unfinished.
+CPU best-CER1900 replay **exec75499/PID40264**, output
+`results/emformer-jam01-replay-bestcer-v1`, receives plain lyrics/packets only.
+Score exposed jam01 references only after its log completes. CPU learning probe
+**exec9935**,`results/emformer-learning-bestcer-v1`, compares fixed16text sections
+per split to silence/reversal (no updates or test inputs). Parent scratch CPU
+diagnosis exec54569 and all preceding paired replays are complete. Experimental
+browser helper stopped and capture released. About18.5GiB free at01:47Z.
+
+Continue scratch optimization, comparing unchanged parent and later dev curves,
+then actual first-listen precision/coverage. Do not mistake lower CTC for success.
+Dev mean-loss selection favors early empty models; report that selection and
+the separately declared best-CER checkpoint, not a silent selector change.
+No display threshold sweep justified by weak words/position. Diagnose before
+extending; no blind architecture/blank-bias variations. Scaling at nested25/50/74
+songs and useful converged scratch/full-pretrained comparisons remain unfinished.
+The full encoder has40ms frames, real right context, more capacity and prefix
+gradients; the matched CNN-only initialization control remains separate. No
+initialization-only conclusion across different architectures. No paid run needed.
 
 Capture/session/prediction/highlighting now has explicit experimental mode and
 stale-generation guards. Further quality verification must cover repeats,

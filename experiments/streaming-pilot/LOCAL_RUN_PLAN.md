@@ -1,13 +1,15 @@
 # First manual-data scratch fit
 
-Current at2026-10-17T01:25Z: the spectral scratch fit checkpointed its time limit
-at7180updates (last evaluated7000CER87.72%), preserving all weights/optimizer/RNG.
-It is not useful yet: terminal jam01replay0%correct coverage,1.208sincorrect
-display. Full Emformer pretrained comparison is now the only GPU job:
-`results/musdb-emformer-pretrained-v1`,2000updates/eval100/microbatch4/3600scap,
-encoderLR2e-5/heads1e-3/warmup100. Serial six-update duplicated-crop runtime probe
-used1.50GBGPU and~.56–.60s/optimizer step; full fit starts fresh from official
-encoder weights. Sources/checkpoints frozen. No paid compute needed.
+Current at2026-10-17T01:48Z: original scratch fit checkpointed7180; it remains
+immutable and underfit. Full pretrained Emformer completed2000updates in1550s,
+peak1.76GB; best devCER69.56%, last70.41%. This is not useful highlighting.
+The only GPU job is now`continue_mel.py`, output`results/musdb-mel-continuation-v1`:
+same scratch7180 model/data/AdamW/RNG, changed frontend1e-4/head2e-4 cosine to
+one tenth,3000additionalupdates/eval250/2400s cap. Initial devCER88.15%.
+CPU frozen pretrained1900 replay and train/dev learning controls continue;
+do not overlap GPU jobs or modify sources in the active contract. Same-weight
+tracker repair pairs still yield0%coverage; a later1200pretrained replay reaches
+only.397%coverage/17.66%precision. No paid compute needed.
 
 The experimental capture/helper/extension path is implemented and controlled
 Chromium real tabCapture passed, with actual model abstention recorded. Existing
