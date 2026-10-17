@@ -192,3 +192,12 @@ Access evidence: direct v2 page fetch returned HTTP429 once; indexed official
 record confirms restricted files/access form. GitHub versions README still says
 v2 "Soon" despite the published v2 paper; don't treat that stale line as absence
 of v2. No account action, access submission or attempt to bypass restrictions.
+
+Oct17 06:53Z follow-up: DSing is not a larger manually corrected training
+replacement. Its [original paper §2.3–2.4](https://www.isca-archive.org/interspeech_2019/dabike19_interspeech.pdf)
+uses prompt/energy alignment for training; an audit of100segments found60%fully
+correct,32%partially correct and8%failed. Human correction applies to the small
+development/test sets (0.7/0.8h). The [author repository](https://github.com/groadabike/Kaldi-Dsing-task)
+requires permission for source audio. No request, payload download or third-party
+mirror acquisition. Its scaling evidence remains relevant research, but it does
+not solve our requirement for checked human training labels or mixture identity.

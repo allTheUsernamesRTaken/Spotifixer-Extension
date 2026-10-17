@@ -25,6 +25,19 @@ from train import edit_distance
 from recovery import process_lock,utc_now
 
 
+def canonical_contract(value):
+    """JSON and torch checkpoints must compare the same serialized values."""
+    return json.loads(json.dumps(value,sort_keys=True))
+
+
+def validate_repair_fork(previous,current,old_trainer_sha256):
+    previous=canonical_contract(previous);expected=canonical_contract(current)
+    name='train_phone_sequence.py'
+    if previous['sources'][name]!=old_trainer_sha256:raise ValueError('Original trainer snapshot changed')
+    expected['sources'][name]=old_trainer_sha256
+    if previous!=expected:raise ValueError('Resume fork changes more than trainer serialization handling')
+
+
 def mixture_loss(model,corpus,record,device='cuda'):
     pcm,prefix,target,voice,known=mixture_example(corpus,record)
     _,sequence,activity=sequence_supervised_chunk(model,torch.from_numpy(pcm)[None].to(device),
@@ -88,16 +101,40 @@ def fit(args):
         'training_policy':'equal weights: NUS clean CE,NUS overlay CE at random+5/0/-5dB,two independent uniform MUSDB mixture CTC sections',
         'validation_policy':'fixed88clean CE + fixed160author sections after phonetic feasibility; mean of dense CE and mean sequence loss selects best',
         'limits':'data/objective adaptation, not pure initialization/scaling ablation; coarse author sections are not sung-line gold; no test data'}
+    contract=canonical_contract(contract);external=None;external_best=None;external_run=None
+    if args.resume_from:
+        # A declared fork preserves the original run and original trainer. No
+        # blanket source bypass: all data/model/loss sources must still match.
+        if args.preflight:raise ValueError('Resume fork is for measured training, not preflight')
+        for source,name in ((args.resume_from,'resume-state.pt'),(args.resume_from.parent/'best.pt','resume-best.pt'),
+                (args.resume_from.parent/'run.json','resume-run.json'),
+                (args.resume_from.parent/'source/train_phone_sequence.py','resume-trainer.py')):
+            target=args.output/name
+            if not target.exists():shutil.copyfile(source,target)
+            if sha256(target)!=sha256(source):raise ValueError('Frozen resume source changed: '+name)
+        external=torch.load(args.output/'resume-state.pt',map_location='cpu',weights_only=False)
+        external_best=torch.load(args.output/'resume-best.pt',map_location='cpu',weights_only=False)
+        external_run=json.loads((args.output/'resume-run.json').read_text())
+        previous=external['contract'];old_trainer=sha256(args.output/'resume-trainer.py')
+        validate_repair_fork(previous,contract,old_trainer)
+        if (external_run['status'] not in ('checkpointed_budget_stop','complete') or external_run['step']!=external['step']
+                or canonical_contract(previous)!=external_run['contract']
+                or canonical_contract(external_best['contract'])!=external_run['contract']
+                or external_best['best']!=external['best']):raise ValueError('Resume state/run/best do not agree')
+        contract['resume_fork']={'checkpoint_sha256':sha256(args.output/'resume-state.pt'),
+            'best_sha256':sha256(args.output/'resume-best.pt'),'run_sha256':sha256(args.output/'resume-run.json'),
+            'original_trainer_sha256':old_trainer,
+            'reason':'Preserve original250update run; canonicalize tuple/list contract comparison. Same model/data/loss/optimizer/RNG/schedule.'}
     latest=args.output/'latest.pt';runpath=args.output/'run.json'
     if runpath.exists():
         run=json.loads(runpath.read_text())
-        if run['contract']!=contract:raise ValueError('Changed own sequence adaptation contract')
+        if canonical_contract(run['contract'])!=contract:raise ValueError('Changed own sequence adaptation contract')
         if run['status']=='complete':raise FileExistsError('Completed attempt immutable')
     else:
         source=args.output/'source';source.mkdir()
         for name in sources:shutil.copyfile(HERE/name,source/name)
         atomic_json(args.output/'train-phonetic-rows.json',train);atomic_json(args.output/'dev-phonetic-rows.json',valid)
-        run={'schema':1,'status':'preparing','started_at':utc_now(),'contract':contract,'history':[],
+        run={'schema':1,'status':'preparing','started_at':utc_now(),'contract':contract,'history':external_run['history'] if external_run else [],
             'train_mixture_sections':len(train),'train_mixture_songs':len({r['id'] for r in train}),
             'dev_mixture_sections':len(valid),'rejected_train':rejected_train,'rejected_valid':rejected_valid,
             'meaning':'own scratch-lineage real-mixture sequence adaptation; not feature success or outside pretrained initialization'}
@@ -108,13 +145,17 @@ def fit(args):
     optimizer=torch.optim.AdamW(model.parameters(),lr=args.lr,weight_decay=.01)
     rng=random.Random(args.seed);noise_rng=random.Random(args.seed+991);augmented=AugmentedCorpus(nus,music,noise_rng)
     step=0;elapsed=0.;best=float('inf')
-    if latest.exists():
-        state=torch.load(latest,map_location='cpu',weights_only=False)
-        if state['contract']!=contract:raise ValueError('Resume contract differs')
+    resuming=latest.exists() or external is not None
+    if resuming:
+        state=torch.load(latest,map_location='cpu',weights_only=False) if latest.exists() else external
+        if latest.exists() and canonical_contract(state['contract'])!=contract:raise ValueError('Resume contract differs')
         model.load_state_dict(state['model']);optimizer.load_state_dict(state['optimizer'])
         step,best,elapsed=state['step'],state['best'],state['elapsed'];rng.setstate(state['rng']);noise_rng.setstate(state['noise_rng'])
         torch.set_rng_state(state['torch_rng']);torch.cuda.set_rng_state(state['cuda_rng'])
         run['history']=[r for r in run['history'] if r['step']<=step];del state
+        if external_best is not None and not (args.output/'best.pt').exists():
+            torch.save({**external_best,'contract':contract},args.output/'best.pt')
+    del external,external_best
     started=perf_counter()
     def update():
         model.train();optimizer.zero_grad(set_to_none=True);values=[];examples=[]
@@ -155,7 +196,8 @@ def fit(args):
             'mixture_phone_error_rate':sum(r['errors'] for r in details)/max(1,sum(r['phones'] for r in details)),
             'weak_negative_voice_false_rate':sum(r['weak_negative_voice_false'] for r in details)/max(1,sum(r['weak_negative_frames'] for r in details)),
             'mixture_blank_fraction':float(np.mean([r['blank_fraction'] for r in details]))}
-    if not latest.exists():
+    if resuming and not latest.exists():save(latest)
+    if not resuming:
         scores=validate();best=scores['loss'];run['history'].append({'step':0,'validation':scores,'elapsed_seconds':perf_counter()-started})
         save(args.output/'best.pt');save(latest)
     run.update(status='running',pid=os.getpid(),parameters=sum(p.numel() for p in model.parameters()));atomic_json(runpath,run)
@@ -181,6 +223,7 @@ if __name__=='__main__':
     parser.add_argument('--eval-every',type=int,default=250);parser.add_argument('--lr',type=float,default=.0001)
     parser.add_argument('--max-seconds',type=int,default=2400);parser.add_argument('--deadline',type=float,required=True)
     parser.add_argument('--stop-after',type=int,default=0,help='Checkpoint for early review; 0continues, does not alter scheduled total updates')
+    parser.add_argument('--resume-from',type=Path,help='Explicit preserved-run fork for the tuple/list serialization repair')
     parser.add_argument('--preflight',action='store_true');args=parser.parse_args()
     if args.steps<=100 or min(args.eval_every,args.max_seconds)<1 or args.stop_after<0 or time()>=args.deadline:parser.error('Invalid bounded adaptation options')
     learning_rate(0,args.steps,args.lr)

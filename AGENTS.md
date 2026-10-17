@@ -90,6 +90,12 @@ overlapping compositions; they are not independent song counts or final test
 data. Keep direct frame classification, CTC sequence loss and supplied-lyric
 tracking distinct: the dense phone model's output0 means annotated silence,
 not CTC blank. All learned acoustic weights on this route also start fresh.
+Later stages may continue these own scratch-trained weights; record the lineage
+and do not describe continuation as fresh initialization. The current real-mix
+stage retains dense frame CE and adds canonical-phone CTC from human-author
+words, with a separate learned sequence blank. Canonical pronunciations are
+linguistic conversion, not human phone-time annotations. Preserve original
+checkpoints/source when repairing resume contracts; verify optimizer/RNG parity.
 
 Implement a concrete streaming design: explain received-audio matching to
 supplied lyrics, silence/repeated sections, lost-position recovery and seeking.

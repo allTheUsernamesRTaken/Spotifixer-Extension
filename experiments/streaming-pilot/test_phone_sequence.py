@@ -7,7 +7,7 @@ from phone_sequence_corpus import phone_rows
 from incremental_model import supervised_chunk
 from nus48e import CLASSES
 from export_phone_sequence import dense_checkpoint
-from train_phone_sequence import mixture_loss
+from train_phone_sequence import mixture_loss,canonical_contract,validate_repair_fork
 
 
 class PhoneSequenceContracts(unittest.TestCase):
@@ -102,6 +102,20 @@ class PhoneSequenceContracts(unittest.TestCase):
         _,sequence,_,_=model.forward_sequence_chunk(torch.from_numpy(pcm)[None])
         expected=torch.nn.functional.ctc_loss(sequence.log_softmax(-1).transpose(0,1),torch.tensor([3,3]),[10],[2],reduction='sum')/10
         torch.testing.assert_close(value,expected);self.assertEqual(detail['phones'],2)
+
+    def test_resume_canonicalization_preserves_strict_data_and_model_guards(self):
+        import copy,json
+        old={'sources':{'train_phone_sequence.py':'old','phone_model.py':'same'},'labels':('sil','AA'),'steps':3000,'rows':'fixed'}
+        serialized=json.loads(json.dumps(old))
+        self.assertEqual(canonical_contract(old),serialized)
+        new=copy.deepcopy(serialized);new['sources']['train_phone_sequence.py']='repaired'
+        validate_repair_fork(old,new,'old')
+        for field,value in (('steps',1000),('rows','changed')):
+            invalid=copy.deepcopy(new);invalid[field]=value
+            with self.assertRaisesRegex(ValueError,'more than'):validate_repair_fork(old,invalid,'old')
+        invalid=copy.deepcopy(new);invalid['sources']['phone_model.py']='changed'
+        with self.assertRaisesRegex(ValueError,'more than'):validate_repair_fork(old,invalid,'old')
+        with self.assertRaisesRegex(ValueError,'snapshot'):validate_repair_fork(old,new,'unknown')
 
 
 if __name__=='__main__':unittest.main()

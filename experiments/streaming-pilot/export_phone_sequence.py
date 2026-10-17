@@ -6,6 +6,7 @@ and checkpoint hash so this export cannot be mistaken for the original CE fit.
 import argparse
 import json
 from pathlib import Path
+import shutil
 import torch
 from data import HERE,atomic_json,sha256
 from phone_model import PhoneAcoustic
@@ -27,12 +28,18 @@ def dense_checkpoint(state,parent_hash):
 
 def export(checkpoint,output):
     if output.exists():raise FileExistsError('Frozen exports cannot be overwritten')
-    state=torch.load(checkpoint,map_location='cpu',weights_only=False)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    snapshot=output.with_suffix('.source.pt')
+    if snapshot.exists():raise FileExistsError('Preserve existing source snapshot')
+    # Training may atomically replace latest.pt. Read/hash a frozen copy so
+    # the export can never receive the next checkpoint's provenance by mistake.
+    shutil.copyfile(checkpoint,snapshot)
+    state=torch.load(snapshot,map_location='cpu',weights_only=False)
     for name,digest in state['contract']['sources'].items():
         if sha256(HERE/name)!=digest:raise ValueError('Adaptation source differs: '+name)
-    result=dense_checkpoint(state,sha256(checkpoint));output.parent.mkdir(parents=True,exist_ok=True)
+    result=dense_checkpoint(state,sha256(snapshot))
     torch.save(result,output)
-    receipt={'source':str(checkpoint.resolve()),'source_sha256':sha256(checkpoint),'export_sha256':sha256(output),
+    receipt={'source':str(checkpoint.resolve()),'source_snapshot':str(snapshot.resolve()),'source_sha256':sha256(snapshot),'export_sha256':sha256(output),
         'step':state['step'],'operation':'Remove separate training-only CTC blank head; preserve all dense model tensors bit-for-bit',
         'limitation':result['contract']['dense_runtime_semantics']}
     atomic_json(output.with_suffix('.json'),receipt);return receipt

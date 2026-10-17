@@ -1,12 +1,12 @@
 # Spotifixer current work period
 
-Updated2026-10-17T06:43Z. **Feature incomplete; paired phone-background fit running.**
+Updated2026-10-17T06:52Z. **Feature incomplete; own phone real-mixture adaptation running.**
 Native Goal ACTIVE (confirmed06:20Z); previous chat remains paused.
 Start2d7b623; authority [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
   Preserve a resumable checkpoint then; unfinished is not success.
-- One agent/one heavy GPU job. Old storage caps removed;14.1GiB free at06:22Z.
+- One agent/one heavy GPU job. Old storage caps removed;13.48GiB free at06:51Z.
   Laptop sufficient. No paid run, upload, push or rollout. Cloud needs approved
   maximum charge and total ceiling before its first paid run.
 - Scratch is primary; pretrained comparison remains required, neither must win.
@@ -67,6 +67,9 @@ completed2000. Architecture/data/context/grid/objective differences are declared
 | Speech Emformer, best-CER1900 |0.516%|4.48%|42/42|
 | Own dense phones, mean-loss1250 |3.491%|2.598%|40/42|
 | Own dense phones, terminal4000 |3.374%|2.356%|41/42|
+| Own phones +music overlays, selected3250 |6.939%|7.332%|38/42|
+| Own phones +music overlays, terminal4000 |8.496%|8.956%|38/42|
+| Own phones +real-mixture CTC, early250 |4.257%|4.571%|40/42|
 
 Already exposed regression, not final test. References enter only after prediction
 logs freeze. Native-vsPCM16 resampling differs by<=1LSB, declared. Different
@@ -114,6 +117,14 @@ sung-line gold. These narrow diagnostics support mixture-domain failure, not a
 universal tracker validation. RMS ranges overlap; no AGC/gain sweep justified.
 [Frozen inputs/outputs and scoped findings](evidence/2026-10-17/phone-mixture-oracle-diagnosis-v1.json).
 
+Paired overlay fit completed4000updates/1422.91s/69.26MB GPU; original clean-loss
+selector chooses3250. Fixed input hashes match the clean control at every profile.
+Corrected sound accuracy56.74%clean,46.23/38.55/29.46%at+5/0/-5dB; false singing
+on manual silence1.44/10.96/19.87/29.67%. This is an acoustic robustness gain,
+but selected/terminal jam01 still fail badly (table). Selected43.27s false gap
+display, CPU P95 .0615s/warm queue0/coldmax2.194s; concurrent work, no capture or
+isolated speedup claim. [Frozen terminal evidence](evidence/2026-10-17/phone-overlay-terminal-v1.json).
+
 ## Integration and checks
 
 Opt-in experimental tabCapture→240msPCM→authenticated loopback→model/tracker→UI
@@ -130,48 +141,57 @@ plumbing, not learned quality. [Helper instructions](../experiments/streaming-pi
 
 ## Owned jobs and next action
 
-**Only heavy GPU job PID17600 / exec94254 / wrapper18176**, output
-experiments/streaming-pilot/results/nus-phone-background-scratch-v1.
-Fresh same weights/crop RNG/labels/loss/LR/clean-dev selector as clean control.
-Separate augmentation RNG:1of4samples bit-exact clean,3overlay+5/0/-5dB music
-relative to max(cropRMS,.015), same scalar across prefix/target. Manual phone
-targets/clocks unchanged. Initial dev metrics bit-exact to control.
-At3750updates; still running. No useful highlighting benefit established.
+**Only heavy GPU job PID21344 / exec39317 / wrapper38740**, output
+experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2.
+Continue own scratch overlay-selected3250 weights; separate new CTC blank.
+Four-example accumulation: clean manual NUS frame CE, overlaid NUS CE and two
+actual human-author MUSDB phone-sequence CTC sections. Canonical pronunciations
+are not manually timed phones.1889accepted sections/73train songs,160fixed dev.
+Data/objective change, not initialization ablation. No external acoustic weights.
+Seven tests pass: parent/export bit equality, packet/future/priming parity,
+separate blank gradients, text feasibility, CTC scaling and strict resume guards.
+CPU preflight's9s "uh uh" with2sounds exposed excessive per-phone loss weighting;
+per-frame scaling brings this crop176.94→.7896 and norm567.14→7.206, labels intact.
+[Preflight receipt](evidence/2026-10-17/phone-real-mixture-sequence-preflight-v1.json).
+
+Original v1 completed250updates/152.35s/85.47MB GPU then checkpointed for review.
+Clean phone accuracy56.39%→52.63%, sequence PER95.97%→97.08%, blank97.99%→99.34%.
+Lower sequence loss is not recognition success. Early jam01 export also fails
+(table),36.64s false gap display. Continue to1000 for diagnosis after less than
+one pass of mixture sections; inspect blank dominance, dense retention and real
+highlighting before extending. Pipeline-normalized means are not gold timing.
+
+Resume guard rejected tuple-vsJSON-list labels before more updates. Repaired in
+an explicit v2 fork; v1/source/receipts remain unchanged. Actual initial v2 saved
+state matches v1 tensors, optimizer, both sample RNGs and Torch CPU/GPU RNGs
+bit-for-bit. Strict guards still reject changed data/model/loss/schedule sources.
+[Repair/state verification](evidence/2026-10-17/phone-sequence-resume-repair-v1.json).
 
 ~~~
-experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_phone_background.py
+experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_phone_sequence.py
+--parent experiments/streaming-pilot/results/phone-background-terminal-v1/selected.pt
 --corpus experiments/streaming-pilot/results/nus48e-corpus-v1
 --audit experiments/streaming-pilot/results/nus48e-corpus-audit-v1/audit.json
 --backgrounds experiments/streaming-pilot/results/musdb-instrumental-train-v2
---output experiments/streaming-pilot/results/nus-phone-background-scratch-v1
---steps 4000 --eval-every 250 --max-seconds 2400 --deadline 1792288800
+--mixtures experiments/streaming-pilot/results/musdb-corpus-v1
+--review docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json
+--output experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v2
+--resume-from experiments/streaming-pilot/results/nus-phone-mixture-sequence-scratch-v1/latest.pt
+--steps 3000 --eval-every 125 --stop-after 1000 --max-seconds 2400 --deadline 1792288800
 ~~~
 
-Do not edit its hashed sources: train_phone_background.py,phone_background.py,
-train_phone_ce.py,phone_model.py,nus48e.py,nus48e_corpus.py,mel_model.py,
-incremental_model.py,model.py,data.py. Same output/options resumes optimizer/RNG,
-including separate augmentation RNG. stop-request.json cooperatively saves state;
-not a Goal pause. Clean control exec29648/PID9320 exited0 before this launch.
-All CPU replays/diagnoses complete, including paired750 and oracle-input checks.
+Do not edit sources listed in this run's contract while it lives. Same output,
+resume-from and training options restore optimizer/RNG; stop-after is a review
+budget, not a changed schedule or Goal pause. stop-request.json also checkpoints.
+Background PID17600/exec94254 and v1PID17996/exec75228 exited0 before v2 launch.
+CPU probes/replays complete; original failed restart exec25319 exited1 with no
+updates. Export snapshots checkpoints before reading/hashing, removes only the
+training blank, retains full stage provenance. Current export is still dense
+silence semantics, not CTC inference or calibrated correctness after joint loss.
 Old listening servers stopped;8794/8795/8796 assets/exports/progress preserved.
 
-Continue fit; compare fixed-mixture hashes/metrics against
-results/phone-mixture-clean-selected-v1 and freeze selected/terminal song replays
-with the same HMM/statistics. Judge actual precision/coverage/gaps/recovery/latency,
-not lower training loss. Real-mixture adaptation code is prepared separately:
-phone_sequence.py / phone_sequence_corpus.py / train_phone_sequence.py retain
-dense human-phone CE and add canonical phone CTC from actual human-author MUSDB
-words. Separate learned sequence blank, unchanged dense silence output. This is
-own scratch lineage and changes data/objective; not an initialization ablation.
-Six tests pass: parent/packet/future/priming parity, separate blank gradients,
-numeric/infeasible quarantine, bit-exact dense export and empty/short CTC scaling.
-CPU preflight exposed9s "uh uh" with just2canonical sounds: per-phone loss176.94
-dominated gradients. Per-frame normalization for both text/gaps brings this to
-.7896 and preclip gradient norm567.14→7.206 on the same four examples. Labels
-and source times unchanged; original preflight preserved. New pipeline has1889
-accepted sections/73train songs,160fixed dev sections. This is still not exact
-phone timing supervision on mixtures. [Scoped implementation/preflight receipt](evidence/2026-10-17/phone-real-mixture-sequence-preflight-v1.json).
-No GPU adaptation launched; inspect initial behavior before extending it.
+Continue fit and review1000; freeze predictions before references. Keep unchanged
+HMM/statistics/scoring as the first comparison and separate any tracker changes.
 No blind threshold/blank-bias trials or collecting thousands. Data scaling,
 useful scratch/pretrained comparison, untouched artist-held-out evaluation and
 real Spotify highlighting quality remain unfinished. Previous chat stays paused.

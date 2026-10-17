@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T06:46:31.011012+00:00",
+  "meaning": "Completed paired fresh-initialization phone overlay experiment and unchanged-HMM received replay. Feature still fails; no test opened.",
+  "directory": "experiments\\streaming-pilot\\results\\phone-background-terminal-v1",
+  "diagnosis_sha256": "7cdff9b61def109bca4eb6521ddf4c1988725d898fc7d4e57eedc72cb6f0f27e",
+  "training_run_sha256": "a6a1fa4f963022a695c0781641c592ca5fa35842bedd8adbf43eb092ca3fccf0",
+  "training_steps": 4000,
+  "elapsed_seconds": 1422.90721580002,
+  "peak_gpu_bytes": 69257728,
+  "selected_step": 3250,
+  "replays": [
+    {
+      "arm": "selected",
+      "step": 3250,
+      "checkpoint_sha256": "a53eaeaee5cd8dccfcd4e59f0422af4f59ce131d26e78a6e65d89c1b3ae4767e",
+      "events_sha256": "47156a261f26ab9312a497c2f45f852ccf1d1238e6697f5f462ac5cad99b3df5",
+      "evaluation_sha256": "dfcac546e23d37ed2946996fe507f170ba279b4e520caa4dd4e31cf44612270a",
+      "metrics": {
+        "correct_line_coverage": 0.06938764840069359,
+        "display_precision": 0.0733197044665062,
+        "unacquired_lines": 38,
+        "sung_abstention_rate": 0.3360685172961688,
+        "predicted_nonsung_seconds": 43.26621038968342,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.015021200000774115,
+          "p95": 0.06149199997889809,
+          "max": 2.2089477000024633
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 2.193741499989992
+        },
+        "real_time_factor": 0.09669585929800104
+      }
+    },
+    {
+      "arm": "terminal",
+      "step": 4000,
+      "checkpoint_sha256": "e07f85a46f7960911fe957e6fc1d8f31b5f49a2a652cf49c65518653f39c6b94",
+      "events_sha256": "909e66c59b256aa0735e03c5f35a851a7f74d30ebcf5534303f151730b79de6a",
+      "evaluation_sha256": "13ae685ae34edb07fde5dea1340423e8f06ebef023d1c8b2225336490e519472",
+      "metrics": {
+        "correct_line_coverage": 0.08495929158265143,
+        "display_precision": 0.0895619358028131,
+        "unacquired_lines": 38,
+        "sung_abstention_rate": 0.32223360729011974,
+        "predicted_nonsung_seconds": 41.489752529422574,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.015736400004243478,
+          "p95": 0.06388209998840466,
+          "max": 1.939371500009438
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 1.9183634999988135
+        },
+        "real_time_factor": 0.1033513960033221
+      }
+    }
+  ],
+  "fixed_mixture_inputs_equal": true,
+  "control_evaluation_sha256": "f72cda7cbf5e2fcc354437588e2989a39448c0f2543bcb1286bf4422f9958931",
+  "control_conditions": [
+    {
+      "overlay_db": null,
+      "input_chain_sha256": "cb1543f21089d7ea9c3a49ec5386a2adf34bcc7d2e1b6c87ef199672c7987060",
+      "metrics": {
+        "raw": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.6420412570324487,
+          "voiced_phone_accuracy": 0.5467664350614645,
+          "macro_accuracy_supported_classes": 0.4652490346834425,
+          "silence_false_phone_rate": 0.08066666666666666
+        },
+        "corrected": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.6527817241575269,
+          "voiced_phone_accuracy": 0.5427197068030847,
+          "macro_accuracy_supported_classes": 0.40466376404403853,
+          "silence_false_phone_rate": 0.02688888888888889
+        }
+      },
+      "voice_false_positive_fraction_on_manual_silence": 0.023333333333333334,
+      "known_frames": 17597
+    },
+    {
+      "overlay_db": 5.0,
+      "input_chain_sha256": "d77cee0b1b242c736bff2dca155f74ee6171336fdb27de6a521be63181b389bb",
+      "metrics": {
+        "raw": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.23594930954139912,
+          "voiced_phone_accuracy": 0.2596777888065969,
+          "macro_accuracy_supported_classes": 0.18213164173787308,
+          "silence_false_phone_rate": 0.8331111111111111
+        },
+        "corrected": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.284480309143604,
+          "voiced_phone_accuracy": 0.2903718408795907,
+          "macro_accuracy_supported_classes": 0.17345196188869547,
+          "silence_false_phone_rate": 0.7326666666666667
+        }
+      },
+      "voice_false_positive_fraction_on_manual_silence": 0.7217777777777777,
+      "known_frames": 17597
+    },
+    {
+      "overlay_db": 0.0,
+      "input_chain_sha256": "3d14f2ce4759e0759b009e4fe4a67317fa592536463f65195afff8fa7dffacd0",
+      "metrics": {
+        "raw": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.15809512985167926,
+          "voiced_phone_accuracy": 0.18286630526074674,
+          "macro_accuracy_supported_classes": 0.11426112856096697,
+          "silence_false_phone_rate": 0.914
+        },
+        "corrected": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.19349889185656646,
+          "voiced_phone_accuracy": 0.20707032144765977,
+          "macro_accuracy_supported_classes": 0.10893059961782271,
+          "silence_false_phone_rate": 0.846
+        }
+      },
+      "voice_false_positive_fraction_on_manual_silence": 0.8144444444444444,
+      "known_frames": 17597
+    },
+    {
+      "overlay_db": -5.0,
+      "input_chain_sha256": "14c615eefc2d14c930383bddeba563e708677068933a3b3aed176633fa9a3a61",
+      "metrics": {
+        "raw": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.10376768767403535,
+          "voiced_phone_accuracy": 0.12728105673054899,
+          "macro_accuracy_supported_classes": 0.07615626165890717,
+          "silence_false_phone_rate": 0.9646666666666667
+        },
+        "corrected": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.12655566289708473,
+          "voiced_phone_accuracy": 0.14598763075513477,
+          "macro_accuracy_supported_classes": 0.07617204066866132,
+          "silence_false_phone_rate": 0.93
+        }
+      },
+      "voice_false_positive_fraction_on_manual_silence": 0.9013333333333333,
+      "known_frames": 17597
+    }
+  ],
+  "overlay_conditions": [
+    {
+      "overlay_db": null,
+      "input_chain_sha256": "cb1543f21089d7ea9c3a49ec5386a2adf34bcc7d2e1b6c87ef199672c7987060",
+      "metrics": {
+        "raw": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.6631812240722851,
+          "voiced_phone_accuracy": 0.5639459418187371,
+          "macro_accuracy_supported_classes": 0.4439620036391673,
+          "silence_false_phone_rate": 0.048
+        },
+        "corrected": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.6757401829857362,
+          "voiced_phone_accuracy": 0.5673818431701917,
+          "macro_accuracy_supported_classes": 0.3864454791398372,
+          "silence_false_phone_rate": 0.008888888888888889
+        }
+      },
+      "voice_false_positive_fraction_on_manual_silence": 0.014444444444444444
+    },
+    {
+      "overlay_db": 5.0,
+      "input_chain_sha256": "d77cee0b1b242c736bff2dca155f74ee6171336fdb27de6a521be63181b389bb",
+      "metrics": {
+        "raw": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.5611183724498494,
+          "voiced_phone_accuracy": 0.4561349927464305,
+          "macro_accuracy_supported_classes": 0.32225390866003073,
+          "silence_false_phone_rate": 0.13333333333333333
+        },
+        "corrected": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.5819173722793658,
+          "voiced_phone_accuracy": 0.4623196151790486,
+          "macro_accuracy_supported_classes": 0.28235658838496863,
+          "silence_false_phone_rate": 0.07
+        }
+      },
+      "voice_false_positive_fraction_on_manual_silence": 0.10955555555555556
+    },
+    {
+      "overlay_db": 0.0,
+      "input_chain_sha256": "3d14f2ce4759e0759b009e4fe4a67317fa592536463f65195afff8fa7dffacd0",
+      "metrics": {
+        "raw": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.48184349605046317,
+          "voiced_phone_accuracy": 0.376727494846148,
+          "macro_accuracy_supported_classes": 0.25538329368389806,
+          "silence_false_phone_rate": 0.21222222222222223
+        },
+        "corrected": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.509518667954765,
+          "voiced_phone_accuracy": 0.38550813163319847,
+          "macro_accuracy_supported_classes": 0.22464123095057978,
+          "silence_false_phone_rate": 0.12955555555555556
+        }
+      },
+      "voice_false_positive_fraction_on_manual_silence": 0.19866666666666666
+    },
+    {
+      "overlay_db": -5.0,
+      "input_chain_sha256": "14c615eefc2d14c930383bddeba563e708677068933a3b3aed176633fa9a3a61",
+      "metrics": {
+        "raw": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.39631755412854464,
+          "voiced_phone_accuracy": 0.28472169199053216,
+          "macro_accuracy_supported_classes": 0.18784078181989186,
+          "silence_false_phone_rate": 0.2788888888888889
+        },
+        "corrected": {
+          "known_frames": 17597,
+          "frame_accuracy": 0.42501562766380635,
+          "voiced_phone_accuracy": 0.2946476292280675,
+          "macro_accuracy_supported_classes": 0.16666794800867185,
+          "silence_false_phone_rate": 0.19555555555555557
+        }
+      },
+      "voice_false_positive_fraction_on_manual_silence": 0.2966666666666667
+    }
+  ],
+  "scope": "same fresh initialization/foreground crops/objective/LR/selector; only training input overlays change. Selected steps differ; runtime concurrent work differs; no isolated throughput or matched-precision win.",
+  "conclusion": "Acoustic robustness improves on exact synthetic inputs, but actual jam01 selected6.94%coverage/7.33%precision and terminal8.50%/8.96%still far below older NUS53.10%/55.51%. Real-mixture human-word sequence adaptation justified, not more threshold trials."
+}
