@@ -14,6 +14,14 @@ checks are not the full unrestricted training annotations. No payload acquired
 or additional request/account action made. V1 is not an immediate access fallback
 while the owner's v2request is pending.
 
+Oct17 08:40Z additional source check: [PopBuTFy](https://github.com/MoonInTheRiver/NeuralSVB)
+publishes English audio/text-label links, but its [application terms](https://github.com/MoonInTheRiver/NeuralSVB/blob/master/resources/apply_form.md)
+require an identified official-email application and include indemnity/employer
+representation. No application, acceptance or payload acquisition. [CSD](https://github.com/equal-singer/CSD)
+has50English compositions in two keys from one singer, manually refined syllable
+onsets/offsets but explicitly no phonetic alignment. It is a possible small
+syllable supplement, not200independent songs or a replacement for diverse mixtures.
+
 | Source | Verified facts | Fit for this project |
 | --- | --- | --- |
 | [Archived UltraStar collection](https://github.com/razzertronic/usdx-songs) | Downloaded pinned `e278c5851844b88734eaab0dcb34a3218a77e5f1`, latest commit April 16, 2021. 748 chart files;465 explicitly `English`,281 raw English artist strings.21 additional charts say `Englisch`, not included in465. Note text, start beats, durations, BPM and GAP are supplied. | Largest concrete candidate pool found. Community karaoke provenance, independent of Whisper/GPT/MulJam. **Not proof that every chart is manually authored or accurately timed.**405/465 English files lack a creator tag; none has an explicit YouTube ID. Exact recording pairing is unresolved. |
