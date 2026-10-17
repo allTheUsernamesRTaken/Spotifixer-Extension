@@ -47,3 +47,11 @@ training augmentation, never inference normalization. A separate augmentation
 RNG preserves the paired example sequence. This tests input robustness, not
 dataset size or initialization. Pure classification still cannot prove the
 requested first-listen feature.
+
+The experimental helper now accepts these own dense-phone checkpoints with
+`--phone-statistics`. Model and statistics are snapshotted/validated before
+capture; the same session controller clears cached acoustic and phone-HMM state
+on seeks, pauses and dropped packets. Per-session pronunciation/statistics
+provenance stays local. One real40-class model lifecycle test and the existing
+HTTP/session contracts pass together; random-fixture model responses establish
+plumbing only. No ordinary-listening or live Spotify quality claim follows.

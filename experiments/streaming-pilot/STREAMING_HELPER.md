@@ -46,3 +46,17 @@ screenshots and a receipt. No nonempty highlight is required to pass plumbing;
 report actual abstention separately. Synthetic prediction-envelope tests cover
 visible highlight expiry and cannot establish model quality. All checks must
 remain inside the work-period deadline.
+
+The new dense-phone research model can use the same explicit experimental
+transport. It requires its training-only statistics file so annotated silence
+is handled by a phone HMM rather than a CTC blank:
+
+```powershell
+experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/serve_stream.py --checkpoint experiments/streaming-pilot/results/nus-phone-ce-scratch-v1/best.pt --phone-statistics experiments/streaming-pilot/results/nus48e-phone-statistics-v1.json --state experiments/streaming-pilot/results/local-phone-session-new --deadline 1792288800
+```
+
+This model also fails ordinary-listening quality checks. Received lifecycle
+tests validate model/statistics snapshot hashes, plain-text pronunciations,
+pause/seeks, stale-packet rejection and absence of a timestamp cache. They do
+not establish useful highlighting. Cached CMU/G2P text resources must already be
+installed locally; no acoustic API or online lyric-timing lookup is used.

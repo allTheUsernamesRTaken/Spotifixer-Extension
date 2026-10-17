@@ -1,8 +1,8 @@
 """Experimental received-audio session for an incremental acoustic model.
 
 One caller serializes packets and controls. No recordings, timestamps or future
-audio are fetched. This is the boundary between capture and model/tracker; the
-shipped completed-recording helper and extension do not enable it yet.
+audio are fetched. This is the opt-in experimental capture/model boundary;
+completed-recording alignment remains separate.
 """
 import math
 from time import perf_counter
@@ -13,13 +13,13 @@ from tracker import Config,Tracker
 
 
 class StreamSession:
-    def __init__(self,model,lines,track_key,*,device='cpu',config=Config(),clock_tolerance=.65,stream_factory=None):
+    def __init__(self,model,lines,track_key,*,device='cpu',config=Config(),clock_tolerance=.65,stream_factory=None,tracker_factory=None):
         if not isinstance(track_key,str) or not track_key or not 0<clock_tolerance<=1:
             raise ValueError('Invalid track identity or clock tolerance')
         self.track_key=track_key
         self.stream=(IncrementalStream(model,device,right_context=0) if stream_factory is None
                      else stream_factory(model,device))
-        self.tracker=Tracker(lines,config)
+        self.tracker=Tracker(lines,config) if tracker_factory is None else tracker_factory(lines)
         self.clock_tolerance=clock_tolerance
         self.sequence=0;self.generation=0;self.base=None;self.paused=False;self.closed=False
         self.last=None;self.last_reset='start';self.accepted_samples=0;self.expires=0.

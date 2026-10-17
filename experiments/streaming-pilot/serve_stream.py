@@ -24,10 +24,12 @@ class Capture:
     def __init__(self,manager,track,lines):
         self.id=secrets.token_urlsafe(18);self.track=dict(track);self.directory=manager.state/'jobs'/self.id
         self.directory.mkdir(parents=True,exist_ok=False)
-        self.session=StreamSession(manager.model,lines,track['key'],stream_factory=manager.stream_factory)
+        self.session=StreamSession(manager.model,lines,track['key'],stream_factory=manager.stream_factory,tracker_factory=manager.tracker_factory)
         self.manager=manager;self.status='recording';self.reason=None
         atomic_json(self.directory/'session.json',{'track':track,'lines':lines,'mode':manager.mode,
                     'checkpoint_sha256':manager.checkpoint_hash,'created_at':utc_now()})
+        if getattr(self.session.tracker,'provenance',None):
+            atomic_json(self.directory/'tracker-provenance.json',self.session.tracker.provenance)
 
     def summary(self):
         value=self.session.summary()
@@ -66,10 +68,10 @@ class Capture:
 class StreamingManager:
     mode='first-listen experimental';protocol=2;capture_enabled=True
 
-    def __init__(self,state,model,checkpoint_hash,deadline,stream_factory=None):
+    def __init__(self,state,model,checkpoint_hash,deadline,stream_factory=None,tracker_factory=None):
         self.state=state;self.state.mkdir(parents=True,exist_ok=True)
         self.model=model.eval();self.checkpoint_hash=checkpoint_hash;self.deadline=deadline
-        self.stream_factory=stream_factory;self.lock=threading.RLock();self.sessions={}
+        self.stream_factory=stream_factory;self.tracker_factory=tracker_factory;self.lock=threading.RLock();self.sessions={}
 
     def lookup(self,track,lines):
         identity(track,lines)
@@ -114,14 +116,45 @@ def load_checkpoint(checkpoint,state):
     elif architecture=='emformer':
         from emformer_model import EmformerAcoustic,EmformerStream
         model=EmformerAcoustic();factory=EmformerStream
+    elif architecture=='mel_phone_frame_ce':
+        from phone_model import PhoneAcoustic,PhoneStream
+        if record['contract'].get('output0_semantics')!='annotated_silence_NOT_CTC_blank':raise ValueError('Phone checkpoint semantics differ')
+        for name in ('phone_model.py','nus48e.py'):
+            if record['contract']['sources'][name]!=sha256(HERE/name):raise ValueError('Phone source differs from training contract')
+        model=PhoneAcoustic();factory=PhoneStream
     else:raise ValueError('Expected an incremental model checkpoint')
-    model.load_state_dict(record['model']);return model.eval(),factory,checkpoint_hash,record['step']
+    model.load_state_dict(record['model']);model.training_contract=record['contract']
+    return model.eval(),factory,checkpoint_hash,record['step']
+
+
+def load_phone_tracker_factory(path,state,contract,dictionary=None):
+    from phone_alignment import PhoneTracker,pronounce
+    temporary=state/('phone-statistics-'+secrets.token_hex(8)+'.tmp');shutil.copyfile(path,temporary)
+    digest=sha256(temporary);snapshot=state/('phone-statistics-'+digest[:16]+'.json')
+    if snapshot.exists():
+        if sha256(snapshot)!=digest:raise ValueError('Statistics snapshot changed')
+        temporary.unlink()
+    else:temporary.replace(snapshot)
+    statistics=json.loads(snapshot.read_text())
+    if (statistics['prepared_manifest_sha256']!=contract['prepared_manifest_sha256']
+            or statistics['audit_sha256']!=contract['activity_audit_sha256']
+            or statistics['class_counts']!=contract['class_counts'] or statistics['class_weights']!=contract['class_weights']):
+        raise ValueError('Phone statistics differ from acoustic training data')
+    PhoneTracker([1],[0],1,statistics)  # Validate dwell/prior/vocabulary before capture.
+    def factory(lines):
+        tokens,line_ids,receipt=pronounce(lines,dictionary)
+        tracker=PhoneTracker(tokens,line_ids,len(lines),statistics)
+        tracker.provenance={**receipt,'statistics_sha256':digest,'tracker_source_sha256':sha256(HERE/'phone_alignment.py'),
+            'semantics':'human dense phone/silence HMM; no CTC blank or timing references'}
+        return tracker
+    return factory
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkpoint',type=Path,required=True)
     parser.add_argument('--state',type=Path,required=True)
+    parser.add_argument('--phone-statistics',type=Path,help='Required training-only dwell/prior receipt for dense-phone checkpoints')
     parser.add_argument('--port',type=int,default=43128)
     parser.add_argument('--deadline',type=float,required=True)
     args=parser.parse_args()
@@ -130,11 +163,14 @@ if __name__=='__main__':
     with process_lock(args.state/'helper.lock'):
         torch.set_num_threads(4)
         model,factory,checkpoint_hash,step=load_checkpoint(args.checkpoint,args.state)
+        phone=model.training_contract['architecture']=='mel_phone_frame_ce'
+        if phone!=(args.phone_statistics is not None):parser.error('Dense-phone checkpoints require --phone-statistics; other models do not use it')
+        tracker_factory=load_phone_tracker_factory(args.phone_statistics,args.state,model.training_contract) if phone else None
         key=args.state/'helper-key.txt'
         if not key.exists():key.write_text(secrets.token_urlsafe(32))
         token=key.read_text().strip()
         if len(token)<32:raise ValueError('Invalid local helper key')
-        manager=StreamingManager(args.state,model,checkpoint_hash,args.deadline,factory)
+        manager=StreamingManager(args.state,model,checkpoint_hash,args.deadline,factory,tracker_factory)
         server=make_server(manager,token,args.port);server.timeout=.25
         atomic_json(args.state/('helper-start-'+secrets.token_hex(6)+'.json'),{'mode':manager.mode,'checkpoint_sha256':checkpoint_hash,
                     'checkpoint_step':step,'started_at':utc_now(),'deadline':args.deadline})

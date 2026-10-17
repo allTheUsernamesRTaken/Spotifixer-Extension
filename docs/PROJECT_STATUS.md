@@ -162,6 +162,12 @@ test passed. Python29 focused tests passed, plus latest10 encoder/curriculum/par
 tests (including long context). [Integration receipt](evidence/2026-10-16/live-stream-integration-v1.json).
 [Local helper instructions](../experiments/streaming-pilot/STREAMING_HELPER.md).
 
+Dense-phone model/statistics now have an explicit helper path through the same
+session controller; source/data hashes checked before capture, pronunciations
+recorded locally.15model/session/HTTP/replay tests pass together, including the
+real40-class random-fixture model, pause/seek/resume and no-cache contracts.
+This is additional plumbing evidence, not useful phone-model accuracy.
+
 ## Owned jobs and next actions
 
 **Only heavy GPU job: PID9320 / exec29648, wrapper30444.**
