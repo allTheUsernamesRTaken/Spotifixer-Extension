@@ -297,3 +297,25 @@ Metadata is CC BY-NC-SA 4.0; individual audio attributions remain attached to ea
 recording. This pilot is local noncommercial research. No public rollout or
 external upload is authorized. Cached speech checkpoint provenance is retained
 in the existing project assets; no new model download is needed for this design.
+
+Tracker recovery now runs a bounded periodic comparison even when the main
+conditional path looks confident. Both local and global branches consume the
+same four seconds of received observations and allow partial-line starts;
+identical repeated passages remain ambiguous. This repairs a synthetic
+perfect-character case that previously stuck on a wrong line. Paired same-weight
+real-song runs still fail, so this is a logic repair, not acoustic progress.
+
+Optional `replay.py --save-emissions` saves exact received probabilities, voice,
+frame times and packet boundaries. `retrack.py` validates their hashes and reuses
+the original acoustic/preprocessing costs and cold readiness, timing tracking
+again. It produces a declared simulation of availability for tracker diagnosis,
+not a fresh model/capture runtime. Default settings reproduce all 1,011 original
+line decisions on the frozen Emformer1200 regression. No display gates relaxed.
+
+The controlled scratch continuation keeps the parent7180 checkpoint immutable,
+copies its model, AdamW moments and RNG into a separate output, and verifies
+identical training/development rows. Its only intervention is lower declared
+learning rates with cosine decay. Original architecture, objective, no-grad
+history priming and data remain unchanged. This is own-scratch lineage, not a
+speech-pretrained initialization or a data-scaling experiment. The original
+trainer and its source hashes remain resumable.

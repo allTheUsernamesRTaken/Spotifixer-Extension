@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated 2026-10-17T01:27Z. **Feature incomplete; full pretrained comparison running.**
+Updated 2026-10-17T01:43Z. **Feature incomplete; pretrained fit running; scratch continuation prepared.**
 Starting checkpoint: `2d7b623`. This chat's native Goal is ACTIVE; the previous
 chat remains paused. Current authority is [AGENTS.md](../AGENTS.md).
 
@@ -115,12 +115,30 @@ tails/GRU state; this changes training behavior, not an equivalent optimization.
 - Full pretrained Emformer fit running: same160dev section identities,1,888eligible
   training crops (one removed),50train artists. Different capacity/context/grid/
   prefix gradients and encoderLR from scratch; not a pure initialization ablation.
-  At500devCER89.06%, not useful. AdamW encoder2e-5/heads1e-3,100update warmup,
+  At1700devCER71.91%, not useful. AdamW encoder2e-5/heads1e-3,100update warmup,
   microbatch4, CTC+.1weakactivity, best dev-loss and extra best-CER diagnostics.
 - Frozen scratch replay5000:0%coverage, all42lines missed/100%sung abstention.
   Terminal7180replay:0%coverage/0%display precision,1.208sincorrect display,
   99.50%sung abstention, all42lines missed. CPU serviceP95 .1058s, no queue.
   [Integration, replays and fit receipts](evidence/2026-10-16/live-stream-integration-v1.json).
+- Tracker repair: confident wrong local paths previously prevented reacquisition.
+  Periodic same-window local/global comparison and partial-line seek priors now
+  recover in a perfect-character synthetic control (old0/new1 recovery at4.08s).
+  Same-weight real-song pairs still have0%coverage (scratch7180/pretrained600).
+  New pretrained1200received replay reaches only **0.397%coverage/17.66%all-display
+  precision**,98.69%sung abstention, all42lines unacquired. Best local position
+  never passes line4; greedy observations are97.66%blank frames and fragments.
+  Display gates unchanged; conditional mass is not calibrated correctness.
+  CPU serviceP95 .1749s, cold maximum queue2.017s, warm P95queue0.
+  Optional received-emission snapshots permit diagnosis without repeated model
+  inference. Default retracking preserves all1011line-index decisions; reused
+  acoustic costs plus freshly timed tracking are explicitly simulated availability.
+  **29focused CPU tests pass**. [Repair and paired receipts](evidence/2026-10-16/tracker-recovery-and-continuation-v1.json).
+- `continue_mel.py` prepares an own-scratch7180 continuation, preserving original
+  sources/outputs, all data/objective/priming, AdamW moments and RNG. Only the LR
+  policy changes: frontend1e-4/head2e-4, cosine to one tenth over3000additional
+  updates;2400s/deadline/storage/stop guards. Real CPU preflight confirms unchanged
+  1889train/160dev rows and optimizer moments; **not yet running on GPU**.
 - Strongest older NUS weighted-forward v10: five exposed-regression coverages
   53.10/69.08/80.93/68.06/73.10%; all-display precision
   55.51/65.99/68.04/59.26/58.91%. Still fails gates; 35.4–56.4s false gap display.
@@ -189,7 +207,7 @@ remain ignored; existing sources and receipts preserved. Old scratch job and
 GPU runtime probe exec6172/PID34056 exited0; no scratch training currently live.
 CPU replay exec40977 complete; controlled-browser helper stopped/capture released.
 
-Continue the bounded pretrained comparison; check500/1000and terminal state.
+Continue the bounded pretrained comparison through2000and inspect terminal state.
 Freeze weights before replay. Dev loss checkpoint selection can favor empty
 early models, so report both loss selection and later decoding rather than silently
 changing selection. Diagnose before extending; no more blind blank-bias variations.
@@ -203,11 +221,16 @@ locally; no paid compute needed. Its40ms output and actual lookahead are declare
 in replay metadata; partial3.1415sCPU replay processed14packets. Model size,
 context and full-prefix gradients differ from the small scratch path; report
 these differences. The matched CNN-only initialization control remains separate.
-Scratch remains primary: after this comparison, diagnose the scratch run's high
-learning-rate oscillation and weak lexical signal; a controlled continued fit
-with a declared learning-rate schedule is preferable to blind architecture/
-blank-bias variations. Keep old trainer source/checkpoints resumable. Scaling
-and a useful converged scratch/pretrained comparison remain unfinished.
+Scratch remains primary. After the pretrained job is verified terminal, launch
+`continue_mel.py` with parent`results/musdb-mel-scratch-pilot-v1/latest.pt`, the
+existing owner review, fresh output`results/musdb-mel-continuation-v1`,
+`--steps 3000 --eval-every 250 --max-seconds 2400 --deadline 1792288800`.
+Never overlap heavy GPU jobs. A fixed16text/16gap per split CPU diagnosis of the
+scratch7180parent is running (exec54569,`results/mel-learning-terminal-v1`),
+providing a paired learning control for the continuation. Inspect source/data
+hashes and loss/CER before extending. Keep old trainer/checkpoints resumable.
+No lexical/display threshold sweep justified by the latest failure: recognition
+and position are poor. Scaling and useful converged model comparisons unfinished.
 
 Capture/session/prediction/highlighting now has explicit experimental mode and
 stale-generation guards. Further quality verification must cover repeats,

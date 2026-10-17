@@ -17,6 +17,8 @@ class Config:
     voice_hold: float = .48
     recovery_seconds: float = 4.
     recovery_margin: float = .5
+    recovery_interval: float = 1.
+    lexical_probability: float = .2
 
 
 class Graph:
@@ -36,9 +38,17 @@ class Graph:
         self.skip=np.zeros(len(self.labels),dtype=bool)
         self.skip[3::2]=np.asarray(tokens[1:])!=np.asarray(tokens[:-1])
         self.mass=np.full(len(self.labels),-np.inf)
-        if search: self.mass[self.starts]=-np.log(len(starts))
+        if search:
+            positions=self.search_positions()
+            self.mass[positions]=-np.log(len(positions))
         else: self.mass[0]=0
         self.score=0.;self.count=0;self.line_count=len(lines)
+
+    def search_positions(self,line=None):
+        # Begin before any supplied character, allowing a seek into the middle
+        # of a line. Keep distinct repeated occurrences; no time-based selection.
+        positions=np.flatnonzero(self.lines[1::2]>=0 if line is None else self.lines[1::2]==line)*2
+        return positions
 
     def step(self,log_probs):
         stay=self.mass
@@ -63,6 +73,7 @@ class Tracker:
         self.last_time=-1.;self.last_voice=-1e6;self.endpoint=-1.
         self.last_lexical=-1e6
         self.history=[];self.uncertain_since=None;self.recoveries=0
+        self.next_recovery=None
 
     def accept(self,log_probs,voice,times,endpoint):
         probs=np.asarray(log_probs,dtype=np.float64)
@@ -75,11 +86,12 @@ class Tracker:
                 or (len(probs) and np.max(np.abs(np.logaddexp.reduce(probs,axis=1)))>1e-4)):
             raise ValueError('Invalid chronological normalized acoustic observations')
         for row,activity,t in zip(probs,voice,times):
+            if self.next_recovery is None:self.next_recovery=float(t)+self.config.recovery_seconds
             self.graph.step(row)
             if activity>=self.config.voice_probability: self.last_voice=float(t)
             state=int(self.graph.mass.argmax())
             label=int(self.graph.labels[state])
-            if label and np.exp(row[label])>=.2: self.last_lexical=float(t)
+            if label and np.exp(row[label])>=self.config.lexical_probability: self.last_lexical=float(t)
             self.history.append((float(t),row.copy(),float(activity)))
         self.history=[row for row in self.history if row[0]>=endpoint-self.config.recovery_seconds]
         if len(times): self.last_time=float(times[-1])
@@ -89,18 +101,22 @@ class Tracker:
         if supported: self.uncertain_since=None
         elif self.uncertain_since is None: self.uncertain_since=endpoint
         recovered=False
-        # A global rolling matcher can recover after uncertainty. Both branches
+        # Periodically compare global and local rolling matchers even when the
+        # constrained path seems confident: a wrong line with common letters can
+        # otherwise keep resetting uncertainty forever. Both branches
         # are scored on exactly the same received frames, not their full histories.
         # It never resolves acoustically identical choruses by a guessed time.
-        if (self.uncertain_since is not None and endpoint-self.uncertain_since>=self.config.recovery_seconds
-                and len(self.history)>=50):
+        if (self.next_recovery is not None and endpoint>=self.next_recovery and len(self.history)>=50):
+            self.next_recovery=endpoint+self.config.recovery_interval
             shadow=Graph(self.lines,search=True)
             anchor=Graph(self.lines)
             # Replay the retained main prior is unavailable; compare a fresh
-            # local branch at its most likely line to the global matcher.
+            # local branch anywhere inside its most likely line to the global
+            # matcher. Both priors allow partial-line starts on the same audio.
             old_best=int(posterior.argmax())-1
             anchor.mass[:]=-np.inf
-            anchor.mass[anchor.starts[max(0,old_best)]]=0
+            local_starts=anchor.search_positions(max(0,old_best))
+            anchor.mass[local_starts]=-np.log(len(local_starts))
             evidence=0
             for _,row,activity in self.history:
                 shadow.step(row);anchor.step(row)
@@ -115,6 +131,8 @@ class Tracker:
         recent=endpoint-self.last_voice<=self.config.voice_hold
         index=best-1 if supported and recent else None
         return {'line_index':index,'best_line':best-1,'conditional_line_mass':float(posterior[best]),
+                'display_gates':{'line_mass':bool(best>0 and posterior[best]>=self.config.line_mass),
+                                 'recent_lexical':bool(endpoint-self.last_lexical<=1.2),'recent_voice':bool(recent)},
                 'reason':'received_ctc' if index is not None else 'abstain_uncertain_or_gap',
                 'voice_age_seconds':min(1e6,endpoint-self.last_voice),'recovered':recovered,
                 'lexical_age_seconds':min(1e6,endpoint-self.last_lexical),

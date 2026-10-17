@@ -75,5 +75,41 @@ class TrackerContracts(unittest.TestCase):
         with self.assertRaises(ValueError): tracker.accept([observation(2)],[2],[.1],.2)
         with self.assertRaises(ValueError): tracker.accept([observation(2)],[1],[.3],.2)
 
+    def test_confident_wrong_line_with_common_letters_does_not_disable_recovery(self):
+        lines=['a'*120,'b'*120,'the quiet river winds through the valley and bright yellow flowers open as the morning sun rises above the distant hills']
+        frames=np.asarray([observation(value) for token in text_ids(lines[2]) for value in (0,token)])
+        times=(np.arange(len(frames))+.5)*.02
+        tracker=Tracker(lines);events=[]
+        for start in range(0,len(frames),12):
+            right=min(len(frames),start+12)
+            events.append(tracker.accept(frames[start:right],np.ones(right-start),times[start:right],right*.02))
+        self.assertTrue(any(e['recovered'] for e in events))
+        self.assertEqual(events[-1]['line_index'],2)
+        self.assertEqual(tracker.recoveries,1)
+
+    def test_seek_into_middle_of_line_and_repeated_suffix_ambiguity(self):
+        suffix='yellow river'
+        frames=np.asarray([observation(value) for token in text_ids(suffix) for value in (0,token)])
+        times=(np.arange(len(frames))+.5)*.02
+        for lines,expected in ((['elsewhere','the quiet '+suffix+' bends','another'],1),
+                               (['first '+suffix,'second '+suffix],None)):
+            tracker=Tracker(lines);tracker.reset(seeking=True)
+            result=tracker.accept(frames,np.ones(len(frames)),times,len(frames)*.02)
+            self.assertEqual(result['line_index'],expected)
+
+    def test_global_search_cannot_beat_same_line_local_evidence_or_run_every_packet(self):
+        lines=['the quiet river winds through the valley and bright yellow flowers open as the morning sun rises above the distant hills','a'*120]
+        frames=np.asarray([observation(value) for token in text_ids(lines[0]) for value in (0,token)])
+        times=(np.arange(len(frames))+.5)*.02
+        tracker=Tracker(lines);checks=[]
+        for start in range(0,len(frames),12):
+            right=min(len(frames),start+12);before=tracker.next_recovery
+            result=tracker.accept(frames[start:right],np.ones(right-start),times[start:right],right*.02)
+            self.assertFalse(result['recovered'])
+            if before is not None and tracker.next_recovery!=before:checks.append(right*.02)
+        self.assertLessEqual(len(checks),2)
+        if len(checks)>1:self.assertGreaterEqual(min(np.diff(checks)),1.)
+        self.assertEqual(tracker.recoveries,0)
+
 
 if __name__=='__main__': unittest.main()

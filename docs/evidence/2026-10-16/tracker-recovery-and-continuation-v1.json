@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T01:42:29.470561+00:00",
+  "meaning": "tracker repair, frozen-weight paired regression diagnosis and own-scratch continuation preparation; no feature-quality promotion",
+  "tracker_change": {
+    "problem": "confident wrong local path could suppress global recovery indefinitely; seek prior only allowed line starts",
+    "repair": "periodic same-window global/local comparison, partial-line start priors, bounded one-second recovery interval",
+    "thresholds": "unchanged .95 line mass, .6 voice, .2 lexical; no acceptance gates relaxed",
+    "synthetic_probe": {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\tracker-recovery-comparison-v1",
+      "comparison_sha256": "4d3dd99ed0ecf60a379228ed32c13b28235f6590d9cf0a10e7a6f4717b3e179b",
+      "meaning": "oracle perfect-character emissions, not learned acoustic or first-listen quality",
+      "old_recoveries": 0,
+      "old_correct_events": 0,
+      "new_recoveries": 1,
+      "new_correct_events": 4,
+      "first_recovered_at": 4.08
+    }
+  },
+  "replays": [
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-jam01-replay-v3",
+      "run_sha256": "d6f1553c607fef44849939f22a9ca038292bc5a774f1850203137e5f81dbf9b6",
+      "events_sha256": "0edbabb3792c8a54979f5d143fe21c3e050a9fa38113f672e09daff664861777",
+      "evaluation_sha256": "88a9ed7a756049b27b05e58c45226e952755e56b785424d868ae9f740595df8a",
+      "checkpoint_step": 7180,
+      "checkpoint_sha256": "357b08ecdc14b84afe4dfabce0b565274b025d8a753d96a3a8c56cb3ccc816c3",
+      "source_sha256": {
+        "replay.py": "b70b22c81218bec9f1a1c665061e390f913fcf83f01527b7f64c858ec0d52fa5",
+        "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+        "tracker.py": "7b802f1aef159234a710dabe31cb1225420f1c9a4f9a5b17a523c4cc03128be7",
+        "corpus.py": "54d8d8f96f1cb54db27221feb6d241d1d3da172840c8c13da9181d7eb9d54243",
+        "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+        "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c"
+      },
+      "mode": "causal received-packet replay; not live browser",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "displayed_seconds": 1.207743899972428,
+        "sung_abstention_rate": 0.9950320508848218,
+        "unacquired_lines": 42,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.08209599999827333,
+          "p95": 0.10578630000236444,
+          "max": 0.1630118999746628
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.3152806548740944
+      },
+      "recoveries": 0
+    },
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-jam01-replay-v4",
+      "run_sha256": "79bed29e236323bfafef14c1b3c389c18b642617b5e35ae142eddc8412f703a8",
+      "events_sha256": "8c2ac73072772a6bbefca2d3079954e63c825451432db553820e5e6a5c70a616",
+      "evaluation_sha256": "44cdaed3f9efc089864517328ac954f8eee1f45996c4d44fc8693105d9af12a7",
+      "checkpoint_step": 7180,
+      "checkpoint_sha256": "357b08ecdc14b84afe4dfabce0b565274b025d8a753d96a3a8c56cb3ccc816c3",
+      "source_sha256": {
+        "replay.py": "fa69ee63b44297b12e05b3213c8732173c4220e9c47ba4f14d87aa62ea29e875",
+        "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+        "tracker.py": "5448b64dd6c7b8778941a57e5b1e3a90a4991f96156d43c93bfa0ef8401b6c44",
+        "corpus.py": "54d8d8f96f1cb54db27221feb6d241d1d3da172840c8c13da9181d7eb9d54243",
+        "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+        "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+        "emformer_model.py": "40631ab419c7026cc3d15006afb19394eed55f83ac6475baeaf14ba59a30ed0d"
+      },
+      "mode": "causal received-packet replay; not live browser",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "displayed_seconds": 1.195900999987515,
+        "sung_abstention_rate": 0.9951093607289959,
+        "unacquired_lines": 42,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.022310999978799373,
+          "p95": 0.11708639998687431,
+          "max": 0.1416047000384424
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "real_time_factor": 0.15888896189566548
+      },
+      "recoveries": 0
+    },
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\emformer-jam01-replay-v1",
+      "run_sha256": "9fc0f26969ee81ff7b47ee3901055e3f5b214b29210d3a5aff2511ba7dcf9c61",
+      "events_sha256": "8d3bdad0bac47c4014b8b5682532ac90287a490b1814f4c67e8a0bbe23927a6f",
+      "evaluation_sha256": "d9a3acdab389b426f2f09cff9cda4d25610ba428fe7c422f645446df640eff08",
+      "checkpoint_step": 600,
+      "checkpoint_sha256": "cc507b7fc284425ac44065933d2bebf188a7796cc3b0564a1da41cca16aabd7d",
+      "source_sha256": {
+        "replay.py": "fa69ee63b44297b12e05b3213c8732173c4220e9c47ba4f14d87aa62ea29e875",
+        "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+        "tracker.py": "7b802f1aef159234a710dabe31cb1225420f1c9a4f9a5b17a523c4cc03128be7",
+        "corpus.py": "54d8d8f96f1cb54db27221feb6d241d1d3da172840c8c13da9181d7eb9d54243",
+        "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+        "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+        "emformer_model.py": "40631ab419c7026cc3d15006afb19394eed55f83ac6475baeaf14ba59a30ed0d"
+      },
+      "mode": "causal received-packet replay; not live browser",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "displayed_seconds": 2.634162300013708,
+        "sung_abstention_rate": 0.9924917008014564,
+        "unacquired_lines": 42,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.13178329999209382,
+          "p95": 0.1871355999901425,
+          "max": 2.2071108999860005
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 2.1365546999929936
+        },
+        "real_time_factor": 0.5420717368689735
+      },
+      "recoveries": 0
+    },
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\emformer-jam01-replay-v2",
+      "run_sha256": "4edca12e23fc7adb992bd921fdf28cad2995e4beeb7214d07559a3f3b8f36e10",
+      "events_sha256": "a05c2967ec06fe15ad5d33e0090d33be0b26a33650a547719f9ce487d81deaba",
+      "evaluation_sha256": "963ae0be82506f2911d7891cb96c6ae95c671dccfc39a6f76a61d98d71a5d4c6",
+      "checkpoint_step": 600,
+      "checkpoint_sha256": "cc507b7fc284425ac44065933d2bebf188a7796cc3b0564a1da41cca16aabd7d",
+      "source_sha256": {
+        "replay.py": "fa69ee63b44297b12e05b3213c8732173c4220e9c47ba4f14d87aa62ea29e875",
+        "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+        "tracker.py": "5448b64dd6c7b8778941a57e5b1e3a90a4991f96156d43c93bfa0ef8401b6c44",
+        "corpus.py": "54d8d8f96f1cb54db27221feb6d241d1d3da172840c8c13da9181d7eb9d54243",
+        "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+        "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+        "emformer_model.py": "40631ab419c7026cc3d15006afb19394eed55f83ac6475baeaf14ba59a30ed0d"
+      },
+      "mode": "causal received-packet replay; not live browser",
+      "metrics": {
+        "correct_line_coverage": 0.0,
+        "display_precision": 0.0,
+        "displayed_seconds": 2.56942580008414,
+        "sung_abstention_rate": 0.992255349236216,
+        "unacquired_lines": 42,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.11318109999410808,
+          "p95": 0.18412970000645146,
+          "max": 2.3791991000087
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 2.3087906000053042
+        },
+        "real_time_factor": 0.4653459400661047
+      },
+      "recoveries": 0
+    },
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\emformer-jam01-replay-v3",
+      "run_sha256": "c349de9a0eb9917cf20e1ef5a8d704a18b17732348400cc95c2e83340a833ec5",
+      "events_sha256": "52fcd9dca216a35ead50a9ac4777ed971bff3f04b09327915f3133c589bf1444",
+      "evaluation_sha256": "41f852bfbf181a9bc9f360fa6782ed0cba9e52153e7a6700cabafd0fe2c7b125",
+      "checkpoint_step": 1200,
+      "checkpoint_sha256": "19864d09530c537f495088edc2923a196f43e3dba70221dab927da1f9c2638b0",
+      "source_sha256": {
+        "replay.py": "783fbc191417a9121775dea74708c0c33299f240c00a7a66526f77ae40aff467",
+        "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+        "tracker.py": "df9d4f8fdde6e5466cb0d58ad0db34aaa1303d0c88e4c770ec6cba9eeef3401c",
+        "corpus.py": "54d8d8f96f1cb54db27221feb6d241d1d3da172840c8c13da9181d7eb9d54243",
+        "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+        "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+        "emformer_model.py": "40631ab419c7026cc3d15006afb19394eed55f83ac6475baeaf14ba59a30ed0d"
+      },
+      "mode": "causal received-packet replay; not live browser",
+      "metrics": {
+        "correct_line_coverage": 0.003965280428532468,
+        "display_precision": 0.17661433945775062,
+        "displayed_seconds": 3.4393090999941442,
+        "sung_abstention_rate": 0.9869105325135459,
+        "unacquired_lines": 42,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.1167843000148423,
+          "p95": 0.17492490002769046,
+          "max": 2.079829699990805
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 2.0166728999954646
+        },
+        "real_time_factor": 0.45021546869042955
+      },
+      "recoveries": 0
+    },
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\emformer-jam01-retrack-default-v1",
+      "run_sha256": "aca2bcda88e7faf008f65fdbc7c5a24ad99b0b1fc429e73f38dfbbc6404f3c99",
+      "events_sha256": "2f740383acfce3f3836d9cc2b38e40fc2dae227dd1a8fd376822fa6cd13a74f2",
+      "evaluation_sha256": "0f93506289749773b8ca214eb52ed0570199fb70a6341cf65a649a14ada2bf20",
+      "checkpoint_step": 1200,
+      "checkpoint_sha256": "19864d09530c537f495088edc2923a196f43e3dba70221dab927da1f9c2638b0",
+      "source_sha256": {
+        "corpus.py": "54d8d8f96f1cb54db27221feb6d241d1d3da172840c8c13da9181d7eb9d54243",
+        "retrack.py": "1b543c04ca93cb8a6ac336816876555b7aeec46cad6a79872fab1ebe4db38f7f",
+        "tracker.py": "df9d4f8fdde6e5466cb0d58ad0db34aaa1303d0c88e4c770ec6cba9eeef3401c"
+      },
+      "mode": "replay of frozen received emissions; acoustic costs from original, freshly timed tracking",
+      "metrics": {
+        "correct_line_coverage": 0.003971240445908146,
+        "display_precision": 0.17694201972099716,
+        "displayed_seconds": 3.4380996999528826,
+        "sung_abstention_rate": 0.9869196644610542,
+        "unacquired_lines": 42,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.11674629998742603,
+          "p95": 0.1745268999657128,
+          "max": 2.079627400022
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 2.0166728999954646
+        },
+        "real_time_factor": 0.45001561747152713
+      },
+      "recoveries": 0
+    }
+  ],
+  "reference_policy": "already exposed jam01 references read only after each prediction log complete",
+  "paired_comparison_limits": "same weights/audio/lyrics for v3-v4 scratch and v1-v2 pretrained; CPU timing concurrent with GPU fit and sometimes other CPU work; no isolated speedup claim",
+  "emission_replay": {
+    "default_prediction_parity_events": 1011,
+    "exact_line_index_parity": true,
+    "meaning": "original measured acoustic/preprocess costs and cold readiness reused; tracking freshly timed, hence availability differs slightly; not new acoustic/live/capture evidence"
+  },
+  "tests": {
+    "command": "python -X utf8 -m unittest test_tracker test_incremental test_stream_session test_emformer test_replay test_retrack test_scratch_continuation",
+    "passed": 29,
+    "seconds": 9.195,
+    "meaning": "CPU contract/recovery/helper/replay/continuation tests; no acoustic accuracy proof"
+  },
+  "continuation": {
+    "script_sha256": "1dd7d05861463d9ac127e5b554bfe2de96f9b11953be027862e62a9d95af1564",
+    "parent_step": 7180,
+    "parent_sha256": "357b08ecdc14b84afe4dfabce0b565274b025d8a753d96a3a8c56cb3ccc816c3",
+    "plan": "same data/objective/model/AdamW moments/RNG, frontend1e-4/head2e-4 cosine to tenth over3000additionalupdates; max2400s/deadline/storage guards",
+    "preflight": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\scratch-continuation-preflight-v1\\preflight.json",
+    "preflight_sha256": "df908cd922697e336a5e94a139a09432661d24c237919ffcefbd6414207e3886",
+    "preflight_limits": "CPU parent/data/optimizer checks; metadata fields added afterward; no optimizer updates or GPU continuation yet"
+  },
+  "pretrained_progress_snapshot": {
+    "status": "running",
+    "last_evaluation": {
+      "step": 1700,
+      "validation": {
+        "loss": 2.180305528087774,
+        "character_error_rate": 0.7191455696202531,
+        "text_ctc": 3.1307580159344806,
+        "gap_ctc": 0.051053887644015694,
+        "blank_fraction": 0.863232608884573,
+        "voice": 0.31203204071207435,
+        "text_examples": 109,
+        "gap_examples": 51
+      },
+      "elapsed_seconds": 1318.061080399988,
+      "optimizer_step_median_seconds": 0.5882998500019312,
+      "gradient_norm": 4.776670455932617,
+      "learning_rate_scale": 1.0
+    },
+    "not_terminal": true,
+    "output": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\musdb-emformer-pretrained-v1"
+  },
+  "test_data_opened": false,
+  "paid_run_or_upload": false,
+  "feature_complete": false
+}

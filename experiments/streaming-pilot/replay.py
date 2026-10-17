@@ -90,7 +90,7 @@ def replay(args):
          'limitations':'no network/browser/capture overhead; no quality evidence without independently reviewed references'}
     atomic_json(args.output/'run.json',run)
     (args.output/'events.jsonl').touch(exist_ok=False)
-    previous=ready;events=0;received=0
+    previous=ready;events=0;received=0;observations=[]
     with wave.open(str(args.audio)) as handle:
         packets=received_packets(handle,architecture,args.max_seconds)
         while True:
@@ -105,6 +105,8 @@ def replay(args):
             probabilities,voice,times=stream.accept(packet)
             if device=='cuda':torch.cuda.synchronize()
             acoustic=perf_counter()-tick
+            if getattr(args,'save_emissions',False):
+                observations.append((probabilities.numpy(),voice.numpy(),times.numpy()))
             tick=perf_counter()
             prediction=tracker.accept(probabilities.numpy(),voice.numpy(),times.numpy(),endpoint)
             tracking=perf_counter()-tick
@@ -124,6 +126,15 @@ def replay(args):
                peak_gpu_bytes=torch.cuda.max_memory_allocated() if device=='cuda' else None,
                events_sha256=sha256(args.output/'events.jsonl'))
     if args.max_seconds and run['status']=='running': run['status']='partial_smoke'
+    if getattr(args,'save_emissions',False):
+        frame_ends=np.cumsum([len(row[2]) for row in observations],dtype=np.int64)
+        np.savez_compressed(args.output/'emissions.npz',
+            log_probs=np.concatenate([row[0] for row in observations]) if observations else np.empty((0,29),dtype=np.float32),
+            voice=np.concatenate([row[1] for row in observations]) if observations else np.empty(0,dtype=np.float32),
+            times=np.concatenate([row[2] for row in observations]) if observations else np.empty(0,dtype=np.float64),
+            packet_frame_ends=frame_ends)
+        run['emissions_sha256']=sha256(args.output/'emissions.npz')
+        run['emissions_meaning']='exact received acoustic observations only, no references; optional tracker diagnosis/replay'
     atomic_json(args.output/'run.json',run)
     print(json.dumps({key:run[key] for key in ('status','events','received_seconds','readiness_seconds','peak_gpu_bytes')}),flush=True)
 
@@ -137,6 +148,7 @@ if __name__=='__main__':
     parser.add_argument('--right-context',type=float,help='Release delay for CNN/GRU: default0incremental,.24windowed. Emformer fixed.04right blocks.')
     parser.add_argument('--device',choices=['cpu','cuda'],default='cuda')
     parser.add_argument('--max-seconds',type=float)
+    parser.add_argument('--save-emissions',action='store_true',help='Save received acoustic observations for separate tracker ablations; no references')
     parser.add_argument('--deadline',type=float,required=True)
     args=parser.parse_args()
     if args.device=='cuda':

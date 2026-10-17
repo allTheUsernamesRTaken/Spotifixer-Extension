@@ -60,7 +60,7 @@ class ReplayContracts(unittest.TestCase):
             samples=(np.sin(np.arange(PACKET+123)/16)*3000).astype('<i2');wave_file(audio,samples)
             lyrics.write_text('take me home\n',encoding='utf-8');expected_hash=sha256(checkpoint)
             output=root/'replay';replay(Namespace(checkpoint=checkpoint,audio=audio,lyrics=lyrics,output=output,
-                deadline=time()+30,max_seconds=None,right_context=None,device='cpu'))
+                deadline=time()+30,max_seconds=None,right_context=None,device='cpu',save_emissions=True))
             run=json.loads((output/'run.json').read_text());events=[json.loads(s) for s in (output/'events.jsonl').read_text().splitlines()]
             self.assertEqual(run['status'],'complete');self.assertEqual(run['events'],2)
             self.assertEqual(run['received_seconds'],len(samples)/16000)
@@ -69,6 +69,16 @@ class ReplayContracts(unittest.TestCase):
             validate_events(events,len(samples)/16000,1)
             self.assertEqual(events[-1]['prefix_end'],len(samples)/16000)
             self.assertEqual(events[-1]['window_start'],0)
+            self.assertEqual(sha256(output/'emissions.npz'),run['emissions_sha256'])
+            with np.load(output/'emissions.npz',allow_pickle=False) as observations:
+                self.assertEqual(observations['log_probs'].shape,(len(observations['times']),29))
+                self.assertEqual(observations['voice'].shape,observations['times'].shape)
+                self.assertEqual(len(observations['packet_frame_ends']),len(events))
+                self.assertEqual(observations['packet_frame_ends'][-1],len(observations['times']))
+                left=0
+                for event,right in zip(events,observations['packet_frame_ends']):
+                    self.assertTrue(np.all(observations['times'][left:right]<=event['prefix_end']))
+                    left=right
             checkpoint.write_bytes(b'source later changed')
             self.assertEqual(sha256(output/'checkpoint.pt'),expected_hash)
 
