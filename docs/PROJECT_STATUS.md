@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated2026-10-17T06:23Z. **Feature incomplete; paired phone-background fit running.**
+Updated2026-10-17T06:43Z. **Feature incomplete; paired phone-background fit running.**
 Native Goal ACTIVE (confirmed06:20Z); previous chat remains paused.
 Start2d7b623; authority [AGENTS.md](../AGENTS.md).
 
@@ -101,6 +101,19 @@ CE-corrected phone accuracy54.27%clean,29.04/20.71/14.60%at+5/0/-5dB profiles;
 voice false positives on labeled silence2.33/72.18/81.44/90.13%. Offline acoustic
 diagnosis only, not natural-song or first-listen success.
 
+Paired750 checkpoints use bit-identical88dev inputs at every music profile.
+Overlay training lowers false singing at0dB90.31%→11.91%, but sound accuracy
+20.96%→18.88%. Jam01 correct coverage9.90%→2.66%, display precision7.02%→4.33%,
+gap display77.27s→34.10s and abstention9.42%→60.73%; no useful quality gain.
+Oracle supplied-phone phrases ononeclean dev performance give86.34%coverage/
+97.53%precision with human frames,83.44%/84.99%with real received model sounds.
+Ordinary author words on exposed musdb29 yield59.59%/94.18%coarse-section scores
+from original studio vocals versus8.79%/7.23%from the mixture. Oracle phone
+partitions/stems are unavailable product inputs; coarse sections are not exact
+sung-line gold. These narrow diagnostics support mixture-domain failure, not a
+universal tracker validation. RMS ranges overlap; no AGC/gain sweep justified.
+[Frozen inputs/outputs and scoped findings](evidence/2026-10-17/phone-mixture-oracle-diagnosis-v1.json).
+
 ## Integration and checks
 
 Opt-in experimental tabCapture→240msPCM→authenticated loopback→model/tracker→UI
@@ -123,7 +136,7 @@ Fresh same weights/crop RNG/labels/loss/LR/clean-dev selector as clean control.
 Separate augmentation RNG:1of4samples bit-exact clean,3overlay+5/0/-5dB music
 relative to max(cropRMS,.015), same scalar across prefix/target. Manual phone
 targets/clocks unchanged. Initial dev metrics bit-exact to control.
-At500updates clean-dev voiced accuracy31.69%; early, no benefit claimed.
+At3750updates; still running. No useful highlighting benefit established.
 
 ~~~
 experiments/lyrics-alignment/.venv/Scripts/python.exe -X utf8 experiments/streaming-pilot/train_phone_background.py
@@ -139,13 +152,26 @@ train_phone_ce.py,phone_model.py,nus48e.py,nus48e_corpus.py,mel_model.py,
 incremental_model.py,model.py,data.py. Same output/options resumes optimizer/RNG,
 including separate augmentation RNG. stop-request.json cooperatively saves state;
 not a Goal pause. Clean control exec29648/PID9320 exited0 before this launch.
-All CPU replays/diagnoses complete, including exec7589/70871/11167.
+All CPU replays/diagnoses complete, including paired750 and oracle-input checks.
 Old listening servers stopped;8794/8795/8796 assets/exports/progress preserved.
 
 Continue fit; compare fixed-mixture hashes/metrics against
 results/phone-mixture-clean-selected-v1 and freeze selected/terminal song replays
 with the same HMM/statistics. Judge actual precision/coverage/gaps/recovery/latency,
-not lower training loss. Diagnose acoustic domain versus tracking before further
-changes. No blind threshold/blank-bias trials or collecting thousands. Data scaling,
+not lower training loss. Real-mixture adaptation code is prepared separately:
+phone_sequence.py / phone_sequence_corpus.py / train_phone_sequence.py retain
+dense human-phone CE and add canonical phone CTC from actual human-author MUSDB
+words. Separate learned sequence blank, unchanged dense silence output. This is
+own scratch lineage and changes data/objective; not an initialization ablation.
+Six tests pass: parent/packet/future/priming parity, separate blank gradients,
+numeric/infeasible quarantine, bit-exact dense export and empty/short CTC scaling.
+CPU preflight exposed9s "uh uh" with just2canonical sounds: per-phone loss176.94
+dominated gradients. Per-frame normalization for both text/gaps brings this to
+.7896 and preclip gradient norm567.14→7.206 on the same four examples. Labels
+and source times unchanged; original preflight preserved. New pipeline has1889
+accepted sections/73train songs,160fixed dev sections. This is still not exact
+phone timing supervision on mixtures. [Scoped implementation/preflight receipt](evidence/2026-10-17/phone-real-mixture-sequence-preflight-v1.json).
+No GPU adaptation launched; inspect initial behavior before extending it.
+No blind threshold/blank-bias trials or collecting thousands. Data scaling,
 useful scratch/pretrained comparison, untouched artist-held-out evaluation and
 real Spotify highlighting quality remain unfinished. Previous chat stays paused.

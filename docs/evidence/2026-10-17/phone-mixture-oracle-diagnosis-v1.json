@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T06:35:51.872749+00:00",
+  "meaning": "Exposed-development diagnosis. No model meets useful first-listen highlighting; no test payloads opened.",
+  "paired_750": {
+    "clean": {
+      "directory": "experiments\\streaming-pilot\\results\\phone-mixture-clean-750-v1",
+      "evaluation_sha256": "ff61434baf55bcd167067f31e4b9db0e875deff211dd8d1588c490ce93be6fb1",
+      "checkpoint_sha256": "5cfa86b2d687ce784c54369885beac41cd3fbaf1524cfd6f6cc014b8e3efdb57",
+      "conditions": [
+        {
+          "overlay_db": null,
+          "input_chain_sha256": "cb1543f21089d7ea9c3a49ec5386a2adf34bcc7d2e1b6c87ef199672c7987060",
+          "corrected_voiced_phone_accuracy": 0.49980911659158583,
+          "voice_false_positive_on_manual_silence": 0.01622222222222222
+        },
+        {
+          "overlay_db": 5.0,
+          "input_chain_sha256": "d77cee0b1b242c736bff2dca155f74ee6171336fdb27de6a521be63181b389bb",
+          "corrected_voiced_phone_accuracy": 0.29243338169046346,
+          "voice_false_positive_on_manual_silence": 0.8237777777777778
+        },
+        {
+          "overlay_db": 0.0,
+          "input_chain_sha256": "3d14f2ce4759e0759b009e4fe4a67317fa592536463f65195afff8fa7dffacd0",
+          "corrected_voiced_phone_accuracy": 0.20958998243872642,
+          "voice_false_positive_on_manual_silence": 0.9031111111111111
+        },
+        {
+          "overlay_db": -5.0,
+          "input_chain_sha256": "14c615eefc2d14c930383bddeba563e708677068933a3b3aed176633fa9a3a61",
+          "corrected_voiced_phone_accuracy": 0.14675116438879132,
+          "voice_false_positive_on_manual_silence": 0.9471111111111111
+        }
+      ],
+      "received_jam01": {
+        "directory": "experiments\\streaming-pilot\\results\\phone-jam01-early-v1",
+        "checkpoint_sha256": "5cfa86b2d687ce784c54369885beac41cd3fbaf1524cfd6f6cc014b8e3efdb57",
+        "events_sha256": "c3cd93bba92f435a735180ed94d1b7b1ba9a479d4618baaa56bb59b54884bf1d",
+        "evaluation_sha256": "51bd15907527b3de1b0ee4f26b7f8a512941c3a4a238f217343877ac7a37ce5f",
+        "metrics": {
+          "correct_line_coverage": 0.09898573726467784,
+          "display_precision": 0.07019343134496202,
+          "unacquired_lines": 39,
+          "sung_abstention_rate": 0.09422763637303103,
+          "predicted_nonsung_seconds": 77.26972817851266
+        }
+      }
+    },
+    "overlay": {
+      "directory": "experiments\\streaming-pilot\\results\\phone-mixture-overlay-750-v1",
+      "evaluation_sha256": "7b271b32b5ef29d55ddff0fb37ed86598a58cb0f5db705969b6391a2248884ae",
+      "checkpoint_sha256": "21020df518723025869436f3d3d38d5159ecccd4784725be099eb15e5f4e27be",
+      "conditions": [
+        {
+          "overlay_db": null,
+          "input_chain_sha256": "cb1543f21089d7ea9c3a49ec5386a2adf34bcc7d2e1b6c87ef199672c7987060",
+          "corrected_voiced_phone_accuracy": 0.3237382606703825,
+          "voice_false_positive_on_manual_silence": 0.004
+        },
+        {
+          "overlay_db": 5.0,
+          "input_chain_sha256": "d77cee0b1b242c736bff2dca155f74ee6171336fdb27de6a521be63181b389bb",
+          "corrected_voiced_phone_accuracy": 0.2208139268534779,
+          "voice_false_positive_on_manual_silence": 0.03977777777777778
+        },
+        {
+          "overlay_db": 0.0,
+          "input_chain_sha256": "3d14f2ce4759e0759b009e4fe4a67317fa592536463f65195afff8fa7dffacd0",
+          "corrected_voiced_phone_accuracy": 0.1888218676032679,
+          "voice_false_positive_on_manual_silence": 0.11911111111111111
+        },
+        {
+          "overlay_db": -5.0,
+          "input_chain_sha256": "14c615eefc2d14c930383bddeba563e708677068933a3b3aed176633fa9a3a61",
+          "corrected_voiced_phone_accuracy": 0.13942124150568833,
+          "voice_false_positive_on_manual_silence": 0.26355555555555554
+        }
+      ],
+      "received_jam01": {
+        "directory": "experiments\\streaming-pilot\\results\\phone-jam01-overlay-early-v1",
+        "checkpoint_sha256": "21020df518723025869436f3d3d38d5159ecccd4784725be099eb15e5f4e27be",
+        "events_sha256": "805b800b05a940cf53a1b30d9b15f4c3dccd21e3961b2ef8f2cd682f2a732154",
+        "evaluation_sha256": "3be49befd81ff8f0194eedf6cd52d7986ef207f1996c8156b4f0682b2f8adb69",
+        "metrics": {
+          "correct_line_coverage": 0.026643976757726798,
+          "display_precision": 0.0433060340992072,
+          "unacquired_lines": 41,
+          "sung_abstention_rate": 0.6073255029607678,
+          "predicted_nonsung_seconds": 34.09556497266119
+        }
+      }
+    },
+    "conclusion": "At identical fixed inputs/750updates, overlays reduce false singing but lower voiced-phone accuracy and correct received coverage. Greater abstention is not a quality win. Full bounded fit continues."
+  },
+  "oracles": {
+    "phone-tracking-oracles-v1": {
+      "directory": "experiments\\streaming-pilot\\results\\phone-tracking-oracles-v1",
+      "diagnosis_sha256": "61bb19926e49c688fa9e8a902049da9db4d5bc2b0dcf81e83aa880893d3550e3",
+      "data": {
+        "meaning": "ORACLE supplied sounds/phrase partition from human annotations. Compare perfect-human frames to real-model received emissions; NOT ordinary supplied-text highlighting accuracy.",
+        "id": "ADIZ-01",
+        "checkpoint_step": 1250,
+        "checkpoint_sha256": "0f4979b5de328b1f9baa4bf0a832cba8acc55ae9d07a80481719b5b07aa2adb5",
+        "phone_phrases": 11,
+        "source_phones_sha256": "d62a364ef29ae0b52487d72d69a8793a06d3cbc77adc8990e353cf64a424a470",
+        "statistics_sha256": "07c1cc55e8ec69d8b601b09a3e434adb5dd27756c850cb5219eb4e5de7d30ca7",
+        "test_payloads_opened": false,
+        "metrics": {
+          "oracle_frames": {
+            "correct_line_coverage": 0.863375980719781,
+            "display_precision": 0.9753172801750601,
+            "sung_abstention_rate": 0.13662401928021892,
+            "unacquired_lines": 2,
+            "predicted_nonsung_seconds": 1.1951340999805176
+          },
+          "real_model": {
+            "correct_line_coverage": 0.8344228909523357,
+            "display_precision": 0.8499453546685543,
+            "sung_abstention_rate": 0.06130328542612943,
+            "unacquired_lines": 1,
+            "predicted_nonsung_seconds": 2.3542131000177786
+          }
+        },
+        "events_sha256": {
+          "oracle_frames": "2c596bf3d2aaac1305a2826442890efeec25f4783059fa2b72e7acaa48d984c4",
+          "real_model": "ee3c385759f34fba96dc883c3cc59ca3a1d26bff433ae9a4e46bd516eb8f00e5"
+        }
+      }
+    },
+    "phone-plain-lyrics-input-diagnosis-v1": {
+      "directory": "experiments\\streaming-pilot\\results\\phone-plain-lyrics-input-diagnosis-v1",
+      "diagnosis_sha256": "1326526302e290a63ad5e20c76a2e6783384bd800695f414c56a1b719901918d",
+      "data": {
+        "meaning": "Previously exposed MUSDBdev author plain words. Original co-packaged studio vocals are ORACLE inputs, mixture is actual recording. Coarse sections not sung-line gold; diagnostic only.",
+        "song_id": "musdb29",
+        "title": "James May - If You Say",
+        "checkpoint_sha256": "0f4979b5de328b1f9baa4bf0a832cba8acc55ae9d07a80481719b5b07aa2adb5",
+        "lyric_sha256": "4dfa377b8aa7751db747521e766e97f374b56724a5c032f26f1896e77be8ba0f",
+        "source_manifest_sha256": "3eac357f6681b57adc53a3dddad1356654033454f6ba057e5d16a4382f7a9b7e",
+        "test_payloads_opened": false,
+        "results": [
+          {
+            "mode": "studio_vocals_ORACLE",
+            "run_sha256": "8b9b24ad235d92845996e0fac7bfe3f80699fcd7fe6805484adfdc27f117a858",
+            "events_sha256": "a8583bb32bc44585d28a7fe0bb3887c3dccb408e80a7ab44e51f2884502eb915",
+            "evaluation_sha256": "20d9c16b48928600ce9e90393e4fc073e9f6ab624270a87a409097a543b20833",
+            "section_identity_metrics": {
+              "correct_line_coverage": 0.5958643800003921,
+              "display_precision": 0.9418219412419145,
+              "unacquired_lines": 1,
+              "sung_abstention_rate": 0.36732799066597716,
+              "predicted_nonsung_seconds": 0.0
+            }
+          },
+          {
+            "mode": "mixture",
+            "run_sha256": "435a9ddf33ec55ff19bc411dd7dbf1ea2e5f6bbc1bf6a0daea37ed545a627dc3",
+            "events_sha256": "85be5790da37780a45fc399f6298d2c2eeb9a4d5ba3848a4fcd3645aa5ee5505",
+            "evaluation_sha256": "a50c107a20e010d8d07b98b6c95d9c5eb63f50926bc8981cf80d9651a6cb0447",
+            "section_identity_metrics": {
+              "correct_line_coverage": 0.08787012866582566,
+              "display_precision": 0.07234049803235826,
+              "unacquired_lines": 19,
+              "sung_abstention_rate": 0.11444961599980771,
+              "predicted_nonsung_seconds": 49.36855599996517
+            }
+          }
+        ]
+      }
+    },
+    "interpretation": "Tracker can match these clean sounds. Oracle phone phrases use human reference-derived phones/partition; studio-vocal condition uses unavailable original stems. Plain-word stem/mix comparison is one exposed song with coarse sections, not exact-line or product quality."
+  },
+  "levels": {
+    "train_manual_phone_median_RMS_quantiles_0_25_50_75_100": [
+      0.011623363213167768,
+      0.0376681698705489,
+      0.047557011800149165,
+      0.05876790788900334,
+      0.09075357397408024
+    ],
+    "audio.wav": {
+      "source_sha256": "340cea1cbfbb08c63a3415ef7f7cda617785ac6b24955b4a8820cc6076327dc2",
+      "four_second_RMS_quantiles_0_25_50_75_100": [
+        0.0,
+        0.04461017081205389,
+        0.06812512170510397,
+        0.0768818907884922,
+        0.09094859019086923
+      ]
+    },
+    "original-vocals.wav": {
+      "source_sha256": "3b4937af17fa015c840c8de959062c74fb8585ff3c6c29409dd737faa38c5d6e",
+      "four_second_RMS_quantiles_0_25_50_75_100": [
+        0.0,
+        0.0,
+        0.030327325802448915,
+        0.04195016885344079,
+        0.07066060870126625
+      ]
+    },
+    "decision": "Ranges overlap: does not support large gain mismatch as the established cause. No AGC or gain sweep added. Full-recording statistics are diagnosis only, never inference inputs."
+  }
+}

@@ -61,3 +61,30 @@ on seeks, pauses and dropped packets. Per-session pronunciation/statistics
 provenance stays local. One real40-class model lifecycle test and the existing
 HTTP/session contracts pass together; random-fixture model responses establish
 plumbing only. No ordinary-listening or live Spotify quality claim follows.
+
+The fixed750 comparison reduces instrumental false singing but loses correct
+sound recognition and received lyric coverage. Separate oracle-input checks show
+that the same tracker can follow one clean phone transcript and one development
+song's ordinary words from its original vocal stem; the actual mixture still
+fails. These are exposed diagnostics, not exact sung-line/product validation.
+Source level ranges overlap, so an inference AGC is not established as the fix.
+
+`phone_sequence.py` prepares a targeted real-mixture adaptation. It retains the
+40dense sound/silence scores and adds a separate learned CTC blank. Sequence
+scores reuse the39sound outputs but omit dense silence. Human-author MUSDB
+words receive documented canonical pronunciations, without invented phone times.
+Training retains clean/overlaid manually timed NUS frame CE as an anchor. The
+original co-packaged vocal signal may supervise activity through the existing
+weak proxy, but real mixtures are the input. This changes data and loss within
+our own scratch lineage; it is not an outside-pretraining or architecture win.
+
+The training-only blank can be removed with `export_phone_sequence.py`: every
+dense tensor is retained bit-for-bit and the complete adaptation contract is
+stored. CE calibration may change under the joint loss and is not presumed.
+Same received HMM/scoring must establish any actual benefit. Parent/export,
+future-exclusion, arbitrary packet boundaries, priming and separate-blank
+gradient checks pass. CPU preflight exposed excessive per-phone loss weighting
+of a9s "uh uh" section. The new CTC loss averages over output frames for text
+and gaps, retaining its labels and clocks; the four-example gradient norm drops
+567.14→7.206. Both preflights stay frozen. This is loss scaling, not a new quality
+result. Initial GPU behavior must be measured before extending its budget.
