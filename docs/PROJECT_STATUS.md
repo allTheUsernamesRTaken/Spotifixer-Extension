@@ -1,11 +1,11 @@
 # Spotifixer current work period
 
-Updated2026-10-17T07:33Z. **Feature incomplete; native Goal ACTIVE.**
+Updated2026-10-17T07:42Z. **Feature incomplete; native Goal ACTIVE.**
 Automatic continuation restored ACTIVE, verified07:18Z after the short07:17Z
 usageLimited observation. Preserve that history; no reset credit was consumed.
-The dense-path pilots are checkpointed; matched full-encoder comparison underway.
+Dense-path validation repaired; primary scratch continuation underway.
 Morning wake-up remains a fallback and inspects actual status before resuming. Previous chat
-remains paused. Latest implementation/evidence checkpoint1084307.
+remains paused. Latest implementation/evidence checkpoint6a53403.
 Start2d7b623; authority [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
@@ -156,15 +156,15 @@ plumbing, not learned quality. [Helper instructions](../experiments/streaming-pi
 
 ## Owned jobs and next action
 
-One heavy GPU job: **primary anchored dense-phone continuation PID4964 /
-exec69811 / wrapper4736**, output
-experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v1,
+One heavy GPU job: **primary anchored dense-phone continuation PID31044 /
+exec37476 / wrapper23100**, output
+experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v2,
 voice-anchor1, steps2000, eval100, stop-after500, max-seconds2400, deadline1792288800.
-Same sources/options as100pilot; changed only review stopping step. It restores
-optimizer and all RNG states. Use the archived full command, anchored output
-and explicit --voice-anchor1; do not rerun the unanchored historical command.
-CPU received scratch replay exec35721 and pretrained replay exec7546, outputs
-phone-jam01-emformer-{scratch,pretrained}-100-v1.
+Explicit --resume-from results/nus-phone-mixture-path-anchor-v1/latest.pt is
+required alongside the same original parent/data arguments. It restores the
+latest v2state (currently157), not fresh100. Old run/source remain preserved.
+CPU native synthetic-overlay diagnosis: scratch exec70085 complete; pretrained
+exec30416 live. Received encoder100replays both complete and scored.
 Check actual terminal status before starting the next GPU job. Both encoder
 100update arms are checkpointed. Historical detailed commands/
 sequence-stage state remain in [07:33 archive](PROJECT_STATUS_20261017_0733.md).
@@ -189,6 +189,16 @@ gap silence.589. Received coverage4.18%/precision7.18%,49.43%sung abstention,
 [Paired review and frozen evidence](evidence/2026-10-17/phone-path-anchor-100-review-v1.json).
 Primary continuation may extend to500updates with unchanged tracker/scorer.
 
+Resumed100→200hit a reproducible TorchScript validation failure: training-first
+cached autodiff plans reject subsequent inference tensors. A strict v2fork
+changes validation inference_mode→no_grad only; original100state and sources
+remain untouched. Actual restored model/AdamW/all four RNG states/step/best are
+bit-exact. Seven DP/anchor/repair tests pass and no_grad reproduction passes CPU
+and GPU. It safely checkpointed157when storage briefly crossed the5GiB floor
+during a large export, then resumed that157state. [Repair receipt](evidence/2026-10-17/phone-path-validation-repair-v1.json).
+The previous failed PID4964 and storage-stopped PID4464 are gone; never relaunch
+their original output as a fresh trial. Preserve external-stop.json.
+
 The secondary full-encoder comparison now uses the same40dense phone targets and
 cached Emformer architecture in both arms, differing only in learned encoder
 initialization. All scratch acoustic weights are fresh; both arms share disclosed
@@ -202,6 +212,12 @@ and its description; four examples match. Scratch100fit completed71.16s/1.428GB
 peak GPU, clean voiced-phone19.84%. Pretrained100completed88.96s under concurrent
 CPU replay, same1.428GB peak, clean voiced-phone27.67%. No runtime-speed comparison
 under different CPU contention or convergence conclusion from100updates.
+[Frozen same-state comparison](evidence/2026-10-17/full-encoder-phone-100-pair-v2.json):
+all sample/noise/TorchCPU/GPU RNGs, logged crop/LRs and native dev support match;
+contracts differ only in initialization and its description. Version2points to
+frozen100metadata/replay checkpoints; v1kept as creation-time mutable-run record.
+Actual received jam01 coverage scratch0%/pretrained1.373%,42/41missed; both fail.
+Do not declare pretraining/scratch quality or convergence from this early check.
 
 Seven focused activity/model/data/replay tests pass across the latest runs:
 anchor gradient semantics, direct interval masks, train/inference parity, packet
@@ -217,6 +233,13 @@ comparisons before claiming pretraining/scratch wins. Preserve all source/run
 snapshots; never edit a live trainer's contracted dependencies. Laptop has about
 8.8GiB free after initial encoder snapshots, keep5GiB floor before any larger fit.
 No cloud, new dataset payloads or external uploads started.
+
+Checkpoint export now has an inference-only option:254.80MB instead of764.27MB
+with optimizer moments. Actual100model tensors/contract/step are bit-exact.
+Existing full originals and all100replay snapshots remain preserved. Future
+exports memory-map frozen/stopped inputs and verify hashes before publication;
+they must not read a running checkpoint. Use thin exports for later replays to
+retain operating headroom. Current free space fluctuates; inspect before fitting.
 
 Data scaling, useful scratch/pretrained quality, untouched artist-held-out
 evaluation and real Spotify highlighting remain unfinished. Test payloads stay

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T07:39Z",
+  "meaning": "implementation-only validation-mode recovery; same training continuation, no model/objective improvement claimed",
+  "failure": "resumed100\u2192200training reached validation; TorchScript cached autodiff plan rejected inference tensors; update200 was not saved",
+  "reproduction": "12gradient-bearing DP calls followed by inference_mode reproduces CPU failure; identical no_grad sequence passes CPU and GPU",
+  "repair": "validation inference_mode\u2192no_grad, strict source-specific fork; all training/data/loss/schedule values unchanged",
+  "last_durable_step": 100,
+  "actual_restored_state_bit_equality": {
+    "model": true,
+    "optimizer": true,
+    "rng": true,
+    "noise_rng": true,
+    "torch_rng": true,
+    "cuda_rng": true,
+    "step": true,
+    "best": true
+  },
+  "original_checkpoint": {
+    "path": "experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v1/latest.pt",
+    "sha256": "e6a19e3c3fcc8236560c9a16662427fd2fe23e4c3013ef16175a8b1d9aaa912b"
+  },
+  "preserved_source_checkpoint": {
+    "path": "experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v2/resume-state.pt",
+    "sha256": "e6a19e3c3fcc8236560c9a16662427fd2fe23e4c3013ef16175a8b1d9aaa912b"
+  },
+  "initial_restored_state": {
+    "path": "experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v2/resumed-initial.pt",
+    "sha256": "816499e5dc6cb86a50293d9089ac2e1500cac62546ab9f362713681e980e1a5b"
+  },
+  "old_source": {
+    "path": "experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v2/resume-trainer.py",
+    "sha256": "1ca009e217b2fc315547279e5c1e194591fe2cd0686ebe8030c9499429f52fbd"
+  },
+  "new_source_sha256": "575eb425b9eee8043bd62e4a9f8ec17e95b53fbadd7288cc5dc99c22afb6bc5c",
+  "tests": "7tests pass: strict contract repair rejects source/data/schedule/anchor changes, train-first no_grad parity, DP enumeration/gradcheck/unreachable/repeated states, activity semantics",
+  "limitations": "crashed unsaved updates100\u2192200 replay from durable100; failed run and original sources remain intact. Original100review run.json path was a creation-time mutable-run observation; frozen replay checkpoint/emissions and report metrics remain preserved."
+}

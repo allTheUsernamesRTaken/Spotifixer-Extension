@@ -27,6 +27,16 @@ from incremental_model import supervised_chunk
 from recovery import process_lock,utc_now
 
 
+INFERENCE_VALIDATION_TRAINER='1ca009e217b2fc315547279e5c1e194591fe2cd0686ebe8030c9499429f52fbd'
+
+
+def validate_validation_fork(previous,current,old_trainer_hash):
+    if old_trainer_hash!=INFERENCE_VALIDATION_TRAINER:raise ValueError('Unsupported validation-repair source')
+    expected=json.loads(json.dumps(current));expected.pop('validation_grad_mode')
+    expected['sources']['train_phone_paths.py']=old_trainer_hash
+    if previous!=expected:raise ValueError('Validation repair changes training/data/schedule contract')
+
+
 def path_loss(model,corpus,record,statistics,weights,device,voice_anchor=0.):
     pcm,prefix,target,voice,known=mixture_example(corpus,record)
     dense,activity=supervised_chunk(model,torch.from_numpy(pcm)[None].to(device),
@@ -87,7 +97,26 @@ def fit(args):
         'new_optimizer':True,'model_output_semantics':'same40dense classes,0annotatedsilence; no CTC blank or sparse sequence head',
         'transition_policy':'fixed training-only geometric phone dwells, runtime topology; end at last phone or final silence',
         'selection':'minimum mean clean denseCE and real-mixture path loss; not product acceptance',
+        'validation_grad_mode':'no_grad; avoids TorchScript cached-autodiff inference-tensor failure after resumed training',
         'limits':'new objective/data, not initialization/scaling comparison; canonical pronunciations and latent paths are not timed phone gold; no test data'}))
+    external=None
+    if args.resume_from:
+        if args.preflight:raise ValueError('Validation repair fork requires actual saved training state')
+        for origin,name in ((args.resume_from,'resume-state.pt'),(args.resume_from.parent/'best.pt','resume-best.pt'),
+                            (args.resume_from.parent/'run.json','resume-run.json'),
+                            (args.resume_from.parent/'source/train_phone_paths.py','resume-trainer.py')):
+            target=args.output/name
+            if not target.exists():shutil.copyfile(origin,target)
+            if sha256(target)!=sha256(origin):raise ValueError('Preserved validation-repair source changed')
+        external=torch.load(args.output/'resume-state.pt',map_location='cpu',weights_only=False)
+        external_best=torch.load(args.output/'resume-best.pt',map_location='cpu',weights_only=False)
+        old_trainer=sha256(args.output/'resume-trainer.py')
+        validate_validation_fork(external['contract'],contract,old_trainer)
+        if external_best['contract']!=external['contract'] or external_best['best']!=external['best']:raise ValueError('Incompatible selected best')
+        contract['validation_repair_fork']={'source_checkpoint_sha256':sha256(args.output/'resume-state.pt'),
+            'source_best_sha256':sha256(args.output/'resume-best.pt'),'source_run_sha256':sha256(args.output/'resume-run.json'),
+            'source_step':external['step'],'old_trainer_sha256':old_trainer,
+            'operation':'validation inference_mode→no_grad only; restore exact model/optimizer/RNG/schedule, no restart'}
     runpath=args.output/'run.json';latest=args.output/'latest.pt'
     if runpath.exists():
         run=json.loads(runpath.read_text())
@@ -98,17 +127,22 @@ def fit(args):
         for name in sources:shutil.copyfile(HERE/name,source/name)
         run={'schema':1,'status':'preparing','started_at':utc_now(),'contract':contract,'history':[],
             'train_sections':len(train),'dev_sections':len(valid),'meaning':'own scratch lineage latent dense-path learning, not first-listen quality'}
+        if external:
+            prior=json.loads((args.output/'resume-run.json').read_text())
+            run['history']=[row for row in prior['history'] if row['step']<=external['step']]
+            torch.save({**external_best,'contract':contract},args.output/'best.pt')
         atomic_json(runpath,run)
     device='cpu' if args.preflight else 'cuda';model=PhoneAcoustic(args.seed).to(device);model.load_state_dict(parent['model']);del parent
     weights=torch.tensor(old['class_weights'],device=device);optimizer=torch.optim.AdamW(model.parameters(),lr=args.lr,weight_decay=.01)
     rng=random.Random(args.seed);noise_rng=random.Random(args.seed+991);aug=AugmentedCorpus(nus,music,noise_rng)
-    step=0;best=float('inf');elapsed=0.;resuming=latest.exists()
+    step=0;best=float('inf');elapsed=0.;resuming=latest.exists() or external is not None
     if resuming:
-        state=torch.load(latest,map_location='cpu',weights_only=False)
-        if state['contract']!=contract:raise ValueError('Saved dense-path contract differs')
+        state=torch.load(latest,map_location='cpu',weights_only=False) if latest.exists() else external
+        if latest.exists() and state['contract']!=contract:raise ValueError('Saved dense-path contract differs')
         model.load_state_dict(state['model']);optimizer.load_state_dict(state['optimizer']);step,best,elapsed=state['step'],state['best'],state['elapsed']
         rng.setstate(state['rng']);noise_rng.setstate(state['noise_rng']);torch.set_rng_state(state['torch_rng']);torch.cuda.set_rng_state(state['cuda_rng'])
         run['history']=[r for r in run['history'] if r['step']<=step];del state
+    if external is not None:del external,external_best
     started=perf_counter()
     def update():
         model.train();optimizer.zero_grad(set_to_none=True);values=[];details=[]
@@ -132,7 +166,7 @@ def fit(args):
             'elapsed':elapsed+perf_counter()-started,'contract':contract},temporary);temporary.replace(path)
     def validate():
         model.eval();dense=[];path=[];matrix=np.zeros((40,40),dtype=np.int64);details=[]
-        with torch.inference_mode():
+        with torch.no_grad():
             for record in dense_valid:
                 value,detail=cropped_loss(model,nus,record,weights,device,measure=True);dense.append(float(value));matrix+=detail['confusion']
             for record in valid:
@@ -146,6 +180,8 @@ def fit(args):
     if not resuming:
         scores=validate();best=scores['loss'];run['history'].append({'step':0,'validation':scores,'elapsed_seconds':perf_counter()-started})
         save(args.output/'best.pt');save(latest)
+    elif not latest.exists():
+        save(args.output/'resumed-initial.pt');save(latest)
     for key in ('finished_at','step','elapsed_seconds','stop_reason','peak_gpu_bytes','latest_sha256'):run.pop(key,None)
     run.update(status='running',pid=os.getpid());atomic_json(runpath,run)
     while step<args.steps:
@@ -170,6 +206,7 @@ if __name__=='__main__':
     parser.add_argument('--eval-every',type=int,default=100);parser.add_argument('--stop-after',type=int,default=100)
     parser.add_argument('--lr',type=float,default=.0001);parser.add_argument('--max-seconds',type=int,default=2400)
     parser.add_argument('--voice-anchor',type=float,default=0.,help='0preserves original dense-path objective;1ties sound occupancy to same weak studio activity target')
+    parser.add_argument('--resume-from',type=Path,help='Explicit preserved-run fork for validation no_grad repair')
     parser.add_argument('--deadline',type=float,required=True);parser.add_argument('--preflight',action='store_true');args=parser.parse_args()
     if args.steps<=100 or min(args.eval_every,args.max_seconds)<1 or args.stop_after<0 or args.voice_anchor not in (0.,1.):parser.error('Invalid bounded path-fit options')
     learning_rate(0,args.steps,args.lr)

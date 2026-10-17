@@ -154,3 +154,12 @@ prediction logs. Tests establish native masks, train/cached-inference equality,
 packet independence, future exclusion, seek/reset and received tail accounting;
 none establish learned highlighting quality. Scratch100updates take71.16s and
 1.428GB peak GPU, so this bounded pair fits the local laptop without cloud.
+
+A resumed path fit reproduced a TorchScript cached-autodiff failure when
+validation creates inference tensors after training. Validation now uses
+`no_grad`, with identical loss values and finite training derivatives in a
+train-first regression. The explicit source-specific recovery fork preserves
+the original run and verifies exact model/AdamW/sampling/Torch RNG restoration;
+no training objective or schedule changes. CPU and GPU reproduction checks pass.
+Inference exports remove optimizer/RNG payload only; original resumable files
+remain. Frozen/stopped memory-mapped inputs avoid materializing discarded moments.
