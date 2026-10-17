@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "feature_complete": false,
+  "architecture": "fixed spectral features; all learned CNN/GRU/heads fresh",
+  "parameters": 2068766,
+  "runtime_sha256": "33c9ea719cc0eb702f408538a919cac7d3c7d835cc484d49d795b1d9c1110665",
+  "runtime": {
+    "schema": 1,
+    "status": "complete",
+    "started_at": "2026-10-17T00:06:19.476435+00:00",
+    "pid": 36880,
+    "meaning": "runtime only; random weights, exposed recording and chart labels; no accuracy/scaling result",
+    "torch": "2.8.0+cu128",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "threads": 4,
+    "tf32": false,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "gpu_total_bytes": 8585216000,
+    "audio_sha256": "9bb20691567f5c63b7116129a46d92fcc5ad4763fd5a6fd149d804990afe3dc2",
+    "source_sha256": {
+      "benchmark_runtime.py": "32ecc41f24a0760f8897188e9424afd728e19da0986a39384642d53457c9e561",
+      "corpus.py": "54d8d8f96f1cb54db27221feb6d241d1d3da172840c8c13da9181d7eb9d54243",
+      "human_corpus.py": "314c7b92a1aee46a6311d4684558d29ec1288283e03495b219f228bb6c1aad97",
+      "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+      "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+      "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a"
+    },
+    "packet_seconds": 0.24,
+    "context_seconds": 0.24,
+    "requested_packets": 128,
+    "cases": [
+      {
+        "architecture": "mel",
+        "device": "cpu",
+        "parameters": 2068766,
+        "model_load_seconds": 0.009710799989989027,
+        "packets": 128,
+        "received_seconds": 30.72,
+        "steady_packets": 94,
+        "steady_service_p50_seconds": 0.0050181499827886,
+        "steady_service_p95_seconds": 0.005942929995944723,
+        "max_service_seconds": 0.006843799987109378,
+        "acoustic_real_time_factor": 0.021394837240033365,
+        "packets_exceeding_cadence": 0,
+        "max_warm_queue_seconds": 0.0,
+        "retained_state_elements_max": 9128,
+        "retained_state_units": "float32 raw/feature/hidden/pending elements",
+        "peak_gpu_allocated_bytes": null,
+        "tracker_capture_transport_included": false
+      },
+      {
+        "architecture": "mel",
+        "device": "cuda",
+        "parameters": 2068766,
+        "model_load_seconds": 0.5363225000037346,
+        "packets": 128,
+        "received_seconds": 30.72,
+        "steady_packets": 94,
+        "steady_service_p50_seconds": 0.001988000003620982,
+        "steady_service_p95_seconds": 0.003410880012961569,
+        "max_service_seconds": 0.0041105999844148755,
+        "acoustic_real_time_factor": 0.00931917968406045,
+        "packets_exceeding_cadence": 0,
+        "max_warm_queue_seconds": 0.0,
+        "retained_state_elements_max": 9128,
+        "retained_state_units": "float32 raw/feature/hidden/pending elements",
+        "peak_gpu_allocated_bytes": 21798912,
+        "tracker_capture_transport_included": false
+      },
+      {
+        "architecture": "mel",
+        "device": "cuda",
+        "kind": "training_runtime_only",
+        "batch_size": 1,
+        "timed_steps": 10,
+        "crop_seconds": 7.2030625,
+        "priming_seconds": 8.0,
+        "median_step_seconds": 0.06466289999661967,
+        "max_step_seconds": 0.06779410000308417,
+        "examples_per_second": 15.464818312390507,
+        "peak_gpu_allocated_bytes": 70715904,
+        "peak_gpu_reserved_bytes": 106954752,
+        "source_crop": {
+          "id": "human01",
+          "line": 45,
+          "left": 4865600,
+          "right": 4980849,
+          "label_status": "community_chart_song_spotchecked_not_word_verified"
+        },
+        "duplicated_crop_for_runtime": true,
+        "quality_result": false
+      },
+      {
+        "architecture": "mel",
+        "device": "cuda",
+        "kind": "training_runtime_only",
+        "batch_size": 4,
+        "timed_steps": 10,
+        "crop_seconds": 7.2030625,
+        "priming_seconds": 8.0,
+        "median_step_seconds": 0.07360324999899603,
+        "max_step_seconds": 0.1128008000086993,
+        "examples_per_second": 54.34542632362784,
+        "peak_gpu_allocated_bytes": 125048832,
+        "peak_gpu_reserved_bytes": 161480704,
+        "source_crop": {
+          "id": "human01",
+          "line": 45,
+          "left": 4865600,
+          "right": 4980849,
+          "label_status": "community_chart_song_spotchecked_not_word_verified"
+        },
+        "duplicated_crop_for_runtime": true,
+        "quality_result": false
+      }
+    ],
+    "finished_at": "2026-10-17T00:06:26.167881+00:00"
+  },
+  "capacity_probe_sha256": "b6748d7d29f8ba28a0d90acd2ac19085e6067bd7cb9b018a186259ae7dff01b6",
+  "capacity_probe": {
+    "schema": 1,
+    "meaning": "CPU four-section capacity probe; no development/generalization/scaling/highlighting claim",
+    "source_sha256": "e89c16d8b43ecda4dd8e9672a187f83161f6a4649daaf0c18c0b2290d0618b62",
+    "model_source_sha256": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+    "prior": 0.875,
+    "records": [
+      {
+        "id": "musdb02",
+        "line": 0,
+        "left": 0,
+        "right": 64000
+      },
+      {
+        "id": "musdb02",
+        "line": 1,
+        "left": 64000,
+        "right": 128000
+      },
+      {
+        "id": "musdb02",
+        "line": 2,
+        "left": 128000,
+        "right": 192000
+      },
+      {
+        "id": "musdb02",
+        "line": 3,
+        "left": 192000,
+        "right": 288000
+      }
+    ],
+    "history": [
+      {
+        "step": 0,
+        "elapsed_seconds": 0.9259500000043772,
+        "loss": 3.511349380016327,
+        "CER": 1.0,
+        "decoded_characters": 0
+      },
+      {
+        "step": 50,
+        "elapsed_seconds": 36.79087530000834,
+        "loss": 2.4716854095458984,
+        "CER": 1.0,
+        "decoded_characters": 0
+      },
+      {
+        "step": 100,
+        "elapsed_seconds": 73.69517270001234,
+        "loss": 1.671815663576126,
+        "CER": 0.9910714285714286,
+        "decoded_characters": 1
+      },
+      {
+        "step": 200,
+        "elapsed_seconds": 134.63367519999156,
+        "loss": 0.5609253421425819,
+        "CER": 0.4642857142857143,
+        "decoded_characters": 60
+      }
+    ],
+    "status": "complete"
+  },
+  "tests": {
+    "combined_passed": 42,
+    "seconds": 30.032,
+    "new_spectral_contract_tests": 4
+  },
+  "limits": [
+    "Smaller2.07M spectral model changes frontend and capacity versus5.53Mraw baseline; not an initialization-only comparison",
+    "Four training sections show learning capacity only; no new held-out/first-listen quality claim",
+    "Runtime uses random weights and excludes tracker/capture/transport; short probe not thermal/endurance evidence",
+    "Batched runtime differs from actual microbatch accumulation",
+    "Cold/cached training conditions and concurrent CPU diagnostics mean fit elapsed is not an isolated speed benchmark"
+  ]
+}

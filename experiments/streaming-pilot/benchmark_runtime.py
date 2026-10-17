@@ -16,6 +16,7 @@ from data import HERE,ROOT,atomic_json,sha256
 from recovery import process_lock,utc_now
 from model import Acoustic,ReceivedStream,PACKET
 from incremental_model import IncrementalAcoustic,IncrementalStream,supervised_chunk
+from mel_model import MelAcoustic
 from human_corpus import HumanCorpus
 
 
@@ -26,7 +27,7 @@ def sync(device):
 def probe(args):
     if args.output.exists():raise FileExistsError('Preserve runtime receipt; use a fresh output')
     args.output.mkdir(parents=True);source=args.output/'source';source.mkdir()
-    for name in ('benchmark_runtime.py','model.py','incremental_model.py','human_corpus.py','corpus.py'):
+    for name in ('benchmark_runtime.py','model.py','incremental_model.py','mel_model.py','human_corpus.py','corpus.py'):
         shutil.copyfile(HERE/name,source/name)
     torch.set_num_threads(4);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     cohort=HERE/'results/human-review-v2';manifest=json.loads((cohort/'manifest.json').read_text(encoding='utf-8'))
@@ -43,9 +44,13 @@ def probe(args):
     def guard():
         if time()>=args.deadline or shutil.disk_usage(args.output).free<5*1024**3:raise TimeoutError('Deadline/headroom')
     save()
-    for architecture,kind,stream_type in [('windowed',Acoustic,ReceivedStream),('incremental',IncrementalAcoustic,IncrementalStream)]:
+    candidates=[('windowed',lambda:Acoustic('scratch',0),ReceivedStream),
+                ('incremental',lambda:IncrementalAcoustic(0),IncrementalStream),
+                ('mel',lambda:MelAcoustic(0),IncrementalStream)]
+    candidates=[row for row in candidates if args.architecture=='all' or row[0]==args.architecture]
+    for architecture,factory,stream_type in candidates:
         for device in ('cpu','cuda'):
-            guard();started=perf_counter();model=(kind('scratch',0) if architecture=='windowed' else kind(0)).to(device).eval()
+            guard();started=perf_counter();model=factory().to(device).eval()
             sync(device);startup=perf_counter()-started;stream=stream_type(model,device,right_context=.24)
             for index in range(5):stream.accept(pcm[index*PACKET:(index+1)*PACKET])
             stream.reset();sync(device)
@@ -57,7 +62,7 @@ def probe(args):
                 begin=perf_counter();stream.accept(pcm[index*PACKET:(index+1)*PACKET]);sync(device)
                 elapsed=perf_counter()-begin;timings.append(elapsed)
                 endpoint=(index+1)*.24;inference_start=max(endpoint,previous);queued.append(inference_start-endpoint);previous=inference_start+elapsed
-                retained.append(stream.retained_elements if architecture=='incremental' else len(stream.buffer))
+                retained.append(len(stream.buffer) if architecture=='windowed' else stream.retained_elements)
             steady=timings[34:]
             case={'architecture':architecture,'device':device,'parameters':sum(p.numel() for p in model.parameters()),
                   'model_load_seconds':startup,'packets':len(timings),'received_seconds':len(timings)*.24,
@@ -75,17 +80,17 @@ def probe(args):
     record=max((r for r in corpus.records['train'] if r['targets']),key=lambda r:r['right']-r['left'])
     values,target,voice,known=corpus.example(record)
     start=max(0,record['left']-8*16000)//320*320;context=corpus.audio(record['id'])[start:record['left']]
-    for architecture in ('windowed','incremental'):
+    for architecture,factory,_ in candidates:
         for batch in (1,4):
-            guard();model=(Acoustic('scratch') if architecture=='windowed' else IncrementalAcoustic()).cuda().train()
+            guard();model=factory().cuda().train()
             optimizer=torch.optim.AdamW(model.parameters(),lr=.0002,weight_decay=.01)
             data=torch.from_numpy(values)[None].repeat(batch,1).cuda();targets=torch.from_numpy(target).repeat(batch).cuda()
             mask=torch.from_numpy(known).cuda();truth=torch.from_numpy(voice)[None].repeat(batch,1).cuda()
-            prefix=torch.from_numpy(context.copy())[None].repeat(batch,1).cuda() if architecture=='incremental' and len(context) else None
+            prefix=torch.from_numpy(context.copy())[None].repeat(batch,1).cuda() if architecture!='windowed' and len(context) else None
             timings=[];torch.cuda.reset_peak_memory_stats()
             for index in range(args.training_steps+2):
                 guard();sync('cuda');begin=perf_counter();optimizer.zero_grad(set_to_none=True)
-                logits,activity=supervised_chunk(model,data,prefix) if architecture=='incremental' else model(data)
+                logits,activity=model(data) if architecture=='windowed' else supervised_chunk(model,data,prefix)
                 if logits.shape[1]!=len(voice):raise ValueError('Priming changed the target frame clock')
                 with torch.backends.cudnn.flags(enabled=False):
                     loss=torch.nn.functional.ctc_loss(logits.log_softmax(-1).transpose(0,1),targets,
@@ -113,6 +118,7 @@ if __name__=='__main__':
     parser.add_argument('--output',type=__import__('pathlib').Path,required=True);parser.add_argument('--deadline',type=float,required=True)
     parser.add_argument('--packets',type=int,default=128);parser.add_argument('--case-seconds',type=float,default=60.)
     parser.add_argument('--training-steps',type=int,default=10)
+    parser.add_argument('--architecture',choices=['windowed','incremental','mel','all'],default='all')
     args=parser.parse_args()
     if args.packets<60 or args.training_steps<3 or args.case_seconds<=0:parser.error('Insufficient/invalid runtime probe')
     with process_lock(ROOT/'experiments/streaming-alignment/results/gpu.lock'):probe(args)

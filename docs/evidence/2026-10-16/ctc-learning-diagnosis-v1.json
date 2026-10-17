@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "meaning": "Observed optimization collapse, not highlighting quality or scratch impossibility",
+  "diagnosis_sha256": "311d4035300e17bd26ec88100c793dbed228a09502c81db9a7ab41ca9457fc0e",
+  "feature_flow_sha256": "216bafd6379cd2b76368cebfe2f8184b1dfd89a2e0b197dda0b80800601be624",
+  "feature_flow_script_sha256": "560259b8379522d386a947560b13609bbabd9d49134a8ee53c5cf69dba69985c",
+  "checkpoint_step": 500,
+  "checkpoint_sha256": "f776b0c1ddd7fd31e94516e6567857e4ab18e8f7434350d534df4c2997138ee9",
+  "summary": {
+    "train": {
+      "examples": 16,
+      "text_examples": 8,
+      "character_error_rate": 1.0,
+      "empty_text_decodes": 8,
+      "mean_text_blank_probability": 0.9281777814030647,
+      "mean_text_logit_time_std": 0.0008884968265192583,
+      "mean_text_ctc": 3.207326317767606,
+      "mean_silent_audio_ctc": 3.2073266948003054,
+      "mean_reversed_audio_ctc": 3.2073265050241018,
+      "mean_probability_change_vs_silence": 1.51649820478994e-08
+    },
+    "valid": {
+      "examples": 16,
+      "text_examples": 8,
+      "character_error_rate": 1.0,
+      "empty_text_decodes": 8,
+      "mean_text_blank_probability": 0.9281773045659065,
+      "mean_text_logit_time_std": 0.0009599378463462926,
+      "mean_text_ctc": 5.695589053054446,
+      "mean_silent_audio_ctc": 5.695592217451949,
+      "mean_reversed_audio_ctc": 5.695588744058843,
+      "mean_probability_change_vs_silence": 1.5495832839107493e-08
+    }
+  },
+  "feature_flow": [
+    {
+      "mode": "initial",
+      "features": [
+        {
+          "layer": 0,
+          "time_std": 0.5084874033927917,
+          "silence_delta": 0.40177372097969055,
+          "rms": 0.6475777626037598
+        },
+        {
+          "layer": 1,
+          "time_std": 0.45660918951034546,
+          "silence_delta": 0.3998004198074341,
+          "rms": 0.6582270860671997
+        },
+        {
+          "layer": 2,
+          "time_std": 0.4238574802875519,
+          "silence_delta": 0.39951103925704956,
+          "rms": 0.6557970643043518
+        },
+        {
+          "layer": 3,
+          "time_std": 0.3937893211841583,
+          "silence_delta": 0.3986673057079315,
+          "rms": 0.6555273532867432
+        },
+        {
+          "layer": 4,
+          "time_std": 0.38048818707466125,
+          "silence_delta": 0.39783555269241333,
+          "rms": 0.6499804854393005
+        },
+        {
+          "layer": 5,
+          "time_std": 0.3609006106853485,
+          "silence_delta": 0.39883702993392944,
+          "rms": 0.6502630710601807
+        },
+        {
+          "layer": 6,
+          "time_std": 0.3569629192352295,
+          "silence_delta": 0.39845889806747437,
+          "rms": 0.6459164619445801
+        }
+      ],
+      "recurrent": {
+        "time_std": 0.01731230691075325,
+        "silence_delta": 0.03987065330147743,
+        "rms": 0.07028631865978241,
+        "unit_saturation_fraction": 0.0
+      },
+      "ctc": 18.172637939453125,
+      "gradient_norms": {
+        "features": 10.1521577835083,
+        "recurrent": 4.381075382232666,
+        "ctc": 3.9864373207092285
+      },
+      "update_l2": {
+        "features": 0.0,
+        "recurrent": 0.0,
+        "ctc": 0.0
+      }
+    },
+    {
+      "mode": "step500",
+      "features": [
+        {
+          "layer": 0,
+          "time_std": 0.5079444646835327,
+          "silence_delta": 0.4013848602771759,
+          "rms": 0.6468075513839722
+        },
+        {
+          "layer": 1,
+          "time_std": 0.3355954885482788,
+          "silence_delta": 0.41756224632263184,
+          "rms": 0.6975407600402832
+        },
+        {
+          "layer": 2,
+          "time_std": 0.18230204284191132,
+          "silence_delta": 0.34924861788749695,
+          "rms": 0.7230075597763062
+        },
+        {
+          "layer": 3,
+          "time_std": 0.0918228030204773,
+          "silence_delta": 0.18626396358013153,
+          "rms": 0.715545117855072
+        },
+        {
+          "layer": 4,
+          "time_std": 0.04085078835487366,
+          "silence_delta": 0.08752064406871796,
+          "rms": 0.7261938452720642
+        },
+        {
+          "layer": 5,
+          "time_std": 0.019083941355347633,
+          "silence_delta": 0.04125409573316574,
+          "rms": 0.718457818031311
+        },
+        {
+          "layer": 6,
+          "time_std": 0.008875958621501923,
+          "silence_delta": 0.019252341240644455,
+          "rms": 0.7141959071159363
+        }
+      ],
+      "recurrent": {
+        "time_std": 0.0004791252431459725,
+        "silence_delta": 8.848101970215794e-06,
+        "rms": 0.8631930351257324,
+        "unit_saturation_fraction": 0.5165303349494934
+      },
+      "ctc": 3.131155490875244,
+      "gradient_norms": {
+        "features": 0.0006519791786558926,
+        "recurrent": 0.2022344172000885,
+        "ctc": 7.790028095245361
+      },
+      "update_l2": {
+        "features": 2.499988317489624,
+        "recurrent": 12.801435470581055,
+        "ctc": 0.8914296627044678
+      }
+    }
+  ],
+  "next_change": "Same architecture/data/loss/optimizer; initialize CTC blank bias from training density, all other weights matched",
+  "source_papers": [
+    "https://arxiv.org/abs/2105.14849",
+    "https://arxiv.org/abs/2406.02560"
+  ],
+  "paper_limit": "These analyze CTC issues; our initialization heuristic does not implement their proposed loss changes or inherit their results"
+}

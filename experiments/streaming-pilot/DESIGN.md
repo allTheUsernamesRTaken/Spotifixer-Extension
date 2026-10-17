@@ -150,6 +150,66 @@ prepared checks seemed good without issues; source audit sample hashes bind to
 the full74train/16dev corpus. The first substantial scratch fit has started,
 under`LOCAL_RUN_PLAN.md`. No useful model or first-listen quality claim yet.
 
+The first full manual-data fit was stopped at its1000update checkpoint: dev
+greedy CER remained100%, and a500checkpoint diagnosis produced essentially the
+same probabilities for real and zeroed crop audio (mean absolute change~1.5e-8).
+A layer-flow sample found51.65% of recurrent units above.99absolute activation,
+with CNN CTC-gradient norm.000652versus7.79at the output head. This is evidence
+of a degenerate optimization solution, not evidence that more data is useless
+or scratch architectures cannot work. Frozen diagnostics/source/checkpoint and
+stop receipt remain under `results/scratch-learning-diagnosis-v1` and
+`docs/evidence/2026-10-16/scratch-collapse-v1.json`.
+
+v2 changes only the learnable CTC blank intercept at initialization. A training-
+only character/frame density heuristic gives blank prior.920283 at zero hidden
+activation; all other weights, data, losses, optimizer and seed remain matched.
+Tests verify only that intercept changes. This is an experimental initialization
+repair, not a proven convergence fix or pretraining. [Zeyer et al.2021](https://arxiv.org/abs/2105.14849)
+analyze CTC degeneracy; [Huang et al.2024](https://arxiv.org/abs/2406.02560) address
+alignment peakiness with label priors. Our bias initialization does not implement
+their loss changes, and neither paper establishes singing/streaming success here.
+
+Replay now snapshots the checkpoint before loading/hashing it, processes the
+actual final partial packet for incremental models, and defaults their emission
+release delay to0because they use no future context. The legacy windowed default
+remains240ms and its exact-packet behavior is preserved. Explicit delay settings
+still allow matched probes; this is not intentional delayed playback. CPU mode
+permits local inference without occupying the heavy GPU job lock. Two independent
+tests validate exact received tail/limit samples and real CPU replay/checkpoint
+immutability against the existing availability-aware event validator.
+
+The blank-bias repair also failed to produce greedy text at250/500updates;
+the250checkpoint remained almost audio-independent (~5e-7mean probability
+change vs silence). It was stopped with its500checkpoint intact. A matched
+500update CNN-pretrained control then completed with100%devCER. Data/source/
+optimizer/seed/actual500update exposure match the scratch v2arm. The control
+shows more audio dependence (~2.6e-4on8text samples) but still empty greedy text.
+This short convergence/initialization comparison is neither a full pretrained-
+encoder test nor evidence that either initialization cannot learn after training.
+
+`mel_model.py` is the next scratch architecture candidate: fixed25msHann/rFFT,
+80triangular mel bands plus log energy at20ms cadence, linear256projection,
+four residual causal convolutions with1/2/4/8dilation and three256uniGRUs.
+Every learned weight is fresh. There are2,068,766parameters, changing feature
+architecture and capacity versus the5.53Mraw-wave model; do not attribute any
+gain solely to spectral processing or call this an initialization-only ablation.
+Fixed per-frame signal processing and residual paths give a direct spectral
+signal whose variation does not depend on first learning seven waveform layers.
+This is a reasoned candidate, not a proven best architecture.
+
+Four exposed MusicDelta training sections provided a CPU capacity check:
+200updates reduced greedyCER100%→46.43%. This is memorization/learning plumbing,
+not generalization, a model selection test, data scaling or highlighting success.
+An independent random-weight runtime probe at the same240mscadence/context and
+FP32/fourCPUthreads measured acousticP95 **5.94msCPU/3.41msGPU**, zero warm backlog
+on30.72s. Batch4/7.20scrop+8spriming training used125.0MBallocated and0.0736s/step;
+actual trainer microbatch accumulation differs. Retained state9128float32elements.
+Neither capture/tracker/transport nor long thermal behavior is included.
+The full74song scratch spectral fit is now running with the same loss/data/
+optimizer/empiricalblankprior, eval250,10kupdate/3600scumulative cap. Auxiliary
+learning/gradient/sensitivity checks and actual received highlighting still decide
+whether to continue; runtime and small overfitting alone cannot pass product gates.
+
 The lyric tracker will maintain open-ended CTC path mass over the supplied text,
 with explicit line-gap states. Singing evidence gates display; blanks alone do
 not mean silence. Repeated choruses retain distinct positions. Lost-position

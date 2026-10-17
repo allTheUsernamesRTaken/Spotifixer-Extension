@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "stopped_after_diagnosed_collapse",
+  "terminated_pid": 34256,
+  "stopped_epoch": 1792195198.724779,
+  "last_history_step": 500,
+  "run_sha256": "8e3dc3d61373dd88f6a1f833180c1281ce3fdf1a8325a8a29251dd2a65136638",
+  "latest_checkpoint_sha256": "46e4f151b5c636c761800197882d85803f059abf4e7832945169aa6b7c637e19",
+  "best_checkpoint_sha256": "63afd9cfa60b38c564361dd90af7a31cba8b20acd61812a04d7e8616cd95e4ab",
+  "diagnosis_sha256": "ff08ff51acc8206fa02bf1fd14b6064a8d9f585644d5eaee4734610037ff673d",
+  "diagnosis_summary": {
+    "train": {
+      "examples": 8,
+      "text_examples": 4,
+      "character_error_rate": 1.0,
+      "empty_text_decodes": 4,
+      "mean_text_blank_probability": 0.9362702518701553,
+      "mean_text_logit_time_std": 5.9980964579153806e-05,
+      "mean_text_ctc": 3.266862980495297,
+      "mean_silent_audio_ctc": 3.266833319895099,
+      "mean_reversed_audio_ctc": 3.2668624757265015,
+      "mean_probability_change_vs_silence": 4.849286341368497e-07
+    },
+    "valid": {
+      "examples": 8,
+      "text_examples": 4,
+      "character_error_rate": 1.0,
+      "empty_text_decodes": 4,
+      "mean_text_blank_probability": 0.9362702667713165,
+      "mean_text_logit_time_std": 7.745794300717534e-05,
+      "mean_text_ctc": 5.534023547030834,
+      "mean_silent_audio_ctc": 5.534079524918056,
+      "mean_reversed_audio_ctc": 5.534024301477328,
+      "mean_probability_change_vs_silence": 4.938984119462475e-07
+    }
+  },
+  "reason": "Only blank-bias initialization changed;250/500devCER100percent and250real-vs-zeroed audio probability delta~5e-7. Targeted initialization repair did not fix acoustic dependence.",
+  "run_json_note": "Externally stopped; original running metadata is stale; preserve all files",
+  "next": "Matched500step pretrainedCNN control before changing acoustic design"
+}

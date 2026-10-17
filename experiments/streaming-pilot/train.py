@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from corpus import Corpus
 from data import HERE, ROOT, atomic_json, sha256
-from model import Acoustic, LABELS, STRIDE
+from model import Acoustic, LABELS, STRIDE, RECEPTIVE
 from recovery import process_lock, utc_now
 
 
@@ -44,7 +44,7 @@ def fit(args):
         corpus=HumanCorpus(args.cohort,args.review)
     elif args.source=='musdb':
         from musdb_corpus import MusdbCorpus
-        if args.architecture!='incremental':
+        if args.architecture not in ('incremental','mel'):
             raise ValueError('Whole manual sections can exceed8seconds; use incremental, never split words by guessed times')
         corpus=MusdbCorpus(args.cohort,args.review,voice_proxy=not args.no_voice_proxy)
     else:
@@ -68,7 +68,8 @@ def fit(args):
         valid = [valid[i] for i in np.linspace(0,len(valid)-1,min(160,len(valid)),dtype=int)]
     payload = lambda rows: [{key:row[key] for key in ('id','line','left','right','targets','label_status')} for row in rows]
     names=['train.py','corpus.py','model.py','audit.py','data.py']
-    if args.architecture=='incremental':names+=['incremental_model.py']
+    if args.architecture in ('incremental','mel'):names+=['incremental_model.py']
+    if args.architecture=='mel':names+=['mel_model.py']
     if args.source=='community': names+=['human_corpus.py','ultrastar.py']
     if args.source=='musdb':names+=['musdb_corpus.py','prepare_musdb.py','acquire_musdb.py']
     sources = {name:sha256(HERE/name) for name in names}
@@ -84,7 +85,13 @@ def fit(args):
                 'voice_weight':.1,'labels':LABELS}
     if args.source=='musdb':contract['voice_supervision']='none except author no-singing sections' if args.no_voice_proxy else 'original studio vocal stem RMS proxy; never exact human boundaries or inference input'
     if args.song_limit is not None:contract['song_limit']=args.song_limit
-    if args.architecture=='incremental':
+    blank_prior=None
+    if args.blank_initialization=='empirical':
+        if args.architecture not in ('incremental','mel'):raise ValueError('Blank-prior experiment is scoped to incremental')
+        frames=sum((r['right']-r['left']-RECEPTIVE)//STRIDE+1 for r in train)
+        blank_prior=min(.98,max(.5,1-sum(len(r['targets']) for r in train)/frames))
+        contract['blank_initialization']={'method':'training target density heuristic; CTC blank bias only','prior':blank_prior}
+    if args.architecture in ('incremental','mel'):
         contract['initialization_scope']='all learned weights fresh' if args.initialization=='scratch' else 'cached speech CNN kernels only; normalization/GRU/heads fresh; no Transformer'
         if args.initialization=='pretrained':
             import torchaudio
@@ -110,9 +117,16 @@ def fit(args):
                          if args.mode=='smoke' else 'author-transcribed section pilot; original-vocal energy proxy; no exact boundary references'
                          if args.source=='musdb' else 'review-sampled weak training pilot; most labels remain model-generated'}
         atomic_json(args.output/'run.json',run)
-    if args.architecture=='incremental':
+    if args.architecture in ('incremental','mel'):
         from incremental_model import IncrementalAcoustic,supervised_chunk
-        model=IncrementalAcoustic(args.seed,args.initialization).cuda()
+        if args.architecture=='mel':
+            if args.initialization!='scratch':raise ValueError('Spectral candidate has no pretrained weight path')
+            from mel_model import MelAcoustic
+            model=MelAcoustic(args.seed).cuda()
+        else:model=IncrementalAcoustic(args.seed,args.initialization).cuda()
+        if blank_prior is not None:
+            from incremental_model import initialize_blank_prior
+            initialize_blank_prior(model,blank_prior)
     else:model = Acoustic(args.initialization,args.seed).cuda()
     front = list(model.features.parameters())
     heads = [p for name,p in model.named_parameters() if not name.startswith('features.')]
@@ -135,7 +149,7 @@ def fit(args):
     def loss(record):
         pcm,target,voice,known=corpus.example(record)
         samples=torch.from_numpy(pcm)[None].cuda()
-        if args.architecture=='incremental':
+        if args.architecture in ('incremental','mel'):
             start=max(0,record['left']-round(args.prime_seconds*16000))//STRIDE*STRIDE
             context=corpus.audio(record['id'])[start:record['left']]
             prefix=torch.from_numpy(context.copy())[None].cuda() if len(context) else None
@@ -181,6 +195,9 @@ def fit(args):
     run.update(status='running',pid=os.getpid(),parameters=sum(p.numel() for p in model.parameters()))
     atomic_json(args.output/'run.json',run)
     while step < args.steps:
+        if (args.output/'stop-request.json').is_file():
+            run['status']='checkpointed_requested_stop'
+            run['stop_request_sha256']=sha256(args.output/'stop-request.json');break
         if time()>=args.deadline or elapsed+perf_counter()-started>=args.max_seconds or shutil.disk_usage(args.output).free<5*1024**3:
             run['status']='checkpointed_budget_stop'; break
         model.train();optimizer.zero_grad(set_to_none=True);training=[]
@@ -211,7 +228,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--cohort',type=Path,default=HERE/'results/pilot-v1')
     p.add_argument('--source',choices=['muljam','community','musdb'],default='muljam')
-    p.add_argument('--architecture',choices=['windowed','incremental'],default='windowed')
+    p.add_argument('--architecture',choices=['windowed','incremental','mel'],default='windowed')
     p.add_argument('--prime-seconds',type=float)
     p.add_argument('--review',type=Path)
     p.add_argument('--no-voice-proxy',action='store_true',help='MUSDB ablation: remove original-vocal energy positives')
@@ -219,6 +236,7 @@ if __name__=='__main__':
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--mode',choices=['smoke','pilot'],default='smoke')
     p.add_argument('--initialization',choices=['scratch','pretrained'],required=True)
+    p.add_argument('--blank-initialization',choices=['legacy','empirical'],default='legacy')
     p.add_argument('--subset',type=int,choices=[50,200],default=50)
     p.add_argument('--steps',type=int,default=300)
     p.add_argument('--microbatch',type=int,default=4)
@@ -227,7 +245,7 @@ if __name__=='__main__':
     p.add_argument('--seed',type=int,default=0)
     p.add_argument('--deadline',type=float,required=True)
     args=p.parse_args()
-    if args.prime_seconds is None:args.prime_seconds=8. if args.architecture=='incremental' else 0.
+    if args.prime_seconds is None:args.prime_seconds=0. if args.architecture=='windowed' else 8.
     if not 0<=args.prime_seconds<=8 or (args.architecture=='windowed' and args.prime_seconds!=0):
         raise ValueError('Incremental requires0–8s causal priming; windowed priming must be0')
     if args.steps<1 or args.microbatch<1 or args.eval_every<1 or time()>=args.deadline:

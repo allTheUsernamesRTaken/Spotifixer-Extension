@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated 2026-10-16T23:43Z. **Feature incomplete; scratch pilot running locally.**
+Updated 2026-10-17T00:20Z. **Feature incomplete; spectral scratch fit running.**
 Starting commit`2d7b623`; previous chat remains paused. This chat's separate Goal
 is **ACTIVE**, verified by`get_goal` after the owner's objective update. No token
 budget is set. Preserve the recorded work-period deadline below.
@@ -14,7 +14,7 @@ budget is set. Preserve the recorded work-period deadline below.
   acquisition permitted; open-source-only data is not required for private work.
   Preserve source terms and recording identity. Do not resume SOFA variations.
 - Owner now explicitly prefers scratch training after previous YOLO fine-tuning.
-  All learned acoustic weights start randomly. Pretrained models are secondary
+  All learned acoustic weights receive fresh initialization. Pretrained models are secondary
   comparisons; neither must win. AGENTS.md replaces the earlier primary
   fine-tuning recommendation. Prior full wav2vec2/MMS/singing-CTC failures are
   relevant; don't describe these cached backbones as untried or proven solutions.
@@ -193,19 +193,70 @@ budget is set. Preserve the recorded work-period deadline below.
 
 ## Owned jobs and next action
 
-- **Owned heavy GPU job running:**exec63653/PID4288, first substantial scratch
-  fit,`results/musdb-scratch-pilot-v1`.10,000updates/microbatch4/eval500, cumulative
+- First substantial scratch fit **externally stopped after checkpoint1000**.
+  exec63653/PID4288 terminal/exit1, verified no remaining process. Dev CER100%
+  at500/1000; loss decrease did not yield decoding. CPU diagnosis at500 found
+  probability difference~1.5e-8real-vs-zeroed crop audio, all16text examples empty.
+  Sample layer-flow:51.65%GRUunits saturated >|.99|; CNN CTC-gradient norm.000652
+  vs7.79output head. Training/development both fail: not a generalization-only
+  diagnosis. All files preserved;`results/musdb-scratch-pilot-v1/external-stop.json`
+  is terminal authority, original`run.json`still saysrunning. Receipts:
+  `scratch-collapse-v1.json`,`ctc-learning-diagnosis-v1.json`.
+- v2scratch **stopped at checkpoint500**,exec72988/PID34256 terminal/exit1.
+  `results/musdb-scratch-pilot-v2`. Same source/data/architecture/optimizer/seed;
+  changes only blank-bias initialization to training-density prior.920283. Not
+  pretraining, fixed probabilities or a proven fix.10,000updates/microbatch4/eval250,
+  cumulative
   cap3600s; source/data/optimizer/RNG snapshots/checkpoints. Command:
   `train.py --source musdb --architecture incremental --cohort
   experiments/streaming-pilot/results/musdb-corpus-v1 --review
   docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json --output
-  experiments/streaming-pilot/results/musdb-scratch-pilot-v1 --mode pilot
-  --initialization scratch --steps10000 --eval-every500 --microbatch4
+  experiments/streaming-pilot/results/musdb-scratch-pilot-v2 --mode pilot
+  --initialization scratch --blank-initialization empirical --steps10000 --eval-every250 --microbatch4
   --max-seconds3600 --deadline1792288800` (separate option/value tokens).
   [Concrete local run plan](../experiments/streaming-pilot/LOCAL_RUN_PLAN.md).
-  Inspect actual progress/convergence before another run; do not launch duplicate
-  GPU jobs. No useful quality result yet. CPU/network acquisition exec59903 and
+  No useful quality result: devCER100% at250/500. CPU diagnosis at250 found
+  real-vs-silent probability difference~5e-7 and empty text on all8sampled text
+  sections. This targeted bias repair did not fix audio dependence. All outputs
+  preserved, external-stop.json authoritative; `scratch-collapse-v2.json` receipt.
+  CPU/network acquisition exec59903 and
   full preparation exec66681 COMPLETE/exit0.25.5GBfree after preparation.
+- Matched CNN-pretrained control COMPLETE/exit0,exec36644/PID36064,
+  `results/musdb-cnn-pretrained-control-v1`. Same v2data/model/loss/optimizer/seed/
+  blank-prior,500updates/eval250/microbatch4/cap600s. Only speech CNN kernels
+  transfer; no full encoder claim. Dev CER100% at250/500. Exactsource/train/dev/
+  optimizer/seed match scratchv2; actual500updates/2000draws each. CPU diagnosis
+  atselected250shows weak audio dependence(~2.6e-4vs5e-7scratch), stillall8text
+  decodes empty. No convergence-limit or full pretrained-encoder conclusion.
+  Receipt:`cnn-initialization-control-v1.json`. CPU diagnosisexec33460 COMPLETE.
+- New spectral scratch candidate:`mel_model.py`, fixed25msHann/rFFT/80mel+energy,
+  four residual causal temporal convolutions/three256uniGRUs, same20msframe grid.
+  No pretrained features/weights.4independent spectral/chunk-gradient/future/
+  priming/reset/bounded-state tests PASSED. Trainer/replay/diagnosis support it;
+  new benchmark option`--architecture mel`.2,068,766parameters; architecture AND
+  capacity differ from raw5.53M, so not an initialization-only ablation. CPU
+  capacity probeexec6448 COMPLETE:4exposed MusicDelta training sections,200updates,
+  CER100%→46.43%. Not generalization/scaling/highlighting evidence.
+  Serial laptop runtime COMPLETE:`results/laptop-runtime-mel-v1`,30.72s/FP32/
+  4threads/240mscadence/context. AcousticP95CPU5.94ms/GPU3.41ms,0warm backlog,
+  9128float32cached elements. Batch4crop7.20s+8spriming:0.0736s/step,
+  125,048,832Ballocated GPU. Different size/features; no quality-equivalent
+  speedup claim. Excludes tracker/capture/transport and thermal endurance.
+  Receipt:`mel-scratch-runtime-v1.json`.
+- **Owned heavy GPU job running:**exec45864/PID30820,
+  `results/musdb-mel-scratch-pilot-v1`,`train.py --source musdb --architecture mel
+  --cohort experiments/streaming-pilot/results/musdb-corpus-v1 --review
+  docs/evidence/2026-10-16/musdb-owner-spotcheck-v1.json --output
+  experiments/streaming-pilot/results/musdb-mel-scratch-pilot-v1 --mode pilot
+  --initialization scratch --blank-initialization empirical --steps10000
+  --eval-every250 --microbatch4 --max-seconds3600 --deadline1792288800`
+  (separate option/value tokens). No model warmstart from the capacity probe.
+  At250–1500dev CER100%.250CPU diagnosisexec39272 COMPLETE:real-vs-silent
+  probability delta~.0013and temporal logitstd~.038; devcorrect-textCTC5.20vs5.92
+  on silence, reversed-audio5.20. Acoustic dependence improved, lexical order
+  not yet useful. Continue to2000with diagnosis; do not equate loss or voice
+  improvements with working highlighting. New stop-request.json marker supports
+  cooperative checkpointed stops for this run. One heavy GPU job only.
   Scratch exec2911/resume and replay exec1196 exited0. Two loopback audit servers remain:
   exec29359/PID10508 (venv wrapper21556),`serve_audit.py --directory
   experiments/streaming-pilot/results/audit-v1 --port8794`.
@@ -218,12 +269,19 @@ budget is set. Preserve the recorded work-period deadline below.
 - MUSDB UI:`http://127.0.0.1:8796/`,exec6349,`serve_audit.py --directory
   experiments/streaming-pilot/results/musdb-audit-v2 --port8796`.12short checks;
   owner reports all checks good; export not required again. Source section
-  boundaries are coarse, not highlighted sung-line gold. Continue local full-
-  corpus source audit is now resolved at sample level; substantial scratch fit
-  has started. DALI owner access request pending; no DALI files available.
-- Next: inspect the running scratch fit's dev text CER/gap behavior at500/1000
-  updates and actual throughput; diagnose collapse/divergence before extending.
-  After useful convergence, run the same-data CNN-pretrained control and nested
+  boundaries are coarse, not highlighted sung-line gold. The source listening
+  audit is resolved at sample level; the full-corpus fit has started. DALI owner
+  access request pending; no DALI files available.
+- Next: diagnose the matched control and spectral scratch candidate before
+  extending; do not run more blank-initialization variations or scale collapsed
+  models. Coarse section labels still do not supply sung-line boundary gold.
+  Current combined focused suite: **42tests PASSED** in30.032s, covering preserved
+  raw baseline plus spectral model/stream/gradients, reviews and replay. CPU CLI
+  spectral-checkpoint replay processed3.1415s/14packets including344sampletail;
+  source is an exposed training recording, plumbing-only. Regression inputs and
+  original/failed attempts remain preserved. No live-browser quality claim.
+  The short matched CNN-initialization control is complete; a useful converged
+  comparison remains outstanding. After useful convergence, run nested
   25/50/74song scaling; retain actual exposure/compute. DALI can expand toward
   roughly200songs after access and audit. Do not treat the three metal-chart
   examples or12new source checks as whole-corpus certification.
@@ -252,5 +310,22 @@ budget is set. Preserve the recorded work-period deadline below.
   59.26/58.91%, with35.4–56.4seconds of highlighting during reference gaps.
   These are previously exposed regression references and historical event costs,
   not fresh runtime or independent new-test evidence. No old outputs modified.
+- Replay now snapshots model weights before loading/hashing; CPU mode does not
+  occupy the GPU lock; incremental handles final partial packets and defaults to
+  zero release delay (still25ms receptive field). Original windowed behavior and
+  prior outputs preserved. Three focused tests pass, including future-packet
+  replacement through native resampling and actual CPU replay/event validation.
+  Real CLI smoke processed1.01s/5packets including50ms final tail. v1CLI smoke
+  used unrelated lyrics and is plumbing-only; v2uses matching manual text. Neither
+  is a quality result. Prepared5exposed regression recordings+plain lyrics at
+  `results/regression-input-v1`, no reference payload read; independent240ms
+  block resampling matches old NUS timing plus declared PCM16 rounding difference.
+- CPU-only jobs in progress, without another GPU job: learning diagnosis
+  exec94694 (`results/mel-learning-diagnosis-v2`) and first complete jam01 replay
+  exec63994 (`results/mel-jam01-replay-v1`). Both snapshot the live checkpoint
+  before use. Replay receives only PCM/plain lyrics; references enter only after
+  predictions are frozen. Empty greedy transcripts need not by themselves prove
+  the lyric-conditioned tracker is useless; measure it directly without relaxing
+  its thresholds or promoting an underfit model to the extension.
 
 Keep every historical receipt/state intact. No feature promotion or success claim.

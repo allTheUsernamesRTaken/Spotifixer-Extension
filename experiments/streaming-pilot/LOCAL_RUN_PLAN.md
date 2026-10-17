@@ -1,5 +1,30 @@
 # First manual-data scratch fit
 
+Historical raw-wave attempt: v1 externally stopped after the1000update checkpoint because its
+development decodes remained empty and a500checkpoint diagnostic found almost
+no audio dependence plus saturated GRU units. Keep all v1 files; `external-stop.json`
+is authoritative for its terminal state, while the trainer's `run.json` still
+says running. v2 uses the same data, architecture, optimizer and seed, changing
+only the CTC blank-bias initialization to the training density estimate. Its
+blank prior is.920283, still learnable, not a calibrated probability. Output
+`results/musdb-scratch-pilot-v2`; eval/checkpoint250updates, same10k/3600s cap.
+Do not interpret the lower initial loss as success. Diagnose acoustic dependence
+and held-out text, then actual highlighting. No series of small blind variations.
+
+Subsequent evidence: v2stopped at500with the same empty-decoding failure; matched
+CNN-pretrained500update control also completed with100%devCER, but somewhat more
+audio dependence. These are short optimization/initialization diagnostics, not
+full-encoder convergence results. Keep every source/checkpoint/receipt.
+
+Current primary job:`results/musdb-mel-scratch-pilot-v1`,architecture`mel`, all
+learned weights fresh. Fixed spectral frontend/residual CNN/threeuniGRUs has2.07M
+parameters. Same74song data, loss, seed, optimizer and empiricalblankbias;10k/
+3600scap, eval250, microbatch4. No warmstart from the four-section capacity probe.
+That CPU probe showed learning but is not generalization evidence. Candidate
+runtime measuredP95CPU5.94ms/GPU3.41ms; no cloud needed. Check1000/2000development
+and acoustic dependence before extending. A stop-request.json in the run output
+requests a cooperative latest-state checkpoint; it does not pause the thread Goal.
+
 Start after the owner's positive report for all12prepared MUSDB checks. Keep
 that report at its exact source/check hashes; no per-field exported verdicts,
 whole-song certification or exact sung boundaries are inferred.
@@ -8,7 +33,7 @@ whole-song certification or exact sung boundaries are inferred.
   10artists. 1,254text sections/2.48h plus635gap sections for training. Mixtures
   only as input. Original studio-vocal energy supplies explicitly weak activity
   targets, separately ablatable. Official test payloads/references remain sealed.
-- Primary: incremental5.53M CNN/threeuniGRU, all learned acoustic weights fresh,
+- Original candidate: incremental5.53M CNN/threeuniGRU, all learned acoustic weights fresh,
   character CTC plus.1activity loss. Up to8s no-grad causal priming,0dropout,
   fixed PCM scale/per-frame LayerNorm, AdamW(.0002CNN/.001heads,.01decay),
   clip gradient norm5, microbatch accumulation4, seed0. CPU4threads/FP32/TF32off.

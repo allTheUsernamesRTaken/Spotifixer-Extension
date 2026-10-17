@@ -6,6 +6,7 @@ their unconsumed input tail, and the GRU retains hidden state until reset.
 This changes normalization/history versus model.py and requires new training.
 """
 import torch
+import math
 from torch import nn
 from model import LABELS,PACKET,RECEPTIVE,SAMPLE_RATE,STRIDE,lengths
 
@@ -87,6 +88,17 @@ def copy_frontend_kernels(destination,source):
         raise ValueError('Cached frontend convolution architecture differs')
     with torch.no_grad():
         for weights,block in zip(kernels,destination):block.conv.weight.copy_(weights)
+
+
+def initialize_blank_prior(model,prior):
+    """Change only the learnable blank intercept, at zero hidden activation.
+
+    This is an initialization heuristic, not a calibrated frame probability.
+    Without it CTC can reduce early loss by saturating the recurrent encoder.
+    """
+    if not math.isfinite(prior) or not 0<prior<1:raise ValueError('Invalid blank initialization prior')
+    with torch.no_grad():
+        model.ctc.bias[0].copy_(math.log(prior/(1-prior))+torch.logsumexp(model.ctc.bias[1:],0))
 
 
 def supervised_chunk(model,pcm,context=None):

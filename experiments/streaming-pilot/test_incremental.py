@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 import numpy as np
 import torch
-from incremental_model import IncrementalAcoustic,IncrementalStream,detach_state,state_elements,supervised_chunk,SPEC,copy_frontend_kernels
+from incremental_model import IncrementalAcoustic,IncrementalStream,detach_state,state_elements,supervised_chunk,SPEC,copy_frontend_kernels,initialize_blank_prior
 from model import LABELS,PACKET,STRIDE,RECEPTIVE,lengths
 from tracker import Tracker
 
@@ -124,6 +124,17 @@ class IncrementalContracts(unittest.TestCase):
                 self.assertFalse(torch.equal(value,self.model.state_dict()[name]))
             else:torch.testing.assert_close(value,self.model.state_dict()[name],atol=0,rtol=0)
         with self.assertRaises(ValueError):copy_frontend_kernels(control.features,torch.nn.Conv1d(1,1,3))
+
+    def test_blank_prior_changes_only_blank_intercept(self):
+        model=copy.deepcopy(self.model);before={k:v.clone() for k,v in model.state_dict().items()}
+        initialize_blank_prior(model,.9)
+        self.assertAlmostEqual(float(model.ctc(torch.zeros(1,256)).softmax(-1)[0,0].detach()),.9,places=6)
+        for name,value in model.state_dict().items():
+            if name=='ctc.bias':torch.testing.assert_close(value[1:],before[name][1:])
+            else:torch.testing.assert_close(value,before[name],atol=0,rtol=0)
+        self.assertTrue(model.ctc.bias.requires_grad)
+        for bad in (0,1,-1,float('nan')):
+            with self.assertRaises(ValueError):initialize_blank_prior(model,bad)
 
 
 def re_match_kernel(name):

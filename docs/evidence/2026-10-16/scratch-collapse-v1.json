@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "status": "stopped_after_diagnosed_collapse",
+  "terminated_pid": 4288,
+  "stopped_epoch": 1792194772.754197,
+  "last_history_step": 1000,
+  "run_sha256": "50af375cad394c12b79122c54c12cd88dda61343a658708c22431f079dda6801",
+  "latest_checkpoint_sha256": "39d21e4fedc549d430f70e6b14adb9223f4490bc35310e2239b878449f6184fe",
+  "best_checkpoint_sha256": "f776b0c1ddd7fd31e94516e6567857e4ab18e8f7434350d534df4c2997138ee9",
+  "reason": "At500/1000updates dev CER100percent;500checkpoint audio-vs-silence mean probability delta1.5e-8; sampleGRU51.65percentunits>|.99|; frontendCTCgradient0.000652vsCTChead7.79. Preserve all evidence and fix initialization before further fit.",
+  "run_json_note": "Trainer was externally stopped; original run.json running status is stale, not evidence of a live process",
+  "next_change": "Same architecture/data/loss/tracker; data-derived blank-bias initialization only"
+}

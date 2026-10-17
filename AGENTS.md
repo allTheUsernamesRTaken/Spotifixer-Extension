@@ -9,10 +9,11 @@ do not transfer or resume the previous chat's Goal.
 The owner's new work-period direction authorizes implementation now and
 supersedes conflicting older restrictions. Training a custom streaming model is
 the primary investigation. Latest owner steering makes **training from scratch
-the primary model path**, to gain experience beyond prior YOLO fine-tuning. Every
-learned acoustic parameter on that path starts randomly; do not silently use a
-pretrained encoder/features and call it scratch training. Existing architectures,
-fixed signal processing and standard training libraries are appropriate.
+the primary model path**, to gain experience beyond prior YOLO fine-tuning. All
+learned acoustic weights on that path receive fresh initialization; ordinary
+constant scales/biases and documented training-derived priors are appropriate.
+Do not silently use a pretrained encoder/features and call it scratch training.
+Existing architectures, fixed signal processing and standard libraries are fine.
 Keep a fine-tuned pretrained comparison baseline on comparable data and measured
 streaming conditions; neither initialization must win. Separate architecture,
 normalization/state changes and initialization effects in conclusions.
