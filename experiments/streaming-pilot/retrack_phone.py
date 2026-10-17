@@ -20,6 +20,7 @@ from recovery import append_event,utc_now
 def retrack(args):
     if time()>=args.deadline:raise TimeoutError('Work-period deadline')
     run=json.loads((args.replay/'run.json').read_text())
+    if run.get('architecture')=='mel_phone_sequence_ctc':raise ValueError('Sequence CTC blank cannot be retracked as dense silence')
     if (run['status']!='complete' or sha256(args.replay/'events.jsonl')!=run['events_sha256']
             or sha256(args.replay/'emissions.npz')!=run['emissions_sha256']
             or sha256(args.replay/'pronunciations.json')!=run['pronunciation_sha256']

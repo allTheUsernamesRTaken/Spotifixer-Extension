@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T07:59:00Z",
+  "authorization": "Owner said continue, reported using a reset and revised the five-hour reset to08:57America/Toronto",
+  "automation_id": "spotifixer-morning-resume",
+  "operation": "Update existing one-time native thread heartbeat, no duplicate created",
+  "status": "ACTIVE",
+  "scheduled_local_time": "2026-10-17T09:01:00-04:00",
+  "owner_stated_reset_local_time": "2026-10-17T08:57:00-04:00",
+  "runs": 1,
+  "target": "Current chat only; previous chat stays paused",
+  "verification": "automation_update returned ACTIVE; readbackTOML confirms hour9/minute1/count1 and original current-chat target",
+  "preserved": "Original name, target, one-time behavior, actual-job inspection, duplicate-work guard, quiet unchanged state, deadline and no-spend/upload/push/rollout constraints",
+  "work_period_deadline": "2026-10-17T22:00:00-04:00",
+  "runtime_requirement": "Laptop awake and Codex running for local execution; schedule cannot override account limits",
+  "prior_receipt": "docs/evidence/2026-10-17/morning-resume-automation-v1.json",
+  "account_action": "Owner reports using reset; agent did not consume reset credit or alter other account settings",
+  "native_goal_observation": "usageLimited at07:58Z; no manual status override attempted"
+}

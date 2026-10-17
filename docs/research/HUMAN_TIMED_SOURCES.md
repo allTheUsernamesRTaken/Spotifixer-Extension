@@ -6,6 +6,14 @@ pilot and all smoke states; do not run a large fit on its unverified labels.
 Prioritize independently authored/corrected annotations. A model may help find
 errors or recording matches, but its outputs must not silently become truth.
 
+Oct17 08:04Z access follow-up: the official [DALI v1 record](https://zenodo.org/records/2577915)
+also currently marks its files restricted and requires an access request. The
+author's [versions page](https://github.com/gabolsgabs/DALI/blob/master/versions/README.md)
+links that record for v1; its public code/metadata and105global offset/tempo
+checks are not the full unrestricted training annotations. No payload acquired
+or additional request/account action made. V1 is not an immediate access fallback
+while the owner's v2request is pending.
+
 | Source | Verified facts | Fit for this project |
 | --- | --- | --- |
 | [Archived UltraStar collection](https://github.com/razzertronic/usdx-songs) | Downloaded pinned `e278c5851844b88734eaab0dcb34a3218a77e5f1`, latest commit April 16, 2021. 748 chart files;465 explicitly `English`,281 raw English artist strings.21 additional charts say `Englisch`, not included in465. Note text, start beats, durations, BPM and GAP are supplied. | Largest concrete candidate pool found. Community karaoke provenance, independent of Whisper/GPT/MulJam. **Not proof that every chart is manually authored or accurately timed.**405/465 English files lack a creator tag; none has an explicit YouTube ID. Exact recording pairing is unresolved. |

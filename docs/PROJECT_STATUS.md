@@ -1,11 +1,12 @@
 # Spotifixer current work period
 
-Updated2026-10-17T07:49Z. **Feature incomplete; native Goal ACTIVE.**
-Automatic continuation restored ACTIVE, verified07:18Z after the short07:17Z
-usageLimited observation. Preserve that history; no reset credit was consumed.
-Dense-path validation repaired; primary scratch continuation underway.
+Updated2026-10-17T08:09Z. **Feature incomplete; native Goal last reported usageLimited08:04Z.**
+Owner explicitly continued after reporting a reset and revising its time08:57.
+Earlier automatic continuation restored ACTIVE07:18Z after07:17usageLimited;
+preserve that history, no manual status override. Current user-authorized local
+work continues: scratch full-encoder fit and dense-path500received review.
 Morning wake-up remains a fallback and inspects actual status before resuming. Previous chat
-remains paused. Latest implementation/evidence checkpointe3173e1.
+remains paused. Latest implementation/evidence checkpointba3482b.
 Start2d7b623; authority [AGENTS.md](../AGENTS.md).
 
 - Deadline **October17 2026 22:00 Toronto = October18 02:00Z,1792288800**.
@@ -22,13 +23,15 @@ Start2d7b623; authority [AGENTS.md](../AGENTS.md).
   Historical commands are not current authority.
 
 Owner requested a reset wake-up while asleep. Native one-time thread heartbeat
-`spotifixer-morning-resume` ACTIVE for **October17 06:55Toronto**, four minutes
-after stated06:51reset. Current chat only, previous chat remains paused. It checks
+`spotifixer-morning-resume` updated and verified ACTIVE for **October17 09:01Toronto**,
+four minutes after the owner's revised08:57reset. Prior06:55schedule superseded,
+original receipt retained. Current chat only, previous chat remains paused. It checks
 actual jobs/Goal/checkpoints before resuming, avoids duplicate work, preserves
 22:00deadline and disables itself after handling. Requires laptop awake/Codex
 running for local execution; cannot override account limits. At07:08Z account
-reported five-hour1%used/weekly92%used. No reset credit consumed. The owner
-explicitly authorized this wake-up; no other account change was made.
+reported five-hour1%used/weekly92%used (historical, not current remaining usage).
+Owner now reports consuming a reset; agent did not consume credits or make other
+account changes. [Updated wake-up receipt](evidence/2026-10-17/morning-resume-automation-v2.json).
 
 ## Data and supervision
 
@@ -156,17 +159,28 @@ plumbing, not learned quality. [Helper instructions](../experiments/streaming-pi
 
 ## Owned jobs and next action
 
-One heavy GPU job: **primary anchored dense-phone continuation PID31044 /
-exec37476 / wrapper23100**, output
-experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v2,
-voice-anchor1, steps2000, eval100, stop-after500, max-seconds2400, deadline1792288800.
-Explicit --resume-from results/nus-phone-mixture-path-anchor-v1/latest.pt is
-required alongside the same original parent/data arguments. It restores the
-latest v2state (400review durable), not fresh100. Old run/source remain preserved.
+One heavy GPU job: **full-encoder scratch phone continuation PID9120 /
+exec75497 / wrapper42956**, output
+experiments/streaming-pilot/results/emformer-phone-scratch-v1,
+initialization scratch, steps2000, eval100, stop-after2000, max-seconds2400,
+deadline1792288800. Same original NUS/audit/train-backgrounds arguments.
+It restores its100state/optimizer/RNG; original100evidence frozen separately.
+Primary anchored dense-path v2completed500/789.45s/85.47MB and is checkpointed.
+Its continuation command requires --resume-from v1/latest.pt alongside the same
+original parent/data arguments; v2restores its latest state, never fresh100.
 CPU native synthetic-overlay diagnosis: scratch exec70085 complete; pretrained
 exec30416 complete. Received encoder100replays both complete and scored.
-Check actual terminal status before starting the next GPU job. Both encoder
-100update arms are checkpointed. Historical detailed commands/
+Check actual terminal status before starting the next GPU job. Encoder pretrained
+arm remains checkpointed100. **Owned serial tail batch PID2832 / exec19613 /
+wrapper11068** waits on the exact scratch PID9120, then runs/resumes pretrained
+to2000only if scratch completed2000and the pair contracts match. Output
+results/phone-encoder-pair-completion-v1/batch.json and pretrained-training.log.
+Do not manually launch pretrained while this batch is alive. It stops for review
+on a source failure, stop request, unmatched completion or deadline; child also
+enforces cumulative2400s and5GiB floor. No scheduler/account action beyond the
+separately authorized heartbeat, no quality promotion. This is a bounded two-arm
+local batch, not another training framework. Current phase: waiting_owned_scratch.
+Historical detailed commands/
 sequence-stage state remain in [07:33 archive](PROJECT_STATUS_20261017_0733.md).
 
 The real-mixture CTC control and4xcoefficient continuation completed2000updates.
@@ -187,7 +201,23 @@ The anchored run completed193.37s/85.47MB: clean-phone55.17%, sung silence.196,
 gap silence.589. Received coverage4.18%/precision7.18%,49.43%sung abstention,
 41/42missed,11.67s false gaps. It reduces collapse but still fails highlighting.
 [Paired review and frozen evidence](evidence/2026-10-17/phone-path-anchor-100-review-v1.json).
-Primary continuation may extend to500updates with unchanged tracker/scorer.
+Primary500received coverage4.843%,65.45%sung abstention,40/42missed. Clean dev
+phone51.96%; validation loss1.5206 versus1.4400at100. Still fails; no automatic
+extension or threshold sweep on lower training loss. Frozen500replay/emissions
+at results/phone-jam01-path-anchor-500-v1, evaluation.json scored after freeze.
+[Frozen500/CTC review](evidence/2026-10-17/phone-path500-and-actual-CTC-review-v1.json).
+
+The earlier sequence model's actual learned CTC head has now been tested directly,
+instead of only exporting its dense output. `replay_phone.py --sequence-output`
+uses real sequence blank0+39sounds, standard repeated-phone CTC paths, identity
+emissions and common received clocks/gates/recovery. Dense silence is never
+renamed blank; dense retracking rejects this output. Five focused contracts pass,
+including independent library CTC equality, internal blanks, seek ambiguity and
+actual head/packet/future/reset behavior. Actual2000head gives0%jam01coverage,
+100%abstention/42missed; mean blank.9283, only.61%frames have any sound>=.2 and
+no accepted matched-phone evidence. No gating/blank-bias sweep. A spelling-only
+source check finds55vocalization-only sections/406s,4.55%of text time; no new
+label deletion/reweighting fit is justified by that fraction.
 
 Resumed100→200hit a reproducible TorchScript validation failure: training-first
 cached autodiff plans reject subsequent inference tensors. A strict v2fork
@@ -270,4 +300,4 @@ is unchanged/unverified for this new branch. [Helper usage](../experiments/strea
 Data scaling, useful scratch/pretrained quality, untouched artist-held-out
 evaluation and real Spotify highlighting remain unfinished. Test payloads stay
 sealed; old listening servers/assets/exports remain preserved. Wake-up remains
-ACTIVE for06:55Toronto and current chat only. Previous chat stays paused.
+ACTIVE for09:01Toronto and current chat only. Previous chat stays paused.

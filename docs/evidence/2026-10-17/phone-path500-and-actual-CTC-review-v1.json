@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T08:07Z",
+  "meaning": "frozen received-output reviews, no useful model or initialization winner established",
+  "path500_training": {
+    "path": "experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v2/run.json",
+    "sha256": "61810587d72dd6563cfa98d53aa8c25066999ced9b74dac8981fa01607f51151"
+  },
+  "path500_checkpoint": {
+    "path": "experiments/streaming-pilot/results/nus-phone-mixture-path-anchor-v2/latest.pt",
+    "sha256": "cebeef2c30f140db9169b55e151e1d8c20669e92125b75077952f5f986374126"
+  },
+  "path500_validation": {
+    "loss": 1.5205914830204246,
+    "dense_clean_loss": 1.425164570629766,
+    "dense_clean_voiced_phone_accuracy": 0.5195846377032908,
+    "mixture_path_loss": 1.6160183954110834,
+    "unweighted_dense_path_loss": 1.1888319719815628,
+    "dense_activity_anchor_BCE": 0.38891488293884324,
+    "weak_negative_voice_false_rate": 0.2500999029514186
+  },
+  "path500_cumulative_elapsed_seconds": 789.4525594999723,
+  "path500_peak_gpu_bytes": 85466112,
+  "path500_activity_diagnosis": {
+    "path": "experiments/streaming-pilot/results/phone-path-anchor-500-diagnosis-v1.json",
+    "sha256": "a418dd33ae166abf98cced443ec260c2d11162581057835a6e960c4ed5ba0913"
+  },
+  "replays": [
+    {
+      "run": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-path-anchor-500-v1/run.json",
+        "sha256": "4c53fd28740b1bafe4a39d274ac7cbafcf37f046ff3106dff0f33901e6704706"
+      },
+      "evaluation": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-path-anchor-500-v1/evaluation.json",
+        "sha256": "3d0ff41fcfe6f6ba0005b9872ad3c6e627ae2102b961dbcf37a8b520f9075e6f"
+      },
+      "output_semantics": "dense silence0, optional silence states, geometric training-only phone dwell; undo CE class weights and train priors",
+      "correct_line_coverage": 0.048434098691518254,
+      "display_precision": 0.08546665718096028,
+      "sung_abstention_rate": 0.6545496354978954,
+      "unacquired_lines": 40,
+      "predicted_nonsung_seconds": 33.89293169458615,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 0.015362999984063208,
+        "p95": 0.060892000037711114,
+        "max": 2.14820659997873
+      },
+      "queue_seconds": {
+        "count": 1011,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 2.1313967999792656
+      }
+    },
+    {
+      "run": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-actual-ctc-head-2000-v1/run.json",
+        "sha256": "abcc1d8b16ee97a3a5652018671e42279044f7d9445ae74bab04fe8f14467284"
+      },
+      "evaluation": {
+        "path": "experiments/streaming-pilot/results/phone-jam01-actual-ctc-head-2000-v1/evaluation.json",
+        "sha256": "003d691b467b07774bddd875207d2601347e2c71126113feb925e42fdd74df07"
+      },
+      "output_semantics": "sequence0real learned CTC blank, adjacent repeats require blank; internal blanks retain line; dense silence output never consumed; identity emissions, no CE/prior/dwell correction",
+      "correct_line_coverage": 0.0,
+      "display_precision": null,
+      "sung_abstention_rate": 1.0,
+      "unacquired_lines": 42,
+      "predicted_nonsung_seconds": 0.0,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 0.01627980000921525,
+        "p95": 0.0680817999818828,
+        "max": 3.3795508000382686
+      },
+      "queue_seconds": {
+        "count": 1011,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 3.3617644999956244
+      }
+    }
+  ],
+  "actual_ctc_head": {
+    "mean_blank_probability": 0.9282877445220947,
+    "nonblank_argmax_fraction": 0.0005772243753607652,
+    "maximum_sound_probability": 0.5482314825057983,
+    "fraction_frames_with_sound_probability_at_least_.2": 0.006102086253813804,
+    "note": "real separate trained blank is consumed; dense silence output not used; no acoustic retraining or threshold relaxation",
+    "gate_pass_counts": {
+      "line_mass": 600,
+      "recent_phone": 0,
+      "recent_voice": 924,
+      "distinct_occurrence": 1011
+    }
+  },
+  "vocable_source_diagnostic": {
+    "selection": "spelling-only descriptive regex, no model judgment or label alteration",
+    "sections": 55,
+    "total_text_sections": 1254,
+    "seconds": 406.0,
+    "fraction_text_seconds": 0.045481273404240755,
+    "decision": "4.55%of text seconds is not evidence of the dominant failure; no removal/reweighting fit launched"
+  },
+  "tests": "5CTC/runtime+existing dense replay tests pass: independent PyTorch CTC repeated-phone equality, internal blanks, seek ambiguity, actual blank head routing, packet/future/reset and dense-retracker rejection",
+  "decision": "Hold primary path at500pending stronger diagnosis; both dense continuation and actual CTC output fail. Continue matched full-encoder scratch/pretrained2000control with fixed sources/tracker. No blank-bias/gating series, larger acquisition or paid run.",
+  "limitations": "One exposed jam01 regression, fixed placeholders not calibrated correctness; no untouched test or live Spotify. Full pretrained comparison not completed yet; owner reset/wake schedule changed independently."
+}

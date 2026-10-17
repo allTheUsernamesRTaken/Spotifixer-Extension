@@ -163,3 +163,21 @@ the original run and verifies exact model/AdamW/sampling/Torch RNG restoration;
 no training objective or schedule changes. CPU and GPU reproduction checks pass.
 Inference exports remove optimizer/RNG payload only; original resumable files
 remain. Frozen/stopped memory-mapped inputs avoid materializing discarded moments.
+
+The separately trained sequence head also now has a direct received-runtime
+check through `phone_ctc_runtime.py` and `replay_phone.py --sequence-output`.
+It consumes the real learned blank plus39sounds, never the dense silence score.
+Standard CTC recurrence forbids skipping between identical adjacent phones;
+internal blank states retain lyric-line identity, while line-end blanks mark
+gaps. Existing received clocks/gates/recovery and repeated-occurrence abstention
+are shared. Emissions have identity calibration, without dense CE-weight/prior
+or geometric-dwell correction. Library CTC path equality, blank routing and
+packet/future/reset contracts pass. Dense retracking explicitly rejects these
+CTC emissions. The frozen2000head still yields0%received jam01coverage with
+100%abstention under fixed gates; no threshold/bias sweep follows.
+
+The anchored dense continuation likewise fails after500updates:4.84%coverage,
+40/42missed and clean-phone51.96%. Spelling-only vocalization sections account
+for4.55%of training text duration; that descriptive check does not justify a new
+removal/reweighting experiment or establish the main failure. Keep these results
+frozen while completing the matched full-encoder initialization comparison.

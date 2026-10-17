@@ -1,7 +1,9 @@
-"""Dense-phone model+lyric HMM on received PCM; no reference timing input.
+"""Received phone replay with explicit dense-silence versus trained-CTC semantics.
 
 Cached state and optional exact received emissions; startup/service/queue included.
 This is packet replay, not live Spotify or a completed-recording timestamp cache.
+Default: dense human silence/HMM. --sequence-output: actual separate learned
+CTC blank and standard repeated-phone topology; never relabel dense silence.
 """
 import argparse
 from dataclasses import asdict
@@ -23,24 +25,39 @@ def replay(args,dictionary=None):
     if time()>=args.deadline:raise TimeoutError('Work-period deadline')
     torch.set_num_threads(4);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     args.output.mkdir(parents=True,exist_ok=False);source=args.output/'source';source.mkdir()
+    sequence_output=getattr(args,'sequence_output',False)
     names=('replay_phone.py','phone_alignment.py','phone_model.py','nus48e.py','mel_model.py','incremental_model.py','model.py')
+    if sequence_output:names+=('phone_ctc_runtime.py','phone_sequence.py')
     for name in names:shutil.copyfile(HERE/name,source/name)
     start=perf_counter();checkpoint=args.output/'checkpoint.pt';shutil.copyfile(args.checkpoint,checkpoint)
     state=torch.load(checkpoint,map_location='cpu',weights_only=False);contract=state['contract']
-    if contract['architecture']!='mel_phone_frame_ce' or contract['output0_semantics']!='annotated_silence_NOT_CTC_blank':
-        raise ValueError('Expected own human frame-supervised phone model, not CTC')
+    if sequence_output:
+        if (contract['architecture']!='mel_phone_frame_ce_sequence'
+                or contract['sequence_output0']!='separate_learned_CTC_blank'):raise ValueError('Expected actual separately trained CTC head')
+        base=contract['parent_contract']
+        if contract['sources']['phone_sequence.py']!=sha256(HERE/'phone_sequence.py'):raise ValueError('Sequence source changed')
+    else:
+        if contract['architecture']!='mel_phone_frame_ce' or contract['output0_semantics']!='annotated_silence_NOT_CTC_blank':
+            raise ValueError('Expected own dense human-phone model; sequence blank needs explicit --sequence-output')
+        base=contract
     for name in ('phone_model.py','nus48e.py','mel_model.py','incremental_model.py','model.py'):
         if contract['sources'][name]!=sha256(HERE/name):raise ValueError('Acoustic source contract changed')
     shutil.copyfile(args.statistics,args.output/'statistics.json');statistics=json.loads((args.output/'statistics.json').read_text())
-    if (statistics['prepared_manifest_sha256']!=contract['prepared_manifest_sha256']
-            or statistics['audit_sha256']!=contract['activity_audit_sha256']
-            or statistics['class_counts']!=contract['class_counts']
-            or statistics['class_weights']!=contract['class_weights']):raise ValueError('Statistics differ from model training-only source')
+    if (statistics['prepared_manifest_sha256']!=base['prepared_manifest_sha256']
+            or statistics['audit_sha256']!=base['activity_audit_sha256']
+            or statistics['class_counts']!=base['class_counts']
+            or statistics['class_weights']!=base['class_weights']):raise ValueError('Statistics differ from model training-only source')
     lyrics=[line.strip() for line in args.lyrics.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
     tokens,line_ids,pronunciation=pronounce(lyrics,dictionary)
     atomic_json(args.output/'pronunciations.json',pronunciation)
-    config=Config();tracker=PhoneTracker(tokens,line_ids,len(lyrics),statistics,config)
-    model=PhoneAcoustic().to(args.device).eval();model.load_state_dict(state['model']);stream=PhoneStream(model,args.device)
+    if sequence_output:
+        from phone_ctc_runtime import PhoneCtcTracker,PhoneCtcAcoustic,PhoneCtcStream
+        config=Config(prior_power=0.);tracker=PhoneCtcTracker(tokens,line_ids,len(lyrics),config)
+        model=PhoneCtcAcoustic().to(args.device).eval();stream=PhoneCtcStream(model,args.device)
+    else:
+        config=Config();tracker=PhoneTracker(tokens,line_ids,len(lyrics),statistics,config)
+        model=PhoneAcoustic().to(args.device).eval();stream=PhoneStream(model,args.device)
+    model.load_state_dict(state['model'],strict=True)
     if args.device=='cuda':torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats()
     readiness=perf_counter()-start
     with wave.open(str(args.audio)) as handle:
@@ -56,6 +73,11 @@ def replay(args,dictionary=None):
         'semantics':'dense silence0, optional silence states, geometric training-only phone dwell; undo CE class weights and train priors',
         'limitations':'no reference/audio stems/future samples accepted; no browser/capture/transport overhead; conditional graph mass is not correctness calibration'}
     atomic_json(args.output/'run.json',run);(args.output/'events.jsonl').touch()
+    if sequence_output:
+        run.update(architecture='mel_phone_sequence_ctc',mode='received actual phone-CTC head replay; not live browser',
+            semantics='sequence0real learned CTC blank, adjacent repeats require blank; internal blanks retain line; dense silence output never consumed; identity emissions, no CE/prior/dwell correction',
+            statistics_role='original human training-source provenance only; no dwell/class-weight/prior correction applied')
+        atomic_json(args.output/'run.json',run)
     previous=readiness;received=0;sequence=0;observations=[];limit=round(args.max_seconds*16000) if args.max_seconds else None
     with wave.open(str(args.audio)) as handle:
         while limit is None or received<limit:
@@ -91,6 +113,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('audio','lyrics','checkpoint','statistics','output'):parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--device',choices=['cpu','cuda'],default='cpu');parser.add_argument('--save-emissions',action='store_true')
+    parser.add_argument('--sequence-output',action='store_true',help='Actual separately learned CTC blank/phone head, never dense silence-as-blank')
     parser.add_argument('--max-seconds',type=float);parser.add_argument('--deadline',type=float,required=True);args=parser.parse_args()
     if args.max_seconds is not None and (not np.isfinite(args.max_seconds) or args.max_seconds<=0):parser.error('Invalid replay limit')
     if args.device=='cuda':
