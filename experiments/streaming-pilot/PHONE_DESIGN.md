@@ -228,3 +228,45 @@ Initial four losses match bit-for-bit; cached/future/gradient/export/runtime
 contracts pass. `train_nus_phone_ctc_heads.py` deliberately preserves the original
 shared trainer as a resumable comparison. Head sharing is a hypothesis, not an
 established cause of deletion collapse, and no gain is presumed.
+
+Direct event targets now use original human phone starts, quantized to the first
+20ms center inside each phone.99.6%are represented; ambiguous/unresolvable events
+mask event supervision while original dense labels/times stay unchanged. The new
+onset head sees current own GRU hidden state and its causal difference. A300update
+pilot improves clean onset AP.0396→.4889, but fixed posterior.5recall is5.58%.
+Its categorical event decoder and untrained-onset control both stall at line1of42
+on jam01despite915/1129expected events versus616supplied phones. The shared
+no-onset branch discards ongoing phone identity; these failures stay archived.
+
+`phone_onset_hmm.py` instead retains dense phone/silence likelihoods every frame.
+With received onset probability r and singing-activity probability v, a phone
+stays with v(1-r), advances directly with vr, or enters a gap with1-v. A gap
+advances with vr and otherwise stays; the final gap is absorbing. The last phone
+stays while singing remains active. Each outgoing row sums to one, and repeated
+identical phones can advance without a CTC blank. Dense CE-weight/train-prior
+correction and all existing display/recovery thresholds remain the same.
+This is an observation-conditioned hybrid, not a calibrated generative model.
+
+`replay_phone.py --onset-hmm learned|fixed` computes identical cached acoustic/
+onset heads in both arms. Fixed uses the original train-duration HMM; learned
+uses the normalized received transition probabilities. It snapshots raw dense
+emissions, activity, onsets, clocks and sources. Five focused graph/stream/actual-
+loader checks pass (18with neighboring modes), including independent path
+enumeration and bit-equal fixed/learned input arrays. Actual highlighting remains
+to be judged from frozen received replays; no quality improvement is presumed.
+
+The actual300tracking-only comparison has bit-equal dense/activity/onset/time
+arrays: learned coverage3.85%/precision4.66%, fixed4.38%/4.77%. Both fail despite
+advancing beyond the categorical stall. The source onset fit therefore continues
+to1000under the unchanged2000schedule; its700clean AP.544and recall26.05%are
+diagnostic progress only, with phone accuracy52.14%showing a retention tradeoff.
+
+`phone_onset_path_loss.py` prepares real-mixture human-word supervision through
+the same normalized dynamic transition topology. Words become canonical phones;
+full paths end at the last phone/final silence, with positions left latent.
+Training emissions undo CE weights and normalize; runtime separately applies
+its declared Bayes frame-prior correction. No latent times are saved as labels.
+Empty-text gaps are dense silence mathematically; any training use must respect
+coarse source boundaries and weak original-stem activity masks. Independent
+runtime path equality, repeated-phone finite-difference gradients and gap output
+semantics pass. This is preparation, not a trained mixture improvement.

@@ -29,16 +29,20 @@ def replay(args,dictionary=None):
     args.output.mkdir(parents=True,exist_ok=False);source=args.output/'source';source.mkdir()
     sequence_output=getattr(args,'sequence_output',False)
     event_output=getattr(args,'event_output',False)
-    if sequence_output and event_output:raise ValueError('Choose CTC or directly timed phone events')
+    onset_hmm=getattr(args,'onset_hmm',None)
+    if sum((bool(sequence_output),bool(event_output),bool(onset_hmm)))>1:raise ValueError('Choose one explicit CTC/onset replay mode')
+    if onset_hmm not in (None,'learned','fixed'):raise ValueError('Unknown onset-HMM comparison mode')
+    uses_onset=event_output or onset_hmm is not None
     end_blank_line=getattr(args,'ctc_end_blank_line','gap')
     if not sequence_output and end_blank_line!='gap':raise ValueError('CTC display policy requires actual sequence output')
     names=('replay_phone.py','phone_alignment.py','phone_model.py','nus48e.py','mel_model.py','incremental_model.py','model.py')
     if sequence_output:names+=('phone_ctc_runtime.py','phone_sequence.py')
-    if event_output:names+=('phone_onset_model.py','phone_event_runtime.py')
+    if uses_onset:names+=('phone_onset_model.py','phone_event_runtime.py')
+    if onset_hmm:names+=('phone_onset_hmm.py',)
     for name in names:shutil.copyfile(HERE/name,source/name)
     start=perf_counter();checkpoint=args.output/'checkpoint.pt';shutil.copyfile(args.checkpoint,checkpoint)
     state=torch.load(checkpoint,map_location='cpu',weights_only=False);contract=state['contract']
-    if event_output:
+    if uses_onset:
         if (contract['architecture']!='mel_phone_frame_onset_events'
                 or contract['event_output0']!='no_new_phone_onset_NOT_silence_NOT_CTC_repeat_blank'):
             raise ValueError('Expected actual directly supervised onset-event head')
@@ -67,7 +71,14 @@ def replay(args,dictionary=None):
     lyrics=[line.strip() for line in args.lyrics.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
     tokens,line_ids,pronunciation=pronounce(lyrics,dictionary)
     atomic_json(args.output/'pronunciations.json',pronunciation)
-    if event_output:
+    if onset_hmm:
+        from phone_onset_model import PhoneOnsetEventAcoustic
+        from phone_onset_hmm import OnsetHmmStream,OnsetPhoneTracker
+        config=Config()
+        tracker=(OnsetPhoneTracker if onset_hmm=='learned' else PhoneTracker)(tokens,line_ids,len(lyrics),statistics,config)
+        model=PhoneOnsetEventAcoustic(base['class_weights'],contract['onset_statistics']['positive_weight']).to(args.device).eval()
+        stream=OnsetHmmStream(model,args.device)
+    elif event_output:
         from phone_onset_model import PhoneOnsetEventAcoustic
         from phone_event_runtime import PhoneEventTracker,PhoneEventStream
         config=Config(prior_power=0.);tracker=PhoneEventTracker(tokens,line_ids,len(lyrics),config,base['class_weights'])
@@ -111,6 +122,12 @@ def replay(args,dictionary=None):
             semantics='event0no new phone onset, not silence or CTC repeat blank; one phone advance per event frame, repeats do not collapse; same-frame dense posterior confirms ongoing phone under unchanged voice/phone thresholds',
             statistics_role='original dense training-source provenance; event probabilities use contract training class/positive weights, no HMM dwell/prior correction')
         atomic_json(args.output/'run.json',run)
+    if onset_hmm:
+        run.update(architecture='mel_phone_onset_hmm_'+onset_hmm,mode='received dense acoustic HMM, '+onset_hmm+' onset transition control; not live browser',
+            onset_hmm_mode=onset_hmm,
+            semantics='dense0human silence; received onset/voice probabilities guide phone advancement/gap transitions in learned mode; fixed mode keeps original train-duration HMM; both compute identical acoustic/onset heads',
+            statistics_role='same original dense CE weights and train frame priors; geometric dwell only used by fixed control, learned transitions normalized per received frame')
+        atomic_json(args.output/'run.json',run)
     previous=readiness;received=0;sequence=0;observations=[];limit=round(args.max_seconds*16000) if args.max_seconds else None
     with wave.open(str(args.audio)) as handle:
         while limit is None or received<limit:
@@ -121,7 +138,8 @@ def replay(args,dictionary=None):
             preprocessing=perf_counter()-begin;begin=perf_counter();log_probs,voice,times=stream.accept(packet)
             if args.device=='cuda':torch.cuda.synchronize()
             acoustic=perf_counter()-begin;begin=perf_counter()
-            if event_output:prediction=tracker.accept(log_probs.numpy(),voice.numpy(),times.numpy(),endpoint,stream.last_dense_log_probs.numpy())
+            if onset_hmm=='learned':prediction=tracker.accept(log_probs.numpy(),voice.numpy(),times.numpy(),endpoint,stream.last_onset_probability.numpy())
+            elif event_output:prediction=tracker.accept(log_probs.numpy(),voice.numpy(),times.numpy(),endpoint,stream.last_dense_log_probs.numpy())
             else:prediction=tracker.accept(log_probs.numpy(),voice.numpy(),times.numpy(),endpoint)
             tracking=perf_counter()-begin
             service=preprocessing+acoustic+tracking;available_start=max(endpoint,previous)
@@ -133,12 +151,14 @@ def replay(args,dictionary=None):
             if args.save_emissions:
                 observation=(log_probs.numpy(),voice.numpy(),times.numpy())
                 if event_output:observation+=(stream.last_dense_log_probs.numpy(),)
+                elif onset_hmm:observation+=(stream.last_onset_probability.numpy(),)
                 observations.append(observation)
     run.update(status=('partial_smoke' if args.max_seconds and received/16000<duration else 'complete') if run['status']=='running' else run['status'],
         finished_at=utc_now(),received_seconds=received/16000,events=sequence,events_sha256=sha256(args.output/'events.jsonl'),
         peak_gpu_bytes=torch.cuda.max_memory_allocated() if args.device=='cuda' else None)
     if args.save_emissions:
         additional={'dense_log_probs':np.concatenate([row[3] for row in observations]) if observations else np.empty((0,40),dtype=np.float32)} if event_output else {}
+        if onset_hmm:additional={'onset_probability':np.concatenate([row[3] for row in observations]) if observations else np.empty(0,dtype=np.float32)}
         np.savez_compressed(args.output/'emissions.npz',log_probs=np.concatenate([r[0] for r in observations]) if observations else np.empty((0,40),dtype=np.float32),
             voice=np.concatenate([r[1] for r in observations]) if observations else np.empty(0,dtype=np.float32),
             times=np.concatenate([r[2] for r in observations]) if observations else np.empty(0,dtype=np.float64),
@@ -154,6 +174,7 @@ if __name__=='__main__':
     parser.add_argument('--device',choices=['cpu','cuda'],default='cpu');parser.add_argument('--save-emissions',action='store_true')
     parser.add_argument('--sequence-output',action='store_true',help='Actual separately learned CTC blank/phone head, never dense silence-as-blank')
     parser.add_argument('--event-output',action='store_true',help='Directly timed phone-onset head; no-onset is neither dense silence nor CTC repeat blank')
+    parser.add_argument('--onset-hmm',choices=('learned','fixed'),help='Same acoustic/onset heads: learned normalized transitions or original fixed-duration control')
     parser.add_argument('--ctc-end-blank-line',choices=('gap','previous_line'),default='gap',
         help='Original gap baseline or retain previous line through trailing blanks under unchanged voice/phone gates')
     parser.add_argument('--max-seconds',type=float);parser.add_argument('--deadline',type=float,required=True);args=parser.parse_args()

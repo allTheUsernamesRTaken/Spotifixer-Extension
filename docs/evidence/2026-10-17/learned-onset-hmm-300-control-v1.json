@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T09:52:38.316426+00:00",
+  "meaning": "same-checkpoint actual received tracking-only comparison on exposed jam01regression",
+  "all_acoustic_onset_and_frame_arrays_bit_equal": {
+    "log_probs": true,
+    "voice": true,
+    "times": true,
+    "onset_probability": true,
+    "packet_frame_ends": true
+  },
+  "model_and_input_source_hashes_equal": true,
+  "display_recovery_config_equal": true,
+  "checkpoint_sha256": "60826566d0a81d811a0094cc31d9310fc298b7328ef88a50ffbf8ba7d1a2e40c",
+  "runtime_source_sha256": {
+    "replay_phone.py": "aadcb03ce950377052b38efa125509c1749e9bee435cbf587ceb4a36644aea51",
+    "phone_alignment.py": "97ec6e73f975c134524ebd82720f188c8e2ef54a67ad5a4d0c77e5feee1ed87e",
+    "phone_model.py": "72f6ad46df17d6ce1f165aaff243890773edb3cbf88bcbb48240ab7dae3c2ca6",
+    "nus48e.py": "dabd128560c1387558cec78ac5bd31062f7e9cd2ace6600ca6fbfed7986c74c6",
+    "mel_model.py": "e2498db455c2fd081cda30e0008f4c9eacc2db2601cdba96aaf944235e71dd8c",
+    "incremental_model.py": "96910b19aafe4f14dce5c43b5d8aebd05aa95daf69d5a9d97457b096d4e492d4",
+    "model.py": "d5fb9456ae9b6f00abd96ff5bed93002d7dc96fc2f39ad10193ae41f3063126a",
+    "phone_onset_model.py": "6f48615178c933ee08abcc03d254013dd34be28ece71a07ccf0d103a45fa521e",
+    "phone_event_runtime.py": "5d3068826a40ba423e2c72ff445683999e55f8f39f0cf16fe9c29368ba1cc37d",
+    "phone_onset_hmm.py": "b53512113326c03ceff6ff12e0f48e97910cc513aec0dd7c8940103b21e1000f"
+  },
+  "arms": [
+    {
+      "mode": "learned",
+      "directory": "experiments\\streaming-pilot\\results\\phone-jam01-onset-hmm-learned-300-v1",
+      "run_sha256": "ef24b2e85f9cdcbe354e9c6a362f010904954a51a2c24b6ba0c2d6244eab2e86",
+      "events_sha256": "96dea4b05d028ddc72f26a9f3a20bc495bb51086c9ee5a4fa7864261096e66b2",
+      "evaluation_sha256": "561005cfab40f81084e79bd209ae8efd9ed3a30b66aa59406e0a632b3ab97d76",
+      "readiness_seconds": 2.46064859998296,
+      "maximum_best_line": 34,
+      "successful_recovery_changes": 19,
+      "metrics": {
+        "correct_line_coverage": 0.03853916521160551,
+        "display_precision": 0.04661129376901389,
+        "sung_abstention_rate": 0.37983561033592733,
+        "unacquired_lines": 42,
+        "predicted_nonsung_seconds": 31.657101853385562,
+        "stable_acquisition_delay_seconds": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "max": null
+        },
+        "incorrect_jumps": 50,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.01605779997771606,
+          "p95": 0.08795350001309998,
+          "max": 2.247547999975504
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 2.22064859998296
+        },
+        "real_time_factor": 0.11791175505207378
+      }
+    },
+    {
+      "mode": "fixed",
+      "directory": "experiments\\streaming-pilot\\results\\phone-jam01-onset-hmm-fixed-300-v1",
+      "run_sha256": "c982c7517ec7dc8bedfe5f9b6bffaaa4ac265762a5c4cd656b761af8e36ab80d",
+      "events_sha256": "43b6b036f99a5a90fb54aba883402e595878dfee7a94f5531f01b1d19e7c6071",
+      "evaluation_sha256": "c91696858dc630860fd10aff0ca89f65ea516815cae82cb4dcc9a211a531cb8e",
+      "readiness_seconds": 2.3591341999999713,
+      "maximum_best_line": 41,
+      "successful_recovery_changes": 23,
+      "metrics": {
+        "correct_line_coverage": 0.04384836428359742,
+        "display_precision": 0.04770307423231907,
+        "sung_abstention_rate": 0.3100114507390605,
+        "unacquired_lines": 40,
+        "predicted_nonsung_seconds": 35.111355502741844,
+        "stable_acquisition_delay_seconds": {
+          "count": 2,
+          "p50": 0.7397661368297257,
+          "p95": 1.3836802459943058,
+          "max": 1.3836802459943058
+        },
+        "incorrect_jumps": 59,
+        "end_to_end_seconds": {
+          "count": 1011,
+          "p50": 0.016274599998723716,
+          "p95": 0.0629559000080917,
+          "max": 2.1359749000018926
+        },
+        "queue_seconds": {
+          "count": 1011,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 2.119134199999971
+        },
+        "real_time_factor": 0.10114753819305965
+      }
+    }
+  ],
+  "tests": {
+    "passed": 18,
+    "command": "python -X utf8 -m unittest test_phone_onset_hmm test_phone_onset_model test_phone_ctc_runtime test_phone_replay"
+  },
+  "decision": "dense evidence removes categorical stall, but learned transitions do not improve useful highlighting at300. Preserve both; continue still-learning direct onset source fit to1000under unchanged2000schedule and investigate real-mixture supervision.",
+  "limits": "no independent artist-held-out test, live browser/capture overhead or calibrated correctness claim; no confidence gates/denominators relaxed"
+}

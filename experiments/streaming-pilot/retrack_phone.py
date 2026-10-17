@@ -22,6 +22,8 @@ def retrack(args):
     run=json.loads((args.replay/'run.json').read_text())
     if run.get('architecture') in ('mel_phone_sequence_ctc','mel_phone_onset_events'):
         raise ValueError('Sequence CTC blank or phone-onset event0 cannot be retracked as dense silence')
+    if str(run.get('architecture','')).startswith('mel_phone_onset_hmm_'):
+        raise ValueError('Use explicit same-head learned/fixed onset-HMM control; generic dense retracking would discard transition semantics')
     if (run['status']!='complete' or sha256(args.replay/'events.jsonl')!=run['events_sha256']
             or sha256(args.replay/'emissions.npz')!=run['emissions_sha256']
             or sha256(args.replay/'pronunciations.json')!=run['pronunciation_sha256']

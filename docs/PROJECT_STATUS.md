@@ -1,6 +1,6 @@
 # Spotifixer current work period
 
-Updated2026-10-17T09:32Z. **Feature incomplete; native Goal ACTIVE, verified09:31Z.**
+Updated2026-10-17T09:54Z. **Feature incomplete; native Goal ACTIVE, verified09:31Z.**
 Owner continued after a reset; earlier usageLimited controller state did not
 prevent the new authorized turn. Do not end an active build because of that
 historical flag. Previous chat stays paused. Start2d7b623; latest implementation
@@ -32,7 +32,15 @@ results/phone-encoder-pair-completion-v1. Serial fit minimum observed free
 space6.727GB; this does not establish the cause of the earlier transient drop.
 Keep large CPU evaluations separate from a full-encoder GPU fit.
 
-**No owned GPU/CPU job remains active.** Onset pilot PID17912 / exec94415completed
+**One GPU job: onset continuation PID41936 / exec60711**, same original output
+results/nus-phone-onset-scratch-v1. Exact300optimizer/RNG restored, steps2000/
+eval100/stop-after1000/max1200cumulative/deadline1792288800. Latest verified700:
+onset AP.5443, point.5precision72.73%/recall26.05%, dense voiced-phone52.14%.
+Both CPU learned/fixed HMM replays68544/59009completed and scored. Their raw
+dense/activity/onset/time arrays are bit-equal; configs/inputs/source hashes match.
+Learned3.85%coverage/4.66%precision,42missed; fixed4.38%/4.77%,40missed. Both fail.
+[Frozen tracking-only comparison](evidence/2026-10-17/learned-onset-hmm-300-control-v1.json).
+Original onset pilot PID17912 / exec94415completed
 its300review checkpoint in116.67s. Output results/nus-phone-onset-scratch-v1;
 same original own overlay3250parent, NUS/audit/708backgrounds, new onset source
 audit, steps2000/eval100/stop300/max1200/deadline1792288800. It is not a completed
@@ -47,13 +55,18 @@ Both encoder synthetic-overlay jobs48026/95420completed, exact4input chains matc
 [Head-control result](evidence/2026-10-17/nus-human-phone-head-sharing-300-v1.json),
 [encoder robustness](evidence/2026-10-17/full-encoder-phone-2000-robustness-v1.json).
 
-Next implement/compare dense acoustic HMM matching with learned onset/voice
-transition guidance against fixed-duration matching on the same300checkpoint.
+Dense acoustic HMM matching with learned onset/voice transition guidance is
+implemented and compared against fixed-duration matching on the same300checkpoint.
 The categorical event graph reached only line1of42despite915expected event mass
 versus616supplied phones. More loss reduction alone will not fix that decoder.
 Keep frozen categorical controls; no confidence/blank-bias sweep. Dense evidence
 must remain active during no-onset frames/held notes. Then assess whether to
-extend the source onset fit toward1000under its unchanged2000step schedule.
+source onset fit reaches1000under its unchanged2000step schedule. Prepare a
+bounded real-mixture human-word path stage retaining original timed NUS anchors;
+source lyric/timing quality and weak studio-activity targets remain distinct.
+phone_onset_path_loss.py already matches runtime topology under normalized
+training emissions and passes finite-difference/repeat/gap tests. Its latent
+paths are not new phone-time gold. No mixture fit or scaling result claimed yet.
 
 ## Data and source authority
 
