@@ -1,4 +1,4 @@
-"""Serial laptop CPU/GPU probe; random weights, no model-quality claim.
+"""Serial laptop CPU/GPU probe; declared initialization, no model-quality claim.
 
 Training duplicates one supplied-chart crop to measure throughput/memory. This
 is deliberately not an accuracy, convergence or data-scaling experiment.
@@ -27,7 +27,7 @@ def sync(device):
 def probe(args):
     if args.output.exists():raise FileExistsError('Preserve runtime receipt; use a fresh output')
     args.output.mkdir(parents=True);source=args.output/'source';source.mkdir()
-    for name in ('benchmark_runtime.py','model.py','incremental_model.py','mel_model.py','human_corpus.py','corpus.py'):
+    for name in ('benchmark_runtime.py','model.py','incremental_model.py','mel_model.py','emformer_model.py','human_corpus.py','corpus.py'):
         shutil.copyfile(HERE/name,source/name)
     torch.set_num_threads(4);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
     cohort=HERE/'results/human-review-v2';manifest=json.loads((cohort/'manifest.json').read_text(encoding='utf-8'))
@@ -35,11 +35,13 @@ def probe(args):
     if sha256(audio)!=row['wav_sha256']:raise ValueError('Runtime recording changed')
     with wave.open(str(audio)) as handle:pcm=np.frombuffer(handle.readframes(PACKET*args.packets),dtype='<i2').astype(np.float32)/32768
     run={'schema':1,'status':'running','started_at':utc_now(),'pid':__import__('os').getpid(),
-         'meaning':'runtime only; random weights, exposed recording and chart labels; no accuracy/scaling result',
+         'meaning':'runtime only; exposed recording; no accuracy/scaling result. Emformer has a pretrained encoder/fresh heads; others random weights.',
          'torch':torch.__version__,'cpu':platform.processor(),'threads':4,'tf32':False,
-         'gpu':torch.cuda.get_device_name(0),'gpu_total_bytes':torch.cuda.get_device_properties(0).total_memory,
+         'gpu':torch.cuda.get_device_name(0) if args.devices!='cpu' else None,'gpu_total_bytes':torch.cuda.get_device_properties(0).total_memory if args.devices!='cpu' else None,
          'audio_sha256':sha256(audio),'source_sha256':{p.name:sha256(p) for p in source.iterdir()},
-         'packet_seconds':.24,'context_seconds':.24,'requested_packets':args.packets,'cases':[]}
+         'packet_seconds':.24,'context_seconds':.04 if args.architecture=='emformer' else .24,
+         'context_policy':'160ms main blocks,40ms right block,12.5ms STFT lookahead' if args.architecture=='emformer' else '240ms emission release delay',
+         'requested_packets':args.packets,'cases':[]}
     def save():atomic_json(args.output/'runtime.json',run)
     def guard():
         if time()>=args.deadline or shutil.disk_usage(args.output).free<5*1024**3:raise TimeoutError('Deadline/headroom')
@@ -48,8 +50,11 @@ def probe(args):
                 ('incremental',lambda:IncrementalAcoustic(0),IncrementalStream),
                 ('mel',lambda:MelAcoustic(0),IncrementalStream)]
     candidates=[row for row in candidates if args.architecture=='all' or row[0]==args.architecture]
+    if args.architecture=='emformer':
+        from emformer_model import EmformerAcoustic,EmformerStream
+        candidates=[('emformer',lambda:EmformerAcoustic(),lambda model,device,**_:EmformerStream(model,device))]
     for architecture,factory,stream_type in candidates:
-        for device in ('cpu','cuda'):
+        for device in (('cpu','cuda') if args.devices=='both' else (args.devices,)):
             guard();started=perf_counter();model=factory().to(device).eval()
             sync(device);startup=perf_counter()-started;stream=stream_type(model,device,right_context=.24)
             for index in range(5):stream.accept(pcm[index*PACKET:(index+1)*PACKET])
@@ -76,6 +81,8 @@ def probe(args):
             run['cases'].append(case);save();print(json.dumps(case),flush=True)
             del stream,model;gc.collect()
             if device=='cuda':torch.cuda.empty_cache()
+    if args.inference_only:
+        run.update(status='complete',finished_at=utc_now());save();return
     corpus=HumanCorpus(cohort,ROOT/'docs/evidence/2026-10-16/human-chart-owner-spotcheck-v1.json')
     record=max((r for r in corpus.records['train'] if r['targets']),key=lambda r:r['right']-r['left'])
     values,target,voice,known=corpus.example(record)
@@ -118,7 +125,13 @@ if __name__=='__main__':
     parser.add_argument('--output',type=__import__('pathlib').Path,required=True);parser.add_argument('--deadline',type=float,required=True)
     parser.add_argument('--packets',type=int,default=128);parser.add_argument('--case-seconds',type=float,default=60.)
     parser.add_argument('--training-steps',type=int,default=10)
-    parser.add_argument('--architecture',choices=['windowed','incremental','mel','all'],default='all')
+    parser.add_argument('--architecture',choices=['windowed','incremental','mel','emformer','all'],default='all')
+    parser.add_argument('--devices',choices=['cpu','cuda','both'],default='both')
+    parser.add_argument('--inference-only',action='store_true')
     args=parser.parse_args()
     if args.packets<60 or args.training_steps<3 or args.case_seconds<=0:parser.error('Insufficient/invalid runtime probe')
-    with process_lock(ROOT/'experiments/streaming-alignment/results/gpu.lock'):probe(args)
+    if args.devices=='cpu' and not args.inference_only:parser.error('CPU-only currently measures inference; add --inference-only')
+    if args.architecture=='emformer' and not args.inference_only:parser.error('Emformer training requires separately matched40ms supervision; use --inference-only for runtime')
+    if args.devices=='cpu':probe(args)
+    else:
+        with process_lock(ROOT/'experiments/streaming-alignment/results/gpu.lock'):probe(args)

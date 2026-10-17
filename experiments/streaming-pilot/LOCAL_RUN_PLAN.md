@@ -25,6 +25,24 @@ runtime measuredP95CPU5.94ms/GPU3.41ms; no cloud needed. Check1000/2000developme
 and acoustic dependence before extending. A stop-request.json in the run output
 requests a cooperative latest-state checkpoint; it does not pause the thread Goal.
 
+Secondary full pretrained-encoder candidate is now prepared in
+`emformer_model.py`: official LibriSpeech Emformer encoder, fresh character CTC
+and activity heads,63.64Mparameters. This is distinct from the narrow matched
+CNN-kernel control and changes architecture/capacity/context versus2.07Mscratch.
+CPU acousticP95 .1308s fits240ms cadence in a30.72s short probe; no tracker/capture
+cost included. No GPU baseline job or fine-tuning has started. Local assets307.1MB
+are hashed and ignored. Current scratch GPU job retains priority.
+
+Its `emformer_supervision.py` preserves global160ms block phase, at most8s prefix,
+whole author text, real right context and40ms output frames. One crop per source
+split is ineligible (train tail lacks context, dev text exceeds CTC capacity);
+use a common eligible pool for a controlled comparison. Nearest-frame activity
+proxy remains weak. Parallel encoder backprop includes prefix gradients, unlike
+the scratch no-grad prime; declare/match this when interpreting results. A real
+CPU forward/backward passed without optimizer updates. After the current fit is
+terminal, measure GPU training memory/runtime, then integrate bounded/resumable
+fine-tuning. Do not run a second heavy GPU job or claim fine-tuned accuracy yet.
+
 Start after the owner's positive report for all12prepared MUSDB checks. Keep
 that report at its exact source/check hashes; no per-field exported verdicts,
 whole-song certification or exact sung boundaries are inferred.

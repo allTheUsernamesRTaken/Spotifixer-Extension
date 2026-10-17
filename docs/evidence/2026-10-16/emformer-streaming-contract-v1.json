@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T00:32:53.907378+00:00",
+  "meaning": "secondary streaming-encoder plumbing, runtime and CPU gradients only; not fine-tuned accuracy",
+  "architecture": "official LibriSpeech Emformer encoder with fresh29character CTC and activity heads",
+  "parameters": 63636510,
+  "source": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\emformer-contract-record-v1\\source",
+  "source_sha256": {
+    "emformer_model.py": "40631ab419c7026cc3d15006afb19394eed55f83ac6475baeaf14ba59a30ed0d",
+    "emformer_supervision.py": "85d184f645d89a065d56545a3d42ef03ddd751ce9bd67d0224557bd104595b8b",
+    "prepare_emformer.py": "7ee16aa5c359d16fa034baebd2b372f96d53a8f3ebe97e035e3f31dae7799ddf",
+    "test_emformer.py": "f743ab32a8230033b258c84e59b566c7e3b666d187233ef8a00983ecdda31f30",
+    "test_emformer_supervision.py": "c6d1d99583f02235621d8bd794e7832c79fd5069ae44232c5e0fc2c4ddcdeaf4",
+    "stream_session.py": "50bb6ed5ab201e95dfa8d93bb0f718976da745e13aca5b36ee72d54d8f91f256",
+    "test_stream_session.py": "ef7982c20e95a001e589ab681d3b143946b4abafbcaf2576444c06659456f8bf",
+    "benchmark_runtime.py": "e655742e0e06cde5b89a8ad21089c86365bfdcc95ee07d494fcc072e3f6ecfff"
+  },
+  "asset_receipt_sha256": "5b7a2396cd30d4cc84354bd61dc87d2ff7d553b00ebad6b1fd0692107537d574",
+  "asset_provenance": {
+    "schema": 1,
+    "status": "complete",
+    "recorded_at": "2026-10-17T00:26:13.213610+00:00",
+    "source_sha256": "7ee16aa5c359d16fa034baebd2b372f96d53a8f3ebe97e035e3f31dae7799ddf",
+    "assets": [
+      {
+        "file": "emformer_rnnt_base_librispeech.pt",
+        "url": "https://download.pytorch.org/torchaudio/models/emformer_rnnt_base_librispeech.pt",
+        "bytes": 307096321,
+        "etag": "\"dfdc90e9553eba8104dc93c7287a42e8-18\"",
+        "sha256": "8e4af7d95cdd1c4bec65cc33f2ab80dfaa7c1afec27a94afae4e60a3b5664f42"
+      },
+      {
+        "file": "global_stats_rnnt_librispeech.json",
+        "url": "https://download.pytorch.org/torchaudio/pipeline-assets/global_stats_rnnt_librispeech.json",
+        "bytes": 3905,
+        "etag": "\"4847568ba960fb15273c00141101bd8f\"",
+        "sha256": "be2f80418ef66bad30dcd5556e194f95234d75c5d2b94a92d7a766d31900df87"
+      }
+    ],
+    "purpose": "secondary pretrained streaming-encoder CTC comparison; not teacher labels or the primary scratch model",
+    "provenance": "official torchaudio LibriSpeech Emformer RNN-T bundle; retain encoder, replace RNN-T predictor/joiner with fresh character CTC/activity heads",
+    "source": "https://docs.pytorch.org/audio/2.8/tutorials/online_asr_tutorial.html",
+    "recipe": "https://github.com/pytorch/audio/tree/v2.8.0/examples/asr/emformer_rnnt",
+    "terms": "PyTorch Audio code BSD-2-Clause; LibriSpeech source audio CC BY4.0. Model download has no separate per-file license statement; do not infer an open redistribution grant.",
+    "limits": "Speech initialization, not singing quality evidence. Changed architecture/size/context versus custom scratch; CNN-only matched control remains separate. No public rollout/upload.",
+    "gpu_job_started": false,
+    "paid_compute_used": false,
+    "test_data_read": false
+  },
+  "runtime": {
+    "architecture": "emformer",
+    "device": "cpu",
+    "parameters": 63636510,
+    "model_load_seconds": 0.7499156999983825,
+    "packets": 128,
+    "received_seconds": 30.72,
+    "steady_packets": 94,
+    "steady_service_p50_seconds": 0.10242720000678673,
+    "steady_service_p95_seconds": 0.13082376000238582,
+    "max_service_seconds": 0.13620130001800135,
+    "acoustic_real_time_factor": 0.3756081249984315,
+    "packets_exceeding_cadence": 0,
+    "max_warm_queue_seconds": 0.0,
+    "retained_state_elements_max": 615980,
+    "retained_state_units": "float32 raw/feature/hidden/pending elements",
+    "peak_gpu_allocated_bytes": null,
+    "tracker_capture_transport_included": false
+  },
+  "runtime_receipt_sha256": "31436433890b2b60b8d018255b7113d1271d33348d245ace8af0b49a2c41d1ef",
+  "runtime_source": "frozen source beside runtime receipt; later parallel-training forward API added, streaming class unchanged (verified)",
+  "runtime_limits": "concurrent with the primary scratch GPU fit; CPU4threads FP32,30.72s exposed source; acoustic only, no tracker/capture/transport/endurance",
+  "audio_context": {
+    "main_block_seconds": 0.16,
+    "right_block_seconds": 0.04,
+    "spectral_lookahead_seconds": 0.0125,
+    "encoder_frame_seconds": 0.04,
+    "final_audio_padding_at_inference": false
+  },
+  "supervision_probe": {
+    "sha256": "2e13bf685f475e10d18e3d7f621c4d45ff8a76e68c6a84339502814f1702af32",
+    "meaning": "one CPU forward/backward on real train text; no optimizer updates or quality claim",
+    "device": "cpu",
+    "counts": {
+      "train": {
+        "source_crops": 1889,
+        "eligible_crops": 1888,
+        "rejected": {
+          "insufficient_real_right_context": 1
+        },
+        "songs": 73,
+        "text_crops": 1253
+      },
+      "valid": {
+        "source_crops": 464,
+        "eligible_crops": 463,
+        "rejected": {
+          "insufficient40msCTCframes": 1
+        },
+        "songs": 16,
+        "text_crops": 329
+      }
+    },
+    "source_sha256": {
+      "emformer_model.py": "40631ab419c7026cc3d15006afb19394eed55f83ac6475baeaf14ba59a30ed0d",
+      "emformer_supervision.py": "85d184f645d89a065d56545a3d42ef03ddd751ce9bd67d0224557bd104595b8b",
+      "musdb_corpus.py": "987573b9fff8cfa232fb8ee958e6f2ef2b7db8e01280076a6999bcda01d17ab3"
+    },
+    "record": {
+      "id": "musdb01",
+      "line": 2,
+      "left": 224000,
+      "right": 320000,
+      "label_status": "author_transcribed_section_not_exact_sung_boundaries"
+    },
+    "window": {
+      "start": 97280,
+      "end": 320680,
+      "first": 198,
+      "last": 348,
+      "main_feature_frames": 1392,
+      "priming_seconds": 7.92,
+      "post_section_audio_seconds": 0.0425
+    },
+    "ctc_frames": 150,
+    "target_characters": 45,
+    "known_activity_frames": 116,
+    "loss": 8.629460334777832,
+    "selected_gradient_norms": {
+      "encoder.input_linear.weight": 0.38121649622917175,
+      "ctc.weight": 24.837831497192383,
+      "voice.weight": 1.4306055307388306
+    },
+    "elapsed_seconds": 2.1895559999975376,
+    "test_data_read": false,
+    "gpu_job_started": false,
+    "optimizer_updates": 0
+  },
+  "verification": "8 session/Emformer tests passed together in3.152s;2 supervision arithmetic tests passed in0.012s. Earlier42tests remain passed; no full-suite rerun claim.",
+  "contracts": "official spectrum parity; arbitrary received packets; parallel/cached encoder parity; train/eval parity; finite encoder/head gradients; future replacement; bounded state; seek/reset/clock and display expiry",
+  "prior_session_receipt_source_snapshot": {
+    "receipt": "docs\\evidence\\2026-10-16\\mel-firstlisten-failure-v1.json",
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-progress-record-v1\\source",
+    "sha256": "1dc0d153b99f2b081384d8eec16a04457b6afb50961ba1cb2575e0b4d004bd3b"
+  },
+  "status": "prepared; full fine-tuning trainer not yet integrated or run",
+  "comparison_limits": "63.64M pretrained versus2.07M custom scratch changes architecture/capacity/context, not an initialization-only ablation. CNN-only matched control is separate. One crop per split excluded by40ms feasibility/real context; use common eligible data for a controlled comparison.",
+  "training_limits": "Parallel full-prefix gradients differ from scratch no-grad priming; declare or match this before interpreting a gain. Voice targets nearest-sample the weak20ms proxy.",
+  "next": "After primary GPU job completes or is cooperatively checkpointed, measure serial GPU training runtime/memory, integrate bounded/resumable fit with40ms masks, and compare on common data. No second GPU job started.",
+  "test_payloads_read": false,
+  "paid_compute_used": false,
+  "external_uploads": false
+}

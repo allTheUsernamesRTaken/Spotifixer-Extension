@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-10-17T00:23:55.999577+00:00",
+  "meaning": "failed first-listen received replay; exposed regression, not live browser or test",
+  "replay": {
+    "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-jam01-replay-v1",
+    "checkpoint_step": 1500,
+    "checkpoint_sha256": "4ea67f3d87eac3c9ad149dd8742af311f16ebbc4a7a97445307fe6e004048caf",
+    "events": 1011,
+    "right_context_seconds": 0.0,
+    "device": "cpu",
+    "audio_sha256": "764c2fbeb20319d81719524befaffd1a3765967779303900571bf9d93ff3c5ff",
+    "lyrics_sha256": "81036d1c46ecf7be91f14a53e165b540f5960f135868a3710a719aa0a476d2af",
+    "reference_sha256": "0108ea1357c22fac7224465d8c0990c768d7777ff447adaacc78d60998425624",
+    "reference_read_policy": "only after frozen predictions",
+    "hashes": {
+      "run.json": "0a4b82dec728e3d20cdc4aa99bf8e5b1fd87ccf16417fa7aa54c96ec47b7165a",
+      "events.jsonl": "87493a1f0fc9f6551391f37f738f5da3072c87cec6f70b5ea65523e9b4f949d9",
+      "evaluation.json": "06b08a324b87c4b10a79e2984dca144917d8b8d66bd67ce2eeba28bf58b8ae5f"
+    },
+    "metrics": {
+      "correct_line_coverage": 0.0,
+      "display_precision": null,
+      "displayed_seconds": 0,
+      "sung_abstention_rate": 1.0,
+      "unacquired_lines": 42,
+      "nonsung_prediction_rate": 0.0,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 0.08032280000043102,
+        "p95": 0.10469670002930798,
+        "max": 0.1226285999873653
+      },
+      "inference_seconds": {
+        "count": 1011,
+        "p50": 0.013880499987863004,
+        "p95": 0.01849330001277849,
+        "max": 0.05570200001238845
+      },
+      "queue_seconds": {
+        "count": 1011,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "real_time_factor": 0.3436799481375918
+    }
+  },
+  "comparison": {
+    "baseline_receipt": "docs/evidence/2026-10-16/weighted-forward-all-display-v1.json",
+    "baseline_metrics": {
+      "correct_line_coverage": 0.5309843861866586,
+      "display_precision": 0.5550793052873045,
+      "displayed_seconds": 146.53790499977595,
+      "predicted_nonsung_seconds": 44.26471502226954,
+      "nonsung_prediction_rate": 0.49530035684880847,
+      "unacquired_lines": 13,
+      "sung_abstention_rate": 0.33236585714467265,
+      "end_to_end_seconds": {
+        "count": 1011,
+        "p50": 0.0037690000026486814,
+        "p95": 0.03361210000002757,
+        "max": 0.042439799988642335
+      },
+      "queue_seconds": {
+        "count": 1011,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "real_time_factor": 0.06138798735945135
+    },
+    "conclusion": "New model displays nothing; precision undefined, not a better-precision result or matched precision tradeoff. NUS is stronger.",
+    "runtime_limits": "CPU replay concurrent with GPU fit and CPU diagnosis; excludes capture/browser/network. Old NUS runtime historical."
+  },
+  "learning_diagnostics": [
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-learning-diagnosis-v2",
+      "sha256": "8f368a09724e566b179a313c8561959d79c4791b1c117f8a7a962144c8bd876a",
+      "checkpoint_step": 1500,
+      "checkpoint_sha256": "4ea67f3d87eac3c9ad149dd8742af311f16ebbc4a7a97445307fe6e004048caf",
+      "summary": {
+        "train": {
+          "examples": 16,
+          "text_examples": 8,
+          "character_error_rate": 1.0,
+          "empty_text_decodes": 8,
+          "mean_text_blank_probability": 0.9055183827877045,
+          "mean_text_logit_time_std": 0.15462223114445806,
+          "mean_text_ctc": 3.2206189406155774,
+          "mean_silent_audio_ctc": 3.541673859951142,
+          "mean_reversed_audio_ctc": 3.191122032048364,
+          "mean_probability_change_vs_silence": 0.0028623171092476696
+        },
+        "valid": {
+          "examples": 16,
+          "text_examples": 8,
+          "character_error_rate": 1.0,
+          "empty_text_decodes": 8,
+          "mean_text_blank_probability": 0.897168718278408,
+          "mean_text_logit_time_std": 0.18504124588798732,
+          "mean_text_ctc": 3.861385726978603,
+          "mean_silent_audio_ctc": 3.7713227161992178,
+          "mean_reversed_audio_ctc": 3.955413615272393,
+          "mean_probability_change_vs_silence": 0.00426072915433906
+        }
+      },
+      "extended_controls": false,
+      "limits": "learning diagnosis only; no quality or significance test"
+    },
+    {
+      "directory": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-learning-controls-v1",
+      "sha256": "2a29a49c214df2cdf2ab02cfb3227ec5d99c02431a7d6054d162cfb3cc62eb2e",
+      "checkpoint_step": 1750,
+      "checkpoint_sha256": "50e54f8c39f9e24c3503b22662ab490682f3c99d93882857d6ae30525272c91c",
+      "summary": {
+        "train": {
+          "examples": 16,
+          "text_examples": 8,
+          "character_error_rate": 1.0,
+          "empty_text_decodes": 8,
+          "mean_text_blank_probability": 0.9141182973980904,
+          "mean_text_logit_time_std": 0.42758630216121674,
+          "mean_text_ctc": 3.204575298704979,
+          "mean_silent_audio_ctc": 4.372941699604805,
+          "mean_reversed_audio_ctc": 3.1896315085815514,
+          "mean_probability_change_vs_silence": 0.004837351800233591,
+          "mean_controls": {
+            "reset_mixture": 3.156050965717986,
+            "primed_original_vocals": 3.143869421714023,
+            "reset_original_vocals": 3.2622711366971893,
+            "real_audio_reversed_target_ctc": 3.257785066810455,
+            "reversed_audio_reversed_target_ctc": 3.2387058735307153,
+            "temporal_text_interaction": 0.004135403156312389
+          }
+        },
+        "valid": {
+          "examples": 16,
+          "text_examples": 8,
+          "character_error_rate": 1.0,
+          "empty_text_decodes": 8,
+          "mean_text_blank_probability": 0.9270332306623459,
+          "mean_text_logit_time_std": 0.3709747208049521,
+          "mean_text_ctc": 3.7181796805333143,
+          "mean_silent_audio_ctc": 4.21231530842742,
+          "mean_reversed_audio_ctc": 4.171341262471759,
+          "mean_probability_change_vs_silence": 0.003935590990295168,
+          "mean_controls": {
+            "reset_mixture": 3.8905259071131537,
+            "primed_original_vocals": 3.1082367577831733,
+            "reset_original_vocals": 3.1216687419262694,
+            "real_audio_reversed_target_ctc": 3.7710100149019876,
+            "reversed_audio_reversed_target_ctc": 4.186363424277731,
+            "temporal_text_interaction": 0.03780817256270058
+          }
+        }
+      },
+      "extended_controls": true,
+      "limits": "Original vocals are oracle diagnostic inputs. Reset controls change history. Temporal interaction is a diagnostic, not accuracy or a significance test."
+    }
+  ],
+  "session_contract": {
+    "implementation": "experiments/streaming-pilot/stream_session.py",
+    "sha256": "1dc0d153b99f2b081384d8eec16a04457b6afb50961ba1cb2575e0b4d004bd3b",
+    "tests_sha256": "ef7982c20e95a001e589ab681d3b143946b4abafbcaf2576444c06659456f8bf",
+    "verification": "4 tests passed in0.299s with real random-weight spectral model; injected highlight/error for expiry test",
+    "scope": "class only, not production HTTP/capture/UI; no quality claim",
+    "clock_tolerance_seconds": 0.65,
+    "prediction_expiry_seconds": 0.48,
+    "controls": "seek/pause/resume/stop; gaps and discontinuities clear acoustic/tracker/display state"
+  },
+  "test_payloads_read": false,
+  "paid_compute_used": false,
+  "training_progress": {
+    "snapshot": "C:\\Users\\danie\\OneDrive\\Desktop\\Spotifixer-Extension\\experiments\\streaming-pilot\\results\\mel-progress-record-v1\\training-run.json",
+    "sha256": "9fcd6661a0be46c1fbe6c7160bc2622a8e5a493996735fc0eea6cdd97e81779a",
+    "status": "running",
+    "last_checkpoint": {
+      "step": 2750,
+      "validation": {
+        "loss": 3.060366888658609,
+        "ctc": 3.0072735843248664,
+        "voice": 0.530933231691597,
+        "blank_fraction": 0.9814323037862778,
+        "character_errors": 29.3125,
+        "characters": 31.6,
+        "weak_character_error_rate": 0.9276107594936709,
+        "text_examples": 109,
+        "gap_examples": 51,
+        "text_ctc": 4.370561595356793,
+        "gap_ctc": 0.09357959996251498
+      },
+      "training": {
+        "ctc": 2.0978610683232546,
+        "voice": 0.435470812022686,
+        "blank_fraction": 0.9753495454788208,
+        "character_errors": 26.0,
+        "characters": 30.25
+      },
+      "training_diagnostic": null,
+      "elapsed_seconds": 989.3956696999958
+    },
+    "not_terminal": true,
+    "only_heavy_gpu_job_pid": 30820
+  }
+}

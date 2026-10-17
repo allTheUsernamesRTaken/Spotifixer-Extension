@@ -218,7 +218,35 @@ when repeated text cannot identify a unique section. On seek or track change,
 clear acoustic/history/display state and acquire again from received audio.
 Playback position can detect discontinuities; it cannot supply lyric timestamps.
 
-Train/dev/test are separated by artist ID and normalized name. The 50-song
+`stream_session.py` now implements the received-packet/controller boundary for
+either candidate. Pauses, seeks, dropped packets and large clock discontinuities
+reset acoustic and tracker state together; duplicate packets reject before
+mutation. Displays expire after two absent240ms packets and inference errors
+clear prior state. Generation/track identity accompanies predictions so the
+consumer can reject old responses after a reset. This is experimental Python
+logic, not yet the production helper/UI. Contract tests are not quality evidence.
+
+The secondary full pretrained candidate is the official speech
+[Emformer](https://arxiv.org/abs/2010.10759) encoder from the
+[torchaudio2.8 streaming bundle](https://docs.pytorch.org/audio/2.8/tutorials/online_asr_tutorial.html),
+with fresh character CTC and activity heads. It retains the full pretrained
+encoder, unlike the narrow CNN-kernel control.63,636,510parameters versus2.07M
+custom scratch; no initialization-only conclusion across those architectures.
+Global centered spectral frames wait for real12.5ms right samples.160ms main
+blocks plus40ms right blocks use cached attention; output grid40ms. End-of-input
+tails are not padded into invented observations. Tests verify the official
+spectrum, parallel/cached and train/eval parity, future replacement, gradients,
+packet boundaries, bounded state and seek clock. No fine-tuning yet.
+
+An acoustic-only CPU probe gaveP95 .1308s at240ms packets on30.72s while the
+scratch GPU job continued; no warm queue,615,980retained float32elements. This is
+not accuracy, thermal endurance, GPU capacity or full helper latency. Author
+sections map to40ms frames with whole text and real right context; one train and
+one dev crop fail tail/CTC feasibility. Shared eligible data and declared
+full-prefix versus no-grad-priming differences are needed for comparison. Real
+CPU forward/backward is finite; no optimizer updates or paid run occurred.
+
+Historical MulJam train/dev/test were separated by artist ID and normalized name. The 50-song
 training subset is nested inside 200. Existing 64 training and 10 dev recordings
 remain exposed research data. The additional dev artists and official test
 identities are pinned in ignored manifests. No test audio, lyrics or timestamps
@@ -236,7 +264,7 @@ a positive song-level spot check, without exact boundary corrections. Never
 promote unreviewed songs to human ground truth or claim useful quality from
 training loss without first-listen highlighting evaluation.
 
-After audit repair, compare scratch/pretrained at 50 and 200 songs with identical
+The original MulJam plan called for scratch/pretrained at50and200songs with identical
 examples, model size, optimizer candidates, seeds, update counts, stopping rules
 and tracker. Report exposure and compute; a small run does not establish scratch
 scalability. Keep label repairs as a separate ablation. Select model checkpoints

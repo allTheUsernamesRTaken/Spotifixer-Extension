@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import shutil
 from time import time
+import wave
 import numpy as np
 import torch
 from data import HERE,atomic_json,sha256
@@ -41,10 +42,17 @@ def diagnose(args):
          'checkpoint_sha256':sha256(checkpoint),'checkpoint_source':str(args.checkpoint.resolve()),
          'cohort_sha256':sha256(args.cohort/'manifest.json'),'review_sha256':sha256(args.review),
          'source_sha256':{p.name:sha256(p) for p in source.iterdir()},'device':'cpu','records':[]}
-    def emissions(record,values):
+    def emissions(record,values,reset=False,vocals=False):
         left=record['left'];start=max(0,left-round(state['contract']['context_priming_seconds']*16000))//STRIDE*STRIDE
-        prefix=corpus.audio(record['id'])[start:left]
+        if vocals:
+            # Exact co-packaged original studio stem, verified by MusdbCorpus;
+            # oracle diagnostic input only, never available to live inference.
+            with wave.open(str(corpus.songs[record['id']]['audio'].with_name('original-vocals.wav'))) as handle:
+                handle.setpos(start);prefix=np.frombuffer(handle.readframes(left-start),dtype='<i2').astype(np.float32)/32768
+                values=np.frombuffer(handle.readframes(record['right']-left),dtype='<i2').astype(np.float32)/32768
+        else:prefix=corpus.audio(record['id'])[start:left]
         context=torch.from_numpy(prefix.copy())[None] if len(prefix) else None
+        if reset:context=None
         with torch.inference_mode():return supervised_chunk(model,torch.from_numpy(values)[None],context)
     def ctc_score(log_probs,targets):
         value=torch.nn.functional.ctc_loss(log_probs.transpose(0,1),torch.tensor(targets,dtype=torch.int64),
@@ -77,6 +85,20 @@ def diagnose(args):
                     reversed_audio_ctc=ctc_score(reverse.log_softmax(-1),record['targets']),
                     mean_probability_change_vs_silence=float(np.abs(frame_probs-silent_probs[0].exp().numpy()).mean()),
                     greedy_nonblank_frames=int((decoded!=0).sum()))
+                if getattr(args,'extended_controls',False):
+                    controls={}
+                    for name,reset,vocals in (('reset_mixture',True,False),('primed_original_vocals',False,True),
+                                              ('reset_original_vocals',True,True)):
+                        control,_=emissions(record,pcm,reset=reset,vocals=vocals)
+                        controls[name]=ctc_score(control.log_softmax(-1),record['targets'])
+                    reversed_target=record['targets'][::-1]
+                    # Audio/time reversal and target reversal preserve length and
+                    # adjacent-repeat count. The interaction controls for a
+                    # transcript prior that simply prefers English word order.
+                    controls['real_audio_reversed_target_ctc']=ctc_score(probabilities,reversed_target)
+                    controls['reversed_audio_reversed_target_ctc']=ctc_score(reverse.log_softmax(-1),reversed_target)
+                    controls['temporal_text_interaction']=(controls['real_audio_reversed_target_ctc']-row['correct_text_ctc'])-(controls['reversed_audio_reversed_target_ctc']-row['reversed_audio_ctc'])
+                    row['controls']=controls
             run['records'].append(row)
             atomic_json(args.output/'diagnosis.json',run)
     run['summary']={}
@@ -91,6 +113,10 @@ def diagnose(args):
             'mean_silent_audio_ctc':float(np.mean([r['silent_audio_ctc'] for r in text])),
             'mean_reversed_audio_ctc':float(np.mean([r['reversed_audio_ctc'] for r in text])),
             'mean_probability_change_vs_silence':float(np.mean([r['mean_probability_change_vs_silence'] for r in text]))}
+        if text and 'controls' in text[0]:
+            run['summary'][split]['mean_controls']={key:float(np.mean([r['controls'][key] for r in text])) for key in text[0]['controls']}
+    run['extended_controls']=bool(getattr(args,'extended_controls',False))
+    run['control_limits']='Original vocals are oracle diagnostic inputs. Reset controls change history. Temporal interaction is a diagnostic, not accuracy or a significance test.'
     atomic_json(args.output/'diagnosis.json',run)
     print(json.dumps({'checkpoint_step':run['checkpoint_step'],'summary':run['summary']},indent=2),flush=True)
 
@@ -100,6 +126,7 @@ if __name__=='__main__':
     parser.add_argument('--checkpoint',type=Path,required=True);parser.add_argument('--cohort',type=Path,required=True)
     parser.add_argument('--review',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--per-kind',type=int,default=8);parser.add_argument('--deadline',type=float,required=True)
+    parser.add_argument('--extended-controls',action='store_true',help='Compare reset history, exact original vocals and audio/target reversal; oracle diagnosis only')
     args=parser.parse_args()
     if args.per_kind<1:parser.error('Need a nonempty diagnostic sample')
     diagnose(args)
