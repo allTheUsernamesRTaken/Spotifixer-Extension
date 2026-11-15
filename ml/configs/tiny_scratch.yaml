@@ -1,0 +1,4 @@
+extends: tiny_pretrained.yaml
+hypothesis: With the same batched pipeline and schedule, a scratch Emformer can memorize eight lines; this diagnoses optimization rather than generalization.
+model:
+  initialization: scratch

@@ -1,0 +1,4 @@
+extends: tiny_scratch.yaml
+hypothesis: Raising only the scratch encoder learning rate from 0.0001 to 0.001 will escape slow blank collapse and memorize the eight lines sooner.
+train:
+  encoder_lr: 0.001

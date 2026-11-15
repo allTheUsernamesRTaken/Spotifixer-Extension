@@ -1,0 +1,7 @@
+partition: artifacts/datasets/dali-v2/partitions-v1.json
+archive: artifacts/datasets/dali-v2/source/DALI_v2.0.zip
+audio_root: artifacts/datasets/dali-v2/audio-v1
+manifest: artifacts/datasets/dali-v2/manifest.json
+ffmpeg: artifacts/tools/ffmpeg.exe
+seconds_between: 20
+min_free_gib: 21

@@ -1,0 +1,8 @@
+torch==2.8.0
+torchaudio==2.8.0
+numpy>=2.2,<3
+soundfile>=0.13,<1
+PyYAML>=6,<7
+tensorboard>=2.20,<3
+yt-dlp
+pytest>=8,<10

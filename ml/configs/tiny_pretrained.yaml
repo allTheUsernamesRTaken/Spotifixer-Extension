@@ -1,0 +1,42 @@
+mode: tiny
+seed: 14
+hypothesis: The batched pretrained Emformer can memorize the same eight DALI lines with correct audio preferred to wrong and zero audio.
+data:
+  manifest: artifacts/datasets/dali-v2/manifest.json
+  root: artifacts/datasets/dali-v2/audio-v1
+  prime_seconds: 8.0
+  tiny_lines:
+    - [8b8482f2b3114333a9dad914cd23c736, 0]
+    - [8b8482f2b3114333a9dad914cd23c736, 22]
+    - [8b8482f2b3114333a9dad914cd23c736, 45]
+    - [8b8482f2b3114333a9dad914cd23c736, 68]
+    - [cf5041e6d08e4ee6ab0b8ccc98d019a9, 0]
+    - [cf5041e6d08e4ee6ab0b8ccc98d019a9, 25]
+    - [cf5041e6d08e4ee6ab0b8ccc98d019a9, 50]
+    - [cf5041e6d08e4ee6ab0b8ccc98d019a9, 75]
+model:
+  initialization: pretrained
+  assets: artifacts/models/emformer
+  dropout: 0.0
+  specaugment:
+    enabled: false
+loader:
+  batch_size: 4
+  workers: 2
+  pin_memory: true
+train:
+  encoder_lr: 0.0001
+  head_lr: 0.001
+  weight_decay: 0.01
+  warmup_steps: 100
+  min_lr_ratio: 0.1
+  epochs: 2000
+  max_steps: 2000
+  max_seconds: 1200
+  gradient_clip: 5.0
+  precision: bf16
+  cpu_threads: 4
+  log_every: 10
+  eval_every: 100
+  checkpoint_every: 500
+  tiny_cer: 0.01

@@ -1,0 +1,19 @@
+extends: tiny_pretrained.yaml
+mode: profile
+hypothesis: Length-grouped real-audio batches make one full pass efficient; timings will identify the largest cost rather than assume it.
+model:
+  dropout: 0.1
+  specaugment:
+    enabled: true
+    time_masks: 2
+    time_width: 40
+    frequency_masks: 2
+    frequency_width: 12
+loader:
+  batch_size: 32
+  workers: 6
+train:
+  epochs: 2
+  max_steps: null
+  max_seconds: 1800
+  checkpoint_every: 100000
